@@ -17,3 +17,5 @@ Kies met de proceseigenaar één realistische, geanonimiseerde opdracht. Leg voo
 - Maatwerk. Laat de specialist één veelgemaakte fout toevoegen. De agent moet de fout herkennen met een aanwijsbare regel of deze als ontbrekende kennis vastleggen.
 
 Noteer per proef de verwachte en werkelijke uitkomst, gebruikte bronnen, rol, datum, afwijking en hertest. Vermeld afzonderlijk geïnstalleerd, technisch gecontroleerd en door de eigenaar geaccepteerd. Bij een mislukte proef blijft de taak in concept. Een groene technische controle bewijst geen vakinhoudelijke juistheid.
+
+Herhaal bij oplevering en na wijzigingen de [korte opdracht](dagelijks.md). Verwacht bij twee doelen één gerichte vraag. Controleer dat een fout in de intake een eerder voorstel ongeldig maakt, een gewijzigde bron een oude overdracht blokkeert en een kleine contextgrens nooit tot weglating van de stopregel leidt. Leg verschillen, gebruikte modelversie, werkelijk tokengebruik indien beschikbaar en correcties vast in het bewijs van de gewone proef en de overdracht.

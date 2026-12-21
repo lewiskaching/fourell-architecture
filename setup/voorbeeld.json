@@ -2,6 +2,7 @@
   "schema": 1,
   "date": "2026-12-21",
   "name": "Voorbeeldbureau",
+  "access": "samen",
   "about": "Fictief bureau dat websites en campagnes levert aan winkels.",
   "goal": "Een campagnebesluit kunnen herleiden tot kosten en gecontroleerde conversies.",
   "owner": "Projectleider",
@@ -22,6 +23,7 @@
   "work": {
     "Advertenties": {
       "owner": "Campagneleider",
+      "aliases": ["kosten per order", "media euro"],
       "input": "Vrijgegeven kosten en verkopen over dezelfde periode.",
       "output": "Advies aan campagneleider met kosten per bevestigde verkoop.",
       "accept": "Beide totalen sluiten aan op de bron. Stop als er geen bevestigde verkopen zijn.",

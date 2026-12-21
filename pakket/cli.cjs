@@ -52,6 +52,9 @@ function propose(dir, p) {
 }
 function apply(dir, p, id) {
   const plan = propose(dir, p);
+  return writePlan(plan, id);
+}
+function writePlan(plan, id) {
   if (!id || !plan.id || plan.id !== id)
     throw Error(
       "Het voorstel is gewijzigd of niet goedgekeurd. Toon het actuele plan opnieuw.",
@@ -98,6 +101,31 @@ function apply(dir, p, id) {
 }
 function run(args) {
   const [cmd, dir, file, flag, id] = args;
+  if (
+    (cmd === "kennisplan" && args.length === 4) ||
+    (cmd === "kennisupdate" && args.length === 6 && id === "--akkoord")
+  ) {
+    const plan = require("./kennis.cjs").revision(dir, file, profile(flag));
+    if (cmd === "kennisupdate") return writePlan(plan, args[5]);
+    const { files, ...summary } = plan;
+    return summary;
+  }
+  if (cmd === "specialist" && args.length >= 2)
+    return require("./skills.cjs").specialist(dir, args.slice(2));
+  if (cmd === "begeleid" && args.length <= 3) {
+    const { guide } = require("./begeleiding.cjs");
+    if (!dir || start(dir).route !== "nieuw") return guide(dir);
+    return guide(dir, file ? profile(file) : {});
+  }
+  if (cmd === "opdracht" && args.length === 3)
+    return require("./werk.cjs").prepare(
+      dir,
+      file === "-"
+        ? JSON.parse(fs.readFileSync(0, "utf8").replace(/^\uFEFF/, ""))
+        : profile(file),
+    );
+  if (cmd === "meting" && args.length === 2)
+    return require("./meting.cjs").measure(profile(dir));
   if (cmd === "extern" && args.length <= 3)
     return require("./skills.cjs").external(dir, file);
   if (cmd === "selectie" && args.length === 2)
@@ -126,6 +154,10 @@ function run(args) {
       require("./beheer.cjs").pick(profile(file), flag),
       args[5],
     );
+  if (cmd === "taken" && args.length <= 2) {
+    const { search, validate } = require("./skills.cjs");
+    return search(validate(), dir || "").map((t) => [t.team, t.name, t.id]);
+  }
   if (cmd === "skills") {
     const lib = require("./skills.cjs");
     return lib.search(lib.validate(), args.slice(1).join(" "));
@@ -143,13 +175,15 @@ function run(args) {
   if (cmd === "verbeter" && args.length === 4 && file === "--akkoord")
     return apply(dir, undefined, flag);
   throw Error(
-    "Gebruik extern [ID [BESTAND]], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP, toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP of verbeter MAP --akkoord ID.",
+    "Gebruik meting METING.json, kennisplan OUD NIEUW PROFIEL.json, kennisupdate OUD NIEUW PROFIEL.json --akkoord ID, specialist TAAK [ID], begeleid [MAP [PROFIEL.json]], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP, toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP of verbeter MAP --akkoord ID.",
   );
 }
 if (require.main === module) {
   try {
     const result = run(process.argv.slice(2));
-    console.log(JSON.stringify(result, null, 2));
+    console.log(
+      JSON.stringify(result, null, process.argv[2] === "opdracht" ? 0 : 2),
+    );
     if (
       result.entryMatches === false ||
       result.technical === false ||

@@ -168,6 +168,30 @@ function selection(list, today = new Date().toISOString().slice(0, 10)) {
     };
   });
 }
+function specialist(task, ids = [], entries = require("./extern.json")) {
+  if (!catalog.some((t) => t.id === task)) throw Error("Onbekende taakcode.");
+  const match = entries.filter((s) => s.task === task);
+  if (match.length > 1 || ids.length > 1)
+    throw Error("Overlap. Beoordeel één specialist per taak en stap.");
+  if (ids.length && match[0]?.id !== ids[0])
+    throw Error("Deze uitbreiding hoort niet bij deze taak.");
+  const item = match[0];
+  if (
+    item &&
+    (!Number.isInteger(item.stars) ||
+      item.stars < 10000 ||
+      !item.when ||
+      !item.review ||
+      item.status !== "kandidaat")
+  )
+    throw Error("Onvolledige beoordeling.");
+  return {
+    task,
+    candidate: item || null,
+    active: false,
+    rule: "Gebruik alleen na beoordeling in een aparte proef. Bij strijd met beleid, bron of taakcontract stop je de uitbreiding.",
+  };
+}
 function external(id, file) {
   const sources = require("./extern.json");
   if (!id) return sources;
@@ -192,6 +216,7 @@ function external(id, file) {
 }
 module.exports = {
   external,
+  specialist,
   hash,
   validate,
   search,

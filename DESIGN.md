@@ -8,6 +8,7 @@ colors:
   ink: "#faf9f7"
   dim: "#b8bbc4"
   rule: "#383b42"
+  control-border: "#54565c"
   accent: "#f1e77c"
   on-accent: "#181913"
   current: "#343530"
@@ -86,3 +87,7 @@ Knoppen, velden en lijstregels delen dezelfde afronding. Het selectievenster hee
 
 - Toon ‘Review vereist’ en schakel toevoegen uit zodra een skill opnieuw moet worden beoordeeld.
 - Houd opslaan voor de intake en installeren gescheiden. Download alleen de lokale selectielijst.
+
+## Starten en uitbreiden
+
+Impeccable leidt de lezer van één concrete opdracht naar één volgende vraag. De optionele specialist staat pas na de proef in het dossier. Taste helpt de vaste typografie, het gele accent en de rustige leesvolgorde te behouden. Dit is een offline naslagwerk en een gesprek. We gebruiken geen landingspagina, rondleiding of extra animaties. In Markdown dragen koppen, echte voorbeeldvragen en relatieve links de navigatie.

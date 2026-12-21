@@ -85,6 +85,8 @@ function inspectProfile(p) {
     throw Error("Ongeldig profiel");
   if (p.schema !== undefined && p.schema !== 1)
     throw Error("Onbekende profielversie. Controleer de migratie.");
+  if (p.access !== undefined && p.access !== "samen")
+    throw Error("Bevestig gelijke leesrechten of gebruik aparte domeinen.");
   const gaps = [];
   for (const [key, question] of Object.entries({
     name: "Hoe heet de organisatie?",
@@ -137,6 +139,13 @@ function inspectProfile(p) {
         /^(onbekend|nvt|tbd|onbepaald)$/i.test(w[field].trim())
       )
         gaps.push({ task: t.name, field, question });
+    if (
+      w.aliases !== undefined &&
+      (!Array.isArray(w.aliases) ||
+        w.aliases.length > 12 ||
+        w.aliases.some((a) => !hasText(a) || a.length > 70 || /[\r\n]/.test(a)))
+    )
+      throw Error("Gebruik maximaal twaalf korte herkenningswoorden per taak.");
     if (!Array.isArray(w.sources) || w.sources.some((id) => !registry.has(id)))
       throw Error("Onbekende bron bij " + t.name);
     if (w.next && (!p.tasks.includes(w.next) || w.next === t.name))

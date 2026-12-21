@@ -9,9 +9,18 @@ function build() {
     .validate()
     .slice()
     .sort((a, b) => a.name.localeCompare(b.name, "nl"));
+  const additions = data
+    .map((t) => lib.specialist(t.id).candidate)
+    .filter(Boolean);
+  for (const entry of additions) {
+    const task = data.find((t) => t.id === entry.task);
+    task.search = [entry.repo, entry.id, entry.use].join(" ");
+  }
   const js =
     "const version=" +
     JSON.stringify(version) +
+    ";\nconst additions=" +
+    JSON.stringify(additions).replaceAll("<", "\\u003c") +
     ";\nconst items=" +
     JSON.stringify(data).replaceAll("<", "\\u003c") +
     ";\n" +

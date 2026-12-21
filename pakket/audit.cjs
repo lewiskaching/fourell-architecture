@@ -289,6 +289,62 @@ function scan(dir) {
         );
     }
   }
+  // Controleer ook een bewering die via de taak bereikbaar is maar uit de index verdween.
+  for (const [name, body] of texts) {
+    if (!/^kennis\/(wiki|bronnen)\/[^/]+\.md$/.test(name)) continue;
+    const front = body.match(/^---\n([\s\S]*?)\n---/)?.[1] || "";
+    if (
+      !["bevestigd", "concept", "betwist"].includes(key(front, "status")) ||
+      !realDate(key(front, "review"))
+    )
+      note(
+        "actie",
+        "KENNISSTATUS",
+        name,
+        "Controleer status en herzieningsdatum.",
+      );
+    if (!routes.get("kennis/index.md")?.includes(name))
+      note(
+        "actie",
+        "INDEX",
+        name,
+        "Herstel de vermelding in het kennisregister.",
+      );
+    if (!name.startsWith("kennis/wiki/")) continue;
+    const linked = routes.get(name);
+    const tasks = linked.filter((n) =>
+      /^teams\/[^/]+\/[^/]+\/CONTEXT\.md$/.test(n),
+    );
+    const sources = linked.filter((n) =>
+      /^kennis\/bronnen\/[^/]+\.md$/.test(n),
+    );
+    if (
+      tasks.length !== 1 ||
+      !sources.length ||
+      [...sources, ...tasks].some((n) => !routes.get(n)?.includes(name)) ||
+      sources.some((n) => !routes.get(tasks[0])?.includes(n))
+    )
+      note(
+        "actie",
+        "KENNISKETEN",
+        name,
+        "Koppel bron, taak en inzicht in beide richtingen.",
+      );
+    for (const n of sources) {
+      const source = texts.get(n) || "";
+      if (
+        key(front, "status") === "bevestigd" &&
+        (key(source, "status") !== "bevestigd" ||
+          key(front, "review") > key(source, "review"))
+      )
+        note(
+          "actie",
+          "BEWIJS",
+          name,
+          "Herbeoordeel de bewering aan de hand van de bron.",
+        );
+    }
+  }
   const reachable = new Set(),
     pending = ["AGENTS.md"];
   while (pending.length) {

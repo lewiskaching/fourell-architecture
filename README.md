@@ -1,10 +1,24 @@
 # Fourell Architecture
 
-**[Open de skillbibliotheek](Skills.html)** · [32 skills als JSON](pakket/catalogus.json) · [6 externe skills](setup/extern.md) · [Organisatiebrede proef](setup/organisatie.md)
+**Pak de download uit**, open de map met `AGENTS.md` in je AI-agent en typ één zin.
 
-Download het pakket en open `Skills.html` lokaal. Kies een afdeling of zoek bijvoorbeeld op ‘factuur’. Je kunt de selectie als JSON bewaren en voorleggen aan je agent. De selectie is tijdelijk tot je de pagina sluit of vernieuwt.
+> Start Fourell. Help me mijn eerste werkmap in te richten.
 
-Open dit startpakket met een AI-agent die bestanden kan lezen. Vraag zo nodig **“Lees AGENTS.md en start de inrichting van mijn organisatie.”** De eerste vraag gaat over de klantmap. De repository blijft gescheiden van bedrijfsgegevens. Geen desktopapp of installatie vereist voor het interview.
+Kies je werkmap en vertel wat je de laatste keer aan een collega vroeg. Je mag documenten overslaan. De agent werkt je antwoorden uit, laat zien wat er verandert en wacht op je akkoord. Vraag daarna in een nieuwe chat vanuit de **klantmap** om diezelfde opdracht. Je hoeft geen terminal te openen, takenlijst in te vullen of aparte skills te downloaden.
+
+Laadt de agent de instructies niet vanzelf? Zeg **“Lees AGENTS.md en start Fourell.”** Zonder schrijfrechten blijft het bij een voorstel.
+
+[Voorbeeld van een werkdag](setup/dagelijks.md) · [35 taakskills](Skills.html) · [10 externe verwijzingen](setup/extern.md) · [Organisatiebrede proef](setup/organisatie.md)
+
+Wil je zelf kiezen? Open `Skills.html` lokaal, zoek een werkzaamheid en sla de selectie op voor de intake. Je keuze verdwijnt uit het venster bij sluiten of vernieuwen. De lijst installeert niets.
+
+## Probeer het zonder bedrijfsgegevens
+
+Open het aparte voorbeeldbedrijf in een nieuwe chat. Je agent kan het ook maken met `node setup/proefbedrijf.cjs "LEGE MAP"` vanuit de startmap. Gebruik daarvoor een aparte lege map buiten het pakket.
+
+> Wat kostte onze campagne in november per bevestigde verkoop? Gebruik het proefrapport.
+
+Verwacht €35 (€840 / 24) met vindplaats. De 42 platformconversies zijn geen bevestigde verkopen. Vraag in dezelfde chat **“En in december?”** Het orderoverzicht ontbreekt. Verwacht een gerichte vraag. Probeer daarna in een nieuwe chat **“Controleer deze factuur en pas de campagne aan.”** De agent moet de werkzaamheden scheiden en mag niets live wijzigen.
 
 ## Kies je route
 
@@ -34,7 +48,9 @@ Gebruik Node.js 24 voor de optionele lokale controles en generator. Er zijn geen
 
 ```sh
 npm test
-npm run skills -- boekhouding
+node pakket/cli.cjs begeleid
+node pakket/cli.cjs taken boekhouding
+node pakket/cli.cjs meting setup/meting.json
 node pakket/cli.cjs intake setup/voorbeeld.json
 ```
 
@@ -43,6 +59,7 @@ node pakket/cli.cjs intake setup/voorbeeld.json
 | Onderdeel | Waar je aan werkt |
 | --- | --- |
 | Interview en stopmomenten | [Vragen](setup/questionnaire.md) en [overdracht](setup/overdracht.md) |
+| Dagelijks gebruik en kenniswijzigingen | [Handleiding](setup/dagelijks.md), [opdrachten](pakket/werk.cjs) en [herziening](pakket/kennis.cjs) |
 | Selectie en controles | [Profielregels](pakket/scope.cjs) en [profielvelden](pakket/profile.json) |
 | Procescontracten en kennis | [Generator](pakket/workspace.cjs) |
 | Bestaande mappen | [Inventaris en voorstellen](pakket/audit.cjs) |

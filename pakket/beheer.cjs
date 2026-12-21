@@ -88,11 +88,15 @@ function pick(p, id) {
   inspectProfile(scoped);
   return scoped;
 }
-function registration(s) {
+function registration(root) {
   const name = "beheer/skills.json";
-  if (s.entries.get("beheer") !== "dir" || s.entries.get(name) !== "file")
+  if (
+    !fs.existsSync(path.join(root, "beheer")) ||
+    !fs.lstatSync(path.join(root, "beheer")).isDirectory() ||
+    !fs.existsSync(path.join(root, name))
+  )
     throw Error("Geen lokaal installatieregister. Begin met een audit.");
-  const file = path.join(s.root, name),
+  const file = path.join(root, name),
     st = fs.lstatSync(file);
   if (!st.isFile() || st.nlink !== 1 || st.size > 524288)
     throw Error("Ongeldig installatieregister.");
@@ -107,6 +111,10 @@ function registration(s) {
     throw Error("Installatieregister ontbreekt of bevat dubbele vermeldingen.");
   for (const t of r.skills) {
     if (
+      typeof t.task !== "string" ||
+      (t.aliases !== undefined &&
+        (!Array.isArray(t.aliases) ||
+          t.aliases.some((a) => typeof a !== "string" || !a.trim()))) ||
       !/^[a-z0-9-]+$/.test(t.id) ||
       !/^teams\/[a-z0-9-]+\/[a-z0-9-]+\/SKILL\.md$/.test(t.path) ||
       t.path.split("/")[2] !== t.id ||
@@ -119,7 +127,7 @@ function registration(s) {
 }
 function check(dir, today = date()) {
   const s = scan(dir),
-    reg = registration(s);
+    reg = registration(s.root);
   const known = new Map(validate().map((t) => [t.id, t]));
   const problems = [];
   // Only inspect these fixed filenames in hidden directories. Never trust paths from a manifest.
@@ -202,6 +210,24 @@ function check(dir, today = date()) {
     if (!s.texts.has(name)) problems.push("ONTBREEKT · " + name);
   for (const item of s.summary.findings)
     problems.push(item.code + " · " + item.file);
+  if (reg.version === version) {
+    for (const name of Object.keys(reg.baseline || {})) {
+      if (!s.texts.has(name)) problems.push("ONTBREEKT · " + name);
+      else if (
+        name !== "kennis/log.md" &&
+        hash(s.texts.get(name)) !== reg.baseline[name]
+      )
+        problems.push("HERBEOORDELEN · " + name);
+    }
+    if (
+      !Number.isInteger(reg.logLength) ||
+      hash((s.texts.get("kennis/log.md") || "").slice(0, reg.logLength)) !==
+        reg.baseline?.["kennis/log.md"]
+    )
+      problems.push("LOGBOEK_GEWIJZIGD");
+    if (!reg.baseline?.["kennis/gebruik.md"])
+      problems.push("GEBRUIKSREGELS_ONTBREKEN");
+  } else problems.push("ANDERE_PAKKETVERSIE");
   const digest = hash(JSON.stringify([version, reg, s.fingerprint]));
   return {
     version,
@@ -337,7 +363,7 @@ function template(dir) {
 // Three-way preview only. Never resolve a path from the previous manifest on disk.
 function compare(dir, p) {
   const s = scan(dir),
-    old = registration(s);
+    old = registration(s.root);
   if (!old.baseline || s.summary.findings.some((f) => f.level === "stop"))
     throw Error(
       "Geen betrouwbare basis voor vergelijking. Gebruik de handmatige audit.",
@@ -396,4 +422,4 @@ function compare(dir, p) {
     warnings: review.warnings,
   };
 }
-module.exports = { pick, check, assess, template, compare };
+module.exports = { pick, check, assess, template, compare, registration };

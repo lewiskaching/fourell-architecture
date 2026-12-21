@@ -1,5 +1,15 @@
 # Voorstel en installatie
 
+## Eén vraag tegelijk
+
+Voer deze stappen zelf als agent uit. De klant kiest, vertelt en beoordeelt. Begin met `node pakket/cli.cjs begeleid` en geef na de mapkeuze `node pakket/cli.cjs begeleid "MAP"`. Wacht bij een bestaande omgeving op de routekeuze. In een nieuwe map kan de agent na toestemming buiten die map en buiten de repo een leeg profiel `{}` bijhouden. Gebruik `node pakket/cli.cjs begeleid "MAP" "PROFIEL.json"` na een antwoord of onderbreking. Dit leest het profiel en geeft de eerstvolgende vraag of route terug. Hergebruik het aangewezen profiel alleen na controle van klant, doelmap en open keuzes.
+
+- Vraag een anoniem praktijkvoorbeeld. Leg indien toegestaan een korte omschrijving vast in `example`. De suggesties zijn kandidaten. Bevestig de taaknamen met de klant. `taken` geeft alleen team, naam en code terug.
+- Noteer voor gelijke leesrechten `access` als `samen`. Bij `apart` ga je naar [de organisatieroute](organisatie.md). Oudere profielen zonder dit veld blijven technisch leesbaar. Controleer de keuze vóór een voorstel.
+- Vul `policy` vóór documentinname. Bij overslaan wordt `documents` gelijk aan `overslaan`. Bij een website zonder leesrecht registreer je alleen de verwijzing en sla je de inname over. Gebruik geen ingevuld voorbeeld als klantprofiel.
+- Een vraag met `task` hoort bij die taak in `work`. Het veld `rule` gaat naar `notes[taak]`. In `work[taak].aliases` mogen maximaal twaalf korte termen staan. Een naam die twee taken aanwijst vraagt verduidelijking.
+- Controleer bij `voorstel` ook de uitgestelde werkzaamheden en [mogelijke overlap](extern.md). Toon vóór installatie de taakselectie en het plan. Bied na de proef één startzin in de eigen woorden van de medewerker aan.
+
 ## Voorbereiden
 
 Vraag of het conceptprofiel buiten de repository mag worden bewaard. Gebruik desgewenst [het fictieve profiel](voorbeeld.json) als veldgids. Begin leeg en verwijder alle voorbeeldgegevens. Leg geen directe identificatiegegevens vast als een rol volstaat.

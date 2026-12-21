@@ -62,6 +62,33 @@ function display(focus) {
       "  ·  Laat deze werkwijze toetsen door een vakverantwoordelijke.",
   }))
     $(id).textContent = value;
+  const entry = additions.find((s) => s.task === current.id);
+  const extra = $("extra");
+  extra.hidden = !entry;
+  extra.replaceChildren();
+  if (entry) {
+    const link = element("a", entry.repo + " / " + entry.id);
+    link.href =
+      "https://github.com/" +
+      entry.repo +
+      "/blob/" +
+      entry.rev +
+      "/" +
+      entry.path;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    extra.append(
+      element("h2", "Optionele verdieping"),
+      element("strong", entry.use),
+      element("p", entry.when + " " + entry.review),
+      link,
+      element(
+        "p",
+        "Kandidaat voor een aparte proef. Toevoegen selecteert alleen de Fourell-skill.",
+        "muted",
+      ),
+    );
+  }
   updateAction();
   $("reader").scrollTop = 0;
   if (focus) {
@@ -143,7 +170,7 @@ $("add").onclick = () => {
 function selection() {
   $("selected").replaceChildren();
   $("info").textContent = chosen.size
-    ? "Klik op een skill om die te verwijderen. Je selectie blijft bewaard tot je de pagina sluit of vernieuwt. Sla de lijst op om die met je agent te bespreken."
+    ? "Sla de lijst op en geef het bestand aan je agent met de vraag “Start Fourell met deze selectie”. Klik op een naam om die te verwijderen. Bij sluiten of vernieuwen vervalt je selectie."
     : "Voeg een skill toe vanuit het detailvenster. Je kunt daarna je selectie als JSON bewaren voor de intake.";
   for (const t of items.filter((t) => chosen.has(t.id))) {
     const b = element("button", t.name);

@@ -12,7 +12,7 @@ Vraag vóór de proef naar het huidige resultaat en het doel. Kies één meetbar
 
 Gebruik de [offline bibliotheek](../Skills.html) en de [brondata](../pakket/catalogus.json). Elke skill heeft een stabiele code, versie, beoogde beoordelaarsrol, herzieningsdatum, toepassingsvraag, werkwijze, invoer, resultaat, stopregel en fictieve proef. De categorieën intern, klantgericht en beperkt helpen het gesprek over toegang. De klant bepaalt de werkelijke classificatie.
 
-Een medewerker kan de voorgestelde lijst downloaden. Gebruik vanuit de startmap `node pakket/cli.cjs selectie "Fourell-selectie.json"` voor versiecontrole en de eerste taakvragen. Een selectie is een voorstel. Voer de [intake](questionnaire.md) uit en leg lokale regels vast. Koppel externe skills pas na toetsing van versie, herkomst, gebruiksrechten, machtigingen en gedrag. Geen van de 32 ingebouwde instructies verleent rechten op externe diensten.
+Een medewerker kan de voorgestelde lijst downloaden. Gebruik vanuit de startmap `node pakket/cli.cjs selectie "Fourell-selectie.json"` voor versiecontrole en de eerste taakvragen. Een selectie is een voorstel. Voer de [intake](questionnaire.md) uit en leg lokale regels vast. Koppel externe skills pas na toetsing van versie, herkomst, gebruiksrechten, machtigingen en gedrag. Geen van de 35 ingebouwde instructies verleent rechten op externe diensten.
 
 ## 3. Richt een afgeschermde omgeving in
 
@@ -50,6 +50,7 @@ node pakket/cli.cjs toets "WERKMAP" "PROEFDOSSIER.json"
 - Laat twee verschillende testaccounts aantonen dat een medewerker de eigen taak kan doen en de andere omgeving niet kan openen. Controleer ook zoekresultaten, exports en eerdere gesprekken. Laat IT intrekking en terugzetten van een kopie beproeven. Registreer de uitkomst, waarneming en bewijsverwijzing onder `accessTest` en `recoveryTest`.
 - Voer per skill de [vijf proeven](acceptatie.md) uit met een verse sessie. Gebruik ongeziene voorbeelden naast de meegeleverde oefencasus. Noteer voor elke proef `outcome`, `observation` en `evidence`. Alleen `geslaagd` telt. Verwijs naar bewijs in het beheersysteem van de organisatie. Kopieer gevoelige gegevens niet naar het dossier.
 - Vul onder `benefit` de maatstaf, eenheid, richting (`lager` of `hoger`), nulmeting, nameting, streefwaarde, aantal waarnemingen en bewijsverwijzing in. Vergelijk gelijkwaardige dossiers. Neem tijd voor controle en herstel mee.
+- Controleer daarnaast bij elke nieuwe taak of de agent de originele vraag, een ontkenning en een lokale uitzondering behoudt. Gebruik voor tokengebruik [de vergelijkingsproef](dagelijks.md#houd-het-verbruik-controleerbaar).
 - Een negatieve of verlopen proef blokkeert een positief dossier. De software vergelijkt zelf gerapporteerde velden. Zij verifieert geen identiteiten, bewijsstukken, statistische significantie of rechtsgeldigheid. Laat de verantwoordelijke zelf de bewijsstukken en onbeoordeelde onderdelen controleren. Het resultaat is hoogstens **Dossier compleet voor menselijke beoordeling**.
 
 ## 5. Wijzigingen en herstel

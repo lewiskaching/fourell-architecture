@@ -14,7 +14,7 @@ Lees [de startinstructie](AGENTS.md). Gebruik alleen de gekozen route, de gegeve
 
 ## Outputs
 
-Lever de klant een korte leeswijzer, beslissingen, gewijzigde paden, open risico’s en eerstvolgende test op. Gebruik bij een wisseling van agent [de overdracht](setup/overdracht.md). Lever na alleen onderzoek uitsluitend het rapport.
+Open bij oplevering samen de eigen klantmap. Vraag de oorspronkelijke taak in gewone woorden te herhalen. Controleer de interpretatie, toegestane bron, stopregel en of het antwoord bruikbaar is. Wijs de rol voor onderhoud aan en spreek de volgende controle af volgens [dagelijks gebruik](setup/dagelijks.md). Lever de klant een korte leeswijzer, beslissingen, gewijzigde paden, open risico’s en eerstvolgende test op. Gebruik bij een wisseling van agent [de overdracht](setup/overdracht.md). Lever na alleen onderzoek uitsluitend het rapport.
 
 ## Check
 

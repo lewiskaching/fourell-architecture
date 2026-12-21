@@ -324,6 +324,15 @@
       #empty {
         margin: 20px;
       }
+      #extra a {
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        color: var(--ink);
+        text-underline-offset: .22em;
+      }
+      #extra a:hover, #extra a:focus-visible { color: var(--accent); }
+      #extra p { margin: .55rem 0; }
       dialog {
         background: var(--tab);
         color: var(--ink);
@@ -540,6 +549,7 @@
           <p id="example"></p>
           <h2>Verwachte uitkomst</h2>
           <p id="expected"></p>
+          <section id="extra" hidden></section>
           <footer id="meta"></footer>
         </article>
       </section>

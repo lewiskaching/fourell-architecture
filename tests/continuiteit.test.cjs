@@ -1,0 +1,381 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs"),
+  path = require("node:path"),
+  os = require("node:os");
+const { execFileSync } = require("node:child_process");
+const { run, propose, apply } = require("../pakket/cli.cjs");
+const { prepare } = require("../pakket/werk.cjs");
+const { specialist } = require("../pakket/skills.cjs");
+const { scan } = require("../pakket/audit.cjs");
+const { check } = require("../pakket/beheer.cjs");
+const { catalog } = require("..");
+function temp(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell test "));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+function example() {
+  const p = structuredClone(require("../setup/voorbeeld.json"));
+  p.sources[0].status = p.claims[0].status = "bevestigd";
+  p.sources[0].review = "2099-01-01";
+  p.work.Advertenties.aliases = ["kosten per order", "media euro"];
+  p.access = "samen";
+  return p;
+}
+function setup(t, p = example()) {
+  const dir = temp(t);
+  apply(dir, p, propose(dir, p).id);
+  return dir;
+}
+const file = (dir, name) => path.join(dir, name);
+const save = (dir, p) => {
+  const f = file(dir, "profiel.json");
+  fs.writeFileSync(f, JSON.stringify(p));
+  return f;
+};
+const fresh = (dir, request) =>
+  JSON.parse(
+    execFileSync(process.execPath, ["pakket/cli.cjs", "opdracht", dir, "-"], {
+      input: JSON.stringify(request),
+      encoding: "utf8",
+    }),
+  );
+
+test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) => {
+  const dir = temp(t),
+    home = temp(t);
+  const p = {};
+  const ask = () => run(["begeleid", dir, save(home, p)]);
+  assert.equal(run(["begeleid"]).route, "map");
+  assert.equal(ask().field, "example");
+  p.example = "Wat kost onze campagne?";
+  assert.equal(ask().field, "access");
+  p.access = "apart";
+  assert.equal(ask().route, "domeinen");
+  assert.throws(
+    () => propose(dir, { ...example(), access: "apart" }),
+    /domein/,
+  );
+  p.access = "samen";
+  assert.equal(ask().field, "tasks");
+  p.tasks = ["Advertenties"];
+  assert.equal(ask().field, "policy");
+  p.policy = "Lokaal en uitsluitend testmateriaal";
+  assert.equal(ask().field, "documents");
+  p.documents = "overslaan";
+  assert.equal(ask().field, "name");
+  Object.assign(p, example(), { claims: [], sources: [] });
+  delete p.work.Advertenties.sources;
+  delete p.notes.Advertenties;
+  assert.equal(ask().task, "Advertenties");
+  p.notes.Advertenties = "Budget blijft gelijk.";
+  assert.equal(ask().route, "voorstel");
+  const profile = save(home, p);
+  const plan = run(["plan", dir, profile]);
+  run(["installeer", dir, profile, "--akkoord", plan.id]);
+  assert.equal(check(dir).technical, true);
+  assert.equal(run(["begeleid", dir, "onleesbaar.json"]).route, "bestaand");
+  assert.equal(
+    fresh(dir, { vraag: "Wat kost onze campagne?" }).phase,
+    "concept",
+  );
+});
+
+test("Vraag wordt een controleerbare opdracht en blijft gelijk in een nieuw proces", (t) => {
+  const dir = setup(t),
+    vraag =
+      "Kun je de kosten per order voor april laten zien? Geen budgetwijziging.";
+  const first = fresh(dir, { vraag });
+  assert.equal(first.vraag, vraag);
+  assert.equal(first.taak, "Advertenties");
+  assert.match(first.werkopdracht.resultaat, /campagneleider/);
+  assert.match(first.werkopdracht.grens, /Budget blijft gelijk/);
+  assert.match(first.werkopdracht.controle, /geen bevestigde/);
+  assert.ok(first.context["kennis/wiki/bevestigde-verkoop.md"]);
+  assert.doesNotMatch(
+    JSON.stringify(first),
+    /Drukproef|Boekhouding|Controller/,
+  );
+  assert.deepEqual(fresh(dir, { vraag, hervat: first.hervat }), first);
+  assert.equal(prepare(dir, { vraag, budget: 512 }).blocked, true);
+  assert.equal(
+    prepare(dir, {
+      vraag: "Boek deze factuur direct",
+    }).werkopdracht.beperking.includes("geen externe"),
+    true,
+  );
+  assert.equal(
+    prepare(dir, {
+      vraag: "Wat kost de campagne?",
+      hervat: { ...first.hervat, moment: "oud" },
+    }).blocked,
+    true,
+  );
+});
+
+test("Bij twijfel één vraag zonder dossierinhoud, ook bij dubbelzinnige aliassen", (t) => {
+  const p = example();
+  p.work.Drukproef = { ...p.work.Drukproef, aliases: ["media euro"] };
+  const dir = setup(t, p);
+  for (const vraag of [
+    "Doe dit beter",
+    "Boekhouding",
+    "Controleer media euro",
+    "Factuur en campagne vergelijken",
+  ]) {
+    const answer = prepare(dir, { vraag });
+    assert.equal(answer.phase, "verduidelijken", vraag);
+    assert.ok(answer.question);
+    assert.ok(!answer.context);
+  }
+  assert.equal(
+    prepare(dir, { vraag: "Vergelijk de drukproef", taak: "drukproef" }).taak,
+    "Drukproef",
+  );
+});
+
+test("Geen hergebruik bij verlopen, betwiste, ontbrekende of lokaal gewijzigde bronnen", (t) => {
+  const p = example(),
+    vraag = "Vergelijk de campagne.";
+  for (const status of ["concept", "betwist"]) {
+    p.sources[0].status = status;
+    const result = prepare(setup(t, p), { vraag });
+    assert.equal(result.blocked, true);
+    assert.ok(!result.context);
+  }
+  const dir = setup(t);
+  assert.equal(prepare(dir, { vraag }, "2099-01-01").blocked, true);
+  const f = file(dir, "kennis/bronnen/meetplan.md");
+  fs.appendFileSync(f, "Gewijzigd");
+  assert.equal(prepare(dir, { vraag }).blocked, true);
+  fs.unlinkSync(f);
+  assert.equal(prepare(dir, { vraag }).blocked, true);
+  assert.equal(
+    prepare(dir, { vraag: "Controleer de factuur." }).phase,
+    "concept",
+  );
+});
+
+test("De taak volgt alleen toegestane gewone bestanden", (t) => {
+  const dir = setup(t),
+    f = file(dir, "kennis/wiki");
+  const target = temp(t);
+  fs.renameSync(f, file(dir, "oude-notities"));
+  fs.symlinkSync(target, f, process.platform === "win32" ? "junction" : "dir");
+  assert.equal(prepare(dir, { vraag: "Wat kost de campagne?" }).blocked, true);
+});
+
+test("Bron, inzicht, terugverwijzing, register en log worden samen getoetst", (t) => {
+  const dir = setup(t);
+  assert.equal(check(dir).technical, true);
+  fs.writeFileSync(file(dir, "kennis/index.md"), "# Register");
+  fs.writeFileSync(file(dir, "kennis/log.md"), "Gewist");
+  fs.writeFileSync(
+    file(dir, "kennis/bronnen/meetplan.md"),
+    "---\nstatus: betwist\nreview: 2030-01-01\n---\n",
+  );
+  const codes = scan(dir).summary.findings.map((f) => f.code);
+  for (const c of ["KENNISKETEN", "INDEX", "BEWIJS"])
+    assert.ok(codes.includes(c), c);
+  assert.ok(check(dir).problems.includes("LOGBOEK_GEWIJZIGD"));
+});
+
+test("Van bronwijziging naar nieuwe versie, met hercontrole en behoud van het origineel", (t) => {
+  const p = example(),
+    old = setup(t, p),
+    next = temp(t),
+    home = temp(t);
+  const vraag = "Controleer de kosten per order.";
+  const first = fresh(old, { vraag });
+  fs.appendFileSync(file(old, "kennis/log.md"), "Extra notitie\n");
+  const before = scan(old);
+  p.revision = {
+    date: "2026-12-21",
+    owner: "Campagneleider",
+    reason: "Meetplan herzien",
+  };
+  p.claims[0].statement = "Controleer ook de retourtermijn.";
+  const request = save(home, p);
+  const plan = run(["kennisplan", old, next, request]);
+  assert.ok(plan.changed.includes("kennis/wiki/bevestigde-verkoop.md"));
+  assert.throws(() =>
+    run(["kennisupdate", old, next, request, "--akkoord", "oud"]),
+  );
+  run(["kennisupdate", old, next, request, "--akkoord", plan.id]);
+  assert.ok(check(next).technical);
+  assert.ok(
+    scan(next)
+      .texts.get("kennis/log.md")
+      .startsWith(before.texts.get("kennis/log.md")),
+  );
+  assert.equal(before.fingerprint, scan(old).fingerprint);
+  assert.ok(prepare(next, { vraag, hervat: first.hervat }).blocked);
+  assert.match(JSON.stringify(fresh(next, { vraag })), /retourtermijn/);
+  p.notes.Advertenties = "Een nieuwe grens.";
+  assert.throws(
+    () => run(["kennisplan", old, temp(t), save(home, p)]),
+    /buiten kennisbeheer/,
+  );
+});
+
+test("Nieuwe kennis wordt zichtbaar zonder originele documenten te kopiëren", (t) => {
+  const p = example(),
+    old = setup(t, p),
+    next = temp(t),
+    home = temp(t);
+  p.revision = {
+    date: "2026-12-21",
+    owner: "Campagneleider",
+    reason: "Aanvulling",
+  };
+  p.sources.push({ ...p.sources[0], id: "tweede" });
+  p.claims.push({ ...p.claims[0], id: "tweede-inzicht", sources: ["tweede"] });
+  p.work.Advertenties.sources.push("tweede");
+  const request = save(home, p);
+  const plan = run(["kennisplan", old, next, request]);
+  run(["kennisupdate", old, next, request, "--akkoord", plan.id]);
+  assert.ok(check(next).technical);
+  assert.ok(
+    fresh(next, { vraag: "Wat kost de campagne?" }).context[
+      "kennis/wiki/tweede-inzicht.md"
+    ],
+  );
+});
+
+test("Eén specialist per afgebakende taak, geen installatie of kruisselectie", () => {
+  const external = run(["extern"]).filter((s) => s.task);
+  assert.equal(external.length, 4);
+  for (const s of external) {
+    assert.ok(s.stars >= 10000 && s.when && s.review);
+    assert.equal(run(["specialist", s.task, s.id]).active, false);
+    assert.throws(() => specialist(s.task, [s.id, s.id]), /Overlap/);
+    assert.throws(() => specialist(s.task, [], [s, s]), /Overlap/);
+    assert.throws(() => specialist("advertenties", [s.id]), /niet bij/);
+  }
+  assert.equal(specialist("advertenties").candidate, null);
+});
+
+test("Alle taken samen, één opdracht tegelijk binnen het standaardbudget", (t) => {
+  const p = example();
+  p.tasks = catalog.map((t) => t.name);
+  p.custom = [];
+  for (const name of p.tasks) {
+    p.notes[name] ??= "Alleen een concept.";
+    p.work[name] ??= {
+      input: "Goedgekeurde proef",
+      output: "Rapport voor de eigenaar",
+      accept: "Controle met referentie",
+    };
+  }
+  const dir = setup(t, p);
+  assert.ok(check(dir).technical);
+  for (const task of catalog) {
+    const result = prepare(dir, {
+      vraag: "Controleer mijn voorbeeld.",
+      taak: task.id,
+    });
+    assert.equal(result.phase, "concept", task.id);
+    assert.ok(Buffer.byteLength(JSON.stringify(result)) <= 7800);
+    assert.equal(
+      Object.keys(result.context).filter((x) => x.endsWith("SKILL.md")).length,
+      1,
+    );
+  }
+});
+test("Besparing per afgeronde opdracht telt herstel mee en vervalt bij kwaliteitsverlies", () => {
+  const { measure } = require("../pakket/meting.cjs");
+  const data = structuredClone(require("../setup/meting.json"));
+  const result = run(["meting", "setup/meting.json"]);
+  assert.equal(result.savedTokens, -150);
+  assert.equal(result.after.attempts, 2);
+  data.cases[0].after.accepted = false;
+  assert.equal(measure(data).savedTokens, null);
+  data.cases[0].after.model = "ander";
+  assert.throws(() => measure(data), /model/);
+});
+test("Een bronwijziging vergt herlezing van alle geraakte inzichten", (t) => {
+  const p = example(),
+    old = setup(t, p),
+    next = temp(t),
+    home = temp(t);
+  p.sources[0].title = "Nieuwe meetdefinitie";
+  p.revision = {
+    date: "2026-12-21",
+    owner: "Campagneleider",
+    reason: "Meetplan versie twee",
+  };
+  assert.throws(() => run(["kennisplan", old, next, save(home, p)]), /Herlees/);
+  p.revision.rechecked = ["bevestigde-verkoop"];
+  const plan = run(["kennisplan", old, next, save(home, p)]);
+  assert.deepEqual(plan.affected, p.revision.rechecked);
+  fs.appendFileSync(file(old, "kennis/log.md"), "Later besluit");
+  assert.throws(
+    () => run(["kennisupdate", old, next, save(home, p), "--akkoord", plan.id]),
+    /gewijzigd/,
+  );
+  assert.deepEqual(fs.readdirSync(next), []);
+});
+
+test("De routenaam is geen vrijbrief om de verkeerde invoer toe te passen", (t) => {
+  const dir = setup(t);
+  const ambiguous = prepare(dir, { vraag: "Maak mijn campagne beter" });
+  assert.equal(ambiguous.phase, "verduidelijken");
+  const wrong = prepare(dir, {
+    vraag: "Controleer de factuur.",
+    taak: "advertenties",
+  });
+  assert.equal(wrong.phase, "verduidelijken");
+  const p = example();
+  p.claims.push({ ...p.claims[0], id: "tweede" });
+  const texts = scan(setup(t, p)).texts;
+  assert.match(
+    texts.get("kennis/wiki/tweede.md"),
+    /\(bevestigde-verkoop\.md\)/,
+  );
+  assert.match(
+    texts.get("kennis/wiki/bevestigde-verkoop.md"),
+    /\(tweede\.md\)/,
+  );
+});
+
+test("Een specialist verliest zijn plaats als de vereiste beoordeling of de drempel ontbreekt", () => {
+  const ref = run(["extern", "seo-audit"]);
+  for (const change of [
+    { stars: 9999 },
+    { review: "" },
+    { when: "" },
+    { status: "actief" },
+  ])
+    assert.throws(
+      () => specialist("seo", [], [{ ...ref, ...change }]),
+      /beoordeling/,
+    );
+});
+
+test("Een korte taakzoekopdracht bevat geen onnodige instructies", () => {
+  assert.ok(
+    JSON.stringify(run(["taken"])).length <
+      JSON.stringify(run(["skills"])).length / 10,
+  );
+  assert.ok(
+    run(["taken", "boekhouding"]).some((row) => row[2] === "boekhouding"),
+  );
+});
+test("Zelfstandig proefbedrijf verwijst naar de echte proefbron, zonder het rapport in de opdracht te laden", (t) => {
+  const dir = temp(t);
+  const { demo } = require("../setup/proefbedrijf.cjs");
+  assert.equal(demo(dir).technical, true);
+  const context = fresh(dir, {
+    vraag: "Wat kostte de wintercampagne per bevestigde verkoop in november?",
+    taak: "advertenties",
+  });
+  assert.ok(
+    context.context["kennis/bronnen/meetplan.md"].includes("raw/campagnes.md"),
+  );
+  assert.ok(!JSON.stringify(context).includes("840"));
+  assert.ok(
+    fs.readFileSync(file(dir, "raw/campagnes.md"), "utf8").includes("840"),
+  );
+  assert.throws(() => demo(dir));
+});

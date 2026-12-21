@@ -314,7 +314,8 @@ test("Vergelijken houdt lokaal maatwerk en signaleert botsende wijzigingen, zond
 });
 test("Externe verwijzingen zijn gepind, een afwijkend lokaal document geeft geen overeenkomst", (t) => {
   const refs = run(["extern"]);
-  assert.equal(new Set(refs.map((r) => r.id)).size, 6);
+  assert.equal(new Set(refs.map((r) => r.id)).size, refs.length);
+  assert.ok(refs.length >= 10);
   for (const r of refs) {
     assert.match(r.rev, /^[a-f0-9]{40}$/);
     assert.match(r.blob, /^[a-f0-9]{40}$/);
