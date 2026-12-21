@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "date": "2026-12-21",
+  "domains": [
+    {
+      "id": "studio",
+      "label": "Studiodienst",
+      "about": "Maakt campagneconcepten",
+      "goal": "Kosten per verkoop controleren",
+      "owner": "Campagneleider",
+      "policy": "Alleen vrijgegeven campagnetotalen, lokaal en zonder externe acties."
+    },
+    {
+      "id": "administratie",
+      "label": "Administratiedienst",
+      "about": "Controleert geregistreerde kosten",
+      "goal": "Afwijkingen aantoonbaar maken",
+      "owner": "Controller",
+      "policy": "Alleen interne, geanonimiseerde voorbeelden in een aparte omgeving. Geen wijzigingen."
+    }
+  ],
+  "tasks": [
+    "Advertenties",
+    "Boekhouding"
+  ],
+  "notes": {
+    "Advertenties": "Tel alleen de bevestigde verkopen in de meetperiode.",
+    "Boekhouding": "Leg de periodeafsluiting voor bij verschillen."
+  },
+  "work": {
+    "Advertenties": {
+      "domain": "studio",
+      "input": "Vrijgegeven kosten en verkopen",
+      "output": "Rekentabel voor de campagneleider",
+      "accept": "Geen uitkomst bij een ongeldige noemer."
+    },
+    "Boekhouding": {
+      "domain": "administratie",
+      "input": "Factuur en boeking volgens de goedgekeurde rubricering",
+      "output": "Verschillenstaat voor de controller",
+      "accept": "Bij een onbekende regel eerst om de bevestigde afspraak vragen.",
+      "sources": [
+        "rubricering"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "domain": "administratie",
+      "id": "rubricering",
+      "title": "Voorbeeldschema",
+      "owner": "Controller",
+      "location": "Fictief archief, dossier Q12",
+      "date": "2026-12-20",
+      "review": "2027-03-20",
+      "status": "concept"
+    }
+  ]
+}

@@ -15,6 +15,8 @@ Wacht op antwoord. Is een map al aangewezen, gebruik dat antwoord. Bekijk met to
 | Onderbroken intake | Volg de [overdracht](setup/overdracht.md), controleer wat bevestigd is en hervat bij de eerste open keuze. |
 | Expliciete technische opdracht aan dit startpakket | Lees [ontwikkeling](README.md#ontwikkeling). Sla de klantintake over. |
 
+Als de klant een selectielijst heeft, controleer die via [het skillregister](setup/organisatie.md#2-kies-en-verifieer-skills) en stel daarna alleen de open vragen. Vraag vóór de samenstelling of alle gebruikers dezelfde gegevens mogen zien. Gebruik bij verschillende rechten, meerdere bedrijfsonderdelen of formele acceptatie [de organisatieroute](setup/organisatie.md). Genereer nooit één gedeelde omgeving voor verschillende toegangsgrenzen.
+
 Volg [het uitvoerprotocol](CONTEXT.md) vóór een voorstel, installatie of wijziging. Gebruik zonder terminal de gelijkwaardige handmatige route. Ontbreekt een hulpmiddel, meld die beperking. Verzin geen toegang, onderzoeksresultaat of akkoord.
 
 Houd bedrijfsgegevens buiten deze repository. Lees alleen toegestane gegevens. Vraag nooit om wachtwoorden of tokens in de chat. Upload en publiceer niets zonder toestemming.

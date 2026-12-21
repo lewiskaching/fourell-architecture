@@ -1,0 +1,76 @@
+[
+  {
+    "id": "icm-architect",
+    "use": "architectuur",
+    "repo": "RinDig/icm-architect",
+    "rev": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+    "path": "SKILL.md",
+    "blob": "32b876a5fa8da689bc86582ec1dbf022008f34c0",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "status": "kandidaat",
+    "verified": "2026-12-21"
+  },
+  {
+    "id": "grill-me",
+    "use": "intake",
+    "repo": "mattpocock/skills",
+    "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/productivity/grill-me/SKILL.md",
+    "blob": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "status": "kandidaat",
+    "verified": "2026-12-21"
+  },
+  {
+    "id": "grilling",
+    "use": "intake",
+    "repo": "mattpocock/skills",
+    "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/productivity/grilling/SKILL.md",
+    "blob": "bfbc297f16d840487f8682b91d40cd8004b1f8ce",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "status": "kandidaat",
+    "verified": "2026-12-21"
+  },
+  {
+    "id": "handoff",
+    "use": "overdracht",
+    "repo": "mattpocock/skills",
+    "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/productivity/handoff/SKILL.md",
+    "blob": "d71825f2bcfb10e2f60ef00866952c9d28213584",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "status": "kandidaat",
+    "verified": "2026-12-21"
+  },
+  {
+    "id": "impeccable",
+    "use": "webdesign",
+    "repo": "pbakaus/impeccable",
+    "rev": "cd6468b3fa292d0c1625ebf275e0221d14858b77",
+    "path": ".agents/skills/impeccable/SKILL.md",
+    "blob": "ef27a00774cf77a3e1a3a872c057434dfe2c539e",
+    "license": "Apache-2.0",
+    "licenseFile": "LICENSE",
+    "status": "kandidaat",
+    "verified": "2026-12-21",
+    "review": "Controleer de doelagent, instructies, scripts en nevenbestanden vóór gebruik."
+  },
+  {
+    "id": "design-taste-frontend",
+    "use": "webdesign",
+    "repo": "leonxlnx/taste-skill",
+    "rev": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+    "path": "skills/taste-skill/SKILL.md",
+    "blob": "8d88f6903b6d34ff9f8dcfe7e21e1475b59b76b8",
+    "license": "MIT",
+    "licenseFile": "LICENSE",
+    "status": "kandidaat",
+    "verified": "2026-12-21",
+    "review": "Controleer de doelagent, instructies, scripts en nevenbestanden vóór gebruik."
+  }
+]

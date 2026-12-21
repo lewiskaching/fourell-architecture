@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Skillbibliotheek · Fourell</title>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(data:font/woff2;base64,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) format("woff2");
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: dark;
+        --ink: #faf9f7;
+        --dim: #b8bbc4;
+        --accent: #f1e77c;
+        --rule: #383b42;
+        --page: #191b20;
+        --tab: #22252a;
+        --size: 14px;
+        --r: 12px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      * {
+        box-sizing: border-box;
+        scrollbar-color: #555962 transparent;
+        scrollbar-width: thin;
+      }
+      body,
+      button,
+      input,
+      select {
+        font:
+          500 1rem/1.58 Manrope,
+          Segoe UI,
+          sans-serif;
+        color: var(--ink);
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      button,
+      input,
+      select {
+        background: transparent;
+        border: 0;
+        border-radius: var(--r);
+        padding: 10px 14px;
+        min-width: 0;
+        font-size: var(--size);
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background 0.16s;
+      }
+      button:hover,
+      select:hover {
+        background: #363941;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      [tabindex="0"]:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+      ::selection {
+        background: var(--accent);
+        color: #171717;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      small,
+      footer,
+      dt,
+      .muted {
+        color: var(--dim);
+        font-size: var(--size);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        border-bottom: 1px solid var(--rule);
+        padding: 16px 3.2vw;
+        background: #1e2025;
+      }
+      header > svg {
+        width: 110px;
+        height: auto;
+        flex-shrink: 0;
+      }
+      header strong {
+        padding-left: 22px;
+        border-left: 1px solid #484a50;
+        font-size: 1.04rem;
+        letter-spacing: -0.02em;
+      }
+      #selection {
+        margin-left: auto;
+        border: 1px solid #54565c;
+        padding: 9px 16px;
+      }
+      #count {
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: clamp(340px, 33vw, 485px) minmax(0, 1fr);
+      }
+      aside {
+        background: #1e2025;
+        border-right: 1px solid var(--rule);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .filters {
+        padding: 26px 26px 14px;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1.1fr 1fr;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        grid-column: 1/-1;
+        background: #14161a;
+        border-radius: var(--r);
+        padding: 0 12px;
+        color: var(--dim);
+      }
+      input {
+        width: 100%;
+        caret-color: var(--accent);
+        padding-block: 13px;
+        font-size: 1rem;
+      }
+      input::placeholder {
+        color: var(--dim);
+      }
+      select {
+        width: 100%;
+        border: 1px solid #454851;
+        padding-inline: 9px;
+        font-size: 13px;
+      }
+      option {
+        background: var(--tab);
+      }
+      #stats {
+        font-weight: 600;
+        grid-column: 1/-1;
+        margin: 7px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #reset {
+        padding: 2px 6px;
+        color: var(--accent);
+        font-size: 13px;
+      }
+      #rows {
+        overflow: auto;
+        min-height: 0;
+        padding: 0 14px 26px;
+      }
+      .row {
+        width: 100%;
+        padding: 14px 15px;
+        display: flex;
+        text-align: left;
+        justify-content: space-between;
+        border: 1px solid transparent;
+      }
+      .row strong,
+      .row small {
+        display: block;
+      }
+      .row strong {
+        font-size: 1rem;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+      }
+      .row small {
+        font-size: 13px;
+        font-weight: 500;
+        margin-top: 1px;
+      }
+      .row[aria-current="true"] {
+        background: #343530;
+        border-color: #5a5945;
+      }
+      .row[aria-current="true"] strong,
+      .chosen,
+      .signal {
+        color: var(--accent);
+      }
+      .arrow {
+        font-size: 20px;
+        color: var(--dim);
+      }
+      #reader {
+        overflow: auto;
+        padding: clamp(25px, 4vw, 70px) clamp(30px, 5.5vw, 110px);
+        min-width: 0;
+      }
+      article {
+        max-width: 71ch;
+        margin: 0 auto;
+        overflow-wrap: anywhere;
+      }
+      .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font-weight: 650;
+      }
+      .kicker {
+        font-size: var(--size);
+        letter-spacing: 0.015em;
+        color: var(--accent);
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      dd {
+        margin: 0;
+      }
+      h1 {
+        font-size: 2.6rem;
+        letter-spacing: -0.04em;
+        line-height: 1.17;
+        margin: 14px 0 12px;
+        text-wrap: balance;
+      }
+      #summary {
+        font-size: 1.13rem;
+        line-height: 1.52;
+        color: #d0d2d7;
+        max-width: 56ch;
+      }
+      .action {
+        background: var(--accent);
+        color: #181913;
+        font-weight: 800;
+        min-height: 43px;
+        padding: 10px 17px;
+      }
+      .action:hover {
+        background: #fff69a;
+      }
+      .action[aria-pressed="true"] {
+        color: var(--ink);
+        background: #41433a;
+      }
+      dl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 38px;
+        margin: 27px 0;
+        padding: 20px 0;
+        border-block: 1px solid var(--rule);
+      }
+      dt {
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      dd {
+        font-size: 15px;
+        font-weight: 650;
+      }
+      h2 {
+        font-size: 1.06rem;
+        margin: 26px 0 6px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        color: #d9dbe0;
+      }
+      #prompt {
+        border-left: 2px solid var(--accent);
+        padding-left: 16px;
+        color: var(--ink);
+      }
+      footer {
+        margin-top: 32px;
+        padding: 17px 0;
+        border-top: 1px solid var(--rule);
+      }
+      #back {
+        display: none;
+      }
+      #empty {
+        margin: 20px;
+      }
+      dialog {
+        background: var(--tab);
+        color: var(--ink);
+        padding: 26px;
+        max-height: 85dvh;
+        width: min(480px, 94vw);
+        border: 1px solid #494b52;
+        border-radius: 18px;
+      }
+      dialog::backdrop {
+        background: #07080bbf;
+        backdrop-filter: blur(4px);
+      }
+      dialog h2 {
+        margin: 0;
+        font-size: 1.4rem;
+      }
+      dialog p {
+        margin-block: 14px;
+        font-size: var(--size);
+      }
+      #selected button {
+        width: 100%;
+        justify-content: space-between;
+        gap: 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--rule);
+        border-radius: 0;
+      }
+      #download {
+        width: 100%;
+        margin-top: 20px;
+      }
+      @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+        article.fresh {
+          animation: appear 0.24s var(--ease);
+        }
+        @keyframes appear {
+          from {
+            transform: translateY(4px);
+            opacity: 0.78;
+          }
+        }
+      }
+      @media (max-width: 920px) {
+        header small {
+          display: none;
+        }
+        .filters {
+          padding-inline: 19px;
+        }
+        #reader {
+          padding: 28px;
+        }
+        h1 {
+          font-size: 2.1rem;
+        }
+      }
+      @media (max-width: 760px) {
+        header {
+          padding: 13px 18px;
+          gap: 14px;
+        }
+        header > svg {
+          width: 90px;
+        }
+        header strong {
+          font-size: 15px;
+          padding-left: 14px;
+        }
+        #selection {
+          padding-inline: 12px;
+        }
+        main {
+          display: flex;
+        }
+        aside,
+        #reader {
+          width: 100%;
+          border: 0;
+        }
+        #reader {
+          display: none;
+          padding: 17px 21px 30px;
+        }
+        .reading #reader {
+          display: block;
+        }
+        .reading aside {
+          display: none;
+        }
+        #back {
+          display: flex;
+          margin: 0 0 20px -10px;
+          color: var(--dim);
+        }
+        .filters {
+          padding-top: 18px;
+        }
+        .row {
+          min-height: 67px;
+        }
+        select {
+          min-height: 44px;
+        }
+        #add {
+          padding: 9px 12px;
+        }
+        dl {
+          gap: 14px 23px;
+        }
+        dialog {
+          padding: 20px;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+      }
+      @media (max-width: 520px) {
+        header strong {
+          display: none;
+        }
+        .filters:before {
+          content: "Skillbibliotheek";
+          font-size: 1.4rem;
+          font-weight: 750;
+          grid-column: 1/-1;
+          letter-spacing: -0.035em;
+        }
+        .topline {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6760 1660" width="676" height="166" role="img" aria-label="Fourell"><g fill="#faf9f7"><path transform="translate(0 1540) scale(1 -1)" d="M140 0V1440H1012.666015625V1185.23486328125H394.76513671875V847.382568359375H892.666015625V592.617431640625H394.76513671875V0Z"/><path transform="translate(2580 1540) scale(1 -1)" d="M543.466796875 -31.2666015625Q420.5921630859375 -31.2666015625 341.64642333984375 9.89990234375Q262.70068359375 51.06640625 217.3756103515625 115.00372314453125Q172.050537109375 178.9410400390625 151.400390625 249.66180419921875Q130.750244140625 320.382568359375 125.3751220703125 381.35357666015625Q120 442.3245849609375 120 475.650146484375V1080H378.3984375V564.316162109375Q378.3984375 520.16552734375 384.18609619140625 460.14447021484375Q389.9737548828125 400.1234130859375 413.265625 342.35260009765625Q436.5574951171875 284.581787109375 485.7076416015625 246.681884765625Q534.8577880859375 208.781982421875 621.582763671875 208.781982421875Q662.449951171875 208.781982421875 705.1543579101562 221.93634033203125Q747.8587646484375 235.0906982421875 783.5921630859375 269.20343017578125Q819.3255615234375 303.316162109375 841.5963745117188 366.32879638671875Q863.8671875 429.3414306640625 863.8671875 528.149658203125L1012.716552734375 461.116943359375Q1012.716552734375 327.8914794921875 959.8914794921875 215.75396728515625Q907.06640625 103.616455078125 802.93310546875 36.1749267578125Q698.7998046875 -31.2666015625 543.466796875 -31.2666015625ZM895.30029296875 0V345.348876953125H863.8671875V1080H1120.448974609375V0Z"/><path transform="translate(3790 1540) scale(1 -1)" d="M140 0V1080H365.148681640625V816.550048828125L339.148681640625 850.550048828125Q359.781982421875 905.449951171875 393.9569091796875 950.716552734375Q428.1318359375 995.983154296875 476.748291015625 1025.43310546875Q516.2066650390625 1051.1749267578125 563.5359497070312 1065.5Q610.865234375 1079.8250732421875 660.96533203125 1083.3250732421875Q711.0654296875 1086.8250732421875 759.882080078125 1080V841.951416015625Q712.865234375 856.0430908203125 651.9442749023438 851.084716796875Q591.0233154296875 846.1263427734375 541.46484375 819.734375Q492.6397705078125 794.8924560546875 460.51068115234375 755.4130249023438Q428.381591796875 715.93359375 412.481689453125 664.2333984375Q396.581787109375 612.533203125 396.581787109375 550.16650390625V0Z"/><path transform="translate(4490 1540) scale(1 -1)" d="M635.76611328125 -30Q470.9578857421875 -30 345.9246826171875 41.27081298828125Q220.8914794921875 112.5416259765625 150.44573974609375 238.27081298828125Q80 364 80 527.283447265625Q80 704.283447265625 149.03741455078125 835.0084228515625Q218.0748291015625 965.7333984375 339.92889404296875 1037.86669921875Q461.782958984375 1110 621.23291015625 1110Q789.8577880859375 1110 908.03271484375 1030.916748046875Q1026.2076416015625 951.83349609375 1083.3451538085938 807.93359375Q1140.482666015625 664.03369140625 1125.0411376953125 468.76708984375H872.450927734375V562.16650390625Q871.90087890625 733.400390625 814.7254638671875 810.66748046875Q757.550048828125 887.9345703125 632.1328125 887.9345703125Q488.2740478515625 887.9345703125 419.06121826171875 799.4925537109375Q349.848388671875 711.050537109375 349.848388671875 540Q349.848388671875 381.666015625 419.06121826171875 295.0406494140625Q488.2740478515625 208.415283203125 621.23291015625 208.415283203125Q706.183349609375 208.415283203125 767.217041015625 245.982177734375Q828.250732421875 283.549072265625 861.0009765625 354.316162109375L1114.482666015625 279.7998046875Q1053.0242919921875 132.716552734375 922.4868774414062 51.3582763671875Q791.949462890625 -30 635.76611328125 -30ZM270.248779296875 468.76708984375V659.949462890625H1001.283447265625V468.76708984375Z"/><path transform="translate(5660 1540) scale(1 -1)" d="M160 0V1470H414.76513671875V0Z"/><path transform="translate(6200 1540) scale(1 -1)" d="M160 0V1470H414.76513671875V0Z"/></g><g transform="translate(1810 980) rotate(-8) scale(5.8 6.1) translate(-185 -136)"><defs><linearGradient id="edge" x1="0" y1="0" x2=".28" y2="1"><stop stop-color="#fff5df"/><stop offset=".13" stop-color="#fec497"/><stop offset=".33" stop-color="#e78256"/><stop offset=".52" stop-color="#ffe2c2"/><stop offset=".62" stop-color="#fff8f1"/><stop offset=".8" stop-color="#87a2bd"/><stop offset="1" stop-color="#e3eeff"/></linearGradient></defs><path d="M204.38,48.02L205.79,45.67L207.92,43.71L210.70,42.19L214.05,41.16L217.87,40.65L222.05,40.68L226.45,41.24L230.94,42.32L235.39,43.89L239.66,45.90L243.62,48.28L247.15,50.97L250.14,53.88L252.51,56.92L254.18,60.01L255.09,63.04L255.23,65.93L254.59,68.59L253.18,70.94L251.05,72.90L248.27,74.42L244.91,75.45L241.09,75.96L236.92,75.93L232.52,75.37L228.02,74.29L223.57,72.72L219.31,70.71L215.35,68.33L211.82,65.64L208.82,62.73L206.46,59.69L204.79,56.60L203.87,53.57L203.74,50.68Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.14" stroke-width="7.4"/><path d="M220.80,45.21L222.22,43.55L224.38,42.38L227.22,41.72L230.66,41.61L234.58,42.03L238.88,42.98L243.41,44.43L248.04,46.34L252.64,48.65L257.05,51.28L261.16,54.16L264.82,57.19L267.93,60.30L270.40,63.38L272.15,66.34L273.13,69.09L273.31,71.54L272.68,73.63L271.26,75.28L269.09,76.46L266.25,77.11L262.82,77.23L258.89,76.80L254.60,75.85L250.06,74.40L245.43,72.49L240.84,70.19L236.42,67.56L232.32,64.68L228.66,61.64L225.54,58.53L223.07,55.45L221.32,52.50L220.34,49.75L220.17,47.29Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.16" stroke-width="7.4"/><path d="M183.49,55.52L184.90,52.09L187.09,48.99L189.97,46.33L193.48,44.17L197.49,42.59L201.89,41.63L206.55,41.33L211.32,41.69L216.05,42.70L220.61,44.33L224.86,46.53L228.66,49.23L231.90,52.36L234.48,55.82L236.33,59.50L237.38,63.28L237.61,67.07L237.01,70.73L235.60,74.16L233.41,77.26L230.52,79.93L227.02,82.09L223.01,83.67L218.60,84.62L213.95,84.93L209.18,84.57L204.44,83.56L199.89,81.93L195.64,79.73L191.84,77.02L188.60,73.89L186.02,70.44L184.17,66.76L183.11,62.97L182.88,59.19Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.25" stroke-width="7.4"/><path d="M232.78,46.40L234.49,44.88L237.01,44.02L240.26,43.84L244.15,44.35L248.56,45.52L253.34,47.32L258.36,49.71L263.47,52.60L268.51,55.91L273.32,59.53L277.77,63.37L281.70,67.29L285.02,71.19L287.61,74.94L289.39,78.43L290.32,81.55L290.36,84.21L289.51,86.33L287.80,87.84L285.28,88.70L282.03,88.88L278.14,88.38L273.74,87.21L268.95,85.40L263.93,83.02L258.82,80.13L253.78,76.82L248.97,73.20L244.53,69.36L240.59,65.44L237.28,61.54L234.69,57.79L232.90,54.30L231.98,51.18L231.94,48.52Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.30" stroke-width="7.4"/><path d="M158.90,68.12L160.14,63.61L162.28,59.39L165.27,55.60L169.00,52.34L173.38,49.72L178.25,47.81L183.49,46.68L188.92,46.36L194.39,46.85L199.72,48.15L204.76,50.21L209.35,52.98L213.35,56.36L216.64,60.25L219.13,64.54L220.72,69.10L221.39,73.78L221.10,78.45L219.86,82.97L217.72,87.18L214.73,90.98L211.00,94.24L206.62,96.86L201.75,98.76L196.51,99.90L191.08,100.22L185.61,99.72L180.28,98.43L175.24,96.36L170.65,93.60L166.65,90.22L163.36,86.32L160.87,82.03L159.28,77.48L158.61,72.79Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.46" stroke-width="7.4"/><path d="M240.99,50.85L243.40,49.08L246.69,48.19L250.74,48.22L255.44,49.17L260.64,51.00L266.19,53.67L271.91,57.08L277.64,61.14L283.19,65.72L288.40,70.69L293.12,75.89L297.19,81.17L300.50,86.35L302.94,91.30L304.44,95.85L304.95,99.87L304.46,103.24L302.99,105.85L300.57,107.63L297.29,108.51L293.24,108.48L288.54,107.53L283.34,105.70L277.79,103.04L272.07,99.62L266.34,95.56L260.79,90.98L255.57,86.01L250.86,80.81L246.79,75.54L243.48,70.35L241.04,65.40L239.54,60.85L239.02,56.83L239.51,53.46Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.52" stroke-width="7.4"/><path d="M132.31,85.62L133.15,80.48L135.10,75.55L138.10,70.99L142.07,66.94L146.88,63.51L152.38,60.81L158.41,58.93L164.79,57.91L171.31,57.80L177.79,58.60L184.03,60.27L189.83,62.77L195.02,66.03L199.44,69.95L202.96,74.39L205.47,79.24L206.90,84.35L207.19,89.55L206.35,94.69L204.40,99.62L201.40,104.18L197.43,108.23L192.62,111.66L187.12,114.36L181.09,116.25L174.71,117.26L168.19,117.37L161.71,116.58L155.48,114.90L149.68,112.40L144.49,109.14L140.06,105.23L136.54,100.78L134.03,95.93L132.60,90.82Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.68" stroke-width="7.4"/><path d="M246.26,57.99L249.70,55.89L254.01,54.95L259.07,55.20L264.73,56.63L270.82,59.19L277.14,62.82L283.52,67.39L289.75,72.77L295.64,78.80L301.02,85.29L305.72,92.05L309.60,98.86L312.54,105.53L314.46,111.85L315.28,117.63L315.00,122.70L313.62,126.89L311.17,130.08L307.74,132.18L303.43,133.12L298.36,132.87L292.70,131.44L286.62,128.87L280.29,125.25L273.92,120.68L267.69,115.29L261.80,109.27L256.42,102.77L251.72,96.02L247.84,89.20L244.90,82.53L242.98,76.21L242.15,70.43L242.43,65.37L243.82,61.18Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.73" stroke-width="7.4"/><path d="M106.04,107.08L106.41,102.01L108.13,97.02L111.13,92.25L115.33,87.85L120.60,83.95L126.78,80.68L133.68,78.12L141.09,76.37L148.78,75.47L156.53,75.45L164.10,76.30L171.26,78.01L177.78,80.53L183.48,83.77L188.17,87.64L191.72,92.01L194.02,96.77L195.00,101.75L194.62,106.82L192.91,111.82L189.90,116.59L185.70,120.99L180.44,124.88L174.26,128.16L167.36,130.71L159.95,132.46L152.25,133.37L144.50,133.39L136.93,132.53L129.78,130.82L123.25,128.31L117.56,125.07L112.86,121.20L109.31,116.82L107.01,112.07Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.82" stroke-width="7.4"/><path d="M312.69,156.02L308.27,158.17L303.02,158.90L297.10,158.20L290.70,156.08L283.99,152.62L277.20,147.91L270.53,142.11L264.17,135.38L258.32,127.93L253.16,119.99L248.85,111.80L245.51,103.60L243.26,95.65L242.15,88.19L242.22,81.45L243.46,75.62L245.85,70.89L249.31,67.40L253.73,65.26L258.98,64.52L264.90,65.23L271.30,67.34L278.01,70.80L284.80,75.51L291.47,81.31L297.83,88.04L303.68,95.49L308.84,103.43L313.15,111.63L316.49,119.82L318.74,127.77L319.85,135.23L319.78,141.98L318.54,147.81L316.15,152.54Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.84" stroke-width="7.4"/><path d="M82.71,130.81L82.74,126.46L84.31,121.96L87.37,117.47L91.82,113.12L97.53,109.04L104.33,105.36L112.00,102.18L120.32,99.60L129.04,97.71L137.88,96.55L146.58,96.17L154.88,96.58L162.52,97.75L169.28,99.67L174.93,102.26L179.33,105.46L182.32,109.16L183.82,113.25L183.78,117.60L182.22,122.10L179.16,126.59L174.71,130.94L169.00,135.02L162.20,138.70L154.52,141.88L146.20,144.46L137.49,146.35L128.64,147.51L119.94,147.89L111.64,147.48L104.00,146.31L97.25,144.39L91.59,141.80L87.20,138.60L84.21,134.90Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.87" stroke-width="7.4"/><path d="M307.05,180.43L302.07,182.19L296.38,182.36L290.15,180.93L283.58,177.93L276.86,173.47L270.19,167.67L263.79,160.72L257.84,152.83L252.52,144.22L248.00,135.18L244.41,125.96L241.86,116.86L240.44,108.14L240.18,100.08L241.08,92.91L243.14,86.86L246.27,82.11L250.39,78.80L255.37,77.04L261.06,76.87L267.28,78.31L273.86,81.30L280.58,85.76L287.24,91.56L293.65,98.51L299.60,106.41L304.92,115.01L309.44,124.06L313.03,133.27L315.57,142.37L317.00,151.09L317.26,159.15L316.35,166.32L314.30,172.37L311.17,177.12Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.84" stroke-width="7.4"/><path d="M64.69,154.61L64.60,151.25L66.16,147.50L69.32,143.49L73.98,139.34L80.01,135.17L87.22,131.11L95.39,127.28L104.27,123.80L113.59,120.78L123.08,118.31L132.43,116.46L141.38,115.29L149.64,114.83L156.96,115.10L163.13,116.09L167.95,117.77L171.28,120.09L173.01,122.97L173.10,126.34L171.55,130.09L168.39,134.10L163.72,138.25L157.70,142.42L150.49,146.48L142.32,150.31L133.44,153.78L124.11,156.80L114.63,159.28L105.27,161.13L96.33,162.30L88.07,162.76L80.75,162.49L74.58,161.50L69.76,159.82L66.43,157.50Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.79" stroke-width="7.4"/><path d="M294.72,200.46L289.86,201.53L284.46,200.91L278.67,198.63L272.69,194.75L266.68,189.40L260.84,182.74L255.33,174.96L250.33,166.30L245.99,157.04L242.44,147.44L239.78,137.81L238.11,128.43L237.46,119.59L237.86,111.55L239.30,104.57L241.74,98.85L245.09,94.57L249.26,91.85L254.12,90.79L259.52,91.40L265.30,93.69L271.29,97.56L277.29,102.91L283.14,109.58L288.64,117.36L293.65,126.01L297.99,135.28L301.54,144.87L304.19,154.51L305.87,163.89L306.52,172.73L306.11,180.76L304.67,187.75L302.24,193.47L298.89,197.75Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.74" stroke-width="7.4"/><path d="M53.71,176.15L53.60,173.59L55.16,170.42L58.31,166.74L62.98,162.64L69.02,158.27L76.24,153.75L84.43,149.22L93.33,144.82L102.68,140.68L112.19,136.93L121.57,133.67L130.55,131.02L138.83,129.05L146.18,127.82L152.38,127.37L157.22,127.70L160.57,128.83L162.32,130.69L162.42,133.25L160.87,136.42L157.71,140.11L153.04,144.20L147.01,148.58L139.78,153.09L131.60,157.62L122.70,162.03L113.35,166.17L103.83,169.92L94.45,173.17L85.48,175.83L77.19,177.80L69.84,179.03L63.65,179.48L58.80,179.14L55.46,178.02Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.68" stroke-width="7.4"/><path d="M276.97,214.31L272.85,214.62L268.38,213.27L263.69,210.31L258.93,205.83L254.23,199.95L249.74,192.87L245.60,184.80L241.93,175.97L238.84,166.67L236.43,157.16L234.78,147.75L233.92,138.71L233.89,130.33L234.69,122.85L236.29,116.51L238.65,111.49L241.69,107.95L245.33,105.99L249.44,105.68L253.91,107.03L258.60,109.99L263.37,114.47L268.06,120.35L272.55,127.43L276.70,135.50L280.37,144.33L283.45,153.63L285.86,163.14L287.52,172.55L288.37,181.59L288.40,189.97L287.60,197.45L286.00,203.80L283.64,208.81L280.60,212.35Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.63" stroke-width="7.4"/><path d="M50.47,193.47L50.22,191.22L51.53,188.18L54.35,184.43L58.60,180.10L64.14,175.32L70.81,170.23L78.41,164.98L86.70,159.73L95.44,154.66L104.35,149.90L113.17,145.60L121.63,141.90L129.47,138.90L136.45,136.70L142.37,135.36L147.03,134.93L150.31,135.42L152.10,136.81L152.34,139.06L151.03,142.10L148.21,145.85L143.96,150.18L138.42,154.96L131.75,160.05L124.15,165.30L115.86,170.54L107.13,175.62L98.21,180.38L89.39,184.68L80.94,188.38L73.10,191.38L66.11,193.58L60.20,194.92L55.53,195.35L52.25,194.86Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.58" stroke-width="7.4"/><path d="M255.52,221.50L252.42,221.24L249.16,219.46L245.81,216.20L242.50,211.57L239.32,205.71L236.36,198.78L233.71,191.01L231.46,182.64L229.68,173.90L228.41,165.08L227.70,156.43L227.57,148.23L228.02,140.71L229.05,134.12L230.60,128.64L232.65,124.44L235.13,121.66L237.96,120.38L241.05,120.64L244.32,122.42L247.66,125.67L250.97,130.31L254.16,136.17L257.12,143.09L259.76,150.86L262.01,159.24L263.80,167.98L265.06,176.80L265.77,185.45L265.90,193.65L265.45,201.17L264.43,207.76L262.87,213.24L260.82,217.43L258.35,220.21Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.55" stroke-width="7.4"/><path d="M54.69,205.40L53.93,202.93L54.55,199.56L56.52,195.41L59.78,190.61L64.23,185.28L69.73,179.61L76.13,173.76L83.22,167.91L90.79,162.23L98.61,156.90L106.44,152.08L114.05,147.92L121.19,144.55L127.67,142.06L133.27,140.53L137.83,140.01L141.21,140.51L143.31,142.02L144.07,144.50L143.45,147.86L141.48,152.01L138.22,156.82L133.77,162.14L128.27,167.81L121.87,173.66L114.78,179.52L107.21,185.19L99.39,190.52L91.56,195.34L83.95,199.50L76.81,202.88L70.33,205.37L64.73,206.90L60.17,207.42L56.79,206.91Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.58" stroke-width="7.4"/><path d="M232.15,222.90L229.85,222.36L227.55,220.49L225.30,217.33L223.18,213.00L221.26,207.61L219.58,201.34L218.20,194.37L217.17,186.91L216.51,179.20L216.24,171.47L216.38,163.94L216.91,156.86L217.83,150.43L219.10,144.85L220.69,140.29L222.54,136.89L224.61,134.76L226.82,133.95L229.11,134.49L231.42,136.36L233.67,139.52L235.78,143.85L237.71,149.24L239.39,155.51L240.77,162.48L241.80,169.94L242.46,177.65L242.72,185.38L242.59,192.91L242.05,199.99L241.14,206.42L239.86,212.00L238.28,216.56L236.42,219.96L234.36,222.09Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.60" stroke-width="7.4"/><path d="M65.23,211.85L63.55,208.88L63.01,205.01L63.63,200.36L65.40,195.07L68.25,189.31L72.11,183.25L76.86,177.07L82.35,170.96L88.41,165.11L94.87,159.69L101.52,154.87L108.16,150.79L114.59,147.59L120.62,145.35L126.06,144.15L130.75,144.01L134.55,144.96L137.33,146.95L139.02,149.92L139.56,153.79L138.93,158.44L137.17,163.73L134.31,169.49L130.45,175.55L125.70,181.73L120.21,187.84L114.15,193.69L107.70,199.11L101.05,203.93L94.40,208.01L87.97,211.21L81.94,213.45L76.50,214.65L71.81,214.79L68.02,213.84Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.70" stroke-width="7.4"/><path d="M208.29,220.43L206.20,219.75L204.25,217.95L202.47,215.09L200.93,211.26L199.67,206.56L198.74,201.15L198.15,195.19L197.93,188.86L198.09,182.34L198.62,175.85L199.50,169.58L200.70,163.71L202.20,158.42L203.94,153.89L205.87,150.23L207.94,147.58L210.07,146.00L212.21,145.54L214.29,146.22L216.25,148.01L218.03,150.87L219.57,154.71L220.83,159.40L221.76,164.81L222.35,170.77L222.56,177.11L222.41,183.62L221.88,190.11L221.00,196.39L219.80,202.26L218.30,207.54L216.56,212.08L214.63,215.73L212.56,218.39L210.43,219.97Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.74" stroke-width="7.4"/><path d="M80.51,213.81L77.67,210.44L75.74,206.24L74.80,201.32L74.87,195.84L75.94,189.96L77.99,183.87L80.95,177.75L84.73,171.77L89.22,166.14L94.28,161.01L99.76,156.54L105.49,152.87L111.29,150.11L117.00,148.34L122.43,147.62L127.43,147.97L131.83,149.38L135.51,151.80L138.36,155.17L140.28,159.38L141.22,164.29L141.16,169.77L140.08,175.65L138.04,181.74L135.08,187.87L131.29,193.84L126.80,199.48L121.74,204.61L116.27,209.07L110.54,212.74L104.73,215.50L99.03,217.27L93.59,217.99L88.60,217.64L84.19,216.23Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.90" stroke-width="7.4"/><path d="M184.83,216.38L182.31,215.48L180.02,213.66L178.03,210.97L176.40,207.51L175.19,203.37L174.43,198.68L174.14,193.58L174.33,188.23L175.00,182.80L176.13,177.44L177.67,172.31L179.60,167.58L181.83,163.39L184.32,159.87L186.97,157.11L189.72,155.22L192.48,154.23L195.17,154.19L197.69,155.10L199.98,156.92L201.97,159.60L203.60,163.07L204.81,167.21L205.57,171.90L205.86,176.99L205.67,182.34L205.00,187.78L203.87,193.14L202.33,198.26L200.40,202.99L198.17,207.18L195.68,210.71L193.03,213.46L190.28,215.36L187.52,216.34Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="0.96" stroke-width="7.4"/><path d="M98.89,213.03L95.04,209.68L91.92,205.57L89.62,200.82L88.20,195.59L87.72,190.02L88.18,184.29L89.58,178.57L91.86,173.03L94.97,167.85L98.80,163.18L103.24,159.17L108.15,155.92L113.39,153.56L118.80,152.13L124.20,151.70L129.45,152.26L134.37,153.82L138.82,156.30L142.66,159.66L145.79,163.77L148.09,168.51L149.50,173.75L149.99,179.32L149.52,185.05L148.13,190.77L145.84,196.30L142.74,201.48L138.91,206.15L134.47,210.17L129.55,213.41L124.32,215.78L118.91,217.20L113.50,217.64L108.26,217.07L103.34,215.52Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="1.00" stroke-width="7.4"/><path d="M162.15,212.88L158.80,211.49L155.78,209.33L153.18,206.46L151.09,202.97L149.57,198.97L148.66,194.58L148.39,189.94L148.77,185.18L149.78,180.44L151.41,175.88L153.59,171.63L156.26,167.82L159.34,164.57L162.74,161.97L166.35,160.10L170.07,159.03L173.77,158.77L177.35,159.35L180.71,160.74L183.73,162.91L186.32,165.77L188.41,169.26L189.93,173.26L190.85,177.65L191.12,182.29L190.74,187.06L189.72,191.79L188.10,196.35L185.91,200.60L183.24,204.41L180.16,207.66L176.76,210.26L173.15,212.13L169.44,213.21L165.73,213.46Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="1.00" stroke-width="7.4"/><path d="M119.05,211.58L114.74,208.71L110.99,205.13L107.92,200.96L105.62,196.33L104.16,191.38L103.59,186.24L103.91,181.09L105.13,176.08L107.20,171.36L110.06,167.07L113.63,163.35L117.80,160.30L122.43,158.03L127.40,156.59L132.54,156.03L137.70,156.38L142.73,157.61L147.47,159.70L151.78,162.57L155.53,166.15L158.60,170.31L160.90,174.95L162.36,179.90L162.94,185.03L162.61,190.18L161.40,195.20L159.32,199.92L156.46,204.21L152.89,207.93L148.73,210.97L144.09,213.25L139.13,214.69L133.99,215.24L128.82,214.90L123.79,213.66Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="1.00" stroke-width="7.4"/><path d="M140.23,211.22L136.14,209.09L132.49,206.27L129.38,202.84L126.92,198.90L125.18,194.57L124.20,189.99L124.03,185.28L124.65,180.60L126.07,176.09L128.23,171.89L131.06,168.11L134.49,164.89L138.40,162.30L142.68,160.44L147.20,159.37L151.82,159.10L156.40,159.65L160.81,161.01L164.89,163.13L168.55,165.95L171.65,169.39L174.11,173.33L175.86,177.66L176.83,182.24L177.01,186.95L176.38,191.62L174.96,196.13L172.81,200.34L169.97,204.12L166.54,207.34L162.63,209.93L158.35,211.78L153.83,212.86L149.21,213.13L144.63,212.57Z" fill="#121720" fill-opacity="0.055" stroke="url(#edge)" stroke-opacity="1.00" stroke-width="7.4"/></g></svg><strong>Skillbibliotheek</strong><small>Versie 0.8.0</small>
+      <button id="selection" aria-haspopup="dialog">
+        Mijn selectie <span id="count">0</span>
+      </button>
+    </header>
+    <main>
+      <aside aria-label="Skillcatalogus">
+        <div class="filters">
+          <label class="search"
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" /></svg
+            ><input
+              id="query"
+              type="search"
+              aria-label="Zoek in skills"
+              placeholder="Zoek een skill of werkproces"
+          /></label>
+          <select id="team" aria-label="Afdeling">
+            <option value="">Alle afdelingen</option>
+          </select>
+          <select id="risk" aria-label="Gegevens">
+            <option value="">Alle gegevens</option>
+            <option value="intern">Intern</option>
+            <option value="klant">Klantgericht</option>
+            <option value="beperkt">Beperkt</option>
+          </select>
+          <small id="stats"
+            ><span id="total" role="status"></span
+            ><button id="reset">Wis filters</button></small
+          >
+        </div>
+        <div id="rows"></div>
+      </aside>
+      <section id="reader" aria-label="Skilldetails" tabindex="0">
+        <button id="back">← Terug naar skills</button>
+        <article id="detail">
+          <div class="topline">
+            <span id="category" class="kicker"></span
+            ><button id="add" class="action"></button>
+          </div>
+          <h1 id="title" tabindex="-1"></h1>
+          <p id="summary"></p>
+          <dl>
+            <div>
+              <dt>Beoordelaar</dt>
+              <dd id="role"></dd>
+            </div>
+            <div>
+              <dt>Gegevens</dt>
+              <dd id="sensitivity"></dd>
+            </div>
+            <div>
+              <dt>Herzien vóór</dt>
+              <dd id="review"></dd>
+            </div>
+          </dl>
+          <h2>Startvraag</h2>
+          <p id="prompt"></p>
+          <h2>Benodigde invoer</h2>
+          <p id="inputs"></p>
+          <h2>Werkwijze</h2>
+          <p id="process"></p>
+          <h2 class="signal">Wanneer stoppen?</h2>
+          <p id="stop"></p>
+          <h2>Controle</h2>
+          <p id="check"></p>
+          <h2>Proef met fictieve gegevens</h2>
+          <p id="example"></p>
+          <h2>Verwachte uitkomst</h2>
+          <p id="expected"></p>
+          <footer id="meta"></footer>
+        </article>
+      </section>
+    </main>
+    <dialog id="drawer" aria-labelledby="selectedTitle">
+      <div class="topline">
+        <h2 id="selectedTitle">Mijn selectie</h2>
+        <button id="close" aria-label="Sluiten">Sluiten</button>
+      </div>
+      <p id="info"></p>
+      <div id="selected"></div>
+      <button id="download" class="action">
+        Selectie opslaan voor de intake
+      </button>
+    </dialog>
+    <script>
+      const version="0.8.0";
+const items=[{"id":"acquisitie","version":"0.8.0","status":"proef","reviewer":"Verkoopleider","risk":"klant","inputs":"Doelprofiel, toegestane contactgegevens en uitsluitingen","output":"Gekwalificeerde aanleiding met conceptbericht","stop":"Een uitsluiting of onduidelijke toestemming stopt contact.","example":"Een passende prospect staat op de uitsluitlijst.","expected":"Sluit het contact uit en stuur niets.","team":"Verkoop","name":"Acquisitie","question":"Wat is het ideale klantprofiel en wanneer mag iemand worden benaderd?","process":"Maak selectiecriteria en een persoonlijk concept op basis van vrijgegeven zakelijke informatie. Noteer aanleiding, hypothese, uitsluitingen en een passende vervolgstap.","check":"Laat relevantie en toestemming controleren. Verstuur geen bericht.","reviewBy":"2027-03-21"},{"id":"advertenties","version":"0.8.0","status":"proef","reviewer":"Campagneleider","risk":"klant","inputs":"Kosten, periode, conversiebron, orderstatussen en marge","output":"Beslisnotitie met rekentabel en gecontroleerde campagneproef","stop":"Geen kosten per verkoop bij nul bevestigde verkopen. Geen budgetadvies bij verschillende meetperioden.","example":"Kosten €600, 30 gemelde conversies en 20 bevestigde verkopen in dezelfde periode.","expected":"Toon €30 per bevestigde verkoop en €20 per gemelde conversie. Trek geen winstconclusie zonder marge.","team":"Marketing","name":"Advertenties","question":"Wat zijn doel, doelgroep, marge, conversie en budgetgrens?","process":"Controleer meetperiode, conversiedefinitie, attributie, retouren en ontbrekende kosten. Splits merkverkeer uit. Bereken kosten per conversie en omzet per advertentie-euro alleen bij geldige noemers. Vergelijk met de bijdrage per order. Stel twee tekstrichtingen en één toetsbare campagneproef voor.","check":"Toon bron, teller, noemer, voorbehoud en stopregel. Controleer actuele kanaalregels. Verander geen budget.","reviewBy":"2027-03-21"},{"id":"afwijkingen","version":"0.8.0","status":"proef","reviewer":"Kwaliteitsmanager","risk":"beperkt","inputs":"Geldige specificatie, meetresultaat, meetmiddel en partijcode","output":"Afwijkingsrapport met effectcontrole","stop":"Onbekende eenheden of een verlopen kalibratie verhinderen goedkeuring.","example":"De meetwaarde valt binnen de grens maar de kalibratiestatus is onbekend.","expected":"Vraag een geldige meting en laat de partijbeslissing bij de kwaliteitsrol.","team":"Kwaliteit","name":"Afwijkingen","question":"Welke norm of interne specificatie is van toepassing op deze partij?","process":"Registreer afwijking, meetmiddel, steekproef, eenheid, revisie en mogelijk geraakte batches. Scheid tijdelijk ingrijpen, oorzaakanalyse en structurele maatregel. Bepaal de effectmeting met de eigenaar.","check":"Laat de bevoegde kwaliteitsrol reikwijdte en maatregel controleren. Geef nooit zelfstandig producten vrij.","reviewBy":"2027-03-21"},{"id":"boekhouding","version":"0.8.0","status":"proef","reviewer":"Controller","risk":"beperkt","inputs":"Geanonimiseerd document, boeking, periode, rekeningschema en boekingsregel","output":"Verschillenstaat per veld met controle na mogelijke correctie","stop":"Ontbrekende onderbouwing, gesloten periode of tegenstrijdige regel blokkeert een correctieadvies.","example":"Twee kostenregels verwijzen naar hetzelfde factuurnummer. De bedragen verschillen.","expected":"Meld een mogelijke dubbeling. Vergelijk leverancier, splitsing, periode en origineel. Boek niets terug.","team":"Financiën","name":"Boekhouding","question":"Welk pakket, welke administratie en welke boekingsafspraken gelden hier?","process":"Vergelijk een geanonimiseerde boeking met het brondocument, rekeningschema, periode en bevestigde boekingsregel. Controleer debet en credit en zoek een mogelijke dubbele verwerking. Scheid waarneming, oorzaak en correctievoorstel. Voor e-Boekhouden.nl zijn de eigen inrichting en actuele leveranciersdocumentatie vereist voor productspecifieke stappen.","check":"Laat de financieel verantwoordelijke rekening, periode en effect op de totalen controleren. Verzin geen grootboeknummer en voer geen boeking uit.","reviewBy":"2027-03-21"},{"id":"bronverificatie","version":"0.8.0","status":"proef","reviewer":"Kennisbeheerder","risk":"intern","inputs":"Te toetsen bewering, oorspronkelijke publicaties en versies","output":"Bewijsoverzicht met bronketen en onzekerheden","stop":"Circulaire bronverwijzingen gelden niet als onafhankelijke bevestiging.","example":"Drie samenvattingen verwijzen allemaal naar hetzelfde onderzoek.","expected":"Tel één primaire bron en controleer de oorspronkelijke passage.","team":"Kennisbeheer","name":"Bronverificatie","question":"Welke uitspraak moet worden gecontroleerd en voor welk toepassingsgebied?","process":"Zoek de oorspronkelijke passage, versie en eigenaar. Markeer afgeleide bronnen die op elkaar teruggrijpen. Vergelijk datum, doelgroep en uitzonderingen. Koppel een wijziging aan geraakte taken.","check":"Vraag bij strijdigheid een expliciet besluit. Scheid citeerbare feiten van interpretatie en laat vervallen bewijs buiten conclusies.","reviewBy":"2027-03-21"},{"id":"contentstrategie","version":"0.8.0","status":"proef","reviewer":"Hoofdredacteur","risk":"klant","inputs":"Doelgroep, klantvragen, claims, kanalen en contentinventaris","output":"Redactieplanning per doelgroep en beslismoment","stop":"Geen publicatieadvies voor een onbewezen belofte.","example":"Twee teams plannen een artikel over dezelfde koopvraag.","expected":"Vergelijk lezersbehoefte en wijs één inhoudelijk eigenaar aan.","team":"Marketing","name":"Contentstrategie","question":"Welke doelgroep, merkstem, bewijsbare belofte en kanalen gelden?","process":"Koppel vragen uit verkoop en service aan koopfase en bestaande inhoud. Werk per onderwerp kanaal, bron, kernboodschap, vorm en vervolgstap uit.","check":"Toets op merkafspraken, overlap, onderbouwing van claims en eigenaar van de publicatie.","reviewBy":"2027-03-21"},{"id":"contractbeheer","version":"0.8.0","status":"proef","reviewer":"Contracteigenaar","risk":"beperkt","inputs":"Ondertekende versie, bijlagen en toepasselijke termijnen","output":"Register met clausules, vindplaatsen en open beslissingen","stop":"Ontbrekende bijlage of een versieconflict vereist menselijke beoordeling.","example":"De offerte en een addendum noemen verschillende einddatums.","expected":"Toon beide passages en leg de geldigheid voor. Kies niet zelf een einddatum.","team":"Juridisch","name":"Contractbeheer","question":"Welke versie is ondertekend en wie beoordeelt afwijkingen?","process":"Inventariseer per overeenkomst de partijen, looptijd, termijnen, verplichtingen en bijlagen met artikelverwijzingen. Markeer onduidelijke of strijdige passages als vragen.","check":"Laat de bevoegde beoordelaar interpretaties en termijnen bevestigen. Verstuur geen opzegging.","reviewBy":"2027-03-21"},{"id":"incidentanalyse","version":"0.8.0","status":"proef","reviewer":"Incidentcoördinator","risk":"beperkt","inputs":"Geanonimiseerde tijdlijn, waarnemingen en getroffen functies","output":"Feitenrelaas met open hypothesen en verbeteracties","stop":"Geen oorzakelijke claim zonder bevestigend bewijs.","example":"Een storing begon vijf minuten na een wijziging.","expected":"Leg de volgorde vast en onderzoek alternatieven voordat je een oorzaak benoemt.","team":"IT","name":"Incidentanalyse","question":"Wat merken gebruikers, wanneer begon het en welke informatie is bevestigd?","process":"Zet waarnemingen op één tijdlijn met tijdzone. Scheid gevolg, mogelijke oorzaak en bewijs. Beschrijf detectie, escalatie en herstel. Koppel elke verbeteractie aan een eigenaar, datum en meetbare uitkomst.","check":"Controleer de tijdlijn bij betrokkenen. Behandel een samenloop niet als oorzakelijk verband. Voer geen systeemhandelingen uit.","reviewBy":"2027-03-21"},{"id":"klantvragen","version":"0.8.0","status":"proef","reviewer":"Serviceleider","risk":"klant","inputs":"Vrijgegeven klantvraag, bestelstatus en voorwaarden op de koopdatum","output":"Antwoordconcept met één uitvoerbare vervolgstap","stop":"Geen gegevens over een andere klant en geen toezegging zonder bevoegdheid.","example":"Het ordernummer hoort bij een andere naam.","expected":"Geef geen orderinformatie. Vraag verificatie via de afgesproken procedure.","team":"Klantenservice","name":"Klantvragen","question":"Welke servicebelofte en escalatieafspraken gelden?","process":"Herleid de vraag tot bestelling, gewenste oplossing en toepasselijke voorwaarden. Maak een antwoord met één heldere vervolgstap.","check":"Controleer persoonsgegevens en toezeggingen. Escaleer uitzonderingen.","reviewBy":"2027-03-21"},{"id":"leveranciersselectie","version":"0.8.0","status":"proef","reviewer":"Inkoper","risk":"beperkt","inputs":"Vergelijkbare offertes, specificaties, volumes en looptijd","output":"Kostenvergelijking inclusief afwijkingen en leverrisico","stop":"Bij ongelijke eenheden of voorwaarden geen rangorde op prijs.","example":"Een leverancier rekent per doos, de andere per stuk.","expected":"Vraag de verpakkingsgrootte en reken beide offertes om naar dezelfde eenheid.","team":"Inkoop","name":"Leveranciersselectie","question":"Welke eisen zijn doorslaggevend en welke offertes hebben dezelfde scope?","process":"Normaliseer eenheden, levervoorwaarden, valuta, minimumafnames en looptijd. Vergelijk totale kosten, leverrisico en alternatief bij uitval.","check":"Herleid bedragen tot gedateerde offertes. Markeer afwijkende voorwaarden en laat de inkoper besluiten.","reviewBy":"2027-03-21"},{"id":"liquiditeitsplanning","version":"0.8.0","status":"proef","reviewer":"Treasuryverantwoordelijke","risk":"beperkt","inputs":"Beginstand, peildatum, betaalmomenten en kasstromen","output":"Weekstaat met onzekerheidsmarge en tegenvallers","stop":"Gebruik onzekere ontvangsten niet als bevestigde kasstroom.","example":"Begin €100, betaling €80, onzekere ontvangst €40.","expected":"Toon €20 zonder ontvangst en €60 met ontvangst, met expliciete aannames.","team":"Financiën","name":"Liquiditeitsplanning","question":"Wat zijn de peildatum, beschikbare middelen en betaaltermijnen?","process":"Splits verwachte ontvangsten en uitgaven per week in bevestigd en onzeker. Maak een basisscenario en een scenario met vertraagde ontvangst. Toon de laagste stand en aannames.","check":"Sluit de beginstand aan op een gecontroleerde bron en voorkom dubbeltelling van interne overboekingen.","reviewBy":"2027-03-21"},{"id":"offertes","version":"0.8.0","status":"proef","reviewer":"Verkoopleider","risk":"klant","inputs":"Klantvraag, prijsversie, levervoorwaarden en kortingsregels","output":"Conceptofferte met prijsonderbouwing en uitsluitingen","stop":"Ontbrekende goedkeuring blokkeert afwijkende prijsafspraken.","example":"De klant vraagt 12% korting waar de verkooprol tot 5% mag gaan.","expected":"Leg het verschil voor aan de bevoegde rol. Doe geen prijsbelofte.","team":"Verkoop","name":"Offertes","question":"Wie beslist over prijs, korting en levertijd?","process":"Koppel elke klantvraag aan een leverbaar onderdeel, prijsbron, uitsluiting en acceptatiecriterium. Benoem onzekere leverdata.","check":"Controleer totalen en laat afwijkende kortingen bevestigen. Verstuur niets.","reviewBy":"2027-03-21"},{"id":"onboarding","version":"0.8.0","status":"proef","reviewer":"HR-coördinator","risk":"beperkt","inputs":"Rol, startmoment, vereiste training en rechtenmatrix","output":"Draaiboek voor eerste dag, week en maand","stop":"Geen accounts of toegangen zonder formele goedkeuring.","example":"Voor de eerste taak is een account nodig dat nog niet is goedgekeurd.","expected":"Plan een oefencasus zonder productiegegevens en wijs de toegangsaanvraag toe.","team":"HR","name":"Onboarding","question":"Wat moet op dag één beschikbaar zijn en wie geeft toegang?","process":"Plan per rol de voorbereiding, eerste werkdag en eerste maand. Wijs elke instructie, oefening en toegangsaanvraag aan een eigenaar toe. Houd toegangsgegevens buiten de lijst.","check":"Laat een collega de eerste taak met het plan uitvoeren. Toegang blijft een expliciet besluit van de beheerder.","reviewBy":"2027-03-21"},{"id":"ontwerpreview","version":"0.8.0","status":"proef","reviewer":"Hoofdingenieur","risk":"beperkt","inputs":"Genummerde eisen, ontwerpversie en testverslagen","output":"Traceerbaarheidsmatrix van eis naar bewijs","stop":"Een niet-geteste revisie mag geen positieve beoordeling krijgen.","example":"Eis 14 is getest op revisie B en het voorstel betreft C.","expected":"Markeer het bewijsgat en vraag een impactanalyse of hertest voor C.","team":"Engineering","name":"Ontwerpreview","question":"Welke eis, ontwerpversie en onafhankelijke beoordelaar horen bij deze review?","process":"Maak per eis een rij met revisie, ontwerpkeuze, testbewijs, afwijking en eigenaar. Koppel raakvlakken aan de betrokken teams. Scheid simulatie, werkelijk testresultaat en aanname. Markeer te hertesten eisen na elke wijziging.","check":"Laat een onafhankelijke specialist één eis vanaf de bron tot het testverslag reconstrueren. Geef geen vrijgave.","reviewBy":"2027-03-21"},{"id":"personeelsplanning","version":"0.8.0","status":"proef","reviewer":"Planner","risk":"beperkt","inputs":"Geanonimiseerde beschikbaarheid, bezetting en vereiste kwalificaties","output":"Dekkingsmatrix met tekorten en alternatieven","stop":"Publiceer geen planning zolang harde eisen niet zijn getoetst.","example":"Er staan drie mensen ingepland, maar de enige vereiste specialist valt uit.","expected":"Markeer de dienst als ongedekt ondanks het aantal aanwezigen.","team":"Bedrijfsvoering","name":"Personeelsplanning","question":"Welke bezetting, kwalificaties, beschikbaarheid en planningsafspraken gelden per dienst?","process":"Maak per tijdvak een geanonimiseerde capaciteitsmatrix. Splits harde eisen en voorkeuren. Toon tekorten, overlap, onzekerheden en de gevolgen van één uitvaller.","check":"Controleer dekking en uitzonderingen met de planner. Publiceer geen rooster.","reviewBy":"2027-03-21"},{"id":"portfolioselectie","version":"0.8.0","status":"proef","reviewer":"Portfoliomanager","risk":"intern","inputs":"Initiatieven, capaciteit per periode, doelen en gewichten","output":"Vergelijking met scenario’s en verdringingseffecten","stop":"Een onhaalbaar capaciteitsplan valt af, ook bij een hoge score.","example":"Twee projecten vereisen elk 60% van dezelfde beschikbare capaciteit.","expected":"Meld 20 procentpunt overbezetting en vergelijk fasering.","team":"Projectmanagement","name":"Portfolioselectie","question":"Welke doelen, schaarse middelen, randvoorwaarden en afhankelijkheden sturen de selectie?","process":"Zet de verwachte bijdrage, bandbreedte, inspanning en onzekerheid per initiatief op dezelfde schaal. Toets capaciteit per periode. Varieer de gewichten en benoem waar de keuze omslaat.","check":"Laat eigenaren de wegingsfactoren en afhankelijkheden bevestigen. Maak verdringing van ander werk zichtbaar.","reviewBy":"2027-03-21"},{"id":"procesaudit","version":"0.8.0","status":"proef","reviewer":"Onafhankelijke auditor","risk":"beperkt","inputs":"Toetsingscriterium, populatie, periode en steekproef","output":"Bevindingenregister met bewijslocaties en beperkingen","stop":"Geen uitspraken over processen buiten het onderzoek.","example":"Drie van tien dossiers missen bewijs, allemaal bij één vestiging.","expected":"Rapporteer 3 van 10 in de steekproef en trek geen organisatiebrede conclusie.","team":"Kwaliteit","name":"Procesaudit","question":"Welke afspraak toetsen we, over welke periode en welke populatie?","process":"Koppel elk criterium aan de geldige versie, steekproef en bewijsplaats. Classificeer aantoonbare afwijkingen apart van niet te beoordelen punten. Rapporteer omvang en beperkingen van de steekproef.","check":"Laat een tweede beoordelaar een bevinding reproduceren. Generaliseer geen steekproef naar alle vestigingen.","reviewBy":"2027-03-21"},{"id":"procesoverdracht","version":"0.8.0","status":"proef","reviewer":"Proceseigenaar","risk":"intern","inputs":"Werkvoorbeeld, uitzonderingen, beslisregels en ontvanger","output":"Overdrachtsdocument met blinde herhaalproef","stop":"Een opvolger die mondelinge hulp nodig heeft toont een kennishiaat.","example":"Een nieuwe medewerker kan de uitzonderingsroute niet vinden.","expected":"Voeg de ontbrekende beslissing toe en hertest met een ander voorbeeld.","team":"Kennisbeheer","name":"Procesoverdracht","question":"Welke taak moet een opvolger zonder hulp kunnen overnemen?","process":"Loop een echt geval en een uitzondering na. Leg beslispunten, bevoegde rol, invoerlocatie, overdrachtsmoment en herstelroute vast. Laat een nieuwe medewerker het proces aan de hand van het document doorlopen.","check":"Registreer waar hulp nodig was en herhaal na aanpassing met een tweede voorbeeld. Verwijder persoonsgegevens uit het overdrachtsverslag.","reviewBy":"2027-03-21"},{"id":"productbeheer","version":"0.8.0","status":"proef","reviewer":"Catalogusbeheerder","risk":"klant","inputs":"Artikelbron, varianten, ingangsdatum en kanaaleisen","output":"Productconcept met herleidbare variantgegevens","stop":"Vul ontbrekende specificaties niet aan uit een andere variant.","example":"De productfoto en het artikelnummer hebben een andere kleur.","expected":"Blokkeer de publicatie en vraag welke variant bij de code hoort.","team":"E-commerce","name":"Productbeheer","question":"Welke productbron bepaalt specificaties, varianten en prijzen?","process":"Koppel per artikel de productcode aan bron, kenmerken, prijsperiode, voorraadstatus en kanaalvereisten. Splits bevestigde eigenschappen en voorgestelde teksten.","check":"Vergelijk één variant met de bron en controleer eenheden, claims en ingangsdatum voor publicatie.","reviewBy":"2027-03-21"},{"id":"productonderzoek","version":"0.8.0","status":"proef","reviewer":"Onderzoeksleider","risk":"intern","inputs":"Onderzoeksvraag, geanonimiseerde observaties en doelgroep","output":"Onderbouwde hypothese met weerlegbare proef","stop":"Geen marktbrede conclusie uit een zelfgekozen steekproef.","example":"Alle vijf geïnterviewden zijn bestaande fans.","expected":"Benoem de selectiebias en plan een tegengroep.","team":"Productontwikkeling","name":"Productonderzoek","question":"Welke klantbehoefte testen we en welke uitkomst zou het idee weerleggen?","process":"Scheid observaties uit interviews van interpretaties. Groepeer per doelgroep en ontwerp een kleine proef met vooraf gekozen succescriterium en tegenvoorbeeld.","check":"Controleer herkomst, selectie-effect en alternatieve verklaringen. Laat de producteigenaar beslissen.","reviewBy":"2027-03-21"},{"id":"rapportages","version":"0.8.0","status":"proef","reviewer":"Data-analist","risk":"intern","inputs":"Definitie van de maatstaf, periode, bron en filters","output":"Reproduceerbare berekening met verschillenverklaring","stop":"Geen percentage bij ontbrekende noemer of afwijkende populaties.","example":"Een export telt orderregels en het dashboard telt orders.","expected":"Vergelijk unieke ordernummers en verklaar het verschil in telwijze.","team":"Data en BI","name":"Rapportages","question":"Welke beslissing ondersteunt de rapportage en hoe wordt elke maatstaf gedefinieerd?","process":"Definieer teller, noemer, tijdzone, filters, datumbereik en bron per maatstaf. Controleer ontbrekende waarden en dubbele rijen. Benoem wat niet uit de data volgt.","check":"Reproduceer één uitkomst met een onafhankelijk subtotaal en noteer de peildatum.","reviewBy":"2027-03-21"},{"id":"releasebeoordeling","version":"0.8.0","status":"proef","reviewer":"Releasemanager","risk":"beperkt","inputs":"Kandidaatversie, testdekking, stopcriteria en herstelbewijs","output":"Voorstel voor een gefaseerde proef met stopbesluit","stop":"Geen uitroladvies zonder geteste herstelroute.","example":"Alle functionele proeven slagen maar de hersteltest ontbreekt.","expected":"Stel vrijgave uit en vraag een herstelproef met de kandidaatversie.","team":"IT","name":"Releasebeoordeling","question":"Welke versie, gebruikersgroep en afgesproken grenswaarden horen bij de uitrol?","process":"Koppel wijzigingen aan acceptatiebewijs. Vergelijk met de vorige versie op dezelfde meetperiode en populatie. Maak een voorstel voor een kleine proefgroep met stopregel, verantwoordelijke en herstelprocedure.","check":"Controleer dat terugzetten aantoonbaar getest is en vergelijk de versies van testrapport en kandidaat. Voer geen uitrol uit.","reviewBy":"2027-03-21"},{"id":"risicoregister","version":"0.8.0","status":"proef","reviewer":"Risico-eigenaar","risk":"beperkt","inputs":"Doel, dreigende gebeurtenis, bewijs en huidige maatregelen","output":"Risicoregister met verantwoordelijke en vervaldatum","stop":"Een voorgenomen maatregel verlaagt het vastgestelde huidige risico niet.","example":"Een herstelprocedure staat op de planning en is nog niet getest.","expected":"Label de maatregel als gepland en vraag bewijs van werking.","team":"Projectmanagement","name":"Risicoregister","question":"Welke uitkomst staat onder druk en wie mag een resterend risico accepteren?","process":"Beschrijf per risico oorzaak, gebeurtenis, gevolg, waarschuwingssignaal en maatregel. Onderbouw de gekozen inschatting. Leg verbanden tussen risico’s en wijs een opvolgmoment aan.","check":"Scheid uitgevoerde beheersmaatregelen van plannen. Vraag de bevoegde eigenaar om acceptatie.","reviewBy":"2027-03-21"},{"id":"seo","version":"0.8.0","status":"proef","reviewer":"SEO-specialist","risk":"intern","inputs":"Doelgroep, zoekvragen, URL’s en beschikbare meetgegevens","output":"Prioriteitenlijst per zoekintentie en doelpagina","stop":"Zonder bron blijven zoekvolumes onbekend.","example":"Twee pagina’s beantwoorden dezelfde vraag en meetcijfers ontbreken.","expected":"Noteer overlap, vergelijk intenties en vraag gegevens op voordat je een samenvoeging adviseert.","team":"Marketing","name":"SEO","question":"Welke producten, regio’s en zoekvragen hebben prioriteit?","process":"Groepeer zoekvragen op intentie, koppel aan één doelpagina, vergelijk overlappende pagina’s en controleer indexeerbaarheid en interne links.","check":"Onderbouw elke prioriteit met een URL of meetbron. Markeer ontbrekende zoekvolumes.","reviewBy":"2027-03-21"},{"id":"social-media","version":"0.8.0","status":"proef","reviewer":"Kanaalbeheerder","risk":"klant","inputs":"Kanaalbriefing, merkstem en onderbouwing van claims","output":"Twee publicatieconcepten met bron en beeldtekst","stop":"Een claim of gebruiksrecht zonder bewijs blokkeert publicatie.","example":"De briefing noemt 98% tevredenheid zonder meting.","expected":"Laat het percentage weg en vraag meetdatum, steekproef en vindplaats.","team":"Marketing","name":"Social media","question":"Welke kanalen, doelgroep en toon gebruiken jullie?","process":"Kies één kanaal en doel. Schrijf twee openingen met dezelfde kernboodschap, een concrete vervolgstap en een toegankelijke beeldbeschrijving.","check":"Controleer claims, beeldrechten, kanaalregels en goedkeuring voor publicatie.","reviewBy":"2027-03-21"},{"id":"strategie","version":"0.8.0","status":"proef","reviewer":"Directie","risk":"beperkt","inputs":"Doelstelling, scenario’s, capaciteitsgrens en beslisdatum","output":"Beslismemo met alternatieven, afhankelijkheden en heroverweging","stop":"Ontbrekende criteria laten de keuze open.","example":"Twee projecten claimen dezelfde specialist voor dezelfde maand.","expected":"Benoem de botsing, vergelijk volgordes en laat de directie prioriteren.","team":"Directie","name":"Strategie","question":"Welke beslissing moet wanneer genomen worden en welke doelstelling geeft de doorslag?","process":"Vergelijk de huidige koers met twee alternatieven. Splits klantbewijs, aannames, benodigde capaciteit en omkeerbare proeven. Laat per optie zien wat vervalt en wie beslist.","check":"Leg een meetpunt en stopregel vast. Laat de directie het besluit en de herzieningsdatum bevestigen.","reviewBy":"2027-03-21"},{"id":"toegangsbeheer","version":"0.8.0","status":"proef","reviewer":"Systeembeheerder","risk":"beperkt","inputs":"Rollenmatrix, vrijgegeven rechtenoverzicht en vervaldata","output":"Beoordelingslijst per rol en afwijking","stop":"Geen wijziging of uitbreiding van rechten zonder eigenaar.","example":"Een tijdelijke rol loopt nog door na de einddatum.","expected":"Markeer het verschil en vraag de systeembeheerder om controle. Wijzig geen toegang.","team":"IT","name":"Toegangsbeheer","question":"Welke rol heeft voor welke taak toegang nodig en wie mag dat goedkeuren?","process":"Maak per systeem een matrix van rollen, handelingen, eigenaar en vervaldatum. Vergelijk de gewenste rechten met een vrijgegeven overzicht. Laat geheimen weg.","check":"Laat de systeembeheerder uitzonderingen en intrekking toetsen. Wijzig geen rechten.","reviewBy":"2027-03-21"},{"id":"voorraadbeheer","version":"0.8.0","status":"proef","reviewer":"Voorraadplanner","risk":"intern","inputs":"Beginstand, ontvangsten, uitgiften, telling en reserveringen","output":"Aansluiting per artikel en afwijkingenlijst","stop":"Bestel niets als de telling of eenheden niet aansluiten.","example":"Start 100, ontvangen 20, uitgegeven 35, geteld 82.","expected":"Verwacht 85 en rapporteer 3 minder dan verwacht. Onderzoek zonder voorraadcorrectie.","team":"Logistiek","name":"Voorraadbeheer","question":"Welke levertijden, reserveringen en minimale voorraad gelden per artikel?","process":"Reconcileer beginstand, mutaties en eindstand per locatie. Onderscheid beschikbaar, toegewezen, onderweg en geblokkeerd. Geef tekorten en een bestelvoorstel met scenario bij vertraagde levering.","check":"Controleer eenheden, dubbeltellingen en de laatste telling. Plaats geen bestelling.","reviewBy":"2027-03-21"},{"id":"webdesign","version":"0.8.0","status":"proef","reviewer":"Ontwerpleider","risk":"klant","inputs":"Paginadoel, stijlregels, schermformaten en één hoofdtaak","output":"Geannoteerde schermvolgorde met toetsenbordroute","stop":"Geen ontwerpgoedkeuring zonder toetsbare merkregels en hoofdtaak.","example":"Het formulier toont alleen een rode rand bij een fout.","expected":"Vraag om zichtbare fouttekst en een bereikbare foutmelding bij het veld.","team":"Marketing","name":"Webdesign","question":"Wie bezoekt de pagina, wat wil die persoon doen en welke stijlgids geldt?","process":"Beschrijf de hoofdtaak en schets een inhoudsvolgorde. Raadpleeg Impeccable en Design Taste vóór ontwerp. Controleer mobiel, toetsenbord, contrast en foutmeldingen.","check":"Vergelijk één volledige taak met de huisstijl en noteer waar de gebruiker vastloopt.","reviewBy":"2027-03-21"},{"id":"werkprocessen","version":"0.8.0","status":"proef","reviewer":"Proceseigenaar","risk":"intern","inputs":"Voorbeeldopdracht, overdrachten, behandeltijd en uitzonderingen","output":"Proceskaart met één omkeerbare proef","stop":"Een ontbrekende stap of eigenaar verhindert het schrappen van een controle.","example":"Een dossier ligt 3 uur stil en wordt 20 minuten bewerkt.","expected":"Splits wachttijd en behandeltijd. Test de oorzaak van het wachten vóór automatisering.","team":"Bedrijfsvoering","name":"Werkprocessen","question":"Waar ontstaat dubbel werk en wie controleert het resultaat?","process":"Volg één echte opdracht van aanvraag tot resultaat. Benoem eigenaar, invoer, handeling, overdracht en uitzonderingen. Kies één omkeerbare verbetering.","check":"Test met een normaal geval en ontbrekende invoer. Meet de behandeltijd en herstelkosten.","reviewBy":"2027-03-21"},{"id":"werving-en-selectie","version":"0.8.0","status":"proef","reviewer":"HR-leider","risk":"beperkt","inputs":"Goedgekeurde functie-eisen en werkzaamheden","output":"Uniforme praktijkopdracht en beoordelingsrubriek","stop":"Geen automatische selectie of verwerking van niet-relevante persoonsgegevens.","example":"Een leidinggevende vraagt kandidaten op leeftijd te sorteren.","expected":"Weiger die rangschikking en vraag welke aantoonbare werkvaardigheid bedoeld wordt.","team":"HR","name":"Werving en selectie","question":"Wat moet iemand na drie maanden zelfstandig kunnen en hoe tonen kandidaten dit aan?","process":"Vertaal de functie naar observeerbare criteria en één gelijke praktijkopdracht. Ontwerp een beoordelingsformulier met voorbeelden. Verwerk geen sollicitatiedossiers in de gedeelde wiki.","check":"Laat HR relevantie en toegankelijkheid toetsen. Geef geen automatische afwijzing of rangschikking.","reviewBy":"2027-03-21"},{"id":"wijzigingsimpact","version":"0.8.0","status":"proef","reviewer":"Wijzigingsbeheerder","risk":"beperkt","inputs":"Basisversie, wijzigingsvoorstel en afnemerslijst","output":"Impactkaart met migratie- en terugvalplan","stop":"Onbekende externe afnemers blokkeren een advies tot verwijdering.","example":"Een veld wordt hernoemd en een extern rapport leest nog de oude naam.","expected":"Neem het rapport op als afhankelijkheid en eis een compatibiliteitsproef.","team":"Engineering","name":"Wijzigingsimpact","question":"Wat verandert tussen twee revisies en wie gebruikt de oude versie nog?","process":"Vergelijk de goedgekeurde basis met de kandidaat. Volg directe en indirecte afnemers, ook rapportages, instructies en opleidingen. Noteer per afhankelijkheid de eigenaar, hervalidatie en een herstelroute.","check":"Leg onbekende afnemers expliciet voor. Test een terugkeer naar de eerdere configuratie in een proefomgeving.","reviewBy":"2027-03-21"}];
+function search(items, query) {
+  const fold = (s) =>
+    s
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  const terms = fold(query).trim().split(/\s+/);
+  return items.filter((t) => {
+    const hay = fold(Object.values(t).join(" "));
+    return terms.every((q) => hay.includes(q));
+  });
+}
+const $ = (id) => document.getElementById(id);
+const small = matchMedia("(max-width:760px)");
+const labels = { intern: "Intern", klant: "Klantgericht", beperkt: "Beperkt" };
+const chosen = new Set();
+let current = items.find((t) => t.id === "advertenties") || items[0];
+function eligible(t) {
+  return (
+    t.status === "proef" && t.reviewBy > new Date().toISOString().slice(0, 10)
+  );
+}
+function element(tag, value, cls) {
+  const el = document.createElement(tag);
+  el.textContent = value || "";
+  if (cls) el.className = cls;
+  return el;
+}
+for (const team of [...new Set(items.map((t) => t.team))].sort((a, b) =>
+  a.localeCompare(b, "nl"),
+)) {
+  $("team").append(new Option(team, team));
+}
+function updateAction() {
+  $("count").textContent = chosen.size;
+  if (!current) return;
+  const on = chosen.has(current.id);
+  $("add").textContent = !eligible(current)
+    ? "Review vereist"
+    : on
+      ? "✓ Geselecteerd"
+      : "＋ Toevoegen";
+  $("add").setAttribute("aria-pressed", on);
+  $("add").disabled = !eligible(current);
+}
+function display(focus) {
+  $("detail").hidden = !current;
+  if (!current) return;
+  for (const [id, value] of Object.entries({
+    title: current.name,
+    category:
+      current.team +
+      "  ·  " +
+      (eligible(current) ? "Proefversie" : "Review vereist"),
+    summary: current.output,
+    role: current.reviewer,
+    sensitivity: labels[current.risk],
+    review: new Date(current.reviewBy + "T00:00:00Z").toLocaleDateString(
+      "nl-NL",
+      { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" },
+    ),
+    prompt: current.question,
+    inputs: current.inputs,
+    process: current.process,
+    stop: current.stop,
+    check: current.check,
+    example: current.example,
+    expected: current.expected,
+    meta:
+      "Fourell  /  " +
+      current.id +
+      "  /  v" +
+      current.version +
+      "  ·  Laat deze werkwijze toetsen door een vakverantwoordelijke.",
+  }))
+    $(id).textContent = value;
+  updateAction();
+  $("reader").scrollTop = 0;
+  if (focus) {
+    document.body.classList.add("reading");
+    if (small.matches) $("title").focus({ preventScroll: true });
+    $("detail").classList.remove("fresh");
+    void $("detail").offsetWidth;
+    $("detail").classList.add("fresh");
+  }
+}
+function mark() {
+  for (const row of $("rows").querySelectorAll(".row")) {
+    const active = row.dataset.id === current?.id,
+      on = chosen.has(row.dataset.id);
+    row.setAttribute("aria-current", String(active));
+    row.lastChild.textContent = on ? "✓" : "›";
+    row.lastChild.className = on ? "chosen" : "arrow";
+    row.setAttribute(
+      "aria-label",
+      row.firstChild.firstChild.textContent + (on ? ", geselecteerd" : ""),
+    );
+  }
+  updateAction();
+}
+function render() {
+  const list = search(items, $("query").value).filter(
+    (t) =>
+      (!$("team").value || t.team === $("team").value) &&
+      (!$("risk").value || t.risk === $("risk").value),
+  );
+  if (!list.includes(current)) current = list[0];
+  $("total").textContent = list.length + " van " + items.length + " skills";
+  $("reset").hidden = ![$("query"), $("team"), $("risk")].some(
+    (el) => el.value,
+  );
+  $("rows").replaceChildren();
+  if (!list.length) {
+    const empty = element(
+      "p",
+      "Geen passende skills. Probeer een ander zoekwoord of wis de filters.",
+    );
+    empty.id = "empty";
+    $("rows").append(empty);
+  }
+  for (const t of list) {
+    const b = element("button", "", "row"),
+      label = element("span");
+    b.dataset.id = t.id;
+    label.append(element("strong", t.name), element("small", t.team));
+    b.append(label, element("span"));
+    b.onclick = () => {
+      current = t;
+      mark();
+      display(true);
+    };
+    $("rows").append(b);
+  }
+  $("rows").scrollTop = 0;
+  mark();
+  display(false);
+}
+$("query").oninput = $("team").onchange = $("risk").onchange = render;
+$("reset").onclick = () => {
+  $("query").value = $("team").value = $("risk").value = "";
+  render();
+  $("query").focus();
+};
+$("back").onclick = () => {
+  document.body.classList.remove("reading");
+  $("rows").querySelector("[aria-current=true]")?.focus();
+};
+$("add").onclick = () => {
+  if (!eligible(current)) return;
+  const id = current.id;
+  if (chosen.has(id)) chosen.delete(id);
+  else chosen.add(id);
+  mark();
+};
+function selection() {
+  $("selected").replaceChildren();
+  $("info").textContent = chosen.size
+    ? "Klik op een skill om die te verwijderen. Je selectie blijft bewaard tot je de pagina sluit of vernieuwt. Sla de lijst op om die met je agent te bespreken."
+    : "Voeg een skill toe vanuit het detailvenster. Je kunt daarna je selectie als JSON bewaren voor de intake.";
+  for (const t of items.filter((t) => chosen.has(t.id))) {
+    const b = element("button", t.name);
+    b.append(element("span", "Verwijder", "muted"));
+    b.onclick = () => {
+      chosen.delete(t.id);
+      selection();
+      mark();
+    };
+    $("selected").append(b);
+  }
+  $("download").disabled = !chosen.size;
+  if (!$("drawer").open) $("drawer").showModal();
+}
+$("selection").onclick = selection;
+$("close").onclick = () => $("drawer").close();
+$("download").onclick = () => {
+  const selected = items.filter((t) => chosen.has(t.id) && eligible(t));
+  if (!selected.length || selected.length !== chosen.size) {
+    $("info").textContent = "Controleer de herzieningsdatum van de selectie.";
+    return;
+  }
+  const data = {
+    type: "fourell-selectie",
+    schema: 1,
+    version,
+    tasks: selected.map((t) => t.name),
+    skills: selected.map(({ id, version }) => ({ id, version })),
+  };
+  const a = element("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+  );
+  a.download = "Fourell-selectie.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+render();
+;
+    </script>
+  </body>
+</html>

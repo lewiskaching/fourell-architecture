@@ -98,6 +98,38 @@ function apply(dir, p, id) {
 }
 function run(args) {
   const [cmd, dir, file, flag, id] = args;
+  if (cmd === "extern" && args.length <= 3)
+    return require("./skills.cjs").external(dir, file);
+  if (cmd === "selectie" && args.length === 2)
+    return require("./skills.cjs").selection(profile(dir));
+  if (cmd === "vergelijk" && (args.length === 3 || args.length === 4)) {
+    const lib = require("./beheer.cjs"),
+      p = profile(file);
+    return lib.compare(dir, flag ? lib.pick(p, flag) : p);
+  }
+  if (cmd === "controle" && args.length === 2)
+    return require("./beheer.cjs").check(dir);
+  if (cmd === "proefblad" && args.length === 2)
+    return require("./beheer.cjs").template(dir);
+  if (cmd === "toets" && args.length === 3)
+    return require("./beheer.cjs").assess(dir, profile(file));
+  if (cmd === "domeinplan" && args.length === 4) {
+    const { files, ...info } = propose(
+      dir,
+      require("./beheer.cjs").pick(profile(file), flag),
+    );
+    return info;
+  }
+  if (cmd === "domeininstallatie" && args.length === 6 && id === "--akkoord")
+    return apply(
+      dir,
+      require("./beheer.cjs").pick(profile(file), flag),
+      args[5],
+    );
+  if (cmd === "skills") {
+    const lib = require("./skills.cjs");
+    return lib.search(lib.validate(), args.slice(1).join(" "));
+  }
   if (cmd === "start" && args.length === 2) return start(dir);
   if (cmd === "intake" && args.length === 2)
     return inspectProfile(profile(dir));
@@ -111,12 +143,20 @@ function run(args) {
   if (cmd === "verbeter" && args.length === 4 && file === "--akkoord")
     return apply(dir, undefined, flag);
   throw Error(
-    "Gebruik start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP of verbeter MAP --akkoord ID.",
+    "Gebruik extern [ID [BESTAND]], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP, toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP of verbeter MAP --akkoord ID.",
   );
 }
 if (require.main === module) {
   try {
-    console.log(JSON.stringify(run(process.argv.slice(2)), null, 2));
+    const result = run(process.argv.slice(2));
+    console.log(JSON.stringify(result, null, 2));
+    if (
+      result.entryMatches === false ||
+      result.technical === false ||
+      result.blocked === true ||
+      result.verdict === "Geblokkeerd"
+    )
+      process.exitCode = 2;
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

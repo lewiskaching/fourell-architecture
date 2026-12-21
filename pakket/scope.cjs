@@ -26,6 +26,15 @@ function checkedName(value) {
     throw Error("Ongeldige taak- of teamnaam");
 }
 function selected(p) {
+  if (
+    Object.hasOwn(p, "domains") ||
+    Object.values(p.work || {}).some((w) => w && Object.hasOwn(w, "domain")) ||
+    (Array.isArray(p.sources) &&
+      p.sources.some((s) => s && Object.hasOwn(s, "domain")))
+  )
+    throw Error(
+      "Dit profiel bevat domeinen. Gebruik domeinplan voor één afgeschermde omgeving.",
+    );
   if (!Array.isArray(p.tasks) || !Array.isArray(p.custom ?? []))
     throw Error("Verwacht een lijst van taken");
   const lookup = new Map(),
@@ -175,6 +184,10 @@ function inspectProfile(p) {
     .map((s) => s.id + " eerst laten bevestigen of herzien");
   if (!Array.isArray(p.claims ?? []))
     throw Error("Inzichten moeten een lijst zijn");
+  for (const t of tasks) {
+    if (catalog.includes(t) && t.status === "ingetrokken")
+      throw Error("Ingetrokken skill: " + t.name);
+  }
   const claims = [],
     ids = new Set();
   for (const c of p.claims || []) {
