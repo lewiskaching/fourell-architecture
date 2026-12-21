@@ -1,11 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const {
-  generate,
-  context,
-  catalog,
-  exportTo,
-} = require("..");
+const { generate, context, catalog, exportTo } = require("..");
 const fs = require("node:fs"),
   path = require("node:path");
 const p = {
@@ -14,7 +9,7 @@ const p = {
   about: "Bureau",
   goal: "Controle",
   tasks: ["Boekhouding", "Webdesign"],
-  notes: { Boekhouding: "e-Boekhouden.nl", SEO: "geheim" },
+  notes: { Boekhouding: "e-Boekhouden.nl", SEO: "TEST-UITGESLOTEN-SEO-7391" },
 };
 test("Klantmap bevat uitsluitend geselecteerde taken en bestaande links", () => {
   const files = generate(p);
@@ -27,8 +22,8 @@ test("Klantmap bevat uitsluitend geselecteerde taken en bestaande links", () => 
       "e-Boekhouden.nl",
     ),
   );
-  assert.ok(!JSON.stringify(files).includes("geheim"));
-  assert.ok(!context(p).includes("geheim"));
+  assert.ok(!JSON.stringify(files).includes("TEST-UITGESLOTEN-SEO-7391"));
+  assert.ok(!context(p).includes("TEST-UITGESLOTEN-SEO-7391"));
   for (const [file, text] of Object.entries(files))
     for (const [, link] of text.matchAll(/\]\(([^)]+)\)/g))
       assert.ok(files[path.posix.join(path.posix.dirname(file), link)], link);

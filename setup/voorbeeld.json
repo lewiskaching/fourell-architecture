@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "date": "2026-12-21",
+  "name": "Voorbeeldbureau",
+  "about": "Fictief bureau dat websites en campagnes levert aan winkels.",
+  "goal": "Een campagnebesluit kunnen herleiden tot kosten en gecontroleerde conversies.",
+  "owner": "Projectleider",
+  "policy": "Alleen vrijgegeven testgegevens in de lokale omgeving. Alleen advies en concepten. Geen externe verzending.",
+  "tools": [
+    "e-Boekhouden.nl"
+  ],
+  "tasks": [
+    "Advertenties",
+    "Boekhouding",
+    "Drukproef"
+  ],
+  "notes": {
+    "Advertenties": "Gebruik bevestigde verkopen. Budget blijft gelijk. De campagneleider beslist.",
+    "Boekhouding": "Gebruik het goedgekeurde schema en controleer bij twijfel eerst de administratie met de controller.",
+    "Drukproef": "Laat de studiochef maatvoering en versie controleren voordat een klantproef wordt voorgesteld."
+  },
+  "work": {
+    "Advertenties": {
+      "owner": "Campagneleider",
+      "input": "Vrijgegeven kosten en verkopen over dezelfde periode.",
+      "output": "Advies aan campagneleider met kosten per bevestigde verkoop.",
+      "accept": "Beide totalen sluiten aan op de bron. Stop als er geen bevestigde verkopen zijn.",
+      "sources": [
+        "meetplan"
+      ]
+    },
+    "Boekhouding": {
+      "owner": "Controller",
+      "input": "Geanonimiseerde boeking met factuur en schema.",
+      "output": "Verschillenoverzicht voor de controller.",
+      "accept": "Geef geen rekeningadvies zonder bevestigd schema."
+    },
+    "Drukproef": {
+      "input": "Goedgekeurde proef en productspecificatie.",
+      "output": "Verschillenlijst met versies voor de studio.",
+      "accept": "Alle afmetingen hebben een eenheid en vindplaats."
+    }
+  },
+  "custom": [
+    {
+      "team": "Studio",
+      "name": "Drukproef",
+      "question": "Welke specificatie en referentieversie zijn goedgekeurd?",
+      "process": "Vergelijk versienummer, maatvoering en afloop met de schriftelijke specificatie. Leg elke afwijking vast.",
+      "check": "Laat de studio een afwijking aan de hand van de referentie reconstrueren."
+    }
+  ],
+  "sources": [
+    {
+      "id": "meetplan",
+      "title": "Fictief meetplan",
+      "location": "Goedgekeurde map marketing, registratie M1",
+      "owner": "Campagneleider",
+      "date": "2026-12-20",
+      "review": "2027-03-20",
+      "status": "concept"
+    }
+  ],
+  "claims": [
+    {
+      "id": "bevestigde-verkoop",
+      "task": "Advertenties",
+      "statement": "Een verkoop telt in dit voorbeeld pas na controle van de orderstatus.",
+      "locator": "Fictief meetplan, paragraaf 2, definitie van verkoop.",
+      "owner": "Campagneleider",
+      "sources": [
+        "meetplan"
+      ],
+      "status": "concept"
+    }
+  ]
+}

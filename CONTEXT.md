@@ -1,17 +1,21 @@
-# Van intake naar werkruimte
+# Van eerste vraag naar een aantoonbaar bruikbare werkplek
 
 ## Inputs
-Lees `setup/questionnaire.md`. Verzamel uitsluitend antwoorden van de projectverantwoordelijke en expliciet toegestane bronnen.
+
+Lees [de startinstructie](AGENTS.md). Gebruik alleen de gekozen route, de gegeven antwoorden en de toegestane bronnen. Deze repository is het gereedschap. De klant kiest een aparte omgeving. Het doel is één werkende taak per gekozen proces.
 
 ## Process
-1. Gebruik grill-me met grilling wanneer beschikbaar. Leg beslissingen per ronde voor met een aanbeveling. Controleer feiten zelf binnen de toegestane bronnen.
-2. Vat samen welke teams, taken, systemen en bevoegdheden nodig zijn. Laat open vragen, ontbrekende kennis en bronnen zien. Vraag akkoord op selectie en opslaglocatie.
-3. Volg icm-architect in Build-modus met de organisatie als context map. Maak in een nieuwe klantmap per gekozen taak een eigen map onder het team. Gebruik de contracten en skills uit `pakket/` als bron. Bewaar eigen afspraken apart van de meegeleverde skills. Laat onbekende taken door de verantwoordelijke beschrijven voordat je ze uitwerkt.
-4. Houd per onderwerp de bron, datum en bevestigingsstatus bij. Raadpleeg alleen de relevante contracten en bewijsstukken. Vraag bij strijdige bronnen om een besluit. Bestaande klantmappen eerst inventariseren zonder wijzigingen.
-5. Bij overdracht gebruik je handoff. Verwijs naar besluiten en open taken. Bewaar de overdracht zonder persoonsgegevens of geheimen in de tijdelijke map van het systeem.
+
+1. **Bepaal de route.** Vraag bij een gevulde map eerst naar gebruiken of onderzoeken. Bij alleen gebruiken stopt de installatie hier. Bij onderzoeken geldt [het auditprotocol](setup/bestaand.md).
+2. **Begrens de opdracht.** Volg [het interview](setup/questionnaire.md) voor een nieuwe inrichting of alleen voor een expliciet gewenste uitbreiding. Controleer beschikbare hulpmiddelen, lees- en schrijfrechten en de afgesproken gegevensgrens. Een koppeling is geen toestemming om andere mappen te doorzoeken.
+3. **Leg een voorstel voor.** Volg [de werkwijze voor installatie](setup/installatie.md). Toon per gekozen taak de eigenaar, bron, werkwijze, concrete uitvoer, ontvanger, acceptatiecriterium en bevoegdheden. Noem uitsluitingen, maatwerk, externe afhankelijkheden, onbevestigde punten en exacte doelmap. Toon welke bestanden erbij komen en welke ongemoeid blijven.
+4. **Wacht op expliciet akkoord.** Vraag of de verantwoordelijke precies dit voorstel op die locatie wil uitvoeren. Een wijziging in bron, bestemming of selectie vereist een nieuw voorstel. Houd bij ontbreken van schrijftoegang het plan in de chat.
+5. **Voer uit en toets.** Volg de gekozen route en [de acceptatieproeven](setup/acceptatie.md). Bij fouten stopt de betreffende taak. Leg reparatie en hertest voor.
 
 ## Outputs
-Een afzonderlijke klantmap met AGENTS.md, CONTEXT.md, bedrijfsprofiel, kennis, afspraken, geselecteerde werkprocessen en skills.
+
+Lever de klant een korte leeswijzer, beslissingen, gewijzigde paden, open risico’s en eerstvolgende test op. Gebruik bij een wisseling van agent [de overdracht](setup/overdracht.md). Lever na alleen onderzoek uitsluitend het rapport.
 
 ## Check
-De projectverantwoordelijke laat een nieuwe sessie één alledaagse opdracht en één opdracht met ontbrekend bewijs uitvoeren. Controleer samen de bron, afdeling en toegestane handeling. Stop bij ontbrekende toestemming of een verzonnen antwoord.
+
+Laat een verse sessie via de klantmap een opdracht uitvoeren. Beoordeel geen taak als operationeel zonder correcte bron, juiste terughoudendheid bij een gat in het bewijs en akkoord van de eigenaar. Controleer dat de productrepository geen klantgegevens bevat.

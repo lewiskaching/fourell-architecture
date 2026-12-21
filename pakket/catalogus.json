@@ -54,5 +54,103 @@
     "question": "Welke servicebelofte en escalatieafspraken gelden?",
     "process": "Herleid de vraag tot bestelling, gewenste oplossing en toepasselijke voorwaarden. Maak een antwoord met één heldere vervolgstap.",
     "check": "Controleer persoonsgegevens en toezeggingen. Escaleer uitzonderingen."
+  },
+  {
+    "team": "Directie",
+    "name": "Strategie",
+    "question": "Welke beslissing moet wanneer genomen worden en welke doelstelling geeft de doorslag?",
+    "process": "Vergelijk de huidige koers met twee alternatieven. Splits klantbewijs, aannames, benodigde capaciteit en omkeerbare proeven. Laat per optie zien wat vervalt en wie beslist.",
+    "check": "Leg een meetpunt en stopregel vast. Laat de directie het besluit en de herzieningsdatum bevestigen."
+  },
+  {
+    "team": "HR",
+    "name": "Werving en selectie",
+    "question": "Wat moet iemand na drie maanden zelfstandig kunnen en hoe tonen kandidaten dit aan?",
+    "process": "Vertaal de functie naar observeerbare criteria en één gelijke praktijkopdracht. Ontwerp een beoordelingsformulier met voorbeelden. Verwerk geen sollicitatiedossiers in de gedeelde wiki.",
+    "check": "Laat HR relevantie en toegankelijkheid toetsen. Geef geen automatische afwijzing of rangschikking."
+  },
+  {
+    "team": "HR",
+    "name": "Onboarding",
+    "question": "Wat moet op dag één beschikbaar zijn en wie geeft toegang?",
+    "process": "Plan per rol de voorbereiding, eerste werkdag en eerste maand. Wijs elke instructie, oefening en toegangsaanvraag aan een eigenaar toe. Houd toegangsgegevens buiten de lijst.",
+    "check": "Laat een collega de eerste taak met het plan uitvoeren. Toegang blijft een expliciet besluit van de beheerder."
+  },
+  {
+    "team": "Bedrijfsvoering",
+    "name": "Personeelsplanning",
+    "question": "Welke bezetting, kwalificaties, beschikbaarheid en planningsafspraken gelden per dienst?",
+    "process": "Maak per tijdvak een geanonimiseerde capaciteitsmatrix. Splits harde eisen en voorkeuren. Toon tekorten, overlap, onzekerheden en de gevolgen van één uitvaller.",
+    "check": "Controleer dekking en uitzonderingen met de planner. Publiceer geen rooster."
+  },
+  {
+    "team": "Inkoop",
+    "name": "Leveranciersselectie",
+    "question": "Welke eisen zijn doorslaggevend en welke offertes hebben dezelfde scope?",
+    "process": "Normaliseer eenheden, levervoorwaarden, valuta, minimumafnames en looptijd. Vergelijk totale kosten, leverrisico en alternatief bij uitval.",
+    "check": "Herleid bedragen tot gedateerde offertes. Markeer afwijkende voorwaarden en laat de inkoper besluiten."
+  },
+  {
+    "team": "Logistiek",
+    "name": "Voorraadbeheer",
+    "question": "Welke levertijden, reserveringen en minimale voorraad gelden per artikel?",
+    "process": "Reconcileer beginstand, mutaties en eindstand per locatie. Onderscheid beschikbaar, toegewezen, onderweg en geblokkeerd. Geef tekorten en een bestelvoorstel met scenario bij vertraagde levering.",
+    "check": "Controleer eenheden, dubbeltellingen en de laatste telling. Plaats geen bestelling."
+  },
+  {
+    "team": "IT",
+    "name": "Toegangsbeheer",
+    "question": "Welke rol heeft voor welke taak toegang nodig en wie mag dat goedkeuren?",
+    "process": "Maak per systeem een matrix van rollen, handelingen, eigenaar en vervaldatum. Vergelijk de gewenste rechten met een vrijgegeven overzicht. Laat geheimen weg.",
+    "check": "Laat de systeembeheerder uitzonderingen en intrekking toetsen. Wijzig geen rechten."
+  },
+  {
+    "team": "E-commerce",
+    "name": "Productbeheer",
+    "question": "Welke productbron bepaalt specificaties, varianten en prijzen?",
+    "process": "Koppel per artikel de productcode aan bron, kenmerken, prijsperiode, voorraadstatus en kanaalvereisten. Splits bevestigde eigenschappen en voorgestelde teksten.",
+    "check": "Vergelijk één variant met de bron en controleer eenheden, claims en ingangsdatum voor publicatie."
+  },
+  {
+    "team": "Data en BI",
+    "name": "Rapportages",
+    "question": "Welke beslissing ondersteunt de rapportage en hoe wordt elke maatstaf gedefinieerd?",
+    "process": "Definieer teller, noemer, tijdzone, filters, datumbereik en bron per maatstaf. Controleer ontbrekende waarden en dubbele rijen. Benoem wat niet uit de data volgt.",
+    "check": "Reproduceer één uitkomst met een onafhankelijk subtotaal en noteer de peildatum."
+  },
+  {
+    "team": "Juridisch",
+    "name": "Contractbeheer",
+    "question": "Welke versie is ondertekend en wie beoordeelt afwijkingen?",
+    "process": "Inventariseer per overeenkomst de partijen, looptijd, termijnen, verplichtingen en bijlagen met artikelverwijzingen. Markeer onduidelijke of strijdige passages als vragen.",
+    "check": "Laat de bevoegde beoordelaar interpretaties en termijnen bevestigen. Verstuur geen opzegging."
+  },
+  {
+    "team": "Productontwikkeling",
+    "name": "Productonderzoek",
+    "question": "Welke klantbehoefte testen we en welke uitkomst zou het idee weerleggen?",
+    "process": "Scheid observaties uit interviews van interpretaties. Groepeer per doelgroep en ontwerp een kleine proef met vooraf gekozen succescriterium en tegenvoorbeeld.",
+    "check": "Controleer herkomst, selectie-effect en alternatieve verklaringen. Laat de producteigenaar beslissen."
+  },
+  {
+    "team": "Financiën",
+    "name": "Liquiditeitsplanning",
+    "question": "Wat zijn de peildatum, beschikbare middelen en betaaltermijnen?",
+    "process": "Splits verwachte ontvangsten en uitgaven per week in bevestigd en onzeker. Maak een basisscenario en een scenario met vertraagde ontvangst. Toon de laagste stand en aannames.",
+    "check": "Sluit de beginstand aan op een gecontroleerde bron en voorkom dubbeltelling van interne overboekingen."
+  },
+  {
+    "team": "Marketing",
+    "name": "Contentstrategie",
+    "question": "Welke doelgroep, merkstem, bewijsbare belofte en kanalen gelden?",
+    "process": "Koppel vragen uit verkoop en service aan koopfase en bestaande inhoud. Werk per onderwerp kanaal, bron, kernboodschap, vorm en vervolgstap uit.",
+    "check": "Toets op merkafspraken, overlap, onderbouwing van claims en eigenaar van de publicatie."
+  },
+  {
+    "team": "Verkoop",
+    "name": "Acquisitie",
+    "question": "Wat is het ideale klantprofiel en wanneer mag iemand worden benaderd?",
+    "process": "Maak selectiecriteria en een persoonlijk concept op basis van vrijgegeven zakelijke informatie. Noteer aanleiding, hypothese, uitsluitingen en een passende vervolgstap.",
+    "check": "Laat relevantie en toestemming controleren. Verstuur geen bericht."
   }
 ]

@@ -1,0 +1,13 @@
+# Hervatten en overdragen
+
+Vraag welke fase en klantmap horen bij de opdracht. Controleer eerst of de ontvanger toegang mag hebben. Gebruik bij beschikbaarheid Handoff. Geef zonder die skill dezelfde compacte overdracht.
+
+- Doel en gekozen route
+- Laatste afgeronde stap en bevestigde besluiten met verwijzingen
+- Nog open vragen, blokkades en welke toestemming ontbreekt
+- Relevante bestanden en laatste testuitslag
+- Eerstvolgende handeling en voorgestelde skills
+
+Verwijs naar bestaande stukken in plaats van ze te kopiëren. Laat broninhoud, geheimen en persoonsgegevens weg. Gebruik voor een tijdelijk handoffbestand alleen een goedgekeurde tijdelijke opslag buiten deze repository. Zonder opslagakkoord blijft de samenvatting in het gesprek.
+
+Vraag bij hervatten wat is veranderd. Controleer de huidige map, het voorstel en bewijs opnieuw. Een overdrachtsnotitie geldt nooit als toestemming om te schrijven. Begin bij de eerste onopgeloste keuze. Een al opgeleverde klantmap start via haar eigen instructie.
