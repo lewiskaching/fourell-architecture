@@ -1,0 +1,10 @@
+.test-data-*/
+node_modules/
+*.tgz
+*.zip
+release/
+.env
+.env.*
+*.pem
+*.key
+Fourell-*/

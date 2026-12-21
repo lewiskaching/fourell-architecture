@@ -1,0 +1,58 @@
+[
+  {
+    "team": "Marketing",
+    "name": "Webdesign",
+    "question": "Wie bezoekt de pagina, wat wil die persoon doen en welke stijlgids geldt?",
+    "process": "Beschrijf de hoofdtaak en schets een inhoudsvolgorde. Raadpleeg Impeccable en Design Taste vóór ontwerp. Controleer mobiel, toetsenbord, contrast en foutmeldingen.",
+    "check": "Vergelijk één volledige taak met de huisstijl en noteer waar de gebruiker vastloopt."
+  },
+  {
+    "team": "Marketing",
+    "name": "Social media",
+    "question": "Welke kanalen, doelgroep en toon gebruiken jullie?",
+    "process": "Kies één kanaal en doel. Schrijf twee openingen met dezelfde kernboodschap, een concrete vervolgstap en een toegankelijke beeldbeschrijving.",
+    "check": "Controleer claims, beeldrechten, kanaalregels en goedkeuring voor publicatie."
+  },
+  {
+    "team": "Marketing",
+    "name": "Advertenties",
+    "question": "Wat zijn doel, doelgroep, marge, conversie en budgetgrens?",
+    "process": "Controleer meetperiode, conversiedefinitie, attributie, retouren en ontbrekende kosten. Splits merkverkeer uit. Bereken kosten per conversie en omzet per advertentie-euro alleen bij geldige noemers. Vergelijk met de bijdrage per order. Stel twee tekstrichtingen en één toetsbare campagneproef voor.",
+    "check": "Toon bron, teller, noemer, voorbehoud en stopregel. Controleer actuele kanaalregels. Verander geen budget."
+  },
+  {
+    "team": "Marketing",
+    "name": "SEO",
+    "question": "Welke producten, regio’s en zoekvragen hebben prioriteit?",
+    "process": "Groepeer zoekvragen op intentie, koppel aan één doelpagina, vergelijk overlappende pagina’s en controleer indexeerbaarheid en interne links.",
+    "check": "Onderbouw elke prioriteit met een URL of meetbron. Markeer ontbrekende zoekvolumes."
+  },
+  {
+    "team": "Financiën",
+    "name": "Boekhouding",
+    "question": "Welk pakket, welke administratie en welke boekingsafspraken gelden hier?",
+    "process": "Vergelijk een geanonimiseerde boeking met het brondocument, rekeningschema, periode en bevestigde boekingsregel. Controleer debet en credit en zoek een mogelijke dubbele verwerking. Scheid waarneming, oorzaak en correctievoorstel. Voor e-Boekhouden.nl zijn de eigen inrichting en actuele leveranciersdocumentatie vereist voor productspecifieke stappen.",
+    "check": "Laat de financieel verantwoordelijke rekening, periode en effect op de totalen controleren. Verzin geen grootboeknummer en voer geen boeking uit."
+  },
+  {
+    "team": "Bedrijfsvoering",
+    "name": "Werkprocessen",
+    "question": "Waar ontstaat dubbel werk en wie controleert het resultaat?",
+    "process": "Volg één echte opdracht van aanvraag tot resultaat. Benoem eigenaar, invoer, handeling, overdracht en uitzonderingen. Kies één omkeerbare verbetering.",
+    "check": "Test met een normaal geval en ontbrekende invoer. Meet de behandeltijd en herstelkosten."
+  },
+  {
+    "team": "Verkoop",
+    "name": "Offertes",
+    "question": "Wie beslist over prijs, korting en levertijd?",
+    "process": "Koppel elke klantvraag aan een leverbaar onderdeel, prijsbron, uitsluiting en acceptatiecriterium. Benoem onzekere leverdata.",
+    "check": "Controleer totalen en laat afwijkende kortingen bevestigen. Verstuur niets."
+  },
+  {
+    "team": "Klantenservice",
+    "name": "Klantvragen",
+    "question": "Welke servicebelofte en escalatieafspraken gelden?",
+    "process": "Herleid de vraag tot bestelling, gewenste oplossing en toepasselijke voorwaarden. Maak een antwoord met één heldere vervolgstap.",
+    "check": "Controleer persoonsgegevens en toezeggingen. Escaleer uitzonderingen."
+  }
+]
