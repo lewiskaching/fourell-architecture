@@ -302,3 +302,29 @@ test("Een eigen afspraak of les staat altijd in beeld, nooit afgekapt", (t) => {
   assert.match(part(), /alleen in de eigen map: Advertenties/);
   assert.equal(check(dir).skills.find((s) => s.id === "boekhouding").state, other);
 });
+test("De controle slaat het archief over", (t) => {
+  const fs = require("node:fs"),
+    path = require("node:path"),
+    os = require("node:os");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "fourell-archief-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "_archive", "2026-12-23"), { recursive: true });
+  fs.writeFileSync(path.join(root, "AGENTS.md"), "# Start\n");
+  fs.writeFileSync(
+    path.join(root, "_archive", "2026-12-23", "oud.md"),
+    "[weg](bestaat-niet.md)",
+  );
+  const { summary } = require("../pakket/audit.cjs").scan(root);
+  assert.ok(summary.skipped.includes("_archive"));
+  assert.ok(!summary.findings.some((f) => f.code === "LINK"));
+});
+test("Het archiefregister groeit alleen aan en houdt zijn tabel heel", () => {
+  const { index, files, FOLDER } = require("../pakket/archief.cjs");
+  const item = { date: "2026-12-23", from: "a|b.md", what: "vervallen", reason: "dubbel\nmet c", to: "_archive/x" };
+  const once = index(null, item);
+  const twice = index(once, item);
+  assert.ok(twice.startsWith(once));
+  assert.equal(twice.split("\n").filter((l) => l.startsWith("| 2026")).length, 2);
+  assert.match(once, /\| 2026-12-23 \| a\/b\.md \| vervallen \| dubbel met c \| _archive\/x \|/);
+  assert.match(files[FOLDER + "/AGENTS.md"], /gebruik niets uit deze map/);
+});
