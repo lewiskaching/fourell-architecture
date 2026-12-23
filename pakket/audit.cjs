@@ -193,6 +193,12 @@ function scan(dir) {
     }
   }
   walk("", 0);
+  // Een overgeslagen map wordt niet gelezen. Of een verwijzing daarheen klopt, mag wel gezien worden.
+  const closed = new Set(skipped.filter((n) => entries.get(n) === "dir"));
+  const exists = (n) =>
+    entries.has(n) ||
+    (n.split("/").some((_, i, all) => closed.has(all.slice(0, i).join("/"))) &&
+      fs.existsSync(path.join(root, n)));
   const skills = new Map(),
     links = new Set(),
     routes = new Map(),
@@ -312,7 +318,7 @@ function scan(dir) {
       links.add(resolved);
       routes.get(file).push(resolved);
       if (
-        !entries.has(resolved) &&
+        !exists(resolved) &&
         resolved !== "." &&
         file !== "kennis/log.md"
       )

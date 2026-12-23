@@ -27,6 +27,7 @@ const skip = new Set([
   "private",
   "raw",
   "archief",
+  "_archive",
 ]);
 const hidden = (name) =>
   skip.has(name.normalize("NFC").toLowerCase()) ||

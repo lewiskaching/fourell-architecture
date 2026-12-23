@@ -1,6 +1,6 @@
 {
   "name": "fourell-architecture",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "description": "Startpakket en generator voor de kennisarchitectuur van organisaties",
   "main": "pakket/workspace.cjs",
