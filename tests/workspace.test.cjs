@@ -51,3 +51,20 @@ test("Tweede export overschrijft geen bestaande bestanden", (t) => {
     "Eigen tekst",
   );
 });
+test("De ingang brengt een agent in één stap bij de vakkennis van elke taak", () => {
+  const { catalog } = require("..");
+  const files = generate({
+      ...structuredClone(require("../setup/voorbeeld.json")),
+      custom: [],
+      tasks: catalog.map((t) => t.name),
+    }),
+    entry = files["AGENTS.md"];
+  // Gemeten met een klein model: zonder directe tabel en opdracht opende het de skill 1 op 6 keer, met 6 op 6.
+  assert.match(entry, /Open vóór ieder inhoudelijk antwoord/);
+  const links = [...entry.matchAll(/\]\((teams\/[^)]+SKILL\.md)\)/g)].map((m) => m[1]);
+  assert.equal(links.length, catalog.length);
+  for (const link of links) assert.ok(files[link], link);
+  // De vaste ingang blijft klein. Eigen afspraken krijgen hooguit 3.000 bytes extra.
+  assert.ok(Buffer.byteLength(entry.split("## Eigen afspraken")[0]) <= 5000);
+  assert.ok(Buffer.byteLength(entry) <= 8500);
+});

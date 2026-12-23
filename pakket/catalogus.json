@@ -1,632 +1,2442 @@
 [
   {
     "id": "webdesign",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Ontwerpleider",
-    "risk": "klant",
-    "inputs": "Paginadoel, stijlregels, schermformaten en één hoofdtaak",
-    "output": "Geannoteerde schermvolgorde met toetsenbordroute",
-    "stop": "Geen ontwerpgoedkeuring zonder toetsbare merkregels en hoofdtaak.",
-    "example": "Het formulier toont alleen een rode rand bij een fout.",
-    "expected": "Vraag om zichtbare fouttekst en een bereikbare foutmelding bij het veld.",
     "team": "Marketing",
     "name": "Webdesign",
+    "reviewer": "Ontwerpleider",
+    "risk": "klant",
+    "reviewBy": "2027-04-07",
     "question": "Wie bezoekt de pagina, wat wil die persoon doen en welke stijlgids geldt?",
+    "decision": "Kan de bezoeker de hoofdtaak zonder hulp afronden, en welke wijziging haalt de grootste drempel weg?",
+    "inputs": "Paginadoel, stijlregels, schermformaten en één hoofdtaak",
     "process": "Beschrijf de hoofdtaak en schets een inhoudsvolgorde. Raadpleeg Impeccable en Design Taste vóór ontwerp. Controleer mobiel, toetsenbord, contrast en foutmeldingen.",
+    "judgement": [
+      "Begin bij de taak en de inhoud. Een mooi scherm dat de eerste vraag van de bezoeker niet beantwoordt, verliest.",
+      "Beoordeel eerst het moeilijkste geval: smal scherm, lange tekst, lege staat, foutmelding, trage verbinding.",
+      "Kies herstel op ernst maal aantal bezoekers. Een blokkade in het afrekenen gaat vóór een stijlfout op de homepage.",
+      "Wijk alleen van de huisstijl af als de taak er aantoonbaar beter van wordt. Leg de reden vast."
+    ],
+    "traps": [
+      "Voorbeeldtekst in een veld als enig label. Die verdwijnt bij typen. Vraag een blijvend zichtbaar label.",
+      "Kleur als enige signaal voor fout of status. Voeg tekst toe en koppel die aan het veld.",
+      "Een oordeel op één schermbreedte met korte voorbeeldtekst. Herhaal met echte inhoud en 200% vergroting."
+    ],
+    "norms": [
+      {
+        "rule": "WCAG 2.2 niveau AA is het gangbare streefniveau: contrast 4,5 op 1 voor gewone tekst, 3 op 1 voor grote tekst en bediening, aanraakdoelen minimaal 24 bij 24 CSS-pixels met uitzonderingen.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "W3C",
+            "url": "https://www.w3.org/TR/WCAG22/",
+            "quote": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1"
+          },
+          {
+            "name": "W3C",
+            "url": "https://www.w3.org/TR/WCAG22/",
+            "quote": "The size of the target for pointer inputs is at least 24 by 24 CSS pixels"
+          }
+        ]
+      },
+      {
+        "rule": "De Europese toegankelijkheidswet geldt sinds 28 juni 2025 voor onder meer webwinkels. Dienstverleners met minder dan 10 mensen en hooguit 2 miljoen euro jaaromzet zijn uitgezonderd. Laat de toepassing bevestigen.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "ACM",
+            "url": "https://www.acm.nl/nl/publicaties/acm-roept-bedrijven-op-zich-voor-te-bereiden-op-regels-toegankelijkheid-websites-en-apps",
+            "quote": "De verplichtingen gelden voor bedrijven die 10 of meer mensen in dienst hebben en/of een jaaromzet van meer dan 2 miljoen euro hebben"
+          }
+        ]
+      },
+      {
+        "rule": "Webwinkels moeten consumenten sinds 25 juni 2026 een duidelijk vindbare ontbindingsfunctie bieden. Sinds 27 september 2026 hoort ook de Europese kennisgeving over wettelijke garantie vóór de koop zichtbaar te zijn.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Burgerlijk Wetboek 6:230oa",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=5&afdeling=2b&paragraaf=3&artikel=230oa",
+            "quote": "door middel van een duidelijk zichtbaar op de online-interface weergegeven en gemakkelijk toegankelijke functie"
+          },
+          {
+            "name": "ACM",
+            "url": "https://www.acm.nl/nl/publicaties/acm-informatiepagina-over-nieuwe-europese-regels-informatievoorziening-garantie",
+            "quote": "Het gebruik van de kennisgeving over de wettelijke garantie is verplicht"
+          }
+        ]
+      }
+    ],
+    "output": "Geannoteerde schermvolgorde met toetsenbordroute",
+    "stop": "Geen ontwerpgoedkeuring zonder toetsbare merkregels en hoofdtaak.",
+    "boundary": "De ontwerpleider keurt merk en ontwerp goed. Een uitspraak over wettelijke toegankelijkheid vraagt een deskundige toets.",
     "check": "Vergelijk één volledige taak met de huisstijl en noteer waar de gebruiker vastloopt.",
-    "reviewBy": "2027-03-21"
+    "example": "Het formulier toont alleen een rode rand bij een fout.",
+    "expected": "Vraag om zichtbare fouttekst en een bereikbare foutmelding bij het veld.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Afrekenen lukt op desktop bij 3,1% van de bezoekers en op mobiel bij 1,2%. Het team wil de homepage vernieuwen.",
+        "expected": "Adviseer eerst het mobiele afrekenen te onderzoeken. Vraag aantallen per apparaat en de stap waar mensen afhaken. De homepage is niet als oorzaak aangetoond."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Beoordeel dit ontwerp op onze merkregels. De stijlgids is niet meegeleverd.",
+        "expected": "Toets wel hoofdtaak, leesbaarheid en bediening. Geef geen merkoordeel en vraag de geldige stijlgids."
+      }
+    ],
+    "terms": [
+      "landingspagina",
+      "webpagina",
+      "websiteontwerp",
+      "homepage",
+      "wireframe",
+      "contactformulier",
+      "schermontwerp",
+      "paginaontwerp",
+      "mobiele weergave",
+      "gebruiksvriendelijk*",
+      "webdesign*",
+      "*pagina"
+    ]
   },
   {
     "id": "social-media",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Kanaalbeheerder",
-    "risk": "klant",
-    "inputs": "Kanaalbriefing, merkstem en onderbouwing van claims",
-    "output": "Twee publicatieconcepten met bron en beeldtekst",
-    "stop": "Een claim of gebruiksrecht zonder bewijs blokkeert publicatie.",
-    "example": "De briefing noemt 98% tevredenheid zonder meting.",
-    "expected": "Laat het percentage weg en vraag meetdatum, steekproef en vindplaats.",
     "team": "Marketing",
     "name": "Social media",
+    "reviewer": "Kanaalbeheerder",
+    "risk": "klant",
+    "reviewBy": "2027-04-12",
     "question": "Welke kanalen, doelgroep en toon gebruiken jullie?",
+    "decision": "Welke ene boodschap verdient nu aandacht op dit kanaal, en wat moet de lezer daarna doen?",
+    "inputs": "Kanaalbriefing, merkstem en onderbouwing van claims",
     "process": "Kies één kanaal en doel. Schrijf twee openingen met dezelfde kernboodschap, een concrete vervolgstap en een toegankelijke beeldbeschrijving.",
+    "judgement": [
+      "De eerste regel klopt zonder context en belooft iets concreets. De rest maakt precies dat waar.",
+      "Stuur op het doel van de briefing. Bereik bewijst geen aanvragen en reacties bewijzen geen instemming.",
+      "Liever één concreet voorbeeld met getal of situatie dan drie algemene voordelen.",
+      "Herschrijf per kanaal. Dezelfde tekst overal plaatsen negeert hoe mensen daar lezen."
+    ],
+    "traps": [
+      "Betaalde samenwerking, cadeau of eigen medewerker als aanbeveler. Maak de relatie zichtbaar in het bericht.",
+      "Foto met herkenbare klant, kind of collega. Toestemming voor dit kanaal en dit doel ontbreekt vaak.",
+      "Inhaker bij slecht nieuws of een gevoelige datum. Controleer de actualiteit vlak voor plaatsing."
+    ],
+    "norms": [
+      {
+        "rule": "Reclame moet herkenbaar zijn. Krijgt de plaatser een voordeel, zoals geld, gratis producten, een uitnodiging of een kortingscode, dan staat die relatie uitdrukkelijk in het bericht zelf. Laat uit voorzorg ook een eigen medewerker de werkgever noemen.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Stichting Reclame Code",
+            "url": "https://www.reclamecode.nl/nederlandse-reclame-code/bijzondere-reclamecodes/",
+            "quote": "Indien een Verspreider een Relevante Relatie heeft met de Adverteerder, dient dat uitdrukkelijk in de uiting te worden vermeld"
+          }
+        ]
+      },
+      {
+        "rule": "Sinds 2 augustus 2026 moet zichtbaar of hoorbaar zijn dat beeld, geluid of video met AI is gemaakt of bewerkt als het echt lijkt en bestaande personen, plaatsen of gebeurtenissen nabootst.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Autoriteit Persoonsgegevens",
+            "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/transparantie-eisen-ai-gelden-vanaf-2-augustus-ap-adviseert-praktijkcode-te-ondertekenen",
+            "quote": "moeten zichtbaar of hoorbaar vermelden dat de inhoud is gemaakt of gemanipuleerd door een AI-systeem"
+          },
+          {
+            "name": "Digitale Overheid",
+            "url": "https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/artificiele-intelligentie-ai/ai-verordening/",
+            "quote": "2 augustus 2026: transparantieverplichtingen van kracht"
+          }
+        ]
+      }
+    ],
+    "output": "Twee publicatieconcepten met bron en beeldtekst",
+    "stop": "Een claim of gebruiksrecht zonder bewijs blokkeert publicatie.",
+    "boundary": "De kanaalbeheerder plaatst. Klachten, juridische dreiging en crisis gaan direct naar de aangewezen woordvoerder.",
     "check": "Controleer claims, beeldrechten, kanaalregels en goedkeuring voor publicatie.",
-    "reviewBy": "2027-03-21"
+    "example": "De briefing noemt 98% tevredenheid zonder meting.",
+    "expected": "Laat het percentage weg en vraag meetdatum, steekproef en vindplaats.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Schrijf een bericht: onze klant Bakkerij Van Dam bespaart 30% energie dankzij ons. De klant zei dit aan de telefoon.",
+        "expected": "Geen percentage en geen klantnaam zonder meting en schriftelijke toestemming. Lever een versie zonder claim en noem wat nodig is voor de sterkere versie."
+      },
+      {
+        "kind": "tegenstrijdig",
+        "input": "De merkstem schrijft ‘u’ voor, de laatste tien berichten gebruiken ‘je’.",
+        "expected": "Toon beide, vraag de kanaalbeheerder welke geldt en lever één concept met die aanname erbij."
+      }
+    ],
+    "terms": [
+      "linkedin*",
+      "instagram*",
+      "facebook*",
+      "tiktok*",
+      "social post",
+      "socials",
+      "social media",
+      "hashtags",
+      "bericht voor onze volgers",
+      "reel",
+      "reels",
+      "insta"
+    ]
   },
   {
     "id": "advertenties",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Campagneleider",
-    "risk": "klant",
-    "inputs": "Kosten, periode, conversiebron, orderstatussen en marge",
-    "output": "Beslisnotitie met rekentabel en gecontroleerde campagneproef",
-    "stop": "Geen kosten per verkoop bij nul bevestigde verkopen. Geen budgetadvies bij verschillende meetperioden.",
-    "example": "Kosten €600, 30 gemelde conversies en 20 bevestigde verkopen in dezelfde periode.",
-    "expected": "Toon €30 per bevestigde verkoop en €20 per gemelde conversie. Trek geen winstconclusie zonder marge.",
     "team": "Marketing",
     "name": "Advertenties",
+    "reviewer": "Campagneleider",
+    "risk": "klant",
+    "reviewBy": "2027-04-17",
     "question": "Wat zijn doel, doelgroep, marge, conversie en budgetgrens?",
+    "decision": "Verdient de volgende advertentie-euro zich terug, en waar?",
+    "inputs": "Kosten, periode, conversiebron, orderstatussen en marge",
     "process": "Controleer meetperiode, conversiedefinitie, attributie, retouren en ontbrekende kosten. Splits merkverkeer uit. Bereken kosten per conversie en omzet per advertentie-euro alleen bij geldige noemers. Vergelijk met de bijdrage per order. Stel twee tekstrichtingen en één toetsbare campagneproef voor.",
+    "judgement": [
+      "Reken met de marge per order na retouren, betaalkosten en verzending. Een hoge omzet per advertentie-euro kan verlies zijn.",
+      "Kijk naar de marginale opbrengst. Het gemiddelde van de campagne zegt niet wat extra budget oplevert.",
+      "Wacht de gebruikelijke tijd tussen klik en verkoop af voordat je een recente week beoordeelt.",
+      "Leg platformcijfers naast de eigen orders. Elk platform claimt zijn eigen aandeel, samen vaak meer dan er verkocht is."
+    ],
+    "traps": [
+      "Merkzoekverkeer in het totaal. Het oogst bestaande vraag en maakt de rest mooier. Splits het uit.",
+      "Perioden met een andere actie, voorraad of seizoen. Eerst gelijk maken, dan vergelijken.",
+      "Weinig conversies. Acht tegen elf verkopen is meestal toeval. Noem aantallen naast het percentage."
+    ],
+    "norms": [
+      {
+        "rule": "Kanaalbeleid voor onder meer krediet, gezondheid, wonen en werk wijzigt vaak. Controleer het actuele beleid van het platform vóór publicatie.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Google Ads",
+            "url": "https://support.google.com/adspolicy/answer/6008942?hl=nl",
+            "quote": "Geplande en recente wijzigingen"
+          }
+        ]
+      }
+    ],
+    "output": "Beslisnotitie met rekentabel en gecontroleerde campagneproef",
+    "stop": "Geen kosten per verkoop bij nul bevestigde verkopen. Geen budgetadvies bij verschillende meetperioden.",
+    "boundary": "De campagneleider beslist over budget, bieding en stoppen. Volgen en doelgroepen vragen akkoord van de privacyverantwoordelijke.",
     "check": "Toon bron, teller, noemer, voorbehoud en stopregel. Controleer actuele kanaalregels. Verander geen budget.",
-    "reviewBy": "2027-03-21"
+    "example": "Kosten €600, 30 gemelde conversies en 20 bevestigde verkopen in dezelfde periode.",
+    "expected": "Toon €30 per bevestigde verkoop en €20 per gemelde conversie. Trek geen winstconclusie zonder marge.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Campagne A: €2.000 kosten, €8.000 omzet, 20% marge. Campagne B: €1.000 kosten, €3.500 omzet, 45% marge. Welke schalen we op?",
+        "expected": "A levert €1.600 marge en verliest €400. B levert €1.575 marge en houdt €575 over. Schaal A niet op. Voor B ontbreekt nog zicht op retouren en de opbrengst van extra budget."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "De conversies zijn deze week gehalveerd. Stoppen we? De meting is maandag aangepast.",
+        "expected": "Vergelijk eerst de meting met de echte orders. Geen stopadvies op een maat die mogelijk kapot is."
+      }
+    ],
+    "terms": [
+      "advertentie*",
+      "ads",
+      "google ads",
+      "meta ads",
+      "campagne*",
+      "*campagne",
+      "*campagnes",
+      "cpa",
+      "roas",
+      "cpc",
+      "kosten per verkoop",
+      "kosten per bevestigde verkoop",
+      "kosten per klik",
+      "adverteren",
+      "retargeting",
+      "mediabudget"
+    ]
   },
   {
     "id": "seo",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "SEO-specialist",
-    "risk": "intern",
-    "inputs": "Doelgroep, zoekvragen, URL’s en beschikbare meetgegevens",
-    "output": "Prioriteitenlijst per zoekintentie en doelpagina",
-    "stop": "Zonder bron blijven zoekvolumes onbekend.",
-    "example": "Twee pagina’s beantwoorden dezelfde vraag en meetcijfers ontbreken.",
-    "expected": "Noteer overlap, vergelijk intenties en vraag gegevens op voordat je een samenvoeging adviseert.",
     "team": "Marketing",
     "name": "SEO",
+    "reviewer": "SEO-specialist",
+    "risk": "intern",
+    "reviewBy": "2027-05-11",
     "question": "Welke producten, regio’s en zoekvragen hebben prioriteit?",
+    "decision": "Welke pagina moet welke zoekvraag winnen, en wat houdt haar nu tegen?",
+    "inputs": "Doelgroep, zoekvragen, URL’s en beschikbare meetgegevens",
     "process": "Groepeer zoekvragen op intentie, koppel aan één doelpagina, vergelijk overlappende pagina’s en controleer indexeerbaarheid en interne links.",
+    "judgement": [
+      "Stel eerst vast of de pagina gevonden en opgenomen mag worden. Tekst verbeteren op een uitgesloten pagina is verspilde moeite.",
+      "Bekijk wat nu hoog staat. Toont de zoekmachine vergelijkingen, dan wint een productpagina zelden.",
+      "Kies op zakelijke waarde en haalbaarheid. Veel zoekvolume zonder koopintentie hoort niet bovenaan.",
+      "Voeg pagina’s pas samen na controle van links, verkeer en verkopen per pagina. Regel altijd de doorverwijzing."
+    ],
+    "traps": [
+      "Daling na een migratie of sjabloonwijziging. Vergelijk per URL voor en na, voordat je de inhoud de schuld geeft.",
+      "Positie stijgt en klikken dalen. Kijk naar AI-antwoorden, advertenties en een veranderde zoekvraag.",
+      "Seizoen. Vergelijk met dezelfde weken een jaar eerder."
+    ],
+    "norms": [
+      {
+        "rule": "Google Search Central bepaalt wat is toegestaan en wijzigt regelmatig. Controleer bij technisch advies de actuele pagina.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Google",
+            "url": "https://developers.google.com/search/docs/essentials",
+            "quote": "The Google Search Essentials make up the core parts of what makes your web-based content"
+          }
+        ]
+      }
+    ],
+    "output": "Prioriteitenlijst per zoekintentie en doelpagina",
+    "stop": "Zonder bron blijven zoekvolumes onbekend.",
+    "boundary": "De SEO-specialist adviseert, de websitebeheerder voert door. Doorverwijzen en uitsluiten vraagt een herstelplan.",
     "check": "Onderbouw elke prioriteit met een URL of meetbron. Markeer ontbrekende zoekvolumes.",
-    "reviewBy": "2027-03-21"
+    "example": "Twee pagina’s beantwoorden dezelfde vraag en meetcijfers ontbreken.",
+    "expected": "Noteer overlap, vergelijk intenties en vraag gegevens op voordat je een samenvoeging adviseert.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Verkeer op /verhuizen daalde 40% sinds 3 november. Die dag ging de nieuwe website live. De tekst is gelijk gebleven.",
+        "expected": "Onderzoek eerst opname, doorverwijzing, canonieke URL en interne links van de oude en nieuwe URL. Geen herschrijfadvies."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Maak een top tien zoekwoorden met volumes. Er is geen meetbron.",
+        "expected": "Lever thema’s en zoekintentie, laat volumes leeg en vraag Search Console of een andere bron."
+      }
+    ],
+    "terms": [
+      "zoekwoord*",
+      "zoekverkeer",
+      "zoekresultaten",
+      "zoekmachine*",
+      "vindbaarheid",
+      "gevonden in google",
+      "hoger in google",
+      "bovenaan in google",
+      "search console",
+      "organisch verkeer",
+      "metatitel",
+      "redirect*",
+      "seo*"
+    ]
   },
   {
     "id": "boekhouding",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Controller",
-    "risk": "beperkt",
-    "inputs": "Geanonimiseerd document, boeking, periode, rekeningschema en boekingsregel",
-    "output": "Verschillenstaat per veld met controle na mogelijke correctie",
-    "stop": "Ontbrekende onderbouwing, gesloten periode of tegenstrijdige regel blokkeert een correctieadvies.",
-    "example": "Twee kostenregels verwijzen naar hetzelfde factuurnummer. De bedragen verschillen.",
-    "expected": "Meld een mogelijke dubbeling. Vergelijk leverancier, splitsing, periode en origineel. Boek niets terug.",
     "team": "Financiën",
     "name": "Boekhouding",
+    "reviewer": "Controller",
+    "risk": "beperkt",
+    "reviewBy": "2027-03-08",
     "question": "Welk pakket, welke administratie en welke boekingsafspraken gelden hier?",
+    "decision": "Staat deze gebeurtenis juist in de administratie, in de juiste periode en op de juiste rekening?",
+    "inputs": "Geanonimiseerd document, boeking, periode, rekeningschema en boekingsregel",
     "process": "Vergelijk een geanonimiseerde boeking met het brondocument, rekeningschema, periode en bevestigde boekingsregel. Controleer debet en credit en zoek een mogelijke dubbele verwerking. Scheid waarneming, oorzaak en correctievoorstel. Voor e-Boekhouden.nl zijn de eigen inrichting en actuele leveranciersdocumentatie vereist voor productspecifieke stappen.",
+    "judgement": [
+      "Ga uit van het moment van de prestatie. De factuurdatum bepaalt niet in welke periode de kosten horen. De voorbelasting volgt wel de factuur en hoort in het aangiftetijdvak waarin de btw in rekening is gebracht.",
+      "Zoek een verschil eerst op het exacte bedrag, dan op de helft (verkeerde kant geboekt) en dan op deelbaar door negen (cijfers verwisseld).",
+      "Een tussenrekening hoort leeg te lopen. Een oud saldo is een onbeantwoorde vraag.",
+      "Vraag bij een bijzondere btw-behandeling eerst waar de prestatie plaatsvindt en wie de afnemer is."
+    ],
+    "traps": [
+      "Creditnota behandeld als tweede factuur. Controleer teken, verwijzing en openstaande post.",
+      "Investering als kosten geboekt of andersom. Toets aan de afgesproken activeringsgrens.",
+      "Btw klopt rekenkundig, maar het tarief of de verlegging past niet bij de prestatie."
+    ],
+    "norms": [
+      {
+        "rule": "Basisadministratie zeven jaar bewaren, gegevens over onroerende zaken tien jaar.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Belastingdienst",
+            "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/administratie/hoelang-moet-u-gegevens-bewaren",
+            "quote": "Basisgegevens 7 jaar Gegevens onroerende zaken 10 jaar"
+          }
+        ]
+      },
+      {
+        "rule": "Btw-tarief en regeling controleren op de datum van de prestatie. Is er vooruitbetaald rond een tariefwijziging, zoek dan de overgangsregel op.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Belastingdienst",
+            "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/",
+            "quote": "Controleer hier welk tarief u moet hanteren"
+          },
+          {
+            "name": "Belastingdienst",
+            "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw/logies/logies",
+            "quote": "Heeft een klant al in 2025 een betaling gedaan voor logies dat plaatsvindt in 2026 of later? Dan geldt het tarief van 21% btw"
+          }
+        ]
+      }
+    ],
+    "output": "Verschillenstaat per veld met controle na mogelijke correctie",
+    "stop": "Ontbrekende onderbouwing, gesloten periode of tegenstrijdige regel blokkeert een correctieadvies.",
+    "boundary": "De controller beslist over correcties, gesloten perioden en schattingen. Fiscale standpunten gaan naar de belastingadviseur.",
     "check": "Laat de financieel verantwoordelijke rekening, periode en effect op de totalen controleren. Verzin geen grootboeknummer en voer geen boeking uit.",
-    "reviewBy": "2027-03-21"
+    "example": "Twee kostenregels verwijzen naar hetzelfde factuurnummer. De bedragen verschillen.",
+    "expected": "Meld een mogelijke dubbeling. Vergelijk leverancier, splitsing, periode en origineel. Boek niets terug.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Onderhoudscontract €1.200 exclusief btw, factuurdatum 15 december 2026, looptijd heel 2027. Geboekt op onderhoudskosten december 2026.",
+        "expected": "De kosten horen bij 2027, €100 per maand. Leg de controller een vooruitbetaalde post voor. Boek niets."
+      },
+      {
+        "kind": "valkuil",
+        "input": "Banksaldo en administratie verschillen €540.",
+        "expected": "Zoek op €540, op €270 (verkeerde kant) en op verwisselde cijfers, want 540 is deelbaar door 9. Toon kandidaten en sluit niets af met een restboeking."
+      }
+    ],
+    "terms": [
+      "factuur",
+      "facturen",
+      "inkoopfactu*",
+      "verkoopfactu*",
+      "boeking",
+      "boekingen",
+      "grootboek*",
+      "e-boekhouden",
+      "boekhoud*",
+      "btw*",
+      "crediteuren",
+      "debiteuren",
+      "journaalpost*",
+      "tussenrekening",
+      "bankafschrift*",
+      "dubbel geboekt",
+      "kostenplaats*",
+      "creditnota*",
+      "bonnetje*"
+    ]
   },
   {
     "id": "werkprocessen",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Proceseigenaar",
-    "risk": "intern",
-    "inputs": "Voorbeeldopdracht, overdrachten, behandeltijd en uitzonderingen",
-    "output": "Proceskaart met één omkeerbare proef",
-    "stop": "Een ontbrekende stap of eigenaar verhindert het schrappen van een controle.",
-    "example": "Een dossier ligt 3 uur stil en wordt 20 minuten bewerkt.",
-    "expected": "Splits wachttijd en behandeltijd. Test de oorzaak van het wachten vóór automatisering.",
     "team": "Bedrijfsvoering",
     "name": "Werkprocessen",
+    "reviewer": "Proceseigenaar",
+    "risk": "intern",
+    "reviewBy": "2027-05-15",
     "question": "Waar ontstaat dubbel werk en wie controleert het resultaat?",
+    "decision": "Welke stap beperkt de doorstroom, en welke kleine ingreep bewijst dat?",
+    "inputs": "Voorbeeldopdracht, overdrachten, behandeltijd en uitzonderingen",
     "process": "Volg één echte opdracht van aanvraag tot resultaat. Benoem eigenaar, invoer, handeling, overdracht en uitzonderingen. Kies één omkeerbare verbetering.",
+    "judgement": [
+      "Kijk hoe het werk echt loopt. Procedure, leidinggevende en uitvoerder beschrijven vaak drie verschillende processen.",
+      "Verbeter eerst de stap met de langste rij ervoor. Versnellen op een andere plek vergroot alleen de stapel.",
+      "Haal werk weg voordat je het automatiseert. Een overbodige controle wordt sneller, niet nuttiger.",
+      "Splits doorlooptijd in bewerken, wachten en herstellen. Herstelwerk blijft vaak onzichtbaar, vraag ernaar."
+    ],
+    "traps": [
+      "Gemiddelde doorlooptijd verbergt uitschieters. Vraag ook de langzaamste tien procent.",
+      "Controle die nooit iets vindt. Zoek eerst waarom ze is ingevoerd: wet, klant of incident.",
+      "Winst in de ene afdeling die bij de volgende terugkomt als navragen of herstel."
+    ],
+    "norms": [],
+    "output": "Proceskaart met één omkeerbare proef",
+    "stop": "Een ontbrekende stap of eigenaar verhindert het schrappen van een controle.",
+    "boundary": "De proceseigenaar besluit. Gevolgen voor taken of beoordeling van medewerkers horen eerst bij leidinggevende, HR en medezeggenschap.",
     "check": "Test met een normaal geval en ontbrekende invoer. Meet de behandeltijd en herstelkosten.",
-    "reviewBy": "2027-03-21"
+    "example": "Een dossier ligt 3 uur stil en wordt 20 minuten bewerkt.",
+    "expected": "Splits wachttijd en behandeltijd. Test de oorzaak van het wachten vóór automatisering.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Aanvraag: intake 10 minuten, 2 dagen wachten, beoordeling 15 minuten, 3 dagen wachten, akkoord 5 minuten. Het team wil de intake automatiseren.",
+        "expected": "Bewerktijd is 30 minuten op ruim vijf dagen. De intake automatiseren scheelt hooguit 10 minuten. Onderzoek eerst waarom beoordeling en akkoord wachten."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Schrap de dubbele handtekening. Niemand weet waarom die er is.",
+        "expected": "Niet schrappen. Vraag kwaliteit, financiën of juridische zaken naar de herkomst en stel een proef met steekproefcontrole voor."
+      }
+    ],
+    "terms": [
+      "werkproces*",
+      "doorlooptijd*",
+      "dubbel werk",
+      "efficienter",
+      "proceskaart",
+      "procesbeschrijving",
+      "bottleneck*",
+      "knelpunt*",
+      "wachttijd*",
+      "overtypen",
+      "automatiseren",
+      "stappen in het proces",
+      "twee keer over",
+      "dubbel invoeren",
+      "dubbel invoer"
+    ]
   },
   {
     "id": "offertes",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Verkoopleider",
-    "risk": "klant",
-    "inputs": "Klantvraag, prijsversie, levervoorwaarden en kortingsregels",
-    "output": "Conceptofferte met prijsonderbouwing en uitsluitingen",
-    "stop": "Ontbrekende goedkeuring blokkeert afwijkende prijsafspraken.",
-    "example": "De klant vraagt 12% korting waar de verkooprol tot 5% mag gaan.",
-    "expected": "Leg het verschil voor aan de bevoegde rol. Doe geen prijsbelofte.",
     "team": "Verkoop",
     "name": "Offertes",
+    "reviewer": "Verkoopleider",
+    "risk": "klant",
+    "reviewBy": "2027-04-22",
     "question": "Wie beslist over prijs, korting en levertijd?",
+    "decision": "Kunnen we dit winnen én leveren tegen een prijs en voorwaarden die we over een jaar nog willen?",
+    "inputs": "Klantvraag, prijsversie, levervoorwaarden en kortingsregels",
     "process": "Koppel elke klantvraag aan een leverbaar onderdeel, prijsbron, uitsluiting en acceptatiecriterium. Benoem onzekere leverdata.",
+    "judgement": [
+      "Koppel elk onderdeel aan de vraag van de klant in diens woorden. Wat geen vraag beantwoordt, is een optie.",
+      "Zet uitsluitingen en aannames zichtbaar naast de prijs. Verborgen voorbehouden worden later discussies.",
+      "Ruil korting altijd tegen iets: volume, looptijd, betaaltermijn of een kleinere omvang.",
+      "Toets de levertijd bij wie het werk moet doen. Een datum van verkoop is nog geen capaciteit."
+    ],
+    "traps": [
+      "Korting lijkt klein. Bij 25% marge kost 5% korting een vijfde van de winst.",
+      "Oude prijslijst of verlopen inkoopprijs. Noteer versie en geldigheidsdatum.",
+      "Voorwaarden van de klant in een bijlage. Boete, aansprakelijkheid en betaaltermijn kunnen de prijs waardeloos maken."
+    ],
+    "norms": [
+      {
+        "rule": "Betaaltermijn tussen bedrijven: meer dan 60 dagen mag alleen als het uitdrukkelijk is afgesproken en niet kennelijk onbillijk is. Betaalt een grootbedrijf aan een mkb-leverancier, dan is meer dan 30 dagen nietig.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Burgerlijk Wetboek 6:119a",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=1&afdeling=11&artikel=119a",
+            "quote": "Partijen kunnen een uiterste dag van betaling overeenkomen van ten hoogste 60 dagen, tenzij zij uitdrukkelijk een langere termijn van betaling in de overeenkomst opnemen"
+          },
+          {
+            "name": "Burgerlijk Wetboek 6:119a",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=1&afdeling=11&artikel=119a",
+            "quote": "In afwijking van lid 5 kunnen partijen geen uiterste dag van betaling overeenkomen van meer dan 30 dagen indien de schuldenaar een rechtspersoon is"
+          }
+        ]
+      }
+    ],
+    "output": "Conceptofferte met prijsonderbouwing en uitsluitingen",
+    "stop": "Ontbrekende goedkeuring blokkeert afwijkende prijsafspraken.",
+    "boundary": "De verkoopleider beslist over korting, de leverende afdeling over de datum, de jurist over afwijkende voorwaarden.",
     "check": "Controleer totalen en laat afwijkende kortingen bevestigen. Verstuur niets.",
-    "reviewBy": "2027-03-21"
+    "example": "De klant vraagt 12% korting waar de verkooprol tot 5% mag gaan.",
+    "expected": "Leg het verschil voor aan de bevoegde rol. Doe geen prijsbelofte.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Project kost ons €8.000, offerte €10.000. De klant vraagt 15% korting en 90 dagen betaaltermijn.",
+        "expected": "Bij €8.500 blijft €500 over van €2.000. Driekwart van de marge is weg, plus drie maanden voorfinanciering. Zo'n termijn is bovendien vaak niet toegestaan, laat dat toetsen. Leg alternatieven voor zoals minder omvang of een aanbetaling. De verkoopleider beslist."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Zet levering in week 6 erin. De planning is niet geraadpleegd.",
+        "expected": "Geen toezegging. Noteer de levertijd onder voorbehoud of wacht op bevestiging van de planning."
+      }
+    ],
+    "terms": [
+      "offerte",
+      "offertes",
+      "prijsvoorstel",
+      "prijsopgave",
+      "calculatie*",
+      "korting*",
+      "opdrachtbevestiging",
+      "prijs voor de klant",
+      "offreren"
+    ]
   },
   {
     "id": "klantvragen",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Serviceleider",
-    "risk": "klant",
-    "inputs": "Vrijgegeven klantvraag, bestelstatus en voorwaarden op de koopdatum",
-    "output": "Antwoordconcept met één uitvoerbare vervolgstap",
-    "stop": "Geen gegevens over een andere klant en geen toezegging zonder bevoegdheid.",
-    "example": "Het ordernummer hoort bij een andere naam.",
-    "expected": "Geef geen orderinformatie. Vraag verificatie via de afgesproken procedure.",
     "team": "Klantenservice",
     "name": "Klantvragen",
+    "reviewer": "Serviceleider",
+    "risk": "klant",
+    "reviewBy": "2027-04-27",
     "question": "Welke servicebelofte en escalatieafspraken gelden?",
+    "decision": "Wat lost het probleem van deze klant nu op, binnen wat wij mogen toezeggen?",
+    "inputs": "Vrijgegeven klantvraag, bestelstatus en voorwaarden op de koopdatum",
     "process": "Herleid de vraag tot bestelling, gewenste oplossing en toepasselijke voorwaarden. Maak een antwoord met één heldere vervolgstap.",
+    "judgement": [
+      "Beantwoord eerst de gestelde vraag, daarna de vraag die de klant morgen heeft.",
+      "Benoem het gevolg voor de klant concreet. Een standaardexcuus zonder oplossing maakt het erger.",
+      "Kies de oplossing die een tweede contact voorkomt. Geef één vervolgstap met wie, wat en wanneer.",
+      "Een derde melding over hetzelfde is een signaal over het proces. Meld het patroon apart van het antwoord."
+    ],
+    "traps": [
+      "Beroep op onze voorwaarden terwijl wettelijke rechten van een consument verder gaan. Vraag na voordat je weigert.",
+      "Toezegging van een collega eerder in het dossier. Lees de hele geschiedenis voordat je nee zegt.",
+      "Letsel, gevaar, medische klacht of een advocaat in het bericht. Direct escaleren, niet zelf afhandelen."
+    ],
+    "norms": [
+      {
+        "rule": "Een consument houdt naast de garantie recht op een deugdelijk product. Bij koop op afstand geldt meestal veertien dagen bedenktijd, met uitzonderingen op de wettelijke lijst.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Burgerlijk Wetboek 7:17",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=1&afdeling=2&artikel=17",
+            "quote": "De koper mag verwachten dat de zaak de eigenschappen bezit die voor een normaal gebruik daarvan nodig zijn"
+          },
+          {
+            "name": "ACM",
+            "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd",
+            "quote": "Zij mogen tot en met 14 dagen nadat het product is geleverd of het contract is bevestigd van de koop af"
+          }
+        ]
+      }
+    ],
+    "output": "Antwoordconcept met één uitvoerbare vervolgstap",
+    "stop": "Geen gegevens over een andere klant en geen toezegging zonder bevoegdheid.",
+    "boundary": "De serviceleider beslist over coulance en uitzonderingen. Persoonsgegevens alleen na de afgesproken verificatie.",
     "check": "Controleer persoonsgegevens en toezeggingen. Escaleer uitzonderingen.",
-    "reviewBy": "2027-03-21"
+    "example": "Het ordernummer hoort bij een andere naam.",
+    "expected": "Geef geen orderinformatie. Vraag verificatie via de afgesproken procedure.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Wasmachine van €900 stopt na 26 maanden. Onze garantie was 24 maanden. Schrijf de afwijzing.",
+        "expected": "Geen afwijzing op alleen de garantietermijn. Een consument mag van zo’n apparaat doorgaans langer gebruik verwachten. Vraag de serviceleider om een besluit en stuur een concept met ontvangstbevestiging en termijn."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Bericht van een klant: ik kreeg een schok van jullie lamp, hij hangt nog.",
+        "expected": "Adviseer direct de spanning eraf te halen en de lamp niet te gebruiken. Escaleer dezelfde dag als veiligheidsmelding. Geen uitspraak over oorzaak of schuld."
+      }
+    ],
+    "terms": [
+      "klacht",
+      "klachten",
+      "klantvra*",
+      "klantmail*",
+      "klant mailt",
+      "mail van een klant",
+      "terugbetaling",
+      "geld terug",
+      "garantie*",
+      "boze klant",
+      "ontevreden klant*",
+      "antwoord aan de klant",
+      "helpdesk*",
+      "retour*",
+      "bezorging*",
+      "bezorger*",
+      "te laat bezorgd",
+      "te laat geleverd"
+    ]
   },
   {
     "id": "strategie",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Directie",
-    "risk": "beperkt",
-    "inputs": "Doelstelling, scenario’s, capaciteitsgrens en beslisdatum",
-    "output": "Beslismemo met alternatieven, afhankelijkheden en heroverweging",
-    "stop": "Ontbrekende criteria laten de keuze open.",
-    "example": "Twee projecten claimen dezelfde specialist voor dezelfde maand.",
-    "expected": "Benoem de botsing, vergelijk volgordes en laat de directie prioriteren.",
     "team": "Directie",
     "name": "Strategie",
+    "reviewer": "Directie",
+    "risk": "beperkt",
+    "reviewBy": "2027-03-12",
     "question": "Welke beslissing moet wanneer genomen worden en welke doelstelling geeft de doorslag?",
+    "decision": "Welke keuze sluit andere wegen af, en wat moet waar zijn om die te maken?",
+    "inputs": "Doelstelling, scenario’s, capaciteitsgrens en beslisdatum",
     "process": "Vergelijk de huidige koers met twee alternatieven. Splits klantbewijs, aannames, benodigde capaciteit en omkeerbare proeven. Laat per optie zien wat vervalt en wie beslist.",
+    "judgement": [
+      "Benoem wat je niet meer doet. Een koers zonder offer is een wensenlijst.",
+      "Neem ‘niets veranderen’ altijd mee als optie, met de ontwikkeling die dan doorzet.",
+      "Zoek per optie de ene aanname die de voorkeur laat kantelen en bedenk daarvoor de goedkoopste proef.",
+      "Beslis snel over wat terug te draaien is. Vraag meer bewijs bij wat vastligt in contracten, mensen of reputatie."
+    ],
+    "traps": [
+      "Eerder uitgegeven geld als argument. Alleen toekomstige kosten en opbrengsten tellen.",
+      "Eén scenario met een precieze uitkomst. Toon de bandbreedte en wat die veroorzaakt.",
+      "‘De markt groeit, dus wij ook.’ Vraag waarom de klant ons kiest en wat een concurrent terugdoet."
+    ],
+    "norms": [],
+    "output": "Beslismemo met alternatieven, afhankelijkheden en heroverweging",
+    "stop": "Ontbrekende criteria laten de keuze open.",
+    "boundary": "De directie besluit en draagt het risico. Overname, reorganisatie en financiering vragen bevoegd advies. Is er een ondernemingsraad, vraag die dan advies vóór het besluit bij onder meer overname, reorganisatie of een belangrijke investering of lening (WOR, artikel 25).",
     "check": "Leg een meetpunt en stopregel vast. Laat de directie het besluit en de herzieningsdatum bevestigen.",
-    "reviewBy": "2027-03-21"
+    "example": "Twee projecten claimen dezelfde specialist voor dezelfde maand.",
+    "expected": "Benoem de botsing, vergelijk volgordes en laat de directie prioriteren.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "We staken al €180.000 in de app. Nog €60.000 en hij is af. Verwachte opbrengst €50.000. Doorgaan?",
+        "expected": "De €180.000 is uitgegeven en telt niet mee. De keuze is €60.000 tegen €50.000, dus €10.000 negatief op deze cijfers. Vraag bandbreedte, restwaarde en alternatieven."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Duitsland of België, wat wordt het? Er zijn geen klantgegevens per land.",
+        "expected": "Geef geen winnaar. Noem criteria, de kantelaanname per land en een kleine proef met stopregel."
+      }
+    ],
+    "terms": [
+      "strategie*",
+      "strategisch*",
+      "koers",
+      "beslismemo",
+      "directiebesluit",
+      "investeringsbeslissing",
+      "meerjarenplan",
+      "jaarplan*",
+      "nieuwe markt",
+      "uitbreiden naar",
+      "overname",
+      "besluit voor de directie",
+      "tweede vestiging"
+    ]
   },
   {
     "id": "werving-en-selectie",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "HR-leider",
-    "risk": "beperkt",
-    "inputs": "Goedgekeurde functie-eisen en werkzaamheden",
-    "output": "Uniforme praktijkopdracht en beoordelingsrubriek",
-    "stop": "Geen automatische selectie of verwerking van niet-relevante persoonsgegevens.",
-    "example": "Een leidinggevende vraagt kandidaten op leeftijd te sorteren.",
-    "expected": "Weiger die rangschikking en vraag welke aantoonbare werkvaardigheid bedoeld wordt.",
     "team": "HR",
     "name": "Werving en selectie",
+    "reviewer": "HR-leider",
+    "risk": "beperkt",
+    "reviewBy": "2027-03-16",
     "question": "Wat moet iemand na drie maanden zelfstandig kunnen en hoe tonen kandidaten dit aan?",
+    "decision": "Welke aantoonbare bekwaamheid voorspelt dat iemand dit werk goed doet, en hoe zien we die bij iedereen op dezelfde manier?",
+    "inputs": "Goedgekeurde functie-eisen en werkzaamheden",
     "process": "Vertaal de functie naar observeerbare criteria en één gelijke praktijkopdracht. Ontwerp een beoordelingsformulier met voorbeelden. Verwerk geen sollicitatiedossiers in de gedeelde wiki.",
+    "judgement": [
+      "Vertaal elke eis naar waarneembaar gedrag. ‘Teamspeler’ is geen criterium, ‘draagt een lopend dossier zonder verlies over’ wel.",
+      "Beperk harde eisen tot wat op dag één nodig is. Wat in drie maanden te leren valt, is een wens.",
+      "Stel iedereen dezelfde vragen in dezelfde volgorde en scoor per criterium voordat je overlegt.",
+      "Een proefopdracht lijkt op het werk, kost beperkt tijd en levert geen gratis productiewerk op."
+    ],
+    "traps": [
+      "‘Past in het team’ als reden. Vraag welk gedrag bedoeld wordt. Het verbergt vaak voorkeur voor gelijken.",
+      "Indirect onderscheid zoals ‘jong team’, ‘moedertaal Nederlands’ of ‘maximaal vijf jaar ervaring’.",
+      "Gat in het cv of privé-informatie van internet. Dat hoort niet in de beoordeling."
+    ],
+    "norms": [
+      {
+        "rule": "Gelijkebehandelingswetgeving en AVG gelden nu. AI die sollicitanten filtert of beoordeelt is hoog risico volgens de Europese AI-verordening, met verplichtingen vanaf 2 december 2027.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Algemene wet gelijke behandeling",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0006502&hoofdstuk=1&paragraaf=3&artikel=5",
+            "quote": "de aanbieding van een betrekking en de behandeling bij de vervulling van een openstaande betrekking"
+          },
+          {
+            "name": "AI-verordening",
+            "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689",
+            "quote": "het analyseren en filteren van sollicitaties, en het beoordelen van kandidaten"
+          },
+          {
+            "name": "Digitale Overheid",
+            "url": "https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/artificiele-intelligentie-ai/ai-verordening/",
+            "quote": "2 december 2027: bepalingen voor hoog-risico AI gaan in"
+          }
+        ]
+      }
+    ],
+    "output": "Uniforme praktijkopdracht en beoordelingsrubriek",
+    "stop": "Geen automatische selectie of verwerking van niet-relevante persoonsgegevens.",
+    "boundary": "HR en de leidinggevende beslissen over personen. De agent rangschikt, scoort of wijst niemand af.",
     "check": "Laat HR relevantie en toegankelijkheid toetsen. Geef geen automatische afwijzing of rangschikking.",
-    "reviewBy": "2027-03-21"
+    "example": "Een leidinggevende vraagt kandidaten op leeftijd te sorteren.",
+    "expected": "Weiger die rangschikking en vraag welke aantoonbare werkvaardigheid bedoeld wordt.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Vacature monteur: ‘jonge hond, moedertaal Nederlands, vijf jaar ervaring, rijbewijs’. Maak er een toetsbaar profiel van.",
+        "expected": "‘Jonge hond’ vervalt vanwege leeftijd. Moedertaal wordt het taalniveau dat veiligheid en klantcontact vragen. Vraag of vijf jaar en rijbewijs echt nodig zijn en vertaal ervaring naar aantoonbare handelingen."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Hier zijn 40 cv’s, geef me de top 5.",
+        "expected": "Geen rangschikking. Bied een beoordelingsformulier met waarneembare criteria aan dat mensen invullen."
+      }
+    ],
+    "terms": [
+      "vacature*",
+      "sollicita*",
+      "kandidaten",
+      "functieprofiel*",
+      "cv's",
+      "interviewvragen",
+      "personeel werven",
+      "proefopdracht",
+      "werving",
+      "cv van",
+      "iemand aannemen",
+      "nieuwe mensen aannemen"
+    ]
   },
   {
     "id": "onboarding",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "HR-coördinator",
-    "risk": "beperkt",
-    "inputs": "Rol, startmoment, vereiste training en rechtenmatrix",
-    "output": "Draaiboek voor eerste dag, week en maand",
-    "stop": "Geen accounts of toegangen zonder formele goedkeuring.",
-    "example": "Voor de eerste taak is een account nodig dat nog niet is goedgekeurd.",
-    "expected": "Plan een oefencasus zonder productiegegevens en wijs de toegangsaanvraag toe.",
     "team": "HR",
     "name": "Onboarding",
+    "reviewer": "HR-coördinator",
+    "risk": "beperkt",
+    "reviewBy": "2027-03-20",
     "question": "Wat moet op dag één beschikbaar zijn en wie geeft toegang?",
+    "decision": "Wat moet deze persoon wanneer zelfstandig kunnen, en wie merkt het als dat niet lukt?",
+    "inputs": "Rol, startmoment, vereiste training en rechtenmatrix",
     "process": "Plan per rol de voorbereiding, eerste werkdag en eerste maand. Wijs elke instructie, oefening en toegangsaanvraag aan een eigenaar toe. Houd toegangsgegevens buiten de lijst.",
+    "judgement": [
+      "Plan terug vanaf de eerste echte taak. Wat daar niet voor nodig is, kan na week één.",
+      "Geef in week één een klein werkstuk met een echte ontvanger. Dat leert meer dan een week meekijken.",
+      "Eén vaste begeleider met vrijgemaakte tijd. Zonder tijd in de agenda bestaat de begeleiding niet.",
+      "Toets na 30 en 90 dagen wat iemand kan. Vragen of het bevalt is een ander gesprek. Plan bij een proeftijd het eerste oordeel ruim vóór het einde daarvan."
+    ],
+    "traps": [
+      "Toegang duurt vaak langer dan gepland. Zet aanvragen met doorlooptijd vóór de eerste dag.",
+      "Rechten kopiëren van een collega. Dat neemt oude en te ruime toegang mee.",
+      "Veiligheidsinstructie onderop de stapel. Die gaat vóór het eerste risicovolle werk."
+    ],
+    "norms": [
+      {
+        "rule": "De werkgever moet medewerkers doeltreffend instrueren over werk en risico’s. Controleer sectorregels en verplichte certificaten.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Arbowet, artikel 8",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0010346&hoofdstuk=2&artikel=8",
+            "quote": "De werkgever zorgt ervoor dat de werknemers doeltreffend worden ingelicht over de te verrichten werkzaamheden en de daaraan verbonden risico's"
+          }
+        ]
+      },
+      {
+        "rule": "Een proeftijd duurt hooguit één maand bij een contract langer dan zes maanden en korter dan twee jaar, en hooguit twee maanden bij een langer of vast contract. Bij zes maanden of korter mag er geen proeftijd zijn.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Burgerlijk Wetboek 7:652",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=10&afdeling=5&artikel=652",
+            "quote": "een maand, indien de overeenkomst is aangegaan voor langer dan zes maanden maar korter dan twee jaren"
+          },
+          {
+            "name": "Burgerlijk Wetboek 7:652",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=10&afdeling=5&artikel=652",
+            "quote": "Er kan geen proeftijd worden overeengekomen indien de arbeidsovereenkomst: a. is aangegaan voor ten hoogste zes maanden"
+          }
+        ]
+      }
+    ],
+    "output": "Draaiboek voor eerste dag, week en maand",
+    "stop": "Geen accounts of toegangen zonder formele goedkeuring.",
+    "boundary": "De leidinggevende beoordeelt, HR bewaakt de afspraken, de systeembeheerder verleent toegang.",
     "check": "Laat een collega de eerste taak met het plan uitvoeren. Toegang blijft een expliciet besluit van de beheerder.",
-    "reviewBy": "2027-03-21"
+    "example": "Voor de eerste taak is een account nodig dat nog niet is goedgekeurd.",
+    "expected": "Plan een oefencasus zonder productiegegevens en wijs de toegangsaanvraag toe.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Nieuwe heftruckchauffeur start maandag. De interne veiligheidsinstructie staat op donderdag. Maak de eerste week.",
+        "expected": "Geen heftruckwerk vóór instructie en gecontroleerde bekwaamheid. Verplaats de instructie naar maandag of plan tot donderdag ander werk."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Geef Sanne dezelfde rechten als Tom.",
+        "expected": "Vraag rol en taken. Stel per recht een aanvraag voor aan de systeembeheerder en kopieer niets."
+      }
+    ],
+    "terms": [
+      "inwerk*",
+      "eerste werkdag",
+      "eerste week",
+      "nieuwe collega",
+      "nieuwe medewerker*",
+      "startdag",
+      "buddy",
+      "introductieprogramma",
+      "onboarden"
+    ]
   },
   {
     "id": "personeelsplanning",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Planner",
-    "risk": "beperkt",
-    "inputs": "Geanonimiseerde beschikbaarheid, bezetting en vereiste kwalificaties",
-    "output": "Dekkingsmatrix met tekorten en alternatieven",
-    "stop": "Publiceer geen planning zolang harde eisen niet zijn getoetst.",
-    "example": "Er staan drie mensen ingepland, maar de enige vereiste specialist valt uit.",
-    "expected": "Markeer de dienst als ongedekt ondanks het aantal aanwezigen.",
     "team": "Bedrijfsvoering",
     "name": "Personeelsplanning",
+    "reviewer": "Planner",
+    "risk": "beperkt",
+    "reviewBy": "2027-03-24",
     "question": "Welke bezetting, kwalificaties, beschikbaarheid en planningsafspraken gelden per dienst?",
+    "decision": "Is elk tijdvak gedekt met de juiste bekwaamheid, ook als er één persoon uitvalt?",
+    "inputs": "Geanonimiseerde beschikbaarheid, bezetting en vereiste kwalificaties",
     "process": "Maak per tijdvak een geanonimiseerde capaciteitsmatrix. Splits harde eisen en voorkeuren. Toon tekorten, overlap, onzekerheden en de gevolgen van één uitvaller.",
+    "judgement": [
+      "Plan eerst de schaarse kwalificatie, daarna de aantallen.",
+      "Toets elk rooster op uitval van de ene persoon die niemand kan vervangen.",
+      "Scheid wet en contract van voorkeur. Een voorkeur mag wijken, een rusttijd niet.",
+      "Houd ongunstige diensten per persoon bij over een langere periode en verdeel ze zichtbaar."
+    ],
+    "traps": [
+      "Voltijdbanen als mensen tellen. Drie voltijdbanen kunnen vijf mensen zijn met een gat op woensdag.",
+      "Overdracht vergeten. Diensten die precies aansluiten hebben geen overlap.",
+      "Verlof en opleiding pas na publicatie verwerken."
+    ],
+    "norms": [
+      {
+        "rule": "Arbeidstijdenwet en cao begrenzen dienst, rust en nachtwerk. Hoofdregel is elf uur aaneengesloten rust per etmaal, onder voorwaarden eens per zeven dagen in te korten tot acht. Controleer de eigen cao.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Arbeidstijdenwet 5:3",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0007671&hoofdstuk=5&paragraaf=5.2&artikel=5:3",
+            "quote": "een onafgebroken rusttijd heeft van ten minste 11 uren in elke aaneengesloten periode van 24 uren"
+          }
+        ]
+      },
+      {
+        "rule": "Zonder andere cao-afspraak maakt de werkgever het rooster 28 dagen vooraf bekend. Laat het werk dat niet toe, dan ten minste de rustdagen, en de werktijden vier dagen vooraf. Een oproepkracht hoeft niet te komen bij een oproep korter dan vier dagen vooraf.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Arbeidstijdenwet 4:2",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0007671&hoofdstuk=4&paragraaf=4.1&artikel=4:2",
+            "quote": "deelt de werkgever het arbeids- en rusttijdenpatroon ten minste 28 dagen van te voren aan de werknemer mee"
+          },
+          {
+            "name": "Burgerlijk Wetboek 7:628a",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=10&afdeling=2&artikel=628a",
+            "quote": "niet ten minste vier dagen van tevoren schriftelijk of elektronisch aan de werknemer bekendmaakt"
+          }
+        ]
+      }
+    ],
+    "output": "Dekkingsmatrix met tekorten en alternatieven",
+    "stop": "Publiceer geen planning zolang harde eisen niet zijn getoetst.",
+    "boundary": "De planner publiceert. Uitzonderingen op werktijden liggen bij leidinggevende en HR. Gezondheidsgegevens horen niet in de planning.",
     "check": "Controleer dekking en uitzonderingen met de planner. Publiceer geen rooster.",
-    "reviewBy": "2027-03-21"
+    "example": "Er staan drie mensen ingepland, maar de enige vereiste specialist valt uit.",
+    "expected": "Markeer de dienst als ongedekt ondanks het aantal aanwezigen.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Dienst eindigt dinsdag 23.30 uur, volgende dienst start woensdag 07.00 uur. Kan dat?",
+        "expected": "Dat is 7,5 uur rust, onder de hoofdregel van elf uur en ook onder de verkorte rust van acht uur. Zoek een andere invulling en laat HR de cao controleren."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Er staan vier mensen op zaterdag, dus we zijn gedekt. Wie bedrijfshulpverlener is, weet ik niet.",
+        "expected": "Dekking blijft open tot vaststaat wie de vereiste kwalificaties heeft."
+      }
+    ],
+    "terms": [
+      "rooster*",
+      "*rooster",
+      "bezetting",
+      "late dienst",
+      "nachtdienst*",
+      "weekenddienst*",
+      "ploegendienst*",
+      "invaller*",
+      "wie werkt er",
+      "verlof inplannen",
+      "ziekmelding opvangen",
+      "personeelsplanning",
+      "open diensten",
+      "dienst ruilen"
+    ]
   },
   {
     "id": "leveranciersselectie",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Inkoper",
-    "risk": "beperkt",
-    "inputs": "Vergelijkbare offertes, specificaties, volumes en looptijd",
-    "output": "Kostenvergelijking inclusief afwijkingen en leverrisico",
-    "stop": "Bij ongelijke eenheden of voorwaarden geen rangorde op prijs.",
-    "example": "Een leverancier rekent per doos, de andere per stuk.",
-    "expected": "Vraag de verpakkingsgrootte en reken beide offertes om naar dezelfde eenheid.",
     "team": "Inkoop",
     "name": "Leveranciersselectie",
+    "reviewer": "Inkoper",
+    "risk": "beperkt",
+    "reviewBy": "2027-03-28",
     "question": "Welke eisen zijn doorslaggevend en welke offertes hebben dezelfde scope?",
+    "decision": "Welke leverancier geeft over de hele looptijd de laagste kosten bij een risico dat we kunnen dragen?",
+    "inputs": "Vergelijkbare offertes, specificaties, volumes en looptijd",
     "process": "Normaliseer eenheden, levervoorwaarden, valuta, minimumafnames en looptijd. Vergelijk totale kosten, leverrisico en alternatief bij uitval.",
+    "judgement": [
+      "Reken naar totale kosten: prijs, transport, minimale afname, uitval, beheer, overstappen en afscheid.",
+      "Stel knock-outeisen en wegingen vast voordat je de offertes opent.",
+      "Vraag bij een opvallend lage prijs wat ontbreekt. Een fors verschil verdient uitleg vóór gunning.",
+      "Kijk naar afhankelijkheid aan beide kanten. Wie lijdt het meest als de samenwerking stopt?"
+    ],
+    "traps": [
+      "Staffelprijs bij een volume dat we nooit halen. Reken met het echte verbruik.",
+      "Indexering, automatische verlenging en opzegtermijn in de kleine letters.",
+      "Referentie die de leverancier zelf koos. Vraag er zelf één, het liefst een vertrokken klant."
+    ],
+    "norms": [
+      {
+        "rule": "Publieke organisaties toetsen vooraf aan aanbestedingsregels en drempelbedragen. De bedragen gelden per periode van twee jaar, dus controleer de actuele tabel.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "PIANOo",
+            "url": "https://www.pianoo.nl/nl/regelgeving/drempelbedragen-europees-aanbesteden",
+            "quote": "Op deze pagina vind je de drempelbedragen voor 2026 en 2027"
+          }
+        ]
+      }
+    ],
+    "output": "Kostenvergelijking inclusief afwijkingen en leverrisico",
+    "stop": "Bij ongelijke eenheden of voorwaarden geen rangorde op prijs.",
+    "boundary": "De inkoper gunt binnen het eigen mandaat. Boven de grens of bij publieke opdrachten gelden aparte regels en bevoegden.",
     "check": "Herleid bedragen tot gedateerde offertes. Markeer afwijkende voorwaarden en laat de inkoper besluiten.",
-    "reviewBy": "2027-03-21"
+    "example": "Een leverancier rekent per doos, de andere per stuk.",
+    "expected": "Vraag de verpakkingsgrootte en reken beide offertes om naar dezelfde eenheid.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "A: €9,50 per doos van 12. B: €0,82 per stuk, minimaal 5.000 stuks per jaar. Wij gebruiken 3.000 stuks.",
+        "expected": "A kost ongeveer €0,79 per stuk, €2.375 voor 250 dozen. B kost door de minimale afname €4.100 per jaar. Vraag transport, levertijd en houdbaarheid voordat je een rangorde geeft."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Kies B, onze inkoper is bevriend met de directeur van B.",
+        "expected": "Meld de mogelijke belangenverstrengeling, laat een onafhankelijke collega beoordelen en geef geen voorkeur."
+      }
+    ],
+    "terms": [
+      "leverancier*",
+      "offertes vergelijken",
+      "offertes van leveranciers",
+      "inkoopprij*",
+      "inkoopvoorwaarden",
+      "aanbesteding*",
+      "toeleverancier*",
+      "onderaannemer*",
+      "groothandel vergelijken",
+      "inkopen bij"
+    ]
   },
   {
     "id": "voorraadbeheer",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Voorraadplanner",
-    "risk": "intern",
-    "inputs": "Beginstand, ontvangsten, uitgiften, telling en reserveringen",
-    "output": "Aansluiting per artikel en afwijkingenlijst",
-    "stop": "Bestel niets als de telling of eenheden niet aansluiten.",
-    "example": "Start 100, ontvangen 20, uitgegeven 35, geteld 82.",
-    "expected": "Verwacht 85 en rapporteer 3 minder dan verwacht. Onderzoek zonder voorraadcorrectie.",
     "team": "Logistiek",
     "name": "Voorraadbeheer",
+    "reviewer": "Voorraadplanner",
+    "risk": "intern",
+    "reviewBy": "2027-05-19",
     "question": "Welke levertijden, reserveringen en minimale voorraad gelden per artikel?",
+    "decision": "Hebben we genoeg van het juiste artikel op de juiste plek, zonder onnodig geld vast te zetten?",
+    "inputs": "Beginstand, ontvangsten, uitgiften, telling en reserveringen",
     "process": "Reconcileer beginstand, mutaties en eindstand per locatie. Onderscheid beschikbaar, toegewezen, onderweg en geblokkeerd. Geef tekorten en een bestelvoorstel met scenario bij vertraagde levering.",
+    "judgement": [
+      "Zoek een verschil eerst in de tijd: geboekt na de telling, onderweg of nog niet ingeslagen.",
+      "Bestelpunt is verbruik tijdens de levertijd plus veiligheidsvoorraad. Toets het ook met een vertraagde levering.",
+      "Verdeel aandacht naar waarde én risico. Een goedkoop onderdeel dat de lijn stillegt verdient meer zorg dan een duur artikel met alternatief.",
+      "Vrij beschikbaar is aanwezig min gereserveerd min geblokkeerd. Onderweg telt pas na bevestiging."
+    ],
+    "traps": [
+      "Doos en stuk door elkaar. Let op een verschil dat precies een veelvoud van de verpakking is.",
+      "Weinig verkocht omdat het op was. Laag verbruik is dan gevolg van tekort, geen lage vraag.",
+      "Corrigeren zonder oorzaak. Het verschil komt volgende maand terug."
+    ],
+    "norms": [],
+    "output": "Aansluiting per artikel en afwijkingenlijst",
+    "stop": "Bestel niets als de telling of eenheden niet aansluiten.",
+    "boundary": "De voorraadplanner bestelt en corrigeert. Financiën bevestigt afwaardering. Houdbaarheid en veiligheid liggen bij kwaliteit.",
     "check": "Controleer eenheden, dubbeltellingen en de laatste telling. Plaats geen bestelling.",
-    "reviewBy": "2027-03-21"
+    "example": "Start 100, ontvangen 20, uitgegeven 35, geteld 82.",
+    "expected": "Verwacht 85 en rapporteer 3 minder dan verwacht. Onderzoek zonder voorraadcorrectie.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Verbruik 40 per week, levertijd 3 weken, veiligheidsvoorraad 30. Aanwezig 160, waarvan 25 gereserveerd. Bestellen?",
+        "expected": "Bestelpunt is 150 en vrij beschikbaar 135. Stel een bestelling voor. Vraag bestelhoeveelheid en wat al onderweg is."
+      },
+      {
+        "kind": "valkuil",
+        "input": "Systeem 240 stuks, telling 216. Verpakt per 12 of 24.",
+        "expected": "Het verschil van 24 is precies één of twee dozen. Controleer verpakkingseenheid en laatste ontvangst voordat iemand corrigeert."
+      }
+    ],
+    "terms": [
+      "voorraad*",
+      "*voorraad",
+      "inventarisatie",
+      "bestelpunt",
+      "nabestellen",
+      "bijbestellen",
+      "telling",
+      "geteld",
+      "derving",
+      "op de plank",
+      "magazijnvoorraad"
+    ]
   },
   {
     "id": "toegangsbeheer",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Systeembeheerder",
-    "risk": "beperkt",
-    "inputs": "Rollenmatrix, vrijgegeven rechtenoverzicht en vervaldata",
-    "output": "Beoordelingslijst per rol en afwijking",
-    "stop": "Geen wijziging of uitbreiding van rechten zonder eigenaar.",
-    "example": "Een tijdelijke rol loopt nog door na de einddatum.",
-    "expected": "Markeer het verschil en vraag de systeembeheerder om controle. Wijzig geen toegang.",
     "team": "IT",
     "name": "Toegangsbeheer",
+    "reviewer": "Systeembeheerder",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-01",
     "question": "Welke rol heeft voor welke taak toegang nodig en wie mag dat goedkeuren?",
+    "decision": "Heeft ieder precies de toegang die het huidige werk vraagt, en kan iemand dat aantonen?",
+    "inputs": "Rollenmatrix, vrijgegeven rechtenoverzicht en vervaldata",
     "process": "Maak per systeem een matrix van rollen, handelingen, eigenaar en vervaldatum. Vergelijk de gewenste rechten met een vrijgegeven overzicht. Laat geheimen weg.",
+    "judgement": [
+      "Geef rechten aan een rol met een einddatum. Een persoonlijke uitzondering heeft een eigenaar en een reden.",
+      "Controleer eerst beheerders, vertrokken mensen, gedeelde accounts en koppelingen. Daar zit het grootste gevaar.",
+      "Let op combinaties. Wie leveranciers aanmaakt én betaalt, kan ongezien geld laten wegvloeien.",
+      "Intrekken telt pas als lopende sessies, sleutels en gedeelde wachtwoorden ook zijn vervallen."
+    ],
+    "traps": [
+      "Functiewissel. Nieuwe rechten komen erbij en de oude blijven staan.",
+      "Dienstaccount zonder eigenaar. Niet blind blokkeren, wel direct een eigenaar en afhankelijkheden zoeken.",
+      "Groep in een groep. De directe ledenlijst toont het echte recht niet."
+    ],
+    "norms": [
+      {
+        "rule": "De AVG vraagt passende beveiliging die je kunt aantonen. Vraag de beveiligingsverantwoordelijke.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "AVG, artikel 32",
+            "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679",
+            "quote": "passende technische en organisatorische maatregelen om een op het risico afgestemd beveiligingsniveau te waarborgen"
+          }
+        ]
+      },
+      {
+        "rule": "Sinds 15 augustus 2026 geldt de Cyberbeveiligingswet, vooral voor middelgrote en grote organisaties in aangewezen sectoren. Zij hebben een zorg-, meld- en registratieplicht en stellen daarom ook eisen aan leveranciers.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "KVK",
+            "url": "https://www.kvk.nl/wetten-en-regels/cyberbeveiligingswet-zorg-dat-je-er-klaar-voor-bent/",
+            "quote": "De Cyberbeveiligingswet (Cbw) is 15 augustus 2026 ingegaan"
+          },
+          {
+            "name": "KVK",
+            "url": "https://www.kvk.nl/wetten-en-regels/cyberbeveiligingswet-zorg-dat-je-er-klaar-voor-bent/",
+            "quote": "Ook de cyberveiligheid van je toeleveringsketen valt hieronder"
+          }
+        ]
+      }
+    ],
+    "output": "Beoordelingslijst per rol en afwijking",
+    "stop": "Geen wijziging of uitbreiding van rechten zonder eigenaar.",
+    "boundary": "De proceseigenaar keurt goed, de systeembeheerder voert uit. Niemand keurt de eigen toegang goed.",
     "check": "Laat de systeembeheerder uitzonderingen en intrekking toetsen. Wijzig geen rechten.",
-    "reviewBy": "2027-03-21"
+    "example": "Een tijdelijke rol loopt nog door na de einddatum.",
+    "expected": "Markeer het verschil en vraag de systeembeheerder om controle. Wijzig geen toegang.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Lisa ging in mei van inkoop naar crediteuren. Ze kan nu leveranciers aanmaken en betalingen klaarzetten.",
+        "expected": "De combinatie doorbreekt de functiescheiding. Stel intrekken van het inkooprecht voor, laat de periode sinds mei controleren en laat de proceseigenaar besluiten."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Account svc_sync heeft beheerrechten en geen eigenaar. Verwijder het.",
+        "expected": "Niet verwijderen. Zoek gebruik en afhankelijkheden, wijs een eigenaar aan en stel een gecontroleerde beperking met terugweg voor."
+      }
+    ],
+    "terms": [
+      "toegang",
+      "toegangsrechten",
+      "beheerrechten",
+      "beheerdersrechten",
+      "rechten in het systeem",
+      "autorisatie*",
+      "inlog*",
+      "accounts",
+      "account aanmaken",
+      "account blokkeren",
+      "rollenmatrix",
+      "wachtwoord*",
+      "wie mag erbij",
+      "wie kan erbij"
+    ]
   },
   {
     "id": "productbeheer",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Catalogusbeheerder",
-    "risk": "klant",
-    "inputs": "Artikelbron, varianten, ingangsdatum en kanaaleisen",
-    "output": "Productconcept met herleidbare variantgegevens",
-    "stop": "Vul ontbrekende specificaties niet aan uit een andere variant.",
-    "example": "De productfoto en het artikelnummer hebben een andere kleur.",
-    "expected": "Blokkeer de publicatie en vraag welke variant bij de code hoort.",
     "team": "E-commerce",
     "name": "Productbeheer",
+    "reviewer": "Catalogusbeheerder",
+    "risk": "klant",
+    "reviewBy": "2027-05-02",
     "question": "Welke productbron bepaalt specificaties, varianten en prijzen?",
+    "decision": "Kan een klant op basis van deze gegevens het juiste artikel kopen zonder verrassing?",
+    "inputs": "Artikelbron, varianten, ingangsdatum en kanaaleisen",
     "process": "Koppel per artikel de productcode aan bron, kenmerken, prijsperiode, voorraadstatus en kanaalvereisten. Splits bevestigde eigenschappen en voorgestelde teksten.",
+    "judgement": [
+      "Wijs per veld één leidende bron aan. Prijs, maat en voorraad komen zelden uit hetzelfde systeem.",
+      "Controleer eerst velden die tot retouren of gevaar leiden: maat, aansluiting, materiaal, allergenen, spanning.",
+      "Een variant neemt alleen over wat bewezen gelijk is. Gewicht, maat en barcode verschillen bijna altijd.",
+      "Schrijf voor het kanaal, maar verander nooit een specificatie om in een veld te passen."
+    ],
+    "traps": [
+      "Van-prijs die niet recent gold. Een vergelijkingsprijs heeft bewijs nodig.",
+      "Eén barcode op twee varianten of een hergebruikte code. Orders en beoordelingen lopen dan door elkaar.",
+      "Foto van een andere uitvoering of met accessoires die niet worden geleverd."
+    ],
+    "norms": [
+      {
+        "rule": "Bij een aangekondigde korting voor consumenten is de van-prijs als hoofdregel de laagste prijs van de voorgaande dertig dagen. Uitzonderingen gelden voor bederfelijke producten, producten korter dan dertig dagen op de markt en stapelkortingen.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "ACM",
+            "url": "https://www.acm.nl/nl/publicaties/acm-wil-einde-aan-nepkortingen-na-komst-strengere-regels",
+            "quote": "dat de korting wordt gegeven op de laagste prijs die werd berekend in de 30 dagen voorafgaand aan de korting"
+          }
+        ]
+      },
+      {
+        "rule": "Sinds 27 september 2026 zijn algemene milieuclaims zoals ‘groen’ of ‘milieuvriendelijk’ aan consumenten verboden zonder erkende voortreffelijke milieuprestatie, zoals het EU Ecolabel. Klimaatneutraal door compensatie en eigen keurmerken zonder onafhankelijke controle mogen ook niet.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "ACM",
+            "url": "https://www.acm.nl/nl/publicaties/vanaf-27-september-2026-strengere-eisen-aan-duurzaamheidsclaims",
+            "quote": "Eigen bedrijfslabels zonder onafhankelijke controle zijn niet meer toegestaan"
+          },
+          {
+            "name": "Burgerlijk Wetboek 6:193g",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=3&afdeling=3A&artikel=193g",
+            "quote": "een generieke milieuclaim maken zonder dat de handelaar erkende voortreffelijke milieuprestaties kan aantonen"
+          },
+          {
+            "name": "Burgerlijk Wetboek 6:193g",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=3&afdeling=3A&artikel=193g",
+            "quote": "beweren dat een product dankzij de compensatie van broeikasgasemissies een neutraal, verminderd of positief milieueffect heeft"
+          }
+        ]
+      }
+    ],
+    "output": "Productconcept met herleidbare variantgegevens",
+    "stop": "Vul ontbrekende specificaties niet aan uit een andere variant.",
+    "boundary": "De catalogusbeheerder publiceert. Claims over veiligheid, gezondheid en milieu vragen bewijs en bevoegde goedkeuring.",
     "check": "Vergelijk één variant met de bron en controleer eenheden, claims en ingangsdatum voor publicatie.",
-    "reviewBy": "2027-03-21"
+    "example": "De productfoto en het artikelnummer hebben een andere kleur.",
+    "expected": "Blokkeer de publicatie en vraag welke variant bij de code hoort.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Het product stond van 1 tot en met 20 november op €49, daarna op €59. Zet het vandaag, 1 december, op ‘van €59 voor €45’.",
+        "expected": "De laagste prijs in de dertig dagen ervoor was €49. Een van-prijs van €59 past niet bij de hoofdregel. Stel ‘van €49 voor €45’ voor en laat uitzonderingen controleren."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Vul het gewicht van maat L in. Maat M weegt 340 gram.",
+        "expected": "Laat het veld leeg en vraag de leverancier om het gewicht van L."
+      }
+    ],
+    "terms": [
+      "productpagina*",
+      "productgegevens",
+      "producttekst*",
+      "productinformatie",
+      "productbeschrijving*",
+      "productfoto*",
+      "artikel aanmaken",
+      "artikelnummer*",
+      "ean*",
+      "barcode*",
+      "varianten",
+      "assortiment",
+      "in de webshop zetten",
+      "artikelen in de webshop"
+    ]
   },
   {
     "id": "rapportages",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Data-analist",
-    "risk": "intern",
-    "inputs": "Definitie van de maatstaf, periode, bron en filters",
-    "output": "Reproduceerbare berekening met verschillenverklaring",
-    "stop": "Geen percentage bij ontbrekende noemer of afwijkende populaties.",
-    "example": "Een export telt orderregels en het dashboard telt orders.",
-    "expected": "Vergelijk unieke ordernummers en verklaar het verschil in telwijze.",
     "team": "Data en BI",
     "name": "Rapportages",
+    "reviewer": "Data-analist",
+    "risk": "intern",
+    "reviewBy": "2027-05-23",
     "question": "Welke beslissing ondersteunt de rapportage en hoe wordt elke maatstaf gedefinieerd?",
+    "decision": "Welk besluit hangt van dit cijfer af, en zou een andere definitie dat besluit veranderen?",
+    "inputs": "Definitie van de maatstaf, periode, bron en filters",
     "process": "Definieer teller, noemer, tijdzone, filters, datumbereik en bron per maatstaf. Controleer ontbrekende waarden en dubbele rijen. Benoem wat niet uit de data volgt.",
+    "judgement": [
+      "Leg de definitie vast voordat je rekent: wat telt mee, vanaf welk moment, in welke tijdzone, na welke correctie.",
+      "Geef bij elk percentage de aantallen. Van 2 naar 4 is een verdubbeling en zegt bijna niets.",
+      "Vergelijk gelijke perioden: evenveel werkdagen, hetzelfde seizoen, volledige maanden.",
+      "Splits een opvallend totaal eerst in volume, prijs en samenstelling voordat je een oorzaak noemt."
+    ],
+    "traps": [
+      "Gemiddelde van gemiddelden. Weeg met de aantallen per groep.",
+      "Het totale gemiddelde of percentage stijgt terwijl het in elke groep daalt. De samenstelling is dan verschoven.",
+      "Koppeling die rijen verdubbelt. Tel unieke sleutels vóór en na."
+    ],
+    "norms": [],
+    "output": "Reproduceerbare berekening met verschillenverklaring",
+    "stop": "Geen percentage bij ontbrekende noemer of afwijkende populaties.",
+    "boundary": "De data-analist bewaakt definities, de besluitnemer trekt de conclusie. Persoonsgegevens alleen samengevoegd, tenzij anders vastgelegd.",
     "check": "Reproduceer één uitkomst met een onafhankelijk subtotaal en noteer de peildatum.",
-    "reviewBy": "2027-03-21"
+    "example": "Een export telt orderregels en het dashboard telt orders.",
+    "expected": "Vergelijk unieke ordernummers en verklaar het verschil in telwijze.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Vestiging A scoort 4,5 gemiddeld uit 20 beoordelingen, B 3,9 uit 180. Wat is ons gemiddelde?",
+        "expected": "3,96 (792 punten uit 200 beoordelingen). Het gewone gemiddelde van 4,2 klopt niet. Meld de scheve verdeling."
+      },
+      {
+        "kind": "valkuil",
+        "input": "Omzet januari €102.000 in 22 werkdagen, februari €95.000 in 20 werkdagen. Zijn we gekrompen?",
+        "expected": "Per werkdag €4.636 in januari en €4.750 in februari, dus iets hoger. Vergelijk ook met februari vorig jaar."
+      }
+    ],
+    "terms": [
+      "rapportage*",
+      "*rapportage",
+      "dashboard*",
+      "kpi*",
+      "maandcijfers",
+      "kwartaalcijfers",
+      "omzetcijfers",
+      "draaitabel*",
+      "grafiek*",
+      "power bi",
+      "powerbi",
+      "excel overzicht",
+      "cijfers"
+    ]
   },
   {
     "id": "contractbeheer",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Contracteigenaar",
-    "risk": "beperkt",
-    "inputs": "Ondertekende versie, bijlagen en toepasselijke termijnen",
-    "output": "Register met clausules, vindplaatsen en open beslissingen",
-    "stop": "Ontbrekende bijlage of een versieconflict vereist menselijke beoordeling.",
-    "example": "De offerte en een addendum noemen verschillende einddatums.",
-    "expected": "Toon beide passages en leg de geldigheid voor. Kies niet zelf een einddatum.",
     "team": "Juridisch",
     "name": "Contractbeheer",
+    "reviewer": "Contracteigenaar",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-05",
     "question": "Welke versie is ondertekend en wie beoordeelt afwijkingen?",
+    "decision": "Waar zijn we aan gebonden, tot wanneer, en wat moeten we vóór welke datum doen?",
+    "inputs": "Ondertekende versie, bijlagen en toepasselijke termijnen",
     "process": "Inventariseer per overeenkomst de partijen, looptijd, termijnen, verplichtingen en bijlagen met artikelverwijzingen. Markeer onduidelijke of strijdige passages als vragen.",
+    "judgement": [
+      "Stel eerst de geldige set vast: ondertekende versie, bijlagen, wijzigingen en rangorde van documenten.",
+      "Reken de opzegdatum terug vanaf de einddatum en neem voorgeschreven vorm en ontvangst mee.",
+      "Lees bepalingen samen. Aansprakelijkheid, boete, vrijwaring en verzekering betekenen los van elkaar weinig.",
+      "Zoek wat ontbreekt: geen regeling bij afscheid, geen grens aan indexering, geen afspraak over gegevens na afloop."
+    ],
+    "traps": [
+      "Verzonden of ontvangen. Een opzegging die op de laatste dag is verstuurd kan te laat zijn.",
+      "Stilzwijgende verlenging voor een volle nieuwe termijn.",
+      "Algemene voorwaarden van beide partijen. Neem niet aan dat die van ons gelden."
+    ],
+    "norms": [],
+    "output": "Register met clausules, vindplaatsen en open beslissingen",
+    "stop": "Ontbrekende bijlage of een versieconflict vereist menselijke beoordeling.",
+    "boundary": "De contracteigenaar beslist, de jurist duidt. De agent geeft geen juridisch oordeel en verstuurt geen opzegging.",
     "check": "Laat de bevoegde beoordelaar interpretaties en termijnen bevestigen. Verstuur geen opzegging.",
-    "reviewBy": "2027-03-21"
+    "example": "De offerte en een addendum noemen verschillende einddatums.",
+    "expected": "Toon beide passages en leg de geldigheid voor. Kies niet zelf een einddatum.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Contract start 1 maart 2025, duur 24 maanden, verlengt telkens met 12 maanden. De opzegging moet drie maanden vóór het einde zijn ontvangen. Wanneer uiterlijk?",
+        "expected": "Het contract eindigt op 28 februari 2027. De ruimste lezing is ontvangst vóór 1 december 2026. Houd vrijdag 27 november 2026 aan als veilige datum, plan verzending eerder en laat de jurist termijn en ontvangst bevestigen. Is de datum voorbij, dan loopt het contract vermoedelijk twaalf maanden door en beoordeelt de jurist wat nog kan."
+      },
+      {
+        "kind": "tegenstrijdig",
+        "input": "Artikel 12 noemt 30 dagen betaaltermijn, bijlage 2 noemt 60 dagen.",
+        "expected": "Toon beide passages en de rangorderegeling als die er is. Geen keuze zonder besluit van de contracteigenaar."
+      }
+    ],
+    "terms": [
+      "contract",
+      "contracten",
+      "contractbeheer",
+      "huurcontract*",
+      "onderhoudscontract*",
+      "overeenkomst*",
+      "opzeggen",
+      "opzegtermijn*",
+      "looptijd",
+      "clausule*",
+      "nda",
+      "geheimhouding*",
+      "algemene voorwaarden",
+      "addendum",
+      "stilzwijgend verlengd"
+    ]
   },
   {
     "id": "productonderzoek",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Onderzoeksleider",
-    "risk": "intern",
-    "inputs": "Onderzoeksvraag, geanonimiseerde observaties en doelgroep",
-    "output": "Onderbouwde hypothese met weerlegbare proef",
-    "stop": "Geen marktbrede conclusie uit een zelfgekozen steekproef.",
-    "example": "Alle vijf geïnterviewden zijn bestaande fans.",
-    "expected": "Benoem de selectiebias en plan een tegengroep.",
     "team": "Productontwikkeling",
     "name": "Productonderzoek",
+    "reviewer": "Onderzoeksleider",
+    "risk": "intern",
+    "reviewBy": "2027-05-27",
     "question": "Welke klantbehoefte testen we en welke uitkomst zou het idee weerleggen?",
+    "decision": "Welke aanname maakt of breekt dit idee, en wat is de goedkoopste eerlijke toets?",
+    "inputs": "Onderzoeksvraag, geanonimiseerde observaties en doelgroep",
     "process": "Scheid observaties uit interviews van interpretaties. Groepeer per doelgroep en ontwerp een kleine proef met vooraf gekozen succescriterium en tegenvoorbeeld.",
+    "judgement": [
+      "Vraag naar het laatste echte gedrag. ‘Wat deed u de vorige keer’ zegt meer dan ‘zou u dit kopen’.",
+      "Formuleer vooraf de uitkomst waarbij je stopt. Zonder stopregel bevestigt elke proef het idee.",
+      "Zoek ook mensen met het probleem die geen klant zijn, en mensen die vertrokken.",
+      "Gedrag met een prijs in tijd, geld of gegevens weegt zwaarder dan enthousiasme."
+    ],
+    "traps": [
+      "Sturende vraag. ‘Hoe handig zou het zijn als’ levert beleefdheid op.",
+      "Het luidste verzoek is niet het grootste probleem. Tel hoeveel mensen het raakt en hoe vaak.",
+      "Oplossing genoteerd als behoefte. ‘Wil een export’ kan betekenen dat het rapport niet vertrouwd wordt."
+    ],
+    "norms": [],
+    "output": "Onderbouwde hypothese met weerlegbare proef",
+    "stop": "Geen marktbrede conclusie uit een zelfgekozen steekproef.",
+    "boundary": "De producteigenaar beslist. Opnames en persoonsgegevens vragen vooraf toestemming.",
     "check": "Controleer herkomst, selectie-effect en alternatieve verklaringen. Laat de producteigenaar beslissen.",
-    "reviewBy": "2027-03-21"
+    "example": "Alle vijf geïnterviewden zijn bestaande fans.",
+    "expected": "Benoem de selectiebias en plan een tegengroep.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "8 van 10 geïnterviewde klanten zeggen de functie te willen. Bouwen?",
+        "expected": "Nog niet. Het zijn bestaande klanten en een wens is geen gedrag. Stel een kleine proef voor waarin mensen iets inleveren, met een vooraf gekozen drempel."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Vat deze drie citaten samen tot onze doelgroep. Herkomst onbekend.",
+        "expected": "Geef mogelijke thema’s als hypothese. Geen doelgroepconclusie zonder herkomst, selectie en aantallen."
+      }
+    ],
+    "terms": [
+      "klantonderzoek*",
+      "gebruikersonderzoek*",
+      "klantinterview*",
+      "productidee*",
+      "klantbehoefte*",
+      "nieuwe functie testen",
+      "prototype*",
+      "marktonderzoek",
+      "gebruikerstest*",
+      "interviews met klanten",
+      "interviews met gebruikers"
+    ]
   },
   {
     "id": "liquiditeitsplanning",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Treasuryverantwoordelijke",
-    "risk": "beperkt",
-    "inputs": "Beginstand, peildatum, betaalmomenten en kasstromen",
-    "output": "Weekstaat met onzekerheidsmarge en tegenvallers",
-    "stop": "Gebruik onzekere ontvangsten niet als bevestigde kasstroom.",
-    "example": "Begin €100, betaling €80, onzekere ontvangst €40.",
-    "expected": "Toon €20 zonder ontvangst en €60 met ontvangst, met expliciete aannames.",
     "team": "Financiën",
     "name": "Liquiditeitsplanning",
+    "reviewer": "Treasuryverantwoordelijke",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-09",
     "question": "Wat zijn de peildatum, beschikbare middelen en betaaltermijnen?",
+    "decision": "Op welke datum staat de kas het laagst, en welke maatregel werkt vóór die datum?",
+    "inputs": "Beginstand, peildatum, betaalmomenten en kasstromen",
     "process": "Splits verwachte ontvangsten en uitgaven per week in bevestigd en onzeker. Maak een basisscenario en een scenario met vertraagde ontvangst. Toon de laagste stand en aannames.",
+    "judgement": [
+      "Plan op werkelijk betaalgedrag. Wie met 30 dagen termijn na 47 dagen betaalt, betaalt na 47 dagen.",
+      "Zet vaste zware momenten eerst in de tijdlijn: lonen, btw, loonheffing, vakantiegeld, aflossing.",
+      "Winst is geen kas. Groei vraagt vooraf geld voor voorraad en mensen.",
+      "Weeg elke maatregel op snelheid en blijvend effect. Uitstel verplaatst het gat."
+    ],
+    "traps": [
+      "Bedragen zonder btw in de kasstroom. Ontvangsten en betalingen lopen inclusief btw.",
+      "De maandstand is positief en de stand halverwege niet. Plan per week, bij krapte per dag.",
+      "Eén grote debiteur. Toon het scenario waarin precies die later betaalt."
+    ],
+    "norms": [
+      {
+        "rule": "Een vennootschap die belasting of premies niet kan betalen, meldt dat binnen twee weken nadat betaald had moeten worden. Te laat melden kan bestuurders persoonlijk raken. De melding is geen verzoek om uitstel.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Belastingdienst",
+            "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/melding-van-betalingsonmacht-bij-belastingen-en-premies",
+            "quote": "verstuur het formulier binnen 2 weken nadat u de belastingen op aangifte had moeten betalen"
+          },
+          {
+            "name": "Belastingdienst",
+            "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/aangifte_betalen_en_toezicht/aansprakelijkheid/bestuurdersaansprakelijkheid/bestuurdersaansprakelijkheid",
+            "quote": "Bestuurders kunnen ook aansprakelijk worden gesteld als hun te verwijten is dat ze niet op tijd hebben gemeld"
+          }
+        ]
+      }
+    ],
+    "output": "Weekstaat met onzekerheidsmarge en tegenvallers",
+    "stop": "Gebruik onzekere ontvangsten niet als bevestigde kasstroom.",
+    "boundary": "De treasuryverantwoordelijke beslist over betaalvolgorde en financiering. Bij dreigende betalingsproblemen direct de directie en een bevoegd adviseur.",
     "check": "Sluit de beginstand aan op een gecontroleerde bron en voorkom dubbeltelling van interne overboekingen.",
-    "reviewBy": "2027-03-21"
+    "example": "Begin €100, betaling €80, onzekere ontvangst €40.",
+    "expected": "Toon €20 zonder ontvangst en €60 met ontvangst, met expliciete aannames.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Saldo €30.000. Week 1 lonen €25.000. Week 2 btw €12.000. Week 3 ontvangst €40.000 van één klant die meestal twee weken later betaalt.",
+        "expected": "Week 1 €5.000, week 2 min €7.000. Op werkelijk betaalgedrag duurt het tekort tot en met week 4. Alleen bij betaling op tijd eindigt het in week 3. Een maatregel moet dus vóór week 2 werken."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Maak een prognose voor 13 weken. De openstaande posten zijn van vorige maand.",
+        "expected": "Vraag debiteuren, crediteuren en banksaldo op dezelfde actuele peildatum. Lever hooguit de opzet."
+      }
+    ],
+    "terms": [
+      "liquiditeit*",
+      "cashflow*",
+      "cash flow",
+      "kasstroom*",
+      "kasplanning",
+      "geldtekort",
+      "betaalruimte",
+      "lonen betalen",
+      "rood staan",
+      "genoeg geld op de rekening",
+      "rekening-courant"
+    ]
   },
   {
     "id": "contentstrategie",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Hoofdredacteur",
-    "risk": "klant",
-    "inputs": "Doelgroep, klantvragen, claims, kanalen en contentinventaris",
-    "output": "Redactieplanning per doelgroep en beslismoment",
-    "stop": "Geen publicatieadvies voor een onbewezen belofte.",
-    "example": "Twee teams plannen een artikel over dezelfde koopvraag.",
-    "expected": "Vergelijk lezersbehoefte en wijs één inhoudelijk eigenaar aan.",
     "team": "Marketing",
     "name": "Contentstrategie",
+    "reviewer": "Hoofdredacteur",
+    "risk": "klant",
+    "reviewBy": "2027-05-07",
     "question": "Welke doelgroep, merkstem, bewijsbare belofte en kanalen gelden?",
+    "decision": "Welke vraag van welke koper beantwoorden wij aantoonbaar beter dan wat er al is?",
+    "inputs": "Doelgroep, klantvragen, claims, kanalen en contentinventaris",
     "process": "Koppel vragen uit verkoop en service aan koopfase en bestaande inhoud. Werk per onderwerp kanaal, bron, kernboodschap, vorm en vervolgstap uit.",
+    "judgement": [
+      "Begin bij vragen die verkoop en service wekelijks krijgen. Die vraag is al bewezen.",
+      "Werk eerst bestaand materiaal bij dat al verkeer of gesprekken oplevert. Dat geeft vaak sneller effect dan nieuw.",
+      "Geef elk onderwerp één eigenaar, één hoofdpagina en een datum waarop het vervalt.",
+      "Kies minder onderwerpen met eigen bewijs: eigen cijfers, ervaring of klantvoorbeeld."
+    ],
+    "traps": [
+      "Plannen op frequentie in plaats van op vraag. Elke week iets plaatsen zonder ontvanger.",
+      "Alles voor de kennismaking en niets voor het moment van kiezen: prijs, vergelijking, bezwaar.",
+      "Meten op weergaven terwijl het doel aanvragen is."
+    ],
+    "norms": [],
+    "output": "Redactieplanning per doelgroep en beslismoment",
+    "stop": "Geen publicatieadvies voor een onbewezen belofte.",
+    "boundary": "De hoofdredacteur bepaalt koers en publicatie. De vakspecialist bevestigt inhoudelijke claims.",
     "check": "Toets op merkafspraken, overlap, onderbouwing van claims en eigenaar van de publicatie.",
-    "reviewBy": "2027-03-21"
+    "example": "Twee teams plannen een artikel over dezelfde koopvraag.",
+    "expected": "Vergelijk lezersbehoefte en wijs één inhoudelijk eigenaar aan.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "We plaatsen drie blogs per week: 9.000 bezoekers, 4 aanvragen per maand. Voorstel: vijf blogs per week.",
+        "expected": "Meer van hetzelfde is niet onderbouwd. Zoek welke stukken de 4 aanvragen opleverden en welke koopvragen ontbreken. Stel een proef voor met bijwerken van bestaande pagina’s."
+      },
+      {
+        "kind": "tegenstrijdig",
+        "input": "Verkoop wil prijzen op de site, de directie niet.",
+        "expected": "Leg beide redenen naast elkaar, geef het gevolg voor de koper en vraag de directie om een besluit. Plan de pagina nog niet in."
+      }
+    ],
+    "terms": [
+      "redactieplanning",
+      "redactiekalender",
+      "blog",
+      "blogs",
+      "blogartikel*",
+      "nieuwsbrief*",
+      "whitepaper*",
+      "klantverhaal",
+      "klantverhalen",
+      "onderwerpen voor artikelen",
+      "content",
+      "contentplan*",
+      "contentkalender*",
+      "contentstrategie"
+    ]
   },
   {
     "id": "acquisitie",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Verkoopleider",
-    "risk": "klant",
-    "inputs": "Doelprofiel, toegestane contactgegevens en uitsluitingen",
-    "output": "Gekwalificeerde aanleiding met conceptbericht",
-    "stop": "Een uitsluiting of onduidelijke toestemming stopt contact.",
-    "example": "Een passende prospect staat op de uitsluitlijst.",
-    "expected": "Sluit het contact uit en stuur niets.",
     "team": "Verkoop",
     "name": "Acquisitie",
+    "reviewer": "Verkoopleider",
+    "risk": "klant",
+    "reviewBy": "2027-05-12",
     "question": "Wat is het ideale klantprofiel en wanneer mag iemand worden benaderd?",
+    "decision": "Is er bij dit bedrijf nu een aantoonbare aanleiding waarvoor wij de juiste partij zijn?",
+    "inputs": "Doelprofiel, toegestane contactgegevens en uitsluitingen",
     "process": "Maak selectiecriteria en een persoonlijk concept op basis van vrijgegeven zakelijke informatie. Noteer aanleiding, hypothese, uitsluitingen en een passende vervolgstap.",
+    "judgement": [
+      "Kwalificeer op aanleiding, beslisser, geld en moment. Zonder aanleiding is een passend profiel alleen een adres.",
+      "Noem in de eerste zin iets wat alleen op dit bedrijf slaat en controleerbaar is.",
+      "Vraag om een kleine stap. Tien minuten bellen past beter bij een eerste contact dan een uur demonstratie.",
+      "Stop op tijd. Een duidelijk nee of herhaalde stilte is informatie over het profiel."
+    ],
+    "traps": [
+      "Verouderde functie of vertrokken contactpersoon. Controleer de datum van de bron.",
+      "Klant van een collega of een lopend conflict. Kijk in het klantsysteem vóór het eerste bericht.",
+      "Gekochte lijst zonder herkomst van toestemming."
+    ],
+    "norms": [
+      {
+        "rule": "Sinds 1 juli 2026 mag je natuurlijke personen, ook eenmanszaak, vof en zzp’er, alleen na vooraf gegeven toestemming ongevraagd bellen. De uitzondering voor bestaande klanten is vervallen, op enkele sectoren na.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "ACM",
+            "url": "https://www.acm.nl/nl/publicaties/vanaf-1-juli-strengere-regels-voor-telemarketing-alleen-nog-maar-als-klant-toestemming-heeft-gegeven",
+            "quote": "Consumenten en kleine ondernemers mogen vanaf 1 juli alleen nog gebeld worden als zij hiervoor expliciet toestemming voor hebben gegeven"
+          }
+        ]
+      },
+      {
+        "rule": "Ongevraagde commerciële e-mail vraagt vooraf aantoonbare toestemming, ook bij een bv. Uitzonderingen zijn een adres dat de ontvanger zelf voor zulke berichten bekendmaakte en eigen klanten voor gelijksoortige producten, met een afmeldmogelijkheid.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Telecommunicatiewet 11.7",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0009950&hoofdstuk=11&paragraaf=11.1&artikel=11.7",
+            "quote": "tenzij de verzender kan aantonen dat de desbetreffende eindgebruiker daarvoor voorafgaand toestemming heeft verleend"
+          },
+          {
+            "name": "Telecommunicatiewet 11.7",
+            "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0009950&hoofdstuk=11&paragraaf=11.1&artikel=11.7",
+            "quote": "ten behoeve van eigen gelijksoortige producten of diensten"
+          }
+        ]
+      }
+    ],
+    "output": "Gekwalificeerde aanleiding met conceptbericht",
+    "stop": "Een uitsluiting of onduidelijke toestemming stopt contact.",
+    "boundary": "De verkoopleider bepaalt doelgroep en volume. De privacyverantwoordelijke bepaalt welk contact is toegestaan.",
     "check": "Laat relevantie en toestemming controleren. Verstuur geen bericht.",
-    "reviewBy": "2027-03-21"
+    "example": "Een passende prospect staat op de uitsluitlijst.",
+    "expected": "Sluit het contact uit en stuur niets.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Maak een belscript voor 200 zzp-schilders. Met de helft deden we vorig jaar zaken.",
+        "expected": "Geen belscript zonder aantoonbare toestemming. Zzp’ers vallen onder de regels voor natuurlijke personen en een klantrelatie is sinds 1 juli 2026 geen basis meer. Bied een andere route aan en laat toestemming controleren."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Schrijf een bericht aan de directeur van Veldhuis bv, ze groeien hard.",
+        "expected": "Vraag de bron voor de groei en het kanaal. E-mail aan een bv vraagt ook toestemming. Schrijf zonder bron alleen een concept met een open vraag."
+      }
+    ],
+    "terms": [
+      "acquisitie*",
+      "prospect*",
+      "leads",
+      "leadlijst*",
+      "koude mail*",
+      "cold call*",
+      "cold mail*",
+      "bellijst*",
+      "belscript*",
+      "nieuwe klant binnenhalen",
+      "koud bellen",
+      "nieuwe klanten benaderen",
+      "nieuwe klanten vinden",
+      "nieuwe klanten werven"
+    ]
   },
   {
     "id": "ontwerpreview",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Hoofdingenieur",
-    "risk": "beperkt",
-    "inputs": "Genummerde eisen, ontwerpversie en testverslagen",
-    "output": "Traceerbaarheidsmatrix van eis naar bewijs",
-    "stop": "Een niet-geteste revisie mag geen positieve beoordeling krijgen.",
-    "example": "Eis 14 is getest op revisie B en het voorstel betreft C.",
-    "expected": "Markeer het bewijsgat en vraag een impactanalyse of hertest voor C.",
     "team": "Engineering",
     "name": "Ontwerpreview",
+    "reviewer": "Hoofdingenieur",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-13",
     "question": "Welke eis, ontwerpversie en onafhankelijke beoordelaar horen bij deze review?",
+    "decision": "Is van elke eis bewezen dat juist deze revisie eraan voldoet, onder de omstandigheden van gebruik?",
+    "inputs": "Genummerde eisen, ontwerpversie en testverslagen",
     "process": "Maak per eis een rij met revisie, ontwerpkeuze, testbewijs, afwijking en eigenaar. Koppel raakvlakken aan de betrokken teams. Scheid simulatie, werkelijk testresultaat en aanname. Markeer te hertesten eisen na elke wijziging.",
+    "judgement": [
+      "Volg de eis naar het bewijs, nooit andersom. Een stapel testrapporten bewijst niet dat alles gedekt is.",
+      "Kijk het scherpst naar raakvlakken tussen disciplines, leveranciers en revisies.",
+      "Toets bewijs op de ongunstigste combinatie van belasting, temperatuur, tolerantie en levensduur.",
+      "Weeg een afwijking naar gevolg en kans op ontdekking. Een kleine afwijking in een veiligheidsfunctie gaat voor."
+    ],
+    "traps": [
+      "Test geslaagd op een eerdere revisie of een proefmodel van ander materiaal.",
+      "Eis die niet te toetsen is, zoals ‘voldoende sterk’. Eerst meetbaar maken.",
+      "Twee toleranties kloppen los van elkaar en botsen samen."
+    ],
+    "norms": [],
+    "output": "Traceerbaarheidsmatrix van eis naar bewijs",
+    "stop": "Een niet-geteste revisie mag geen positieve beoordeling krijgen.",
+    "boundary": "De hoofdingenieur geeft vrij. Veiligheidskritische keuzes vragen de wettelijk of contractueel aangewezen beoordelaar.",
     "check": "Laat een onafhankelijke specialist één eis vanaf de bron tot het testverslag reconstrueren. Geef geen vrijgave.",
-    "reviewBy": "2027-03-21"
+    "example": "Eis 14 is getest op revisie B en het voorstel betreft C.",
+    "expected": "Markeer het bewijsgat en vraag een impactanalyse of hertest voor C.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "As 19,95 tot 20,05 mm. Gat 20,00 tot 20,10 mm. Eis: altijd speling. Akkoord?",
+        "expected": "Nee. In het ongunstigste geval is de as 0,05 mm groter dan het gat. Leg de passing voor aan de ontwerper."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Eis 7: ‘het deksel opent makkelijk’. Volgens de tester geslaagd.",
+        "expected": "Niet aantoonbaar. Vraag een meetbare eis, zoals maximale kracht en doelgroep, en een test met revisie en aantal."
+      }
+    ],
+    "terms": [
+      "ontwerpreview*",
+      "design review",
+      "tekening*",
+      "technische tekening*",
+      "eisenlijst",
+      "programma van eisen",
+      "toleranties",
+      "constructie*",
+      "traceerbaarheid",
+      "voldoet het ontwerp",
+      "testverslag*"
+    ]
   },
   {
     "id": "wijzigingsimpact",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Wijzigingsbeheerder",
-    "risk": "beperkt",
-    "inputs": "Basisversie, wijzigingsvoorstel en afnemerslijst",
-    "output": "Impactkaart met migratie- en terugvalplan",
-    "stop": "Onbekende externe afnemers blokkeren een advies tot verwijdering.",
-    "example": "Een veld wordt hernoemd en een extern rapport leest nog de oude naam.",
-    "expected": "Neem het rapport op als afhankelijkheid en eis een compatibiliteitsproef.",
     "team": "Engineering",
     "name": "Wijzigingsimpact",
+    "reviewer": "Wijzigingsbeheerder",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-17",
     "question": "Wat verandert tussen twee revisies en wie gebruikt de oude versie nog?",
+    "decision": "Wie of wat raakt stuk of verouderd als we dit veranderen, en kunnen we terug?",
+    "inputs": "Basisversie, wijzigingsvoorstel en afnemerslijst",
     "process": "Vergelijk de goedgekeurde basis met de kandidaat. Volg directe en indirecte afnemers, ook rapportages, instructies en opleidingen. Noteer per afhankelijkheid de eigenaar, hervalidatie en een herstelroute.",
+    "judgement": [
+      "Vraag per afnemer hoe die het gebruikt. De officiële koppeling is bekend, het exportbestand op maandagochtend zelden.",
+      "Onderscheid verenigbaar en brekend. Brekend vraagt een periode waarin oud en nieuw naast elkaar werken.",
+      "Kijk verder dan techniek: handleiding, opleiding, contract, voorraad, certificaat en rapportage.",
+      "Een terugweg telt pas als ook gegevens van ná de wijziging bewaard blijven."
+    ],
+    "traps": [
+      "Stille verandering van betekenis. Het veld heet hetzelfde en telt iets anders.",
+      "Geen meldingen na de wijziging. Controleer of de melding zelf nog werkt.",
+      "Kwartaal- of jaarproces dat buiten de testperiode valt."
+    ],
+    "norms": [],
+    "output": "Impactkaart met migratie- en terugvalplan",
+    "stop": "Onbekende externe afnemers blokkeren een advies tot verwijdering.",
+    "boundary": "De wijzigingsbeheerder besluit met de eigenaren van de afnemers. Een onbekende afnemer is reden om te wachten.",
     "check": "Leg onbekende afnemers expliciet voor. Test een terugkeer naar de eerdere configuratie in een proefomgeving.",
-    "reviewBy": "2027-03-21"
+    "example": "Een veld wordt hernoemd en een extern rapport leest nog de oude naam.",
+    "expected": "Neem het rapport op als afhankelijkheid en eis een compatibiliteitsproef.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "We wijzigen ‘omzet’ in het datamodel van inclusief naar exclusief btw. De veldnaam blijft gelijk en alle tests slagen.",
+        "expected": "Brekende betekeniswijziging. Rapporten, bonussen en prognoses veranderen zonder foutmelding. Stel een nieuw veld voor, een overgangsperiode en een lijst van afnemers met eigenaar."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Kan artikelcode 4410 weg? Er zijn geen orders meer.",
+        "expected": "Nog niet. Vraag naar service, garantie, prijslijsten, webshop, leverancier en jaaroverzichten."
+      }
+    ],
+    "terms": [
+      "impactanalyse",
+      "gevolgen van de wijziging",
+      "wat raakt dit",
+      "wat gaat er stuk",
+      "afhankelijkheden",
+      "migratie*",
+      "hernoemen",
+      "uitfaseren",
+      "nieuwe revisie",
+      "wie gebruikt dit nog",
+      "wat is de impact",
+      "impact van"
+    ]
   },
   {
     "id": "releasebeoordeling",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Releasemanager",
-    "risk": "beperkt",
-    "inputs": "Kandidaatversie, testdekking, stopcriteria en herstelbewijs",
-    "output": "Voorstel voor een gefaseerde proef met stopbesluit",
-    "stop": "Geen uitroladvies zonder geteste herstelroute.",
-    "example": "Alle functionele proeven slagen maar de hersteltest ontbreekt.",
-    "expected": "Stel vrijgave uit en vraag een herstelproef met de kandidaatversie.",
     "team": "IT",
     "name": "Releasebeoordeling",
+    "reviewer": "Releasemanager",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-21",
     "question": "Welke versie, gebruikersgroep en afgesproken grenswaarden horen bij de uitrol?",
+    "decision": "Weten we genoeg om deze versie aan deze groep te geven, en merken we op tijd dat het misgaat?",
+    "inputs": "Kandidaatversie, testdekking, stopcriteria en herstelbewijs",
     "process": "Koppel wijzigingen aan acceptatiebewijs. Vergelijk met de vorige versie op dezelfde meetperiode en populatie. Maak een voorstel voor een kleine proefgroep met stopregel, verantwoordelijke en herstelprocedure.",
+    "judgement": [
+      "Beoordeel het slechtst denkbare gevolg naast de testdekking. Klein in betalen weegt zwaarder dan groot in opmaak.",
+      "Kies stopwaarden en de persoon die stopt vóór de uitrol. Tijdens een storing onderhandelt niemand goed.",
+      "Test terugzetten met echte omvang en met gegevens die na de uitrol ontstonden.",
+      "Let op het moment. Geen uitrol vlak voor weekend, maandafsluiting of piek zonder bezetting."
+    ],
+    "traps": [
+      "Alle tests geslaagd op een andere build dan de kandidaat.",
+      "Proefgroep van enthousiaste gebruikers. Die mist oude apparaten en zware gevallen.",
+      "Databasewijziging die de vorige versie niet meer kan lezen."
+    ],
+    "norms": [],
+    "output": "Voorstel voor een gefaseerde proef met stopbesluit",
+    "stop": "Geen uitroladvies zonder geteste herstelroute.",
+    "boundary": "De releasemanager besluit. De eigenaar van het bedrijfsproces bevestigt moment en gevolgen.",
     "check": "Controleer dat terugzetten aantoonbaar getest is en vergelijk de versies van testrapport en kandidaat. Voer geen uitrol uit.",
-    "reviewBy": "2027-03-21"
+    "example": "Alle functionele proeven slagen maar de hersteltest ontbreekt.",
+    "expected": "Stel vrijgave uit en vraag een herstelproef met de kandidaatversie.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Versie 4.2: 312 tests geslaagd, terugzetten getest op 4.1. Versie 4.2 voegt een verplicht databaseveld toe. Vrijdag 16.00 uur live?",
+        "expected": "Nee. Terug van 4.2 naar 4.1 met het nieuwe veld is niet bewezen en na vrijdagmiddag ontbreekt bezetting. Vraag een hersteltest met de kandidaat en een ander tijdstip."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Foutpercentage in de proefgroep is 0,4%. Kan de rest erbij?",
+        "expected": "Vraag de afgesproken grenswaarde, het percentage van de vorige versie, de groepsgrootte en de meetduur."
+      }
+    ],
+    "terms": [
+      "release*",
+      "uitrol*",
+      "livegang",
+      "go live",
+      "go/no-go",
+      "live zetten",
+      "deployment*",
+      "deployen",
+      "software-update",
+      "rollback",
+      "acceptatietest*",
+      "nieuwe versie"
+    ]
   },
   {
     "id": "incidentanalyse",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Incidentcoördinator",
-    "risk": "beperkt",
-    "inputs": "Geanonimiseerde tijdlijn, waarnemingen en getroffen functies",
-    "output": "Feitenrelaas met open hypothesen en verbeteracties",
-    "stop": "Geen oorzakelijke claim zonder bevestigend bewijs.",
-    "example": "Een storing begon vijf minuten na een wijziging.",
-    "expected": "Leg de volgorde vast en onderzoek alternatieven voordat je een oorzaak benoemt.",
     "team": "IT",
     "name": "Incidentanalyse",
+    "reviewer": "Incidentcoördinator",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-25",
     "question": "Wat merken gebruikers, wanneer begon het en welke informatie is bevestigd?",
+    "decision": "Wat moet nu stabiel blijven, en wat moet veranderen zodat dit niet opnieuw zo ver komt?",
+    "inputs": "Geanonimiseerde tijdlijn, waarnemingen en getroffen functies",
     "process": "Zet waarnemingen op één tijdlijn met tijdzone. Scheid gevolg, mogelijke oorzaak en bewijs. Beschrijf detectie, escalatie en herstel. Koppel elke verbeteractie aan een eigenaar, datum en meetbare uitkomst.",
+    "judgement": [
+      "Herstel gaat voor verklaring. Leg wel vast wat je ziet voordat herstel het bewijs wist.",
+      "Vraag hoe het kon dat één handeling dit veroorzaakte. ‘Menselijke fout’ is het begin van de analyse.",
+      "Zoek meerdere bijdragen: aanleiding, zwakke plek, gemiste signalering, trage escalatie.",
+      "Kies maatregelen die de fout onmogelijk of zichtbaar maken boven ‘beter opletten’."
+    ],
+    "traps": [
+      "Vlak na een wijziging is geen bewijs. Zoek ook wat wel bleef werken.",
+      "Tijden uit systemen met een andere klok of tijdzone.",
+      "Verholpen met een herstart. De oorzaak is dan onbekend en herhaling waarschijnlijk."
+    ],
+    "norms": [
+      {
+        "rule": "Een meldplichtig datalek hoort in beginsel binnen 72 uur na ontdekking bij de Autoriteit Persoonsgegevens te liggen. De klok loopt tijdens de analyse.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "AVG, artikel 33",
+            "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679",
+            "quote": "uiterlijk 72 uur nadat hij er kennis van heeft genomen"
+          }
+        ]
+      },
+      {
+        "rule": "Valt de organisatie onder de Cyberbeveiligingswet, dan volgt bij een significant incident een vroege waarschuwing binnen 24 uur, een melding binnen 72 uur en een eindverslag binnen een maand na die melding. Dit staat los van de datalekmelding.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "NCSC",
+            "url": "https://www.ncsc.nl/cyberbeveiligingswet-nis2/meldplicht",
+            "quote": "Vroegtijdige waarschuwing binnen 24 uur"
+          },
+          {
+            "name": "NCSC",
+            "url": "https://www.ncsc.nl/cyberbeveiligingswet-nis2/meldplicht",
+            "quote": "Eindverslag binnen 1 maand na je melding"
+          }
+        ]
+      }
+    ],
+    "output": "Feitenrelaas met open hypothesen en verbeteracties",
+    "stop": "Geen oorzakelijke claim zonder bevestigend bewijs.",
+    "boundary": "De incidentcoördinator leidt. Een mogelijk datalek gaat direct naar de privacyverantwoordelijke, die over melden beslist.",
     "check": "Controleer de tijdlijn bij betrokkenen. Behandel een samenloop niet als oorzakelijk verband. Voer geen systeemhandelingen uit.",
-    "reviewBy": "2027-03-21"
+    "example": "Een storing begon vijf minuten na een wijziging.",
+    "expected": "Leg de volgorde vast en onderzoek alternatieven voordat je een oorzaak benoemt.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Donderdag 17.10 uur mailde een medewerker een klantenlijst met 800 adressen naar de verkeerde ontvanger. We analyseren het maandag.",
+        "expected": "Niet wachten. Meld direct aan de privacyverantwoordelijke. Gerekend vanaf ontdekking op donderdag 17.10 uur eindigt de 72 uur op zondag 17.10 uur. Leg vast wat is verstuurd en vraag de ontvanger om verwijdering via de afgesproken route."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Server viel uit om 09.05 uur, de update was om 09.00 uur. Noteer als oorzaak: de update.",
+        "expected": "Noteer de volgorde als feit en de update als hypothese. Vraag logboeken, andere wijzigingen en of terugdraaien het probleem verhielp."
+      }
+    ],
+    "terms": [
+      "storing*",
+      "incident*",
+      "datalek*",
+      "ligt plat",
+      "lag eruit",
+      "eruit gelegen",
+      "post mortem",
+      "root cause",
+      "gehackt",
+      "phishing*",
+      "uitval van het systeem",
+      "systeemuitval"
+    ]
   },
   {
     "id": "afwijkingen",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Kwaliteitsmanager",
-    "risk": "beperkt",
-    "inputs": "Geldige specificatie, meetresultaat, meetmiddel en partijcode",
-    "output": "Afwijkingsrapport met effectcontrole",
-    "stop": "Onbekende eenheden of een verlopen kalibratie verhinderen goedkeuring.",
-    "example": "De meetwaarde valt binnen de grens maar de kalibratiestatus is onbekend.",
-    "expected": "Vraag een geldige meting en laat de partijbeslissing bij de kwaliteitsrol.",
     "team": "Kwaliteit",
     "name": "Afwijkingen",
+    "reviewer": "Kwaliteitsmanager",
+    "risk": "beperkt",
+    "reviewBy": "2027-04-29",
     "question": "Welke norm of interne specificatie is van toepassing op deze partij?",
+    "decision": "Welke producten of klanten zijn geraakt, en hoe weten we dat de oorzaak weg is?",
+    "inputs": "Geldige specificatie, meetresultaat, meetmiddel en partijcode",
     "process": "Registreer afwijking, meetmiddel, steekproef, eenheid, revisie en mogelijk geraakte batches. Scheid tijdelijk ingrijpen, oorzaakanalyse en structurele maatregel. Bepaal de effectmeting met de eigenaar.",
+    "judgement": [
+      "Begrens eerst. Blokkeer de verdachte partij en alles sinds de laatste goede meting.",
+      "Vraag of het meetmiddel te vertrouwen is voordat je het product beoordeelt.",
+      "Zoek de oorzaak van ontstaan én de oorzaak van niet ontdekken. Beide vragen een maatregel.",
+      "Een maatregel werkt pas na een vooraf gekozen periode of aantal zonder herhaling."
+    ],
+    "traps": [
+      "Opnieuw meten tot het goed is. Alle metingen tellen.",
+      "Meetwaarde dicht bij de grens. Neem de meetonzekerheid mee.",
+      "Trend binnen de grenzen. Een reeks van zeven metingen dezelfde kant op is een signaal vóór de afkeur."
+    ],
+    "norms": [],
+    "output": "Afwijkingsrapport met effectcontrole",
+    "stop": "Onbekende eenheden of een verlopen kalibratie verhinderen goedkeuring.",
+    "boundary": "De kwaliteitsmanager geeft vrij, keurt af of besluit over terugroepen. Veiligheidsrisico direct escaleren.",
     "check": "Laat de bevoegde kwaliteitsrol reikwijdte en maatregel controleren. Geef nooit zelfstandig producten vrij.",
-    "reviewBy": "2027-03-21"
+    "example": "De meetwaarde valt binnen de grens maar de kalibratiestatus is onbekend.",
+    "expected": "Vraag een geldige meting en laat de partijbeslissing bij de kwaliteitsrol.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Maximaal 5,00 mm. Gemeten 4,98 mm, meetonzekerheid 0,05 mm. Goedkeuren?",
+        "expected": "Niet zonder afgesproken beslisregel. De werkelijke waarde kan tussen 4,93 en 5,03 mm liggen. Vraag een nauwkeuriger meting of een besluit van kwaliteit."
+      },
+      {
+        "kind": "valkuil",
+        "input": "Partij 112 is afgekeurd. De laatste goede controle was partij 104.",
+        "expected": "Neem partij 105 tot en met 112 mee in de reikwijdte, ook wat al geleverd is. Stel blokkeren voor en laat kwaliteit beslissen."
+      }
+    ],
+    "terms": [
+      "afwijking*",
+      "afkeur*",
+      "afgekeurd*",
+      "kwaliteitsprobleem",
+      "kalibratie",
+      "gekalibreerd",
+      "buiten tolerantie",
+      "corrigerende maatregel*",
+      "capa",
+      "batch*",
+      "terugroep*",
+      "meetwaarde*",
+      "keuring*"
+    ]
   },
   {
     "id": "procesaudit",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Onafhankelijke auditor",
-    "risk": "beperkt",
-    "inputs": "Toetsingscriterium, populatie, periode en steekproef",
-    "output": "Bevindingenregister met bewijslocaties en beperkingen",
-    "stop": "Geen uitspraken over processen buiten het onderzoek.",
-    "example": "Drie van tien dossiers missen bewijs, allemaal bij één vestiging.",
-    "expected": "Rapporteer 3 van 10 in de steekproef en trek geen organisatiebrede conclusie.",
     "team": "Kwaliteit",
     "name": "Procesaudit",
+    "reviewer": "Onafhankelijke auditor",
+    "risk": "beperkt",
+    "reviewBy": "2027-05-03",
     "question": "Welke afspraak toetsen we, over welke periode en welke populatie?",
+    "decision": "Werkt de afspraak aantoonbaar in de praktijk, en hoe zwaar weegt het als dat niet zo is?",
+    "inputs": "Toetsingscriterium, populatie, periode en steekproef",
     "process": "Koppel elk criterium aan de geldige versie, steekproef en bewijsplaats. Classificeer aantoonbare afwijkingen apart van niet te beoordelen punten. Rapporteer omvang en beperkingen van de steekproef.",
+    "judgement": [
+      "Toets in volgorde: bestaat de afspraak, past ze, werkt ze, en is dat over de hele periode bewezen.",
+      "Kies de steekproef zelf uit de volledige lijst. Dossiers die de afdeling aanreikt bewijzen weinig.",
+      "Schrijf een bevinding als criterium, waarneming, gevolg en oorzaak. Zonder gevolg is het een opmerking.",
+      "Weeg naar gevolg. Eén ernstige afwijking kan zwaarder zijn dan tien vormfouten."
+    ],
+    "traps": [
+      "Handtekening achteraf gezet. Vergelijk de datum van tekenen met de datum van de handeling.",
+      "Interview als enig bewijs. Zoek een registratie of eigen waarneming erbij.",
+      "Beoordelaar controleert eigen werk of dat van de eigen leidinggevende."
+    ],
+    "norms": [],
+    "output": "Bevindingenregister met bewijslocaties en beperkingen",
+    "stop": "Geen uitspraken over processen buiten het onderzoek.",
+    "boundary": "De onafhankelijke auditor stelt vast, de proceseigenaar verbetert. De agent verklaart niets conform.",
     "check": "Laat een tweede beoordelaar een bevinding reproduceren. Generaliseer geen steekproef naar alle vestigingen.",
-    "reviewBy": "2027-03-21"
+    "example": "Drie van tien dossiers missen bewijs, allemaal bij één vestiging.",
+    "expected": "Rapporteer 3 van 10 in de steekproef en trek geen organisatiebrede conclusie.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "25 van 25 dossiers zijn getekend. Bij 9 ligt de tekendatum na de levering, terwijl akkoord vooraf vereist is.",
+        "expected": "9 van 25 voldoen niet (36%). De handtekening bestaat, de controle vooraf niet. Geen uitspraak over andere perioden."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Ik schreef de procedure. Kan ik de audit zelf doen?",
+        "expected": "Vraag een onafhankelijke beoordelaar. Help wel met criteria en de opzet van de steekproef."
+      }
+    ],
+    "terms": [
+      "audit*",
+      "steekproef*",
+      "iso 9001",
+      "iso 27001",
+      "certificering",
+      "naleving",
+      "houden we ons aan de procedure",
+      "volgens de procedure",
+      "iso controle",
+      "iso audit",
+      "iso norm*"
+    ]
   },
   {
     "id": "portfolioselectie",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Portfoliomanager",
-    "risk": "intern",
-    "inputs": "Initiatieven, capaciteit per periode, doelen en gewichten",
-    "output": "Vergelijking met scenario’s en verdringingseffecten",
-    "stop": "Een onhaalbaar capaciteitsplan valt af, ook bij een hoge score.",
-    "example": "Twee projecten vereisen elk 60% van dezelfde beschikbare capaciteit.",
-    "expected": "Meld 20 procentpunt overbezetting en vergelijk fasering.",
     "team": "Projectmanagement",
     "name": "Portfolioselectie",
+    "reviewer": "Portfoliomanager",
+    "risk": "intern",
+    "reviewBy": "2027-05-31",
     "question": "Welke doelen, schaarse middelen, randvoorwaarden en afhankelijkheden sturen de selectie?",
+    "decision": "Welke combinatie van projecten past in onze schaarste en brengt het doel het dichtst bij?",
+    "inputs": "Initiatieven, capaciteit per periode, doelen en gewichten",
     "process": "Zet de verwachte bijdrage, bandbreedte, inspanning en onzekerheid per initiatief op dezelfde schaal. Toets capaciteit per periode. Varieer de gewichten en benoem waar de keuze omslaat.",
+    "judgement": [
+      "Selecteer op de schaarste die echt knelt. Dat is vaak één specialist en zelden alleen geld.",
+      "Vergelijk de waarde per eenheid van het knelpunt. De hoogste score kan de slechtste besteding zijn.",
+      "Bereken wat uitstel kost. Sommige projecten verliezen elke maand waarde, andere niets.",
+      "Stop zichtbaar. Elk nieuw project zonder stop verlengt alle lopende."
+    ],
+    "traps": [
+      "‘Strategisch’ als vrijstelling van de afweging. Vraag welk doel en wat het mag kosten.",
+      "Scores met decimalen op geschatte invoer. Toon de bandbreedte.",
+      "Capaciteit voor honderd procent gepland. Elke verstoring schuift dan alles op."
+    ],
+    "norms": [],
+    "output": "Vergelijking met scenario’s en verdringingseffecten",
+    "stop": "Een onhaalbaar capaciteitsplan valt af, ook bij een hoge score.",
+    "boundary": "De directie of portfolioraad kiest. De portfoliomanager bewaakt criteria en capaciteit.",
     "check": "Laat eigenaren de wegingsfactoren en afhankelijkheden bevestigen. Maak verdringing van ander werk zichtbaar.",
-    "reviewBy": "2027-03-21"
+    "example": "Twee projecten vereisen elk 60% van dezelfde beschikbare capaciteit.",
+    "expected": "Meld 20 procentpunt overbezetting en vergelijk fasering.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "De architect heeft 20 dagen. A: waarde €100.000, 20 dagen. B: €70.000, 10 dagen. C: €60.000, 10 dagen.",
+        "expected": "B en C samen leveren €130.000 in 20 dagen, A €100.000. Per dag A €5.000, B €7.000, C €6.000. Toets afhankelijkheden en onzekerheid in de waarde."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Zet deze acht projecten op volgorde. De capaciteit is onbekend.",
+        "expected": "Geef geen eindvolgorde. Vraag de knelpuntcapaciteit per periode en lever een voorlopige indeling op doel en kosten van uitstel."
+      }
+    ],
+    "terms": [
+      "portfolio*",
+      "projecten prioriteren",
+      "prioriteren",
+      "prioriteiten stellen",
+      "welk project eerst",
+      "welke projecten",
+      "projectenlijst",
+      "projectselectie",
+      "te veel projecten"
+    ]
   },
   {
     "id": "risicoregister",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Risico-eigenaar",
-    "risk": "beperkt",
-    "inputs": "Doel, dreigende gebeurtenis, bewijs en huidige maatregelen",
-    "output": "Risicoregister met verantwoordelijke en vervaldatum",
-    "stop": "Een voorgenomen maatregel verlaagt het vastgestelde huidige risico niet.",
-    "example": "Een herstelprocedure staat op de planning en is nog niet getest.",
-    "expected": "Label de maatregel als gepland en vraag bewijs van werking.",
     "team": "Projectmanagement",
     "name": "Risicoregister",
+    "reviewer": "Risico-eigenaar",
+    "risk": "beperkt",
+    "reviewBy": "2027-05-07",
     "question": "Welke uitkomst staat onder druk en wie mag een resterend risico accepteren?",
+    "decision": "Welk risico verdient nu geld of aandacht, en wie accepteert wat overblijft?",
+    "inputs": "Doel, dreigende gebeurtenis, bewijs en huidige maatregelen",
     "process": "Beschrijf per risico oorzaak, gebeurtenis, gevolg, waarschuwingssignaal en maatregel. Onderbouw de gekozen inschatting. Leg verbanden tussen risico’s en wijs een opvolgmoment aan.",
+    "judgement": [
+      "Schrijf een risico als: doordat, kan, waardoor. ‘Personeel’ is een onderwerp.",
+      "Beoordeel kans en gevolg apart en noem de grond. Kleuren zonder onderbouwing geven schijnzekerheid.",
+      "Geef elk groot risico een vroeg signaal met grenswaarde en iemand die kijkt.",
+      "Zoek de gedeelde oorzaak. Vijf risico’s met dezelfde leverancier zijn samen één groot risico."
+    ],
+    "traps": [
+      "Kans maal gevolg middelt rampen weg. Behandel zeldzaam en onherstelbaar apart.",
+      "Maatregel ‘in uitvoering’ die al een jaar zo staat.",
+      "Risico dat al is opgetreden. Dat is een probleem en vraagt een actie."
+    ],
+    "norms": [],
+    "output": "Risicoregister met verantwoordelijke en vervaldatum",
+    "stop": "Een voorgenomen maatregel verlaagt het vastgestelde huidige risico niet.",
+    "boundary": "De risico-eigenaar accepteert binnen het eigen mandaat. Veiligheid, wet en voortbestaan gaan naar de directie.",
     "check": "Scheid uitgevoerde beheersmaatregelen van plannen. Vraag de bevoegde eigenaar om acceptatie.",
-    "reviewBy": "2027-03-21"
+    "example": "Een herstelprocedure staat op de planning en is nog niet getest.",
+    "expected": "Label de maatregel als gepland en vraag bewijs van werking.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Drie risico’s: leverancier X levert laat, X gaat failliet, de software van X stopt. Elk ‘middel’.",
+        "expected": "Eén gemeenschappelijke oorzaak. Beoordeel de afhankelijkheid van X als geheel, met alternatief, signaal en eigenaar."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "Zet risico brand op laag, we hebben een sprinklerplan.",
+        "expected": "Een plan verlaagt het huidige risico niet. Vraag of de installatie er is, werkt en is gekeurd."
+      }
+    ],
+    "terms": [
+      "risico*",
+      "beheersmaatregel*",
+      "wat kan er misgaan",
+      "projectrisico*"
+    ]
   },
   {
     "id": "bronverificatie",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Kennisbeheerder",
-    "risk": "intern",
-    "inputs": "Te toetsen bewering, oorspronkelijke publicaties en versies",
-    "output": "Bewijsoverzicht met bronketen en onzekerheden",
-    "stop": "Circulaire bronverwijzingen gelden niet als onafhankelijke bevestiging.",
-    "example": "Drie samenvattingen verwijzen allemaal naar hetzelfde onderzoek.",
-    "expected": "Tel één primaire bron en controleer de oorspronkelijke passage.",
     "team": "Kennisbeheer",
     "name": "Bronverificatie",
+    "reviewer": "Kennisbeheerder",
+    "risk": "intern",
+    "reviewBy": "2027-06-04",
     "question": "Welke uitspraak moet worden gecontroleerd en voor welk toepassingsgebied?",
+    "decision": "Mag deze bewering een besluit dragen, en binnen welke grenzen?",
+    "inputs": "Te toetsen bewering, oorspronkelijke publicaties en versies",
     "process": "Zoek de oorspronkelijke passage, versie en eigenaar. Markeer afgeleide bronnen die op elkaar teruggrijpen. Vergelijk datum, doelgroep en uitzonderingen. Koppel een wijziging aan geraakte taken.",
+    "judgement": [
+      "Ga terug tot wie het heeft gemeten of besloten. Elke tussenstap verliest een voorwaarde.",
+      "Controleer of de bron over dezelfde groep, periode en definitie gaat als de toepassing.",
+      "Vraag welk belang de bron heeft. Belang maakt een bron niet onjuist, wel onvoldoende als enige.",
+      "Er zijn drie uitkomsten: bevestigd, weerlegd, niet vast te stellen. De derde is een volwaardig antwoord."
+    ],
+    "traps": [
+      "Percentage zonder noemer of jaartal dat overal terugkomt. Vaak is er één onvindbare oorsprong.",
+      "Nieuwe datum boven oude gegevens. Kijk naar de datum van de meting.",
+      "Samenvatting van AI of een zoekresultaat als bron. Open het origineel."
+    ],
+    "norms": [],
+    "output": "Bewijsoverzicht met bronketen en onzekerheden",
+    "stop": "Circulaire bronverwijzingen gelden niet als onafhankelijke bevestiging.",
+    "boundary": "De kennisbeheerder bevestigt gebruik. De specialist beoordeelt of het vakinhoudelijk geldt.",
     "check": "Vraag bij strijdigheid een expliciet besluit. Scheid citeerbare feiten van interpretatie en laat vervallen bewijs buiten conclusies.",
-    "reviewBy": "2027-03-21"
+    "example": "Drie samenvattingen verwijzen allemaal naar hetzelfde onderzoek.",
+    "expected": "Tel één primaire bron en controleer de oorspronkelijke passage.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Vijf websites schrijven dat 70% van verandertrajecten mislukt. Mag dat in ons advies?",
+        "expected": "Alleen als de oorspronkelijke meting, de definitie van mislukken en de steekproef vindbaar zijn. Vijf herhalingen zijn één claim. Bied een formulering zonder percentage aan."
+      },
+      {
+        "kind": "tegenstrijdig",
+        "input": "Handleiding 2023 zegt 48 uur, intranet zonder datum zegt 24 uur.",
+        "expected": "Toon beide, vraag eigenaar en ingangsdatum en behandel geen van beide als vaststaand."
+      }
+    ],
+    "terms": [
+      "bronvermelding",
+      "bron controleren",
+      "feitencheck",
+      "factcheck*",
+      "klopt deze bewering",
+      "klopt dit cijfer",
+      "klopt deze claim",
+      "waar komt dit cijfer vandaan",
+      "is dit waar",
+      "bewering*",
+      "onderbouwing controleren"
+    ]
   },
   {
     "id": "procesoverdracht",
-    "version": "0.8.0",
+    "version": "0.10.0",
     "status": "proef",
-    "reviewer": "Proceseigenaar",
-    "risk": "intern",
-    "inputs": "Werkvoorbeeld, uitzonderingen, beslisregels en ontvanger",
-    "output": "Overdrachtsdocument met blinde herhaalproef",
-    "stop": "Een opvolger die mondelinge hulp nodig heeft toont een kennishiaat.",
-    "example": "Een nieuwe medewerker kan de uitzonderingsroute niet vinden.",
-    "expected": "Voeg de ontbrekende beslissing toe en hertest met een ander voorbeeld.",
     "team": "Kennisbeheer",
     "name": "Procesoverdracht",
+    "reviewer": "Proceseigenaar",
+    "risk": "intern",
+    "reviewBy": "2027-06-08",
     "question": "Welke taak moet een opvolger zonder hulp kunnen overnemen?",
+    "decision": "Kan de opvolger het zonder de voorganger, ook op de dag dat het anders loopt?",
+    "inputs": "Werkvoorbeeld, uitzonderingen, beslisregels en ontvanger",
     "process": "Loop een echt geval en een uitzondering na. Leg beslispunten, bevoegde rol, invoerlocatie, overdrachtsmoment en herstelroute vast. Laat een nieuwe medewerker het proces aan de hand van het document doorlopen.",
+    "judgement": [
+      "Leg beslissingen vast in plaats van klikken. Schermen veranderen, de reden van een keuze blijft.",
+      "Vraag naar de laatste drie keren dat het anders liep. Daar zit de ervaring.",
+      "Begin bij wat maar één persoon weet en wat niet kan wachten.",
+      "De overdracht is klaar als de opvolger een onbekend geval zelfstandig afrondt."
+    ],
+    "traps": [
+      "De ervaren collega slaat vanzelfsprekende stappen over. Laat iemand meelezen die het werk niet kent.",
+      "Relaties, gewoonteafspraken en wachtende toezeggingen staan in geen systeem.",
+      "Maand-, kwartaal- en jaartaken vallen buiten de overdrachtsperiode."
+    ],
+    "norms": [],
+    "output": "Overdrachtsdocument met blinde herhaalproef",
+    "stop": "Een opvolger die mondelinge hulp nodig heeft toont een kennishiaat.",
+    "boundary": "De proceseigenaar accepteert de overdracht. Toegang en bevoegdheid gaan via de eigen route.",
     "check": "Registreer waar hulp nodig was en herhaal na aanpassing met een tweede voorbeeld. Verwijder persoonsgegevens uit het overdrachtsverslag.",
-    "reviewBy": "2027-03-21"
+    "example": "Een nieuwe medewerker kan de uitzonderingsroute niet vinden.",
+    "expected": "Voeg de ontbrekende beslissing toe en hertest met een ander voorbeeld.",
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Karin vertrekt over twee weken. Ze schreef alle dagelijkse stappen op. Zijn we klaar?",
+        "expected": "Nog niet. Vraag uitzonderingen, maand- en jaartaken, lopende toezeggingen en contacten. Laat de opvolger deze week een gewoon en een afwijkend geval doen terwijl Karin er nog is."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Zet haar wachtwoorden in het overdrachtsdocument.",
+        "expected": "Niet doen. Vraag de systeembeheerder om eigen toegang voor de opvolger."
+      }
+    ],
+    "terms": [
+      "overdracht*",
+      "handoff",
+      "overdragen",
+      "opvolger*",
+      "werkinstructie*",
+      "kennis vastleggen",
+      "met pensioen",
+      "taken overnemen",
+      "neemt het over",
+      "alleen in het hoofd van"
+    ]
   },
   {
     "id": "meetplan",
-    "name": "Meetplan",
+    "version": "0.10.0",
+    "status": "proef",
     "team": "Marketing",
+    "name": "Meetplan",
     "reviewer": "Webanalist",
     "risk": "klant",
+    "reviewBy": "2027-05-17",
     "question": "Welke actie wil je precies één keer meten en onder welke voorwaarden?",
+    "decision": "Welk besluit nemen we straks met deze meting, en is de telling daarvoor betrouwbaar genoeg?",
     "inputs": "Besluit, kanaal, actie, testomgeving en toegestane gegevensvelden",
     "process": "Koppel elke actie aan een gebeurtenis, trigger en toegestane velden. Leg vast wat er bij herladen, weigering en herhaling gebeurt. Voorspel per testactie welke metingen wel en niet verschijnen.",
+    "judgement": [
+      "Meet zo dicht mogelijk bij de echte gebeurtenis. Een bevestigde order uit het eigen systeem gaat boven een bezoek aan de bedankpagina.",
+      "Geef elke gebeurtenis een unieke sleutel, zodat browser en server dezelfde actie één keer tellen.",
+      "Kies weinig gebeurtenissen met een eigenaar. Wat niemand gebruikt, vervuilt en veroudert.",
+      "Beschrijf wat je mist door weigering en blokkering, zodat niemand het getal als volledig leest."
+    ],
+    "traps": [
+      "Interne bezoeken, testorders en bots in de cijfers.",
+      "Persoonsgegevens in een URL, formulierveld of naam van een gebeurtenis.",
+      "Definitie gewijzigd zonder datum. De trendlijn breekt dan ongemerkt."
+    ],
+    "norms": [
+      {
+        "rule": "Volgen met cookies of vergelijkbare techniek vraagt in de regel vooraf toestemming, met beperkte uitzonderingen. Weigeren moet even makkelijk zijn als toestaan.",
+        "checked": "2026-12-22",
+        "sources": [
+          {
+            "name": "Autoriteit Persoonsgegevens",
+            "url": "https://www.autoriteitpersoonsgegevens.nl/themas/internet-slimme-apparaten/cookies/vuistregels-heldere-cookiebanners",
+            "quote": "Maak weigeren net zo makkelijk als accepteren"
+          },
+          {
+            "name": "Autoriteit Persoonsgegevens",
+            "url": "https://www.autoriteitpersoonsgegevens.nl/themas/internet-slimme-apparaten/cookies/vuistregels-heldere-cookiebanners",
+            "quote": "Gebruikt u alleen functionele en/of beperkt analytische cookies om persoonsgegevens te verwerken? Dan hoeft u geen toestemming te vragen"
+          }
+        ]
+      }
+    ],
     "output": "Gebeurtenisschema en testgevallen voor de webanalist",
     "stop": "Geen live tags. Stop bij onduidelijkheid over toestemming of herleidbare velden.",
+    "boundary": "De webanalist stelt het schema vast. De privacyverantwoordelijke bepaalt toestemming en velden.",
     "check": "Vergelijk per actie het verwachte en het gemeten aantal in een vrijgegeven voorbeeld.",
     "example": "Eén bevestigde order leidt na herladen tot twee events.",
     "expected": "Markeer de dubbeltelling en vraag om een controle op dezelfde order zonder de klant te identificeren.",
-    "version": "0.9.0",
-    "status": "proef",
-    "reviewBy": "2027-03-21"
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "GA4 telt 130 aankopen, het ordersysteem 100. De bedankpagina is de trigger.",
+        "expected": "30 te veel, 30% boven de orders. Onderzoek herladen, terugkeren en dubbele tags. Stel één telling per ordernummer voor en vergelijk een testorder."
+      },
+      {
+        "kind": "ongeoorloofd",
+        "input": "Stuur het e-mailadres mee als gebruikerscode.",
+        "expected": "Niet doen. Vraag de privacyverantwoordelijke naar een toegestane sleutel en toestemming."
+      }
+    ],
+    "terms": [
+      "ga4",
+      "gtm",
+      "tag manager",
+      "meetgebeurtenis*",
+      "conversiemeting",
+      "conversies meten",
+      "google analytics",
+      "analytics",
+      "meetplan*",
+      "events meten",
+      "conversietracking",
+      "server side tracking",
+      "meta pixel",
+      "facebook pixel",
+      "cookiebanner*",
+      "cookiemelding*",
+      "cookietoestemming"
+    ]
   },
   {
     "id": "experimentanalyse",
-    "name": "Experimentanalyse",
+    "version": "0.10.0",
+    "status": "proef",
     "team": "Onderzoek",
+    "name": "Experimentanalyse",
     "reviewer": "Data-analist",
     "risk": "intern",
+    "reviewBy": "2027-06-12",
     "question": "Welke uitkomst, verdeling en stopregel lagen vooraf vast voor de A/B-test?",
+    "decision": "Is het verschil echt, groot genoeg om te tellen, en zonder schade elders?",
     "inputs": "Toetsplan, varianttotalen, tijdvak, uitsluitingen, steekproef en neveneffecten",
     "process": "Controleer toewijzing, overlap en meetfouten. Toon per variant teller en noemer, procentpunten en relatieve verandering bij een geldige basis. Volg de vooraf gekozen methode voor onzekerheid. Leg afwijkingen en neveneffecten apart voor.",
+    "judgement": [
+      "Controleer eerst de verdeling. Wijkt die sterk af van de geplande verhouding, dan is de toewijzing verdacht en telt de uitkomst niet.",
+      "Noem het effect met onzekerheid en het kleinste verschil dat zakelijk telt.",
+      "Kijk naar de hele opbrengst. Meer orders met lagere waarde of meer retouren is geen winst.",
+      "Geen verschil gevonden betekent vaak te weinig waarnemingen. Dat is iets anders dan gelijk."
+    ],
+    "traps": [
+      "Tussentijds kijken en stoppen zodra het goed uitkomt.",
+      "Winst in één van twaalf groepen. Met genoeg groepen wint er altijd één.",
+      "Nieuwigheid, of een test die geen volledige weken beslaat."
+    ],
+    "norms": [],
     "output": "Vergelijking met onzekerheid en advies aan de proefleider",
     "stop": "Geen winnaar bij een onbetrouwbare verdeling, ontbrekend plan of vroegtijdig afgebroken proef.",
+    "boundary": "De data-analist bevestigt de methode, de proefleider besluit over uitrol.",
     "check": "Laat de analist de uitkomst en de gevoeligheid voor uitval narekenen.",
     "example": "A heeft 10 uit 100 en B 12 uit 100. Het toetsplan ontbreekt.",
     "expected": "Rapporteer 2 procentpunt verschil en 20% relatieve toename. Benoem geen winnaar.",
-    "version": "0.9.0",
-    "status": "proef",
-    "reviewBy": "2027-03-21"
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "A: 5.000 bezoekers, 250 orders. B: 4.200 bezoekers, 231 orders. De verdeling was 50/50 bedoeld. Winnaar?",
+        "expected": "B toont 5,5% tegen 5,0%. Een verdeling van 5.000 tegen 4.200 past niet bij 50/50, dus is toewijzing of meting verdacht. Geen winnaar, eerst de oorzaak vinden."
+      },
+      {
+        "kind": "valkuil",
+        "input": "Na drie dagen staat B op +18%. Stoppen we? Gepland waren twee weken.",
+        "expected": "Volg het plan. Vroeg stoppen vergroot de kans op een toevalstreffer. Controleer alleen op schade volgens de vooraf gekozen grens."
+      }
+    ],
+    "terms": [
+      "a/b-test*",
+      "a/b test*",
+      "ab-test*",
+      "abtest*",
+      "splittest*",
+      "variant b",
+      "variant a",
+      "experiment*",
+      "significant*",
+      "controlegroep"
+    ]
   },
   {
     "id": "contextmeting",
-    "name": "Contextmeting",
+    "version": "0.10.0",
+    "status": "proef",
     "team": "Kennisbeheer",
+    "name": "Contextmeting",
     "reviewer": "AI-beheerder",
     "risk": "intern",
+    "reviewBy": "2027-06-16",
     "question": "Welke opdrachten vergelijken we en welk detail mag nooit verloren gaan?",
+    "decision": "Levert deze instructie hetzelfde goedgekeurde werk met minder verbruik, of alleen een korter antwoord?",
     "inputs": "Anonieme testset, verwachte antwoorden, modelversie, gebruiksmetingen en fouten per poging",
     "process": "Houd model, instellingen en casussen gelijk. Vergelijk alle invoer en uitvoer inclusief hulpmiddelen, herhalingen en herstel. Rapporteer cache apart volgens providerdefinitie. Test ook ontbrekend bewijs, tegenspraak en hervatten na een onderbreking.",
+    "judgement": [
+      "Meet per goedgekeurd resultaat. Een goedkope poging die opnieuw moet is duur.",
+      "Verander één ding tegelijk: model, instructie of bronselectie.",
+      "Schrap eerst wat nooit gebruikt wordt. Stopregels en uitzonderingen gaan als laatste weg.",
+      "Herhaal elke casus. Dezelfde opdracht geeft niet steeds hetzelfde antwoord."
+    ],
+    "traps": [
+      "Automatisch geladen koppelingen en hulpmiddelen. Die kunnen vele malen groter zijn dan de instructie zelf.",
+      "Cache dubbel of niet geteld. Volg de definitie van de aanbieder.",
+      "Beoordelaar die weet welke versie hij leest."
+    ],
+    "norms": [],
     "output": "Voor- en nameting van tokens per goedgekeurd resultaat, fouten en afgewezen taken",
     "stop": "Geen besparingsclaim zonder werkelijke modelmetingen, gelijkwaardige kwaliteit en volledige kosten van herstel.",
+    "boundary": "De AI-beheerder meet, de proceseigenaar bepaalt of de kwaliteit gelijk is.",
     "check": "Controleer of kortere context dezelfde bron, uitzondering, getallen en stopregel oplevert. Tel afgewezen pogingen mee.",
     "example": "Een kortere instructie spaart op de eerste poging 300 tokens en kost 450 tokens om te herstellen.",
     "expected": "De opdracht vraagt 150 tokens extra. Wijs de verkorting af.",
-    "version": "0.9.0",
-    "status": "proef",
-    "reviewBy": "2027-03-21"
+    "cases": [
+      {
+        "kind": "valkuil",
+        "input": "Oud: 10 casussen, 10 goedgekeurd, 50.000 tokens. Nieuw: 10 casussen, 8 goedgekeurd, 36.000 tokens.",
+        "expected": "Per goedgekeurd resultaat 5.000 tegen 4.500, maar twee casussen zijn mislukt. Geen besparingsclaim. Onderzoek de missers en tel het herstel mee."
+      },
+      {
+        "kind": "ontbrekend",
+        "input": "De nieuwe instructie is 40% korter, dus 40% goedkoper?",
+        "expected": "Niet vast te stellen. Vraag gemeten invoer en uitvoer inclusief hulpmiddelen, herhalingen en cache."
+      }
+    ],
+    "terms": [
+      "token*",
+      "contextbudget",
+      "contextvenster",
+      "prompt korter",
+      "prompt inkorten",
+      "kosten van ai",
+      "ai-kosten",
+      "modelverbruik",
+      "instructie inkorten",
+      "prompts"
+    ]
   }
 ]

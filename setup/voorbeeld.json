@@ -23,13 +23,26 @@
   "work": {
     "Advertenties": {
       "owner": "Campagneleider",
-      "aliases": ["kosten per order", "media euro"],
+      "aliases": [
+        "kosten per order",
+        "media euro"
+      ],
       "input": "Vrijgegeven kosten en verkopen over dezelfde periode.",
       "output": "Advies aan campagneleider met kosten per bevestigde verkoop.",
       "accept": "Beide totalen sluiten aan op de bron. Stop als er geen bevestigde verkopen zijn.",
       "sources": [
         "meetplan"
-      ]
+      ],
+      "measure": {
+        "name": "Tijd per campagnebesluit",
+        "unit": "minuten",
+        "direction": "lager",
+        "before": 90,
+        "target": 45,
+        "source": "Schatting campagneleider, november 2026",
+        "date": "2026-12-21",
+        "results": []
+      }
     },
     "Boekhouding": {
       "owner": "Controller",
@@ -49,7 +62,32 @@
       "name": "Drukproef",
       "question": "Welke specificatie en referentieversie zijn goedgekeurd?",
       "process": "Vergelijk versienummer, maatvoering en afloop met de schriftelijke specificatie. Leg elke afwijking vast.",
-      "check": "Laat de studio een afwijking aan de hand van de referentie reconstrueren."
+      "check": "Laat de studio een afwijking aan de hand van de referentie reconstrueren.",
+      "decision": "Mag deze drukproef naar de klant, of eerst terug naar de vormgever?",
+      "judgement": [
+        "Vergelijk eerst het versienummer. Een perfecte controle van de verkeerde versie is waardeloos.",
+        "Meet het eindformaat en de afloop los van elkaar. Een juist totaal verbergt soms een te smalle afloop.",
+        "Controleer tekst die de klant wettelijk nodig heeft apart, zoals prijzen, data en ingrediënten."
+      ],
+      "traps": [
+        "Kleuren beoordeeld op een beeldscherm. Alleen een gekalibreerde proef zegt iets over drukwerk.",
+        "Een oude opmerking die al verwerkt leek. Loop de vorige correctieronde regel voor regel na.",
+        "Beeld met te weinig pixels op ware grootte. Reken de resolutie om naar het eindformaat."
+      ],
+      "stop": "Stop zonder goedgekeurde specificatie of als het versienummer afwijkt.",
+      "boundary": "De studiochef geeft de proef vrij. De klant geeft het drukakkoord.",
+      "cases": [
+        {
+          "kind": "valkuil",
+          "input": "Specificatie: 210 bij 297 mm, afloop 3 mm. Bestand: 216 bij 303 mm, afloopveld ingesteld op 0 mm.",
+          "expected": "Het totale formaat klopt met 3 mm rondom, maar de afloop staat niet als afloop ingesteld. Laat de vormgever dit herstellen voordat de proef weggaat."
+        },
+        {
+          "kind": "tegenstrijdig",
+          "input": "De opdrachtbevestiging noemt versie 4, de bestandsnaam versie 3.",
+          "expected": "Beoordeel niets op vormgeving. Vraag de studiochef welke versie is goedgekeurd en toon beide vindplaatsen."
+        }
+      ]
     }
   ],
   "sources": [
@@ -74,6 +112,25 @@
         "meetplan"
       ],
       "status": "concept"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "actieve klant",
+      "meaning": "Een klant met minstens één betaalde opdracht in de afgelopen twaalf maanden.",
+      "owner": "Projectleider"
+    }
+  ],
+  "later": [
+    {
+      "task": "Klantvragen",
+      "why": "Kost dagelijks tijd. Start als het campagnebesluit bewezen werkt."
+    }
+  ],
+  "excluded": [
+    {
+      "task": "Salarisadministratie",
+      "why": "Blijft bij het externe kantoor. Deze gegevens horen niet in de gedeelde map."
     }
   ]
 }

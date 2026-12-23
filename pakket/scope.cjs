@@ -1,5 +1,76 @@
 const catalog = require("./catalogus.json");
+const kinds = ["valkuil", "ontbrekend", "tegenstrijdig", "ongeoorloofd"];
+// Wat een vakspecialist toevoegt aan algemene modelkennis. Ook de vragenlijst voor maatwerk.
+const depth = {
+  decision: "Welk besluit neemt iemand met dit resultaat?",
+  judgement:
+    "Waar let jij op dat een beginner mist? Noem minstens drie vuistregels met de reden.",
+  traps: "Wat gaat er vaak mis, en waaraan zie je dat vroeg?",
+  stop: "Wanneer stop je en haal je er iemand bij?",
+  boundary: "Wat mag alleen de bevoegde persoon beslissen of uitvoeren?",
+  cases:
+    "Welk geval zag er goed uit en was het niet? Wat was het juiste antwoord?",
+};
+// Mappen die de controle uit veiligheid overslaat. Een taak met zo'n naam zou onzichtbaar worden.
+const skip = new Set([
+  "node_modules",
+  "vendor",
+  "__pycache__",
+  "dist",
+  "build",
+  "out",
+  "target",
+  "release",
+  "coverage",
+  "secrets",
+  "credentials",
+  "private",
+  "raw",
+  "archief",
+]);
+const hidden = (name) =>
+  skip.has(name.normalize("NFC").toLowerCase()) ||
+  /(^|[_. -])(geheim|secret|password|token|key|wachtwoord|credentials?)([_. -]|$)/i.test(
+    name,
+  );
+// De dag van de gebruiker, ook vlak na middernacht.
+const today = () => new Date().toLocaleDateString("sv-SE");
+// Tekst van de klant blijft tekst. Ook een losse regelterugloop of backslash opent geen kop of link.
+const literal = (s) =>
+  String(s)
+    .replace(/\r\n?|[\u2028\u2029]/g, "\n")
+    .replace(/\\(?=[!-/:-@[-`{-~]|$)/gm, "\\\\")
+    .replace(/[<>[\]!]/g, "\\$&");
+const fromLiteral = (s) => s.replace(/\\([!-/:-@[-`{-~])/g, "$1");
+const normalize = (s) =>
+  " " +
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim() +
+  " ";
+// Eigen vakinhoud staat altijd op één regel en kan de opbouw van een bestand niet breken.
+const flat = (x) =>
+  typeof x === "string"
+    ? x.replace(/\s*[\r\n\u2028\u2029]+\s*/g, " ").trim()
+    : Array.isArray(x)
+      ? x.map(flat)
+      : x && typeof x === "object"
+        ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, flat(v)]))
+        : x;
 const hasText = (value) => typeof value === "string" && !!value.trim();
+const isList = (value) => Array.isArray(value) && value.every(hasText);
+const isCases = (value) =>
+  Array.isArray(value) &&
+  value.every(
+    (c) => c && kinds.includes(c.kind) && hasText(c.input) && hasText(c.expected),
+  );
+const code = (value) =>
+  hasText(value) &&
+  /^[a-z][a-z0-9-]{0,47}$/.test(value) &&
+  !/^(con|prn|aux|nul|com\d|lpt\d)$/.test(value);
 const realDate = (value) =>
   hasText(value) &&
   /^\d{4}-\d\d-\d\d$/.test(value) &&
@@ -48,10 +119,26 @@ function selected(p) {
       )
     )
       throw Error("Maatwerk vereist team, name, question, process en check");
+    // De catalogus heeft een eigen controle, met bronnen per vakregel.
+    for (const k of ["judgement", "traps", "norms", "terms"])
+      if (!catalog.includes(item) && item[k] !== undefined && !isList(item[k]))
+        throw Error("Gebruik een lijst met teksten voor " + k);
+    if (item.cases !== undefined && !isCases(item.cases))
+      throw Error("Een proef vereist kind, input en expected bij " + item.name);
+    if (item.risk !== undefined && !["intern", "klant", "beperkt"].includes(item.risk))
+      throw Error("Gebruik voor risk intern, klant of beperkt bij " + item.name);
     checkedName(item.name);
     checkedName(item.team);
     const id = slug(item.name),
       team = slug(item.team);
+    if (hidden(id) || hidden(team))
+      throw Error(
+        "Kies een andere naam voor " +
+          item.team +
+          " / " +
+          item.name +
+          ". Mappen met zo'n woord worden uit veiligheid overgeslagen.",
+      );
     if (
       lookup.has(item.name) ||
       paths.has(id) ||
@@ -60,7 +147,7 @@ function selected(p) {
       throw Error("Dubbele naam of botsende map voor " + item.name);
     paths.add(id);
     teams.set(team, item.team);
-    lookup.set(item.name, item);
+    lookup.set(item.name, catalog.includes(item) ? item : flat(item));
   }
   if (new Set(p.tasks).size !== p.tasks.length)
     throw Error("Dubbele taak in de selectie");
@@ -80,6 +167,84 @@ function processFor(p, t) {
     sources: work.sources ?? [],
   };
 }
+const day = (value) => Date.parse(value) / 86400000;
+function checkMeasure(m, task) {
+  if (m === undefined) return;
+  if (
+    !hasText(m?.name) ||
+    !hasText(m.unit) ||
+    !["lager", "hoger"].includes(m.direction) ||
+    ![m.before, m.target].every(Number.isFinite) ||
+    (m.date !== undefined && (!realDate(m.date) || m.date > today())) ||
+    !Array.isArray(m.results ?? []) ||
+    (m.results || []).some(
+      (r) =>
+        !realDate(r?.date) ||
+        r.date > today() ||
+        !Number.isFinite(r.value) ||
+        !Number.isInteger(r.samples) ||
+        r.samples < 1,
+    )
+  )
+    throw Error(
+      "Onvolledige meting bij " +
+        task +
+        ". Gebruik name, unit, direction, before, target en results met date, value en samples. Een datum ligt niet in de toekomst.",
+    );
+}
+function checkConfirmed(c, task) {
+  if (c === undefined) return;
+  if (
+    !hasText(c?.owner) ||
+    !realDate(c.date) ||
+    c.date > today() ||
+    !realDate(c.until) ||
+    c.until <= c.date ||
+    day(c.until) - day(c.date) > 184
+  )
+    throw Error(
+      "Een lokale herbevestiging bij " +
+        task +
+        " vraagt owner, date en until, met een duur van hooguit zes maanden vanaf uiterlijk vandaag.",
+    );
+}
+function checkNotes(p, tasks) {
+  const ids = new Set();
+  for (const l of listOf(p, "lessons")) {
+    if (
+      !code(l?.id) ||
+      ids.has(l.id) ||
+      !realDate(l.date) ||
+      !["task", "owner", "situation", "rule"].every((k) => hasText(l[k])) ||
+      [l.situation, l.rule].some((x) => x.length > 400) ||
+      hasText(l.example) !== hasText(l.expected)
+    )
+      throw Error(
+        "Een les vraagt een unieke code, date, task, owner, een korte situation en rule. Geef example en expected samen.",
+      );
+    ids.add(l.id);
+  }
+  const terms = new Set();
+  for (const g of listOf(p, "glossary")) {
+    if (
+      !["term", "meaning", "owner"].every((k) => hasText(g?.[k])) ||
+      g.term.length > 70 ||
+      /[\r\n#]/.test(g.term) ||
+      terms.has(g.term.toLowerCase())
+    )
+      throw Error("Een begrip vraagt een unieke korte term, meaning en owner.");
+    terms.add(g.term.toLowerCase());
+  }
+  for (const k of ["later", "excluded"])
+    if (listOf(p, k).some((x) => !hasText(x?.task) || !hasText(x.why)))
+      throw Error("Noem bij uitgesteld en uitgesloten werk task en why.");
+  const names = tasks.map((t) => t.name);
+  return listOf(p, "lessons").filter((l) => names.includes(l.task));
+}
+function listOf(p, key) {
+  if (!Array.isArray(p[key] ?? [])) throw Error("Verwacht een lijst voor " + key);
+  return p[key] || [];
+}
 function inspectProfile(p) {
   if (!p || typeof p !== "object" || Array.isArray(p))
     throw Error("Ongeldig profiel");
@@ -94,10 +259,12 @@ function inspectProfile(p) {
     goal: "Welke uitkomst heeft als eerste prioriteit?",
     policy:
       "Welke bronnen, modellen en handelingen zijn toegestaan? Wat blijft lokaal?",
-    date: "Wat is de bevestigingsdatum van de intake?",
+    date: "Klopt deze samenvatting van ons gesprek? Na je ja noteer ik de datum van vandaag.",
   }))
     if (key === "date" ? !realDate(p.date) : !hasText(p[key]))
       gaps.push({ field: key, question });
+  if (realDate(p.date) && p.date > today())
+    throw Error("De intakedatum ligt in de toekomst. Gebruik de datum van het akkoord.");
   if (!p.tasks?.length)
     gaps.push({
       field: "tasks",
@@ -108,11 +275,11 @@ function inspectProfile(p) {
   if (!Array.isArray(p.sources ?? []))
     throw Error("Bronnen moeten een lijst zijn");
   for (const s of p.sources || []) {
+    if (code(s?.id) && hidden(s.id + ".md"))
+      throw Error("Kies een andere code voor bron " + s.id + ". Dit woord wordt overgeslagen.");
     if (
       !s ||
-      !hasText(s.id) ||
-      /^(con|prn|aux|nul|com\d|lpt\d)$/.test(s.id) ||
-      !/^[a-z][a-z0-9-]{0,47}$/.test(s.id) ||
+      !code(s.id) ||
       registry.has(s.id) ||
       !["title", "location", "owner"].every((k) => hasText(s[k])) ||
       !realDate(s.date) ||
@@ -150,6 +317,8 @@ function inspectProfile(p) {
       throw Error("Onbekende bron bij " + t.name);
     if (w.next && (!p.tasks.includes(w.next) || w.next === t.name))
       throw Error("Onbekende of circulaire directe overdracht bij " + t.name);
+    checkMeasure(w.measure, t.name);
+    checkConfirmed(w.confirmed, t.name);
     return {
       team: t.team,
       task: t.name,
@@ -185,12 +354,13 @@ function inspectProfile(p) {
       review,
       status,
     }));
-  const today = new Date().toISOString().slice(0, 10);
+  const now = today();
   const warnings = sources
     .filter(
-      (s) => s.status !== "bevestigd" || s.review <= today || s.date > today,
+      (s) => s.status !== "bevestigd" || s.review <= now || s.date > now,
     )
     .map((s) => s.id + " eerst laten bevestigen of herzien");
+  warnings.push(...orphans(p).map((o) => o.text));
   if (!Array.isArray(p.claims ?? []))
     throw Error("Inzichten moeten een lijst zijn");
   for (const t of tasks) {
@@ -202,10 +372,10 @@ function inspectProfile(p) {
   for (const c of p.claims || []) {
     if (
       !c ||
-      !hasText(c.id) ||
-      /^(con|prn|aux|nul|com\d|lpt\d)$/.test(c.id) ||
-      !/^[a-z][a-z0-9-]{0,47}$/.test(c.id) ||
+      !code(c.id) ||
+      hidden(c.id + ".md") ||
       ids.has(c.id) ||
+      !isList(claimTasks(c)) ||
       !["statement", "locator", "owner"].every((k) => hasText(c[k])) ||
       !["concept", "bevestigd", "betwist"].includes(c.status) ||
       !Array.isArray(c.sources) ||
@@ -216,9 +386,9 @@ function inspectProfile(p) {
         "Controleer per inzicht de unieke code, bewering, vindplaats, eigenaar, status en bronnen.",
       );
     ids.add(c.id);
-    const task = scope.find((t) => t.task === c.task);
-    if (!task) continue;
-    if (c.sources.some((id) => !task.sources.includes(id)))
+    const linkedTasks = scope.filter((t) => claimTasks(c).includes(t.task));
+    if (!linkedTasks.length) continue;
+    if (linkedTasks.some((t) => c.sources.some((id) => !t.sources.includes(id))))
       throw Error("Bron niet toegewezen aan de taak voor " + c.id);
     const linked = c.sources.map((id) => registry.get(id));
     const review = linked.map((s) => s.review).sort()[0];
@@ -226,15 +396,15 @@ function inspectProfile(p) {
       c.status === "betwist" || linked.some((s) => s.status === "betwist")
         ? "betwist"
         : c.status === "bevestigd" &&
-            linked.every((s) => s.status === "bevestigd" && s.date <= today) &&
-            review > today
+            linked.every((s) => s.status === "bevestigd" && s.date <= now) &&
+            review > now
           ? "bevestigd"
           : "concept";
     if (status !== "bevestigd")
       warnings.push(c.id + " is " + status + " en mag geen conclusie dragen");
     claims.push({
       id: c.id,
-      task: c.task,
+      tasks: linkedTasks.map((t) => t.task),
       statement: c.statement,
       locator: c.locator,
       owner: c.owner,
@@ -243,13 +413,69 @@ function inspectProfile(p) {
       review,
     });
   }
-  return { ready: !gaps.length, gaps, scope, sources, claims, warnings };
+  return {
+    ready: !gaps.length,
+    gaps,
+    scope,
+    sources,
+    claims,
+    lessons: checkNotes(p, tasks),
+    depth: tasks
+      .filter((t) => !catalog.includes(t))
+      .flatMap((t) =>
+        missingDepth(t).map((field) => ({
+          task: t.name,
+          field,
+          question: depth[field],
+        })),
+      ),
+    warnings,
+  };
 }
+// Wat nergens bij hoort zou zonder melding verdwijnen.
+function orphans(p) {
+  const tasks = p.tasks || [],
+    known = (t) => tasks.includes(t),
+    used = new Set(tasks.flatMap((t) => p.work?.[t]?.sources || [])),
+    row = (list, value, text) => ({ list, value, text });
+  return [
+    ...(p.sources || [])
+      .filter((s) => !used.has(s.id))
+      .map((s) => row("sources", s.id, "Bron " + s.id + " is nog aan geen taak gekoppeld")),
+    ...(p.claims || [])
+      .filter((c) => !claimTasks(c).some(known))
+      .map((c) => row("claims", c.id, "Inzicht " + c.id + " hoort bij geen gekozen taak")),
+    ...(p.lessons || [])
+      .filter((l) => !known(l.task))
+      .map((l) => row("lessons", l.task, "Een les noemt de onbekende taak " + l.task)),
+    ...["notes", "work"].flatMap((list) =>
+      Object.keys(p[list] || {})
+        .filter((t) => !known(t))
+        .map((t) => row(list, t, "Afspraken voor de onbekende taak " + t)),
+    ),
+  ];
+}
+const claimTasks = (c) => c.tasks ?? [c.task];
+const missingDepth = (t) =>
+  Object.keys(depth).filter((k) =>
+    ["judgement", "traps", "cases"].includes(k) ? !t[k]?.length : !hasText(t[k]),
+  );
 module.exports = {
+  today,
+  hidden,
+  literal,
+  fromLiteral,
+  normalize,
+  orphans,
   catalog,
   selected,
   slug,
   processFor,
   inspectProfile,
+  claimTasks,
+  missingDepth,
+  isCases,
+  isList,
+  kinds,
   realDate,
 };

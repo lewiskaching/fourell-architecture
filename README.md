@@ -2,15 +2,23 @@
 
 **Pak de download uit**, open de map met `AGENTS.md` in je AI-agent en typ één zin.
 
-> Start Fourell. Help me mijn eerste werkmap in te richten.
+> Lees AGENTS.md en start Fourell.
 
-Kies je werkmap en vertel wat je de laatste keer aan een collega vroeg. Je mag documenten overslaan. De agent werkt je antwoorden uit, laat zien wat er verandert en wacht op je akkoord. Vraag daarna in een nieuwe chat vanuit de **klantmap** om diezelfde opdracht. Je hoeft geen terminal te openen, takenlijst in te vullen of aparte skills te downloaden.
-
-Laadt de agent de instructies niet vanzelf? Zeg **“Lees AGENTS.md en start Fourell.”** Zonder schrijfrechten blijft het bij een voorstel.
+Vraagt je agent of je deze map vertrouwt, bevestig dat dan. Anders laadt hij de instructies soms stil niet. De agent vraagt welke map je wilt gebruiken en hoe de laatste keer verliep dat je een opdracht uit handen wilde geven. Je mag documenten overslaan. Je ziet eerst wat er verandert en geeft daarna pas akkoord. Vraag vervolgens in een nieuwe chat vanuit je **eigen werkmap** om diezelfde opdracht. Je hoeft geen terminal te openen, takenlijst in te vullen of aparte skills te downloaden. Zonder schrijfrechten blijft het bij een voorstel.
 
 [Voorbeeld van een werkdag](setup/dagelijks.md) · [35 taakskills](Skills.html) · [10 externe verwijzingen](setup/extern.md) · [Organisatiebrede proef](setup/organisatie.md)
 
-Wil je zelf kiezen? Open `Skills.html` lokaal, zoek een werkzaamheid en sla de selectie op voor de intake. Je keuze verdwijnt uit het venster bij sluiten of vernieuwen. De lijst installeert niets.
+## Wat je krijgt
+
+Een werkmap van gewone tekstbestanden waarin iedere gekozen taak op vakniveau is uitgewerkt en met je bedrijf meegroeit.
+
+- **Een vakgenoot per taak.** Elke taak bevat het besluit waar het om draait, wat een senior controleert, veelgemaakte fouten, de grens van de bevoegdheid en moeilijke proefgevallen. Jullie eigen regels gaan voor.
+- **Correcties blijven bewaard.** Zegt een expert “voortaan zo”, dan wordt dat een regel én een proefgeval. Niemand hoeft het een tweede keer uit te leggen.
+- **Eén veilige weg om te veranderen.** Eerst een voorstel, dan akkoord, met de vorige stand als herstelpunt. Eigen aanpassingen worden nooit stil overschreven.
+- **Een vast ritme.** Het onderhoud noemt één eerste handeling. Verlopen kennis draagt geen conclusies.
+- **Zichtbare waarde.** Per taak een nulmeting en een vergelijking, en daarna de volgende kans.
+
+De eerste versie van een taak is een concept tot je eigen specialist haar heeft beoordeeld. De agent geeft advies en concepten. Versturen, boeken, betalen en publiceren doet een bevoegd persoon.
 
 ## Probeer het zonder bedrijfsgegevens
 
@@ -22,59 +30,59 @@ Verwacht €35 (€840 / 24) met vindplaats. De 42 platformconversies zijn geen 
 
 ## Kies je route
 
-- **Nieuwe omgeving.** Beschrijf één echte opdracht. De agent brengt doelen, taken, overdrachten en bronnen in kaart. Samen kiezen jullie wat wordt ingericht en wat buiten de installatie blijft.
+- **Nieuwe omgeving.** Beschrijf één echte opdracht. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft.
 - **Bestaande omgeving.** Kies eerst of je ongewijzigd wilt werken of een rapport wilt. Een onderzoek verandert niets. Aanvullingen vereisen een apart akkoord.
+- **Fourell-werkmap.** Stel direct je vraag. Onderhoud is hooguit één regel.
 - **Hervatten.** Wijs het toegestane hervatpunt aan. De agent controleert de laatste bevestigde stap.
 
-[Startinstructie](AGENTS.md) · [Interview](setup/questionnaire.md) · [Onderzoek](setup/bestaand.md) · [Installatie](setup/installatie.md) · [Acceptatie](setup/acceptatie.md)
+[Startinstructie](AGENTS.md) · [Interview](setup/questionnaire.md) · [Onderzoek](setup/bestaand.md) · [Installatie](setup/installatie.md) · [Acceptatie](setup/acceptatie.md) · [Slotvraag](setup/desktop.md)
 
-De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alleen start geen model. Er zijn verwijzingen voor Claude, Gemini, Cursor en Copilot. Geef bij andere agents de startzin hierboven. Een agent zonder bestandstoegang heeft de relevante teksten van de gebruiker nodig.
-
-## Wat de klant krijgt
-
-Eén klantomgeving met gekozen processen en vaardigheden, lokale afspraken, een profiel, bronverwijzingen, een kennisregister, een logboek en acceptatieproeven. De [catalogus](pakket/catalogus.json) is uitbreidbaar via het klantprofiel. De aanvullende velden in [het voorbeeld](setup/voorbeeld.json) demonstreren een maatwerkproces naast marketing en boekhouding. Het voorbeeld is fictief.
-
-De eerste versie van een taak is een concept. Bronkaarten documenteren de herkomst. Een agent met toestemming moet het bronmateriaal nog controleren en verwerken. Het pakket verleent geen technische toegangsrechten, voert geen boekingen uit en synchroniseert geen software, websites of externe skills. Scheid omgevingen fysiek wanneer teams elkaars gegevens niet mogen zien.
+De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alleen start geen model. Er zijn verwijzingen voor Claude, Gemini, Cursor en Copilot. Geef bij andere agents de startzin hierboven. Een agent zonder bestandstoegang heeft de relevante teksten van de gebruiker nodig. Wil je zelf taken kiezen, open dan `Skills.html` lokaal en sla de selectie op voor de intake. De lijst installeert niets.
 
 ## Van afdeling naar organisatie
 
-Bij verschillende leesrechten gebruik je [afzonderlijke domeinen](setup/domeinen.json). De [beheerhandleiding](setup/organisatie.md) beschrijft de installatie per domein, het vergelijken van versies, de controle op gewijzigde skills, de proefregistratie en de meting van bedrijfswaarde. Het pakket ondersteunt een begeleide pilot. Er is nog geen onafhankelijke organisatiebrede praktijktest uitgevoerd.
+Bij verschillende leesrechten gebruik je [afzonderlijke domeinen](setup/domeinen.json). De [beheerhandleiding](setup/organisatie.md) beschrijft de installatie per domein, wijzigingen, de proefregistratie en de meting van bedrijfswaarde. Het pakket verleent zelf geen toegangsrechten. Scheid omgevingen fysiek wanneer teams elkaars gegevens niet mogen zien.
 
-De ingebouwde skills zijn eigen Fourell-werkinstructies in proefstatus. Rol, gevoeligheid en de eerste herzieningsdatum zijn voorgestelde keuzes van de pakketbeheerder. Bevestig deze lokaal. De catalogus doet geen uitspraak over de beschikbaarheid van externe software of de expertise van een model.
+Het pakket ondersteunt een begeleide pilot. Er is nog geen onafhankelijke praktijktest in een organisatie uitgevoerd en geen vakspecialist heeft de 35 taken formeel beoordeeld. De ingebouwde skills hebben daarom proefstatus. Rol, gevoeligheid en herzieningsdatum zijn voorstellen van de pakketbeheerder. Bevestig ze lokaal.
 
 ## Ontwikkeling
 
-Gebruik Node.js 24 voor de optionele lokale controles en generator. Er zijn geen externe runtime-afhankelijkheden. Voer de opdrachten uit in de uitgepakte startmap. Onderstaande opdrachten werken lokaal.
+Gebruik Node.js 24 voor de optionele lokale controles en generator. Er zijn geen externe runtime-afhankelijkheden. Voer de opdrachten uit in de uitgepakte startmap.
 
 ```sh
 npm test
 node pakket/cli.cjs begeleid
 node pakket/cli.cjs taken boekhouding
-node pakket/cli.cjs meting setup/meting.json
 node pakket/cli.cjs intake setup/voorbeeld.json
+node pakket/cli.cjs meting setup/meting.json
 ```
 
 [Het uitvoerprotocol](CONTEXT.md) regelt toestemming, oplevering en voortgang. De goedkeuringscode is een controle op wijzigingen. Zij vervangt geen menselijke autorisatie. De controles lezen lokale bestanden. Houd ook de uitvoer van de opdrachten binnenshuis. Test aanpassingen op een herstelbare kopie zonder gelijktijdige schrijvers.
 
 | Onderdeel | Waar je aan werkt |
 | --- | --- |
-| Interview en stopmomenten | [Vragen](setup/questionnaire.md) en [overdracht](setup/overdracht.md) |
-| Dagelijks gebruik en kenniswijzigingen | [Handleiding](setup/dagelijks.md), [opdrachten](pakket/werk.cjs) en [herziening](pakket/kennis.cjs) |
-| Selectie en controles | [Profielregels](pakket/scope.cjs) en [profielvelden](pakket/profile.json) |
-| Procescontracten en kennis | [Generator](pakket/workspace.cjs) |
+| Interview en stopmomenten | [Vragen](setup/questionnaire.md), [volgorde](pakket/begeleiding.cjs) en [overdracht](setup/overdracht.md) |
+| Selectie en profielregels | [Controles](pakket/scope.cjs) en [profielvelden](pakket/profile.json) |
+| Klantmap | [Generator](pakket/workspace.cjs) en [startpagina, ritme, kansen en waarborgen](pakket/onderdelen.cjs) |
+| Vakinhoud | [Catalogus](pakket/catalogus.json) en [opmaak van skill en proef](pakket/skills.cjs) |
+| Dagelijkse opdracht | [Route, controles en context](pakket/werk.cjs) |
+| Wijzigen, leren en herstellen | [Eén wijzigroute](pakket/wijzig.cjs) en [veilige bestandstoegang](pakket/bestand.cjs) |
+| Onderhoud, agenda en afronden | [Ritme](pakket/ritme.cjs) |
+| Controle en proefdossier | [Beheer](pakket/beheer.cjs) |
 | Bestaande mappen | [Inventaris en voorstellen](pakket/audit.cjs) |
-| Goedkeuring en uitvoering | [Lokale opdrachten](pakket/cli.cjs) |
-| Praktijktests | [Inrichting en controle](tests/routes.test.cjs) en [compatibiliteit](tests/workspace.test.cjs) |
+| Opdrachten | [Lokale opdrachten](pakket/cli.cjs) |
 
 De bibliotheekfuncties `context`, `generate` en `exportTo` ondersteunen bestaande aanroepen met een minimale taakselectie. `exportTo` maakt direct een nieuwe submap. Gebruik voor nieuwe klanttrajecten de CLI met intakecontrole, plan en akkoord. Onbekende taken geven een fout tot de selectie of het maatwerk is aangevuld.
 
 Voor `controle`, `toets`, `extern` en `vergelijk` betekent exitcode 2 dat het gecontroleerde dossier, een verschil of een conflict aandacht vraagt. Een verwerkingsfout geeft code 1. Een technisch geslaagde opdracht met code 0 is geen machtiging om live te gaan.
 
-## Onderhoud
+## Onderhoud van het pakket
 
-Onderhoud [de catalogus](pakket/catalogus.json) als bronbestand. Behoud de skillcode, verhoog bij een gewijzigde instructie de skillversie en plan de herbeoordeling. Een ingetrokken skill krijgt status `ingetrokken`. Bouw de offline weergave opnieuw met `npm run catalogus`. De tests controleren of de getoonde informatie overeenkomt met de bron. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
+Onderhoud [de catalogus](pakket/catalogus.json) als bronbestand. Behoud de skillcode, verhoog bij een gewijzigde instructie de skillversie en plan de herbeoordeling. Spreid de datums, zodat niet alles tegelijk verloopt. Een ingetrokken skill krijgt status `ingetrokken`. Leg bij elke vakregel de officiële bron, de letterlijke passage en de controledatum vast. Bouw de offline weergave opnieuw met `npm run catalogus`. De tests controleren of iedere taak besluit, vakoordeel, valkuilen, bevoegdheid, proefgevallen en zoekwoorden bevat, en of de weergave overeenkomt met de bron.
 
-Houd meetbare kwaliteitscriteria en een voorbeeld van ontbrekende informatie bij elke taak. Test met `npm test`. Verhoog bij een uitgave de pakketversie en maak met `npm pack` een lokaal archief. De app kiest expliciet een pakketversie. Een wijziging hier verandert geen bestaande installatie.
+In de broncode staat ook de map `toetsing`. Daarmee controleer je met `npm run bronnen` of de vakregels nog kloppen en met `npm run examen` of een wijziging beter is dan de vorige versie. Deze map zit niet in het archief voor klanten.
+
+Verhoog bij een uitgave de pakketversie en maak met `npm pack` een lokaal archief. De app kiest expliciet een pakketversie. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
 
 ## Werkwijze en herkomst
 

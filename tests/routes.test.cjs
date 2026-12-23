@@ -29,7 +29,7 @@ test("Iedere ingang wijst naar de intake en de startmap blijft buiten de install
   assert.throws(() => start("."), /buiten/);
   const entry = fs.readFileSync("AGENTS.md", "utf8");
   assert.match(entry, /Welke map/);
-  assert.match(entry, /zoals die is/);
+  assert.match(entry, /zoals hij is/);
   for (const file of [
     "AGENTS.md",
     "CONTEXT.md",
@@ -86,7 +86,8 @@ test("Maatwerk, eigenaar, bronnen, kenniskaarten en overdracht overleven de inst
   });
   const { id, files, selection } = propose(dir, p);
   assert.equal(selection.scope.length, 3);
-  assert.equal(selection.warnings.length, 2);
+  assert.equal(selection.warnings.length, 3);
+  assert.match(selection.warnings.join(), /ongebruikt is nog aan geen taak gekoppeld/);
   assert.ok(!JSON.stringify(files).includes("BRON-UITGESLOTEN-33"));
   assert.match(files["teams/studio/drukproef/CONTEXT.md"], /Projectleider/);
   assert.match(files["teams/financien/boekhouding/CONTEXT.md"], /Controller/);
@@ -304,4 +305,55 @@ test("Een voorstelcode voor bestaande mappen vervalt bij gewijzigde scope, inclu
   write(dir, "akkoord.md", "Nieuw bewijs");
   assert.throws(() => apply(dir, null, plan.id), /gewijzigd/);
   assert.equal(fs.existsSync(path.join(dir, "AGENTS.md")), false);
+});
+test("Een gewone bedrijfsmap met kantoorbestanden geeft een bruikbaar beeld zonder iets te openen", (t) => {
+  const dir = temp(t);
+  for (const name of [
+    "Offertes/Prijslijst 2026 v1.xlsx",
+    "Offertes/Prijslijst 2026 v2 definitief.xlsx",
+    "Offertes/oud/Kopie van Prijslijst 2026.xlsx",
+    "Overleg/Notulen 2026-01-12.docx",
+    "Overleg/Notulen 2026-02-09.docx",
+    "Handboek.pdf",
+    "foto.jpg",
+    "wachtwoorden geheim.xlsx",
+  ])
+    write(dir, name, "GEHEIME-INHOUD");
+  const plan = run(["audit", dir]);
+  assert.deepEqual(plan.summary.documents, {
+    Excel: 3,
+    Word: 2,
+    pdf: 1,
+    afbeelding: 1,
+  });
+  const versions = plan.summary.findings.filter((f) => f.code === "VERSIES");
+  assert.equal(versions.length, 1);
+  assert.match(versions[0].action, /v2 definitief/);
+  assert.match(plan.advice, /aparte lege werkmap/);
+  assert.equal(plan.id, null);
+  assert.doesNotMatch(JSON.stringify(plan), /GEHEIME-INHOUD/);
+});
+test("Begrippen, lessen en kansen blijven binnen hun eigen afdeling", () => {
+  const { pick } = require("../pakket/beheer.cjs");
+  const p = structuredClone(require("../setup/domeinen.json"));
+  p.glossary = [
+    { domain: "studio", term: "groen", meaning: "Vrij", owner: "Studio" },
+    { domain: "administratie", term: "AFGESCHERMD", meaning: "x", owner: "y" },
+  ];
+  p.later = [{ domain: "administratie", task: "AFGESCHERMD", why: "x" }];
+  p.lessons = [
+    {
+      id: "les-1",
+      date: "2026-12-20",
+      task: "Boekhouding",
+      owner: "Controller",
+      situation: "x",
+      rule: "AFGESCHERMD",
+    },
+  ];
+  const files = generate(pick(p, "studio"));
+  assert.doesNotMatch(JSON.stringify(files), /AFGESCHERMD/);
+  assert.match(files["kennis/begrippen.md"], /groen/);
+  delete p.glossary[0].domain;
+  assert.throws(() => pick(p, "studio"), /domein/);
 });

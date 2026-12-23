@@ -1,89 +1,92 @@
-const fs = require("node:fs");
 const path = require("node:path");
 const { target, hash } = require("./audit.cjs");
-const { registration } = require("./beheer.cjs");
-const { realDate, catalog } = require("./scope.cjs");
+const { registration, intact, valid } = require("./beheer.cjs");
+const { read, peek } = require("./bestand.cjs");
+const {
+  realDate,
+  catalog,
+  normalize,
+  fromLiteral,
+  today: day,
+} = require("./scope.cjs");
 const { manual } = require("./skills.cjs");
 const { version } = require("../package.json");
 
-const terms = {
-  advertenties: [
-    "advertentie",
-    "ads",
-    "campagne",
-    "campagnes",
-    "wintercampagne",
-    "cpa",
-    "roas",
-    "kosten per verkoop",
-    "kosten per bevestigde verkoop",
-  ],
-  boekhouding: [
-    "factuur",
-    "boeking",
-    "boekingen",
-    "grootboek",
-    "e-boekhouden",
-    "boekhoudig",
-    "boekhoudng",
-  ],
-  "social-media": ["linkedin", "instagram", "social post", "socials"],
-  seo: ["zoekwoorden", "zoekverkeer", "zoekresultaten"],
-  webdesign: ["landingspagina", "webpagina", "websiteontwerp"],
-  offertes: ["offerte", "prijsvoorstel"],
-  klantvragen: ["klacht", "klantvraag"],
-  "werving-en-selectie": ["vacature", "sollicitatie"],
-  experimentanalyse: ["a/b-test", "a/b test", "splittest"],
-  contextmeting: ["tokengebruik", "tokens", "tokenverbruik", "contextbudget"],
-  meetplan: ["ga4", "gtm", "meetgebeurtenis"],
-  rapportages: ["rapportage", "dashboard"],
-  procesoverdracht: ["overdracht", "handoff"],
-};
-const normalize = (s) =>
-  " " +
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim() +
-  " ";
+// Algemene woorden voor een taak staan in de catalogus, eigen woorden in het register.
+const terms = new Map(
+  catalog.map((t) => [t.id, t.terms.filter((x) => x.length > 1)]),
+);
 const ask = (question, options) => ({
   phase: "verduidelijken",
   question,
   options,
 });
+const CHANGED =
+  "Dit bestand is met de hand aangepast. Laat de eigenaar de tekst bevestigen en leg haar daarna vast als lokaal maatwerk.";
 const stop = (reason, file) => ({ phase: "stop", blocked: true, reason, file });
 
-// Geen brede audit bij een gewone vraag. Alleen vaste paden en gevalideerde codes.
-function read(root, name) {
-  let here = root;
-  for (const part of name.split("/")) {
-    if (!/^[a-z0-9_-]+(?:\.(?:md|json))?$/i.test(part))
-      throw Error("Ongeldig pad.");
-    here = path.join(here, part);
-    const st = fs.lstatSync(here);
-    if (here !== path.join(root, name)) {
-      if (!st.isDirectory()) throw Error("Geen gewone map.");
-    } else if (!st.isFile() || st.nlink !== 1 || st.size > 524288)
-      throw Error("Geen klein lokaal bestand.");
-  }
-  return fs.readFileSync(here, "utf8").replace(/\r\n/g, "\n");
-}
+// Een ster staat voor de rest van een samenstelling, zoals *campagne in wintercampagne.
+const pattern = (phrase) =>
+  phrase
+    .split("*")
+    .map((x) => normalize(x).trim())
+    .join("*")
+    .split(" ")
+    .filter(Boolean);
+const same = (word, part) =>
+  part.startsWith("*")
+    ? word.length > part.length + 1 && word.endsWith(part.slice(1))
+    : part.endsWith("*")
+      ? word.startsWith(part.slice(0, -1))
+      : word === part;
+const phrases = (t) => [t.task, ...(terms.get(t.id) || []), ...(t.aliases || [])];
+// Langste treffer eerst. Een woord dat al bij een langere term hoort, telt niet opnieuw mee.
 function options(choices, query) {
-  const words = normalize(query);
-  return choices.filter((t) =>
-    [
-      t.task,
-      ...(Object.hasOwn(terms, t.id) ? terms[t.id] : []),
-      ...(t.aliases || []),
-    ].some((a) => normalize(a).trim() && words.includes(normalize(a))),
-  );
+  const words = normalize(query).trim().split(" "),
+    hits = [];
+  for (const t of choices)
+    for (const phrase of phrases(t)) {
+      const parts = pattern(phrase);
+      if (!parts.length) continue;
+      for (let i = 0; i + parts.length <= words.length; i++)
+        if (parts.every((x, j) => same(words[i + j], x)))
+          hits.push({
+            t,
+            at: parts.map((_, j) => i + j),
+            size: parts.length * 100 + parts.join("").length,
+          });
+    }
+  const taken = new Map(),
+    found = new Set();
+  for (const { t, at, size } of hits.sort((a, b) => b.size - a.size)) {
+    if (at.every((i) => taken.has(i) && taken.get(i) !== size)) continue;
+    for (const i of at) if (!taken.has(i)) taken.set(i, size);
+    found.add(t);
+  }
+  return choices.filter((t) => found.has(t));
 }
-function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
+// Alleen begrippen die in de vraag staan. Het hele overzicht gaat nooit mee.
+function meanings(root, reg, words) {
+  const file = "kennis/begrippen.md";
+  if (!reg.baseline[file]) return;
+  const raw = peek(root, file);
+  if (raw === null || !intact(reg, file, hash(raw)))
+    throw Error(CHANGED);
+  const used = raw
+    .split("\n## ")
+    .slice(1)
+    .map((x) => x.split("\n"))
+    .filter(([term]) => words.includes(normalize(term)))
+    .map(([term, meaning]) => [
+      fromLiteral(term),
+      fromLiteral(meaning.slice(2)),
+    ]);
+  return used.length ? Object.fromEntries(used) : undefined;
+}
+function prepare(dir, request, today = day()) {
   if (typeof request?.vraag !== "string" || !request.vraag.trim())
     return ask("Wat wil je aan het einde in handen hebben?");
-  const { vraag, taak, budget = 7800, hervat } = request;
+  const { vraag, taak, budget = 7800, hervat, bevestigd } = request;
   if (Buffer.byteLength(vraag) > 24000)
     return stop("Deel de vraag op in kleinere stappen.");
   if (!Number.isInteger(budget) || budget < 512 || budget > 24000)
@@ -91,7 +94,13 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
   const root = target(dir);
   const reg = registration(root);
   if (reg.version !== version || !reg.baseline)
-    return stop("Controleer eerst de pakketversie en vergelijk de werkmap.");
+    return stop(
+      "Deze werkmap hoort bij versie " +
+        reg.version +
+        " en dit startpakket is " +
+        version +
+        ". Leg eerst een wijzigplan voor of gebruik het oude startpakket.",
+    );
   const words = normalize(vraag);
   const matches = options(reg.skills, vraag);
   const selection = taak || hervat?.taak;
@@ -102,18 +111,32 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
       : null;
   if (hervat && (!chosen || (!taak && matches.some((t) => t.id !== chosen.id))))
     return stop("Controleer de taak van de overdracht.");
-  if (chosen && matches.length && !matches.includes(chosen))
+  if (chosen && bevestigd !== true && matches.length && !matches.includes(chosen))
+    return {
+      ...ask(
+        "Welke taak bedoel je met deze opdracht?",
+        [chosen.task, ...matches.map((t) => t.task)].slice(0, 5),
+      ),
+      keuze:
+        "Kiest de medewerker, roep opdracht dan opnieuw aan met die taak en bevestigd op true.",
+    };
+  if (!chosen && matches.length)
     return ask(
-      "Welke taak bedoel je met deze opdracht?",
-      [chosen.task, ...matches.map((t) => t.task)].slice(0, 5),
-    );
-  if (!chosen)
-    return ask(
-      matches.length > 1
-        ? "Welke taak wil je eerst doen?"
-        : "Welk concreet resultaat bedoel je?",
+      "Welke taak wil je eerst doen?",
       matches.map((t) => t.task).slice(0, 5),
     );
+  // Woorden schieten tekort bij vrije taal. De agent kiest op betekenis, de mens beslist bij twijfel.
+  if (!chosen)
+    return {
+      ...ask("Welk concreet resultaat bedoel je?", []),
+      keuze:
+        "Past precies één taak bij de betekenis van de vraag, roep opdracht dan opnieuw aan met die code in het veld taak. Passen er twee of geen, stel dan de vraag.",
+      taken: reg.skills.map((t) => ({
+        taak: t.id,
+        team: t.team,
+        levert: t.purpose || t.task,
+      })),
+    };
   const { id, task } = chosen,
     base = path.posix.dirname(chosen.path);
   const skill = catalog.find((t) => t.id === id);
@@ -124,20 +147,19 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
       !skill ||
       skill.name !== task ||
       skill.status !== "proef" ||
-      skill.reviewBy <= today ||
+      !valid(chosen, today) ||
       skill.version !== chosen.version ||
       hash(manual(skill) + "\n") !== chosen.sha256)
   )
-    return stop("Laat de taakskill opnieuw beoordelen.", chosen.path);
+    return stop(
+      "Laat de taakskill opnieuw beoordelen. De eigenaar kan haar na een geslaagde vakproef tijdelijk herbevestigen.",
+      chosen.path,
+    );
   if (
     /^(?:maak|doe|check|verbeter|fix|regel|bekijk|analyseer)?\s*(?:de |mijn |onze )?(?:dit|dat|het|iets|beter|even|goed|even beter)?$/.test(
       words.trim(),
     ) ||
-    [
-      task,
-      ...(Object.hasOwn(terms, id) ? terms[id] : []),
-      ...(chosen.aliases || []),
-    ].some((a) => words === normalize(a))
+    phrases(chosen).some((a) => words === normalize(a))
   )
     return ask(skill?.question || "Welk resultaat wil je precies?", [task]);
   if (
@@ -153,11 +175,8 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
   let used = 0;
   function take(file) {
     const raw = read(root, file);
-    if (
-      hash(raw) !== reg.baseline[file] ||
-      (file === chosen.path && hash(raw) !== chosen.sha256)
-    )
-      throw Error("Gewijzigd bestand. Controleer en herbeoordeel eerst.");
+    if (!intact(reg, file, hash(raw)))
+      throw Error(CHANGED);
     used += Buffer.byteLength(raw);
     if (used > budget)
       throw Error(
@@ -166,7 +185,7 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
     context[file] = raw.trim();
     return raw;
   }
-  let file, contract;
+  let file, contract, begrippen;
   try {
     take((file = "kennis/gebruik.md"));
     if (context[file].includes("> Onbekend. Vraag de verantwoordelijke"))
@@ -176,9 +195,10 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
     take((file = chosen.path));
     if (contract.includes("](e-boekhouden.md)"))
       take((file = base + "/e-boekhouden.md"));
+    begrippen = meanings(root, reg, words);
     const refs = [
       ...contract.matchAll(
-        /\]\(\.\.\/\.\.\/\.\.\/kennis\/((?:bronnen|wiki)\/[a-z][a-z0-9-]*\.md)\)/g,
+        /(?<!\\)\]\(\.\.\/\.\.\/\.\.\/kennis\/((?:bronnen|wiki)\/[a-z][a-z0-9-]*\.md)\)/g,
       ),
     ].map((m) => "kennis/" + m[1]);
     for (const ref of new Set(refs)) {
@@ -210,7 +230,7 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
       file,
     );
   }
-  const moment = hash(JSON.stringify([version, root, id, context]));
+  const moment = hash(JSON.stringify([version, root, id, context, begrippen]));
   if (hervat && (hervat.taak !== id || hervat.moment !== moment))
     return stop(
       "Overdracht verouderd of andere taak. Controleer de besluiten opnieuw.",
@@ -229,7 +249,9 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
   if ([input, output, accept].some((v) => !v || v === "Onbekend"))
     return stop("Taakcontract onvolledig.");
   if (
-    context[base + "/afspraken.md"].endsWith("> Onbekend") ||
+    /^# Afspraken uit de intake\n\n> Onbekend(\n|$)/.test(
+      context[base + "/afspraken.md"],
+    ) ||
     contract.includes('owner: "onbekend"')
   )
     return stop("Controleer de eigenaar en lokale afspraken.");
@@ -242,7 +264,8 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
     taak: task,
     vraag,
     instructie:
-      "Behoud doel, beperkingen en ontkenningen. Gebruik alleen de relevante stappen. Vraag bij twijfel één beslissend gegeven. Verifieer feiten bij het origineel. Geef alleen een concept in de chat.",
+      "Past deze taak niet bij de bedoeling, kies dan een andere. Werk als ervaren vakgenoot en gebruik al je eigen vakkennis. Behoud doel, beperkingen en ontkenningen. Toets de conclusie die al in de vraag zit en reken haar na. Werk elke berekening uit voor elk genoemd onderdeel en elke optie. Loop de valkuilen na. Geef het antwoord eerst, dan reden, wat het laat kantelen, een uitvoerbaar alternatief en het belangrijkste ontbrekende gegeven. Houd alleen de conclusie tegen die daarvan afhangt. Verzin niets en beweer in een concept nooit dat iets is gecontroleerd, besproken of toegezegd zonder bron. Verifieer feiten van de organisatie bij het origineel. Alleen een concept in de chat, zonder bestandsnamen.",
+    ...(begrippen ? { begrippen } : {}),
     werkopdracht: {
       resultaat: output,
       nodig: input,
@@ -250,7 +273,7 @@ function prepare(dir, request, today = new Date().toISOString().slice(0, 10)) {
         .split("\n\n")
         .slice(1)
         .join("\n\n")
-        .replace(/^> /gm, ""),
+        .replace(/^>(?: |$)/gm, ""),
       controle: accept,
       ...(action
         ? {

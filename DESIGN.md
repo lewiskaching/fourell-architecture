@@ -53,7 +53,7 @@ components:
 
 ## Overview
 
-Impeccable plaatst de zoekresultaten naast één leesbaar dossier. Zo kunnen een afdelingshoofd en een vakspecialist samen de uitvoer, de stopregel en de verwachte testuitkomst beoordelen.
+Impeccable plaatst de zoekresultaten naast één leesbaar dossier. Het dossier begint bij het besluit en het vakoordeel. Zo kunnen een afdelingshoofd en een vakspecialist samen de werkwijze, de stopregel en de verwachte testuitkomst beoordelen.
 
 Design Taste Frontend bewaart de herkenbaarheid van Fourell met het bestaande woordmerk, Manrope en één geel accent. Het offline register gebruikt de SVG en het WOFF2-lettertype uit de app. Beide zijn ingesloten in `Skills.html`. Er zijn geen nieuwe rasterbeelden of externe bronnen nodig.
 
@@ -71,7 +71,7 @@ Boven 760px scrollen de lijst en het dossier afzonderlijk. De lijst neemt 33% va
 
 ## Elevation & Depth
 
-Effen donkergrijze vlakken en dunne lijnen scheiden de leesgebieden. Alleen het selectievenster verduistert en vervaagt de achtergrond. Zo werkt het register ook zonder de glaslagen van de desktopapp.
+Effen donkergrijze vlakken en dunne lijnen scheiden de leesgebieden. Alleen het selectievenster verduistert de achtergrond, zonder vervaging. Zo werkt het register ook zonder de glaslagen van de desktopapp.
 
 ## Shapes
 
@@ -79,8 +79,9 @@ Knoppen, velden en lijstregels delen dezelfde afronding. Het selectievenster hee
 
 ## Components
 
-- Toon de beoordelaar, gegevenscategorie en herzieningsdatum direct onder de verwachte uitvoer.
-- Maak de startvraag herkenbaar aan een gele lijn. Sluit af met een fictieve proef en de verwachte uitkomst.
+- Laat de titel het dossier openen, met de actie ernaast. Toon afdeling, beoordelaar, gegevenscategorie, status en herzieningsdatum direct onder de verwachte uitvoer.
+- Gebruik alleen [Tabler Icons](bibliotheek/Tabler-LICENSE.txt) uit de reeks bovenaan de body van `pagina.html`. Teken geen eigen iconen en gebruik geen letters als icoon.
+- Maak de startvraag herkenbaar aan een gele lijn. Sluit af met de fictieve proeven. Het juiste antwoord staat ingeklapt, zodat de specialist eerst zelf kan oordelen.
 - Behoud de selectie bij filteren. Vertel in het selectievenster dat de lijst verdwijnt bij sluiten of vernieuwen.
 
 ## Do's and Don'ts

@@ -6,7 +6,7 @@ const fs = require("node:fs"),
 const { version } = require("../package.json");
 const { catalog, generate, context, inspectProfile } = require("..");
 const { pick, check, assess, template } = require("../pakket/beheer.cjs");
-const { validate, selection, manual } = require("../pakket/skills.cjs");
+const { validate, selection, manual, trial } = require("../pakket/skills.cjs");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const intake = () => structuredClone(require("../setup/domeinen.json"));
 const today = "2026-12-21";
@@ -74,14 +74,14 @@ test("Volledig register met unieke codes, voorbeelden, stopregels en actuele off
     const skill = manual(t);
     for (const field of [
       "stop",
-      "expected",
-      "example",
       "inputs",
       "output",
       "check",
       "process",
     ])
       assert.ok(skill.includes(t[field]), t.name + " mist " + field);
+    for (const field of ["example", "expected"])
+      assert.ok(trial(t).includes(t[field]), t.name + " mist proef " + field);
   }
   assert.throws(() => validate([lib[0], lib[0]]), /Dubbele/);
   assert.throws(() => validate([{ ...lib[1], stop: "" }]), /stop/);
@@ -204,7 +204,7 @@ test("Beschadigd of omgeleid register wordt afgewezen", (t) => {
 test("Geen automatische vrijgave bij zelfbeoordeling, ontbrekend bewijs, dubbele of verouderde proeven", (t) => {
   const dir = setup(t),
     pass = completed(dir);
-  assert.equal(pass.results.length, 5);
+  assert.equal(pass.results.length, 6);
   assert.equal(
     assess(dir, pass, today).verdict,
     "Dossier compleet voor menselijke beoordeling",
@@ -299,13 +299,13 @@ test("Vergelijken houdt lokaal maatwerk en signaleert botsende wijzigingen, zond
   const rel = "teams/marketing/advertenties/afspraken.md",
     file = path.join(dir, rel);
   p.notes.Advertenties = "Nieuw voorstel";
-  assert.deepEqual(compare(dir, p).changes, [
-    { file: rel, action: "voorstel" },
-  ]);
+  // Een afspraak staat in de taakmap en in het overzicht van de ingang.
+  const entry = { file: "AGENTS.md", action: "voorstel" };
+  assert.deepEqual(compare(dir, p).changes, [entry, { file: rel, action: "voorstel" }]);
   fs.writeFileSync(file, "Lokale regel");
   const review = compare(dir, p);
   assert.equal(review.blocked, true);
-  assert.deepEqual(review.changes, [{ file: rel, action: "conflict" }]);
+  assert.deepEqual(review.changes, [entry, { file: rel, action: "conflict" }]);
   assert.equal(fs.readFileSync(file, "utf8"), "Lokale regel");
   assert.equal(
     compare(dir, pick(intake(), "studio")).changes[0].action,

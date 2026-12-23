@@ -1,0 +1,65 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
+// Eén bewaakte route naar klantbestanden. Registerpaden zijn klantinvoer en worden nooit vertrouwd.
+function parts(name) {
+  const list = String(name).split("/");
+  if (list.some((x) => !/^\.?[a-z0-9_-]+(?:\.(?:md|mdc|json))?$/i.test(x)))
+    throw Error("Ongeldig pad.");
+  return list;
+}
+function read(root, name, max = 1024 * 1024) {
+  const list = parts(name),
+    leaf = list.pop();
+  let here = root;
+  for (const part of list) {
+    here = path.join(here, part);
+    if (!fs.lstatSync(here).isDirectory()) throw Error("Geen gewone map.");
+  }
+  here = path.join(here, leaf);
+  const st = fs.lstatSync(here);
+  if (!st.isFile() || st.nlink !== 1 || st.size > max)
+    throw Error("Geen klein lokaal bestand.");
+  return fs.readFileSync(here, "utf8").replace(/^\uFEFF/, "").replace(/\r/g, "");
+}
+function peek(root, name) {
+  try {
+    return read(root, name);
+  } catch (e) {
+    if (e.code === "ENOENT") return null;
+    throw e;
+  }
+}
+// Maakt ontbrekende mappen en weigert koppelingen onderweg.
+function place(root, name) {
+  const list = parts(name),
+    leaf = list.pop();
+  let base = root;
+  for (const part of list) {
+    base = path.join(base, part);
+    if (!fs.existsSync(base)) fs.mkdirSync(base, { mode: 0o700 });
+    if (!fs.lstatSync(base).isDirectory() || fs.realpathSync(base) !== base)
+      throw Error("Afwijkende map of koppeling");
+  }
+  return path.join(base, leaf);
+}
+// Vervangt in één stap, zodat een onderbreking nooit een half bestand achterlaat.
+function put(root, name, body) {
+  const dest = place(root, name),
+    temp = dest + ".nieuw";
+  let mode = 0o600;
+  if (fs.existsSync(dest)) {
+    read(root, name);
+    mode = fs.statSync(dest).mode & 0o777;
+  }
+  try {
+    fs.writeFileSync(temp, body, { flag: "wx", mode });
+    fs.renameSync(temp, dest);
+  } catch (e) {
+    if (e.code !== "EEXIST") fs.rmSync(temp, { force: true });
+    throw e;
+  }
+  if (fs.readFileSync(dest, "utf8") !== body)
+    throw Error("Controle na schrijven mislukt");
+}
+module.exports = { read, peek, place, put };

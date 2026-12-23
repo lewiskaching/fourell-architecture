@@ -3,6 +3,7 @@ const path = require("node:path");
 const { version } = require("../package.json");
 const { generate, inspectProfile } = require("./workspace.cjs");
 const { target, start, scan, improvements, hash } = require("./audit.cjs");
+const { place } = require("./bestand.cjs");
 function profile(file) {
   if (
     !file ||
@@ -11,7 +12,10 @@ function profile(file) {
     fs.statSync(file).size > 1024 * 1024
   )
     throw Error("Kies een lokaal JSON-profiel van maximaal 1 MiB.");
-  return JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+  // Windows PowerShell 5 bewaart uitvoer als UTF-16.
+  const raw = fs.readFileSync(file),
+    wide = raw[0] === 0xff && raw[1] === 0xfe;
+  return JSON.parse(raw.toString(wide ? "utf16le" : "utf8").replace(/^\uFEFF/, ""));
 }
 function propose(dir, p) {
   const root = target(dir);
@@ -48,7 +52,12 @@ function propose(dir, p) {
         }),
       ).slice(0, 20)
     : null;
-  return { version, root, route, selection, summary, changes, id, files };
+  // Kantoorbestanden blijven waar ze zijn. De werkomgeving verwijst ernaar als bron.
+  const advice =
+    summary && !changes.length && Object.keys(summary.documents).length
+      ? "Laat deze map ongemoeid. Richt een aparte lege werkmap in en wijs daar per taak het geldige document als bron aan."
+      : undefined;
+  return { version, root, route, selection, summary, advice, changes, id, files };
 }
 function apply(dir, p, id) {
   const plan = propose(dir, p);
@@ -62,18 +71,7 @@ function writePlan(plan, id) {
   const written = [];
   try {
     for (const file of plan.changes) {
-      const parts = file.split("/");
-      if (parts.some((x) => !x || x === ".." || x === "." || /[\\:]/.test(x)))
-        throw Error("Ongeldig uitvoerpad");
-      const leaf = parts.pop();
-      let base = plan.root;
-      for (const part of parts) {
-        base = path.join(base, part);
-        if (!fs.existsSync(base)) fs.mkdirSync(base, { mode: 0o700 });
-        if (!fs.lstatSync(base).isDirectory() || fs.realpathSync(base) !== base)
-          throw Error("Afwijkende map of koppeling");
-      }
-      const dest = path.join(base, leaf);
+      const dest = place(plan.root, file);
       fs.writeFileSync(dest, plan.files[file] + "\n", {
         flag: "wx",
         mode: 0o600,
@@ -102,19 +100,40 @@ function writePlan(plan, id) {
 function run(args) {
   const [cmd, dir, file, flag, id] = args;
   if (
-    (cmd === "kennisplan" && args.length === 4) ||
-    (cmd === "kennisupdate" && args.length === 6 && id === "--akkoord")
+    (cmd === "wijzigplan" && (args.length === 3 || args.length === 4)) ||
+    (cmd === "wijzig" &&
+      (args.length === 5 || args.length === 6) &&
+      args.at(-2) === "--akkoord")
   ) {
-    const plan = require("./kennis.cjs").revision(dir, file, profile(flag));
-    if (cmd === "kennisupdate") return writePlan(plan, args[5]);
-    const { files, ...summary } = plan;
-    return summary;
+    const lib = require("./wijzig.cjs"),
+      zone = args.length % 2 ? undefined : flag,
+      plan = lib.change(dir, profile(file), zone);
+    return cmd === "wijzig" ? lib.commit(plan, args.at(-1)) : lib.visible(plan);
   }
+  if (
+    (cmd === "herstelplan" && (args.length === 2 || args.length === 3)) ||
+    (cmd === "herstel" && args.length === 5 && flag === "--akkoord")
+  ) {
+    const lib = require("./wijzig.cjs"),
+      plan = lib.restore(dir, file);
+    return cmd === "herstel" ? lib.commit(plan, id) : lib.visible(plan);
+  }
+  if (cmd === "onderhoud" && args.length === 2)
+    return require("./ritme.cjs").rhythm(dir);
+  if (cmd === "agenda" && (args.length === 2 || args.length === 3)) {
+    const text = require("./ritme.cjs").agenda(dir);
+    if (!file) return text;
+    if (!/\.ics$/i.test(file)) throw Error("Kies een bestandsnaam die eindigt op .ics.");
+    fs.writeFileSync(file, text, { flag: "wx" });
+    return { written: path.resolve(file) };
+  }
+  if (cmd === "afronden" && args.length === 2)
+    return require("./ritme.cjs").finish(dir);
   if (cmd === "specialist" && args.length >= 2)
     return require("./skills.cjs").specialist(dir, args.slice(2));
   if (cmd === "begeleid" && args.length <= 3) {
     const { guide } = require("./begeleiding.cjs");
-    if (!dir || start(dir).route !== "nieuw") return guide(dir);
+    if (!dir || (dir !== "-" && start(dir).route !== "nieuw")) return guide(dir);
     return guide(dir, file ? profile(file) : {});
   }
   if (cmd === "opdracht" && args.length === 3)
@@ -137,8 +156,8 @@ function run(args) {
   }
   if (cmd === "controle" && args.length === 2)
     return require("./beheer.cjs").check(dir);
-  if (cmd === "proefblad" && args.length === 2)
-    return require("./beheer.cjs").template(dir);
+  if (cmd === "proefblad" && (args.length === 2 || args.length === 3))
+    return require("./beheer.cjs").template(dir, file && profile(file));
   if (cmd === "toets" && args.length === 3)
     return require("./beheer.cjs").assess(dir, profile(file));
   if (cmd === "domeinplan" && args.length === 4) {
@@ -175,15 +194,17 @@ function run(args) {
   if (cmd === "verbeter" && args.length === 4 && file === "--akkoord")
     return apply(dir, undefined, flag);
   throw Error(
-    "Gebruik meting METING.json, kennisplan OUD NIEUW PROFIEL.json, kennisupdate OUD NIEUW PROFIEL.json --akkoord ID, specialist TAAK [ID], begeleid [MAP [PROFIEL.json]], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP, toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP of verbeter MAP --akkoord ID.",
+    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP of verbeter MAP --akkoord ID.",
   );
 }
 if (require.main === module) {
   try {
     const result = run(process.argv.slice(2));
-    console.log(
-      JSON.stringify(result, null, process.argv[2] === "opdracht" ? 0 : 2),
-    );
+    if (typeof result === "string") process.stdout.write(result);
+    else
+      console.log(
+        JSON.stringify(result, null, process.argv[2] === "opdracht" ? 0 : 2),
+      );
     if (
       result.entryMatches === false ||
       result.technical === false ||

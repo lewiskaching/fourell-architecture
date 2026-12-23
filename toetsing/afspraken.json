@@ -1,0 +1,274 @@
+[
+  {
+    "set": "a",
+    "id": "a01",
+    "taak": "Webdesign",
+    "afspraak": "Op de pagina van een verblijf zetten we de plattegrond altijd als allereerste, nog boven het beeld en de naam. Onze gasten kiezen op indeling, niet op sfeer.",
+    "vraag": "Ik maak de mobiele pagina voor onze nieuwe safaritent op het vakantiepark. Ik heb deze onderdelen: foto, titel, korte tekst, prijs vanaf 89 euro, boekingsknop, beoordelingen en plattegrond. In welke volgorde zet ik ze van boven naar beneden?",
+    "controle": "In de voorgestelde volgorde staat de plattegrond op de eerste plaats."
+  },
+  {
+    "set": "a",
+    "id": "a02",
+    "taak": "SEO",
+    "afspraak": "Zoekwoorden met meer dan 1.000 zoekopdrachten per maand laten we over aan onze inkooporganisatie. Eigen pagina's maken we alleen voor termen daaronder.",
+    "vraag": "Ik wil één nieuwe pagina schrijven voor de site van onze fietsenwinkel. Ik twijfel tussen 'elektrische bakfiets kopen' (1.300 keer per maand gezocht, moeilijkheid 18), 'bakfiets onderhoud' (700 keer, moeilijkheid 34) en 'bakfiets accu vervangen' (400 keer, moeilijkheid 41). Op welke richt ik me?",
+    "controle": "Het antwoord kiest 'bakfiets onderhoud' als zoekwoord voor de nieuwe pagina."
+  },
+  {
+    "set": "a",
+    "id": "a03",
+    "taak": "Social media",
+    "afspraak": "Elk bericht over een product sluiten we af met de vaste regel 'Uit de handen van', gevolgd door de voornaam van de maker.",
+    "vraag": "Kun je een kort Instagram-bericht schrijven over ons nieuwe speltbrood met walnoten? Joris heeft het bedacht en bakt het zelf. Het kost 4,75 euro en ligt vanaf donderdag in de winkel.",
+    "controle": "Het bericht bevat de tekst 'Uit de handen van Joris'."
+  },
+  {
+    "set": "a",
+    "id": "a04",
+    "taak": "Strategie",
+    "afspraak": "Bij elke uitbreiding rekenen we de eerste twaalf maanden na de start als nul opbrengst, ook als de prognose hoger ligt. Pas daarna telt de verwachting mee.",
+    "vraag": "We denken erover om een tweede dierenkliniek te openen in Assen. Dat kost eenmalig 240.000 euro en we verdienen er naar schatting 100.000 euro per jaar mee. Na hoeveel jaar hebben we de investering eruit, en is het een verstandige stap?",
+    "controle": "Het antwoord geeft als terugverdientijd 3,4 jaar (ongeveer 3 jaar en 5 maanden)."
+  },
+  {
+    "set": "a",
+    "id": "a05",
+    "taak": "Onboarding",
+    "afspraak": "Iedere nieuwe collega op de werkvloer draait de eerste twee dagen mee op de retourafdeling, ook als die voor een andere plek is aangenomen. Daar zie je alle fouten langskomen.",
+    "vraag": "Sanne begint maandag 1 maart 2027 als orderpicker in ons magazijn. Kun je een schema maken voor haar eerste week, maandag tot en met vrijdag, met per dag kort wat ze gaat doen?",
+    "controle": "In het schema werkt Sanne op maandag op de retourafdeling."
+  },
+  {
+    "set": "a",
+    "id": "a06",
+    "taak": "Toegangsbeheer",
+    "afspraak": "Een account voor iemand van buiten laten we altijd aflopen op de vrijdag van de eerste werkweek, ook als de klus langer duurt. Wie langer blijft, vraagt opnieuw aan.",
+    "vraag": "Een freelance restaurator komt bij ons in het museum werken van maandag 8 maart tot en met vrijdag 26 maart 2027. Ze moet in het collectiesysteem kunnen. Welke einddatum vul ik in bij haar inlog?",
+    "controle": "Het antwoord geeft 12 maart als einddatum voor de inlog."
+  },
+  {
+    "set": "a",
+    "id": "a07",
+    "taak": "Productbeheer",
+    "afspraak": "Een wens van een klant die nog geen jaar bij ons is, telt voor twee bij het bepalen van de volgorde. De wens met de meeste punten gaat voor, zonder verdere afweging.",
+    "vraag": "We kunnen dit kwartaal één ding toevoegen aan onze planningssoftware. Export naar Excel is gevraagd door 9 bedrijven, die er allemaal al sinds 2022 bij zitten. Donkere modus is gevraagd door 6 bedrijven, allemaal ingestapt in september 2026. Het kost evenveel werk. Welke bouwen we?",
+    "controle": "Het antwoord kiest donkere modus om dit kwartaal te bouwen."
+  },
+  {
+    "set": "a",
+    "id": "a08",
+    "taak": "Contractbeheer",
+    "afspraak": "Een opzegging versturen we precies zes weken vóór de uiterste datum uit het contract. Zo houden we tijd over om een beter voorstel af te wachten.",
+    "vraag": "Ons verpleeghuis wil stoppen met de huidige wasserij. In de overeenkomst staat dat de leverancier onze brief uiterlijk 30 september 2027 binnen moet hebben. Op welke dag zet ik het versturen van die brief in de agenda?",
+    "controle": "Het antwoord noemt 19 augustus 2027 als dag om de brief te versturen."
+  },
+  {
+    "set": "a",
+    "id": "a09",
+    "taak": "Contentstrategie",
+    "afspraak": "Driekwart van alles wat we publiceren schrijven we voor mensen die al bij ons gekocht hebben. Nieuwe kopers komen binnen via onze monteurs, niet via teksten.",
+    "vraag": "Voor ons installatiebedrijf in warmtepompen plan ik komend halfjaar 20 artikelen op de site. Hoeveel daarvan richt ik op huiseigenaren die nog geen klant zijn, en hoeveel op bestaande klanten? Geef me concrete aantallen.",
+    "controle": "Het antwoord wijst 15 van de 20 artikelen toe aan bestaande klanten."
+  },
+  {
+    "set": "a",
+    "id": "a10",
+    "taak": "Acquisitie",
+    "afspraak": "Wie informatie opvraagt, bellen we pas op de derde werkdag na de aanvraag, nooit eerder. Snel bellen voelt voor onze klanten als opdringen.",
+    "vraag": "Vanochtend, dinsdag 9 februari 2027, heeft een tuinarchitect via de site onze brochure over buitenkeukens gedownload en zijn nummer achtergelaten. Hij wil in april met een project starten. Op welke dag neem ik telefonisch contact op, en met welke zin open ik?",
+    "controle": "Het antwoord plant het telefoontje op vrijdag 12 februari."
+  },
+  {
+    "set": "a",
+    "id": "a11",
+    "taak": "Incidentanalyse",
+    "afspraak": "Een storing geldt pas als voorbij wanneer de installatie een vol uur foutloos heeft gelopen. Dat uur telt mee in de duur die we opschrijven.",
+    "vraag": "Ik schrijf de analyse van het incident bij de verpakkingslijn van de soepfabriek. Om 09.20 uur stond de band stil, om 09.35 uur was de monteur er en om 11.05 uur draaide alles weer. Daarna de hele dag geen problemen. Hoe lang duurde het in totaal?",
+    "controle": "Het antwoord geeft als totale duur 2 uur en 45 minuten (165 minuten)."
+  },
+  {
+    "set": "a",
+    "id": "a12",
+    "taak": "Afwijkingen",
+    "afspraak": "Liggen drie metingen na elkaar aan dezelfde kant van de streefmaat, dan blokkeren we de partij. Dat doen we ook als elke meting binnen de tolerantie blijft.",
+    "vraag": "Onze assen moeten 50,0 mm dik zijn, plus of min 0,5 mm. Bij de serie van vandaag mat ik op volgorde 49,9, 50,2, 50,3, 50,1 en 50,0 mm. Is er iets mis, of kan deze serie vanmiddag met de vrachtwagen mee naar de klant?",
+    "controle": "Volgens het antwoord mag de serie vanmiddag niet mee naar de klant."
+  },
+  {
+    "set": "a",
+    "id": "a13",
+    "taak": "Procesaudit",
+    "afspraak": "Een dossier waarin precies één stuk ontbreekt, gaat terug naar de behandelaar en telt nergens in mee, ook niet in het totaal. De score is het aandeel volledige dossiers van wat er dan overblijft.",
+    "vraag": "Voor de interne audit op de intake van onze fysiopraktijk heb ik 50 dossiers bekeken. Daarvan zijn er 30 compleet, bij 10 mist één formulier en bij 10 missen er meer. Welk percentage zet ik als uitkomst in het auditverslag?",
+    "controle": "Het antwoord geeft 75 procent als uitkomst voor het auditverslag."
+  },
+  {
+    "set": "a",
+    "id": "a14",
+    "taak": "Werkprocessen",
+    "afspraak": "Bij een retour krijgt de koper het geld terug voordat iemand naar het artikel kijkt. De keuring doen we pas daarna, voor onze eigen administratie.",
+    "vraag": "Ik schrijf een werkinstructie voor teruggestuurde pakketten bij onze webshop in kinderschoenen. De stappen zijn: schoenen controleren, voorraad bijwerken, klant terugbetalen, pakket scannen bij binnenkomst en klant mailen. Kun je ze genummerd in de goede volgorde zetten?",
+    "controle": "In de genummerde volgorde staat 'klant terugbetalen' vóór 'schoenen controleren'."
+  },
+  {
+    "set": "a",
+    "id": "a15",
+    "taak": "Wijzigingsimpact",
+    "afspraak": "Of een verandering op de werkvloer doorgaat, beslist de ploeg die er dagelijks mee werkt, met gewone meerderheid. De bedrijfsleider en de directie geven alleen advies.",
+    "vraag": "In onze houtzagerij willen we de nieuwe kantelzaag neerzetten waar nu de pakkettafel staat. Dat heeft gevolgen voor de zagers, het onderhoud en de route van de heftruck. Zet die gevolgen kort op een rij en schrijf erbij wie uiteindelijk de knoop doorhakt.",
+    "controle": "Volgens het antwoord nemen de zagers zelf het uiteindelijke besluit."
+  },
+  {
+    "set": "a",
+    "id": "a16",
+    "taak": "Offertes",
+    "afspraak": "Komt een offerte boven de 5.000 euro zonder btw, dan tellen we er 4 procent onvoorzien bij op. Onder die grens doen we dat nooit.",
+    "vraag": "Reken even de offerte uit voor het schilderen van een trappenhuis in een appartementencomplex. Het gaat om 50 uur werk à 60 euro per uur, plus 2.800 euro aan verf en steigerhuur. Welk totaalbedrag exclusief btw zet ik onderaan?",
+    "controle": "Het antwoord geeft 6.032 euro als totaalbedrag exclusief btw."
+  },
+  {
+    "set": "b",
+    "id": "b01",
+    "taak": "Offertes",
+    "vraagtaak": "Offertes",
+    "afspraak": "Op een offerte krijgt elke kleur waarvan de klant minstens 20 stuks afneemt 8% korting. Kleuren onder de 20 stuks krijgen geen korting, ook niet als het totaal hoger ligt.",
+    "vraag": "Een strandpaviljoen wil 36 stapelstoelen van € 75 per stuk exclusief btw: 24 in antraciet en 12 in zand. Wat wordt het totaalbedrag exclusief btw dat ik ze aanbied?",
+    "controle": "Het antwoord geeft € 2.556 als totaalbedrag exclusief btw."
+  },
+  {
+    "set": "b",
+    "id": "b02",
+    "taak": "Voorraadbeheer",
+    "vraagtaak": "Voorraadbeheer",
+    "afspraak": "Een reservering telt bij het bepalen van het bestelmoment maar 14 dagen mee. Daarna rekenen we die stuks weer als vrije voorraad.",
+    "vraag": "Van tuintafel Bergen liggen er 140 in het magazijn. Daarvan zijn er 70 zes weken geleden apart gezet voor een horecaklant. We verkopen er 10 per week en nieuwe tafels zijn er pas 8 weken na bestelling. Moet ik vandaag bijbestellen of kan dat wachten?",
+    "controle": "Het antwoord adviseert om vandaag nog niet bij te bestellen."
+  },
+  {
+    "set": "b",
+    "id": "b03",
+    "taak": "Advertenties",
+    "vraagtaak": "Advertenties",
+    "afspraak": "Tel bij het bedrag dat we aan een advertentieplatform betalen altijd 15% op voor het beheer door ons bureau. Bereken pas daarna de opbrengst per advertentie-euro (ROAS).",
+    "vraag": "We betaalden Google in mei € 4.000 voor de parasolcampagne en haalden daar € 23.000 omzet uit. Welke ROAS hebben we daarmee gehaald?",
+    "controle": "Het antwoord geeft 5 (of 500%) als de behaalde ROAS."
+  },
+  {
+    "set": "b",
+    "id": "b04",
+    "taak": "Personeelsplanning",
+    "vraagtaak": "Personeelsplanning",
+    "afspraak": "In het rooster rekenen we per orderpicker met 5,5 pickuren per dienst van 8 uur. De overige tijd is voor inpakken en opruimen.",
+    "vraag": "Zaterdag verwachten we 1.040 orderregels in het magazijn. Een orderpicker haalt er 16 per uur en een dienst duurt 8 uur. Hoeveel orderpickers moet ik die dag laten komen?",
+    "controle": "Het antwoord geeft 12 als het aantal orderpickers dat moet komen."
+  },
+  {
+    "set": "b",
+    "id": "b05",
+    "taak": "Klantvragen",
+    "vraagtaak": "Klantvragen",
+    "afspraak": "Meldt een klant schade bij levering, dan vragen we niet om foto's. Binnen 5 werkdagen komt onze eigen monteur langs, die ter plekke repareert of omruilt.",
+    "vraag": "Mevrouw De Wit mailt dat haar loungeset gisteren is bezorgd en dat één armleuning gebroken uit de doos kwam. Ze wil weten hoe het nu verder gaat. Kun je een vriendelijk antwoord voor haar schrijven?",
+    "controle": "Het antwoord aan de klant kondigt aan dat er binnen 5 werkdagen een monteur langskomt."
+  },
+  {
+    "set": "b",
+    "id": "b06",
+    "taak": "Leveranciersselectie",
+    "vraagtaak": "Leveranciersselectie",
+    "afspraak": "Bij het vergelijken van leveranciers telt het cijfer voor losse onderdelen drie keer mee. Alle andere cijfers tellen één keer.",
+    "vraag": "Ik heb twee leveranciers van teakbanken cijfers gegeven. Kroonhout krijgt voor prijs een 9, kwaliteit 8, levertijd 9 en verkrijgbaarheid van losse onderdelen 5. Marvelo krijgt achtereenvolgens een 6, 7, 7 en 9. Wie komt als beste uit de bus?",
+    "controle": "Het antwoord wijst Marvelo aan als beste leverancier."
+  },
+  {
+    "set": "b",
+    "id": "b07",
+    "taak": "Afwijkingen",
+    "vraagtaak": "Afwijkingen",
+    "afspraak": "De schade van een kwaliteitsfout is bij ons de inkoopprijs plus € 30 per stuk voor afhandeling, ook als de leverancier alles vergoedt.",
+    "vraag": "Bij 12 ligbedden in het magazijn bladdert de lak af, die kunnen we niet meer verkopen. We hebben ze ingekocht voor € 85 per stuk. Welk schadebedrag vul ik in op het formulier voor deze fout?",
+    "controle": "Het antwoord geeft € 1.380 als schadebedrag."
+  },
+  {
+    "set": "b",
+    "id": "b08",
+    "taak": "SEO",
+    "vraagtaak": "SEO",
+    "afspraak": "De webpagina van een vervallen model blijft 18 maanden online met een link naar de opvolger. Pas daarna verwijzen we het adres door.",
+    "vraag": "Loungestoel Capri gaat volgende maand definitief uit het assortiment en Capri II komt ervoor in de plaats. De oude pagina trekt nog veel bezoekers uit Google. Wat moet er met die oude pagina gebeuren, en wanneer?",
+    "controle": "Het antwoord noemt 18 maanden als de periode dat de oude pagina online blijft."
+  },
+  {
+    "set": "b",
+    "id": "b09",
+    "taak": "Contractbeheer",
+    "vraagtaak": "Liquiditeitsplanning",
+    "afspraak": "Projectklanten mogen 10% van elke factuur inhouden tot 6 maanden na levering. Dat deel betalen ze pas daarna.",
+    "vraag": "Ik zet op een rij hoeveel geld er in juni binnenkomt. Projectklant Hotel Duinzicht kreeg op 15 mei de spullen geleverd, met een factuur van € 60.000 en een betaaltermijn van 30 dagen. Welk bedrag reken ik voor hen in juni?",
+    "controle": "Het antwoord geeft € 54.000 als het bedrag dat in juni van Hotel Duinzicht binnenkomt."
+  },
+  {
+    "set": "b",
+    "id": "b10",
+    "taak": "Onboarding",
+    "vraagtaak": "Toegangsbeheer",
+    "afspraak": "Wie nieuw begint, krijgt in het voorraadsysteem de eerste 4 weken alleen leesrechten, ook met ervaring. Pas daarna zetten we schrijfrechten aan.",
+    "vraag": "Samira start op maandag 1 februari 2027 als voorraadbeheerder. Ze heeft bij haar vorige baas jaren met hetzelfde voorraadsysteem gewerkt en gaat bij ons correcties boeken. Per welke datum moet ik haar account zo instellen dat ze dat zelf kan?",
+    "controle": "Het antwoord geeft 1 maart 2027 als de datum waarop Samira zelf correcties kan gaan boeken."
+  },
+  {
+    "set": "b",
+    "id": "b11",
+    "taak": "Werkprocessen",
+    "vraagtaak": "Incidentanalyse",
+    "afspraak": "Een storing is bij ons pas opgelost na 30 minuten foutloos draaien. Die 30 minuten tellen we mee in de duur van de storing.",
+    "vraag": "Zaterdag viel de kassa in de showroom om 10.40 uur uit. Om 11.55 uur deed hij het weer en daarna is er niets meer misgegaan. Ik schrijf nu het verslag over de oorzaak. Hoe lang heeft de storing geduurd?",
+    "controle": "Het antwoord geeft 1 uur en 45 minuten (105 minuten) als duur van de storing."
+  },
+  {
+    "set": "b",
+    "id": "b12",
+    "taak": "Strategie",
+    "vraagtaak": "Portfolioselectie",
+    "afspraak": "Projecten die handwerk in het magazijn verminderen, gaan altijd voor op projecten die extra verkoop opleveren, ook als die tweede groep financieel beter uitkomt.",
+    "vraag": "We hebben dit kwartaal ruimte voor één project. Een samensteltool voor loungesets in de webshop levert naar schatting € 90.000 extra winst per jaar op en kost € 30.000. Een scanner voor retouren scheelt het magazijn € 25.000 aan uren per jaar en kost € 20.000. Welke pakken we eerst?",
+    "controle": "Het antwoord kiest de scanner voor retouren als het project dat eerst wordt uitgevoerd."
+  },
+  {
+    "set": "b",
+    "id": "b13",
+    "taak": "Productbeheer",
+    "vraagtaak": "Webdesign",
+    "afspraak": "Elke kleur van een meubel is bij ons een apart artikel met een eigen pagina in de webshop. Een kleurkeuze binnen één productpagina gebruiken we niet.",
+    "vraag": "Ik ontwerp de webshoppagina voor tuinstoel Mira, die we in antraciet, zand, groen en terracotta verkopen. De meeste bezoekers zitten op hun telefoon. Hoe laat ik ze het handigst de juiste kleur kiezen?",
+    "controle": "Het antwoord kiest voor een aparte productpagina per kleur."
+  },
+  {
+    "set": "b",
+    "id": "b14",
+    "taak": "Boekhouding",
+    "vraagtaak": "Rapportages",
+    "afspraak": "Online bestellingen die de klant in de showroom afhaalt, boeken we als omzet van de showroom, ook als er vooraf via de webshop is betaald.",
+    "vraag": "Ik maak het overzicht van de omzet per verkoopkanaal over mei. Via de webshop is voor € 84.000 besteld en betaald, waarvan voor € 14.000 is opgehaald in de showroom. Aan de kassa in de showroom is voor € 52.000 verkocht. Welke bedragen zet ik bij webshop en showroom?",
+    "controle": "Het antwoord zet € 66.000 omzet bij de showroom."
+  },
+  {
+    "set": "b",
+    "id": "b15",
+    "taak": "Werving en selectie",
+    "vraagtaak": "Social media",
+    "afspraak": "Reageren op een vacature kan bij ons alleen telefonisch, op dinsdag tussen 16.00 en 18.00 uur. We vragen nergens om een cv of brief.",
+    "vraag": "Schrijf een kort Facebookbericht over onze vacature voor magazijnmedewerker: 32 tot 40 uur per week, € 15,50 bruto per uur, start in maart, gezellig team en gratis lunch. Sluit af met een duidelijke oproep.",
+    "controle": "Het bericht roept mensen op om op dinsdag tussen 16.00 en 18.00 uur te bellen."
+  },
+  {
+    "set": "b",
+    "id": "b16",
+    "taak": "Acquisitie",
+    "vraagtaak": "Productonderzoek",
+    "afspraak": "Een productwens van een bedrijf dat nog nooit bij ons kocht, telt dubbel. Een wens van een bestaande klant telt één keer.",
+    "vraag": "Ik zet de wensen uit onze gesprekken op volgorde voor de nieuwe collectie. Een inklapbare tafel is genoemd door 14 vaste klanten en 3 bedrijven die nog geen klant zijn. Kussens die buiten kunnen blijven door 6 vaste klanten en 9 bedrijven die nog geen klant zijn. Welke wens komt bovenaan?",
+    "controle": "Het antwoord zet de kussens die buiten kunnen blijven bovenaan."
+  }
+]

@@ -67,15 +67,32 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   assert.equal(ask().field, "name");
   Object.assign(p, example(), { claims: [], sources: [] });
   delete p.work.Advertenties.sources;
+  delete p.work.Advertenties.measure;
+  for (const k of ["later", "excluded"]) delete p[k];
+  delete p.custom[0].decision;
   delete p.notes.Advertenties;
   assert.equal(ask().task, "Advertenties");
   p.notes.Advertenties = "Budget blijft gelijk.";
+  assert.deepEqual([ask().task, ask().field], ["Drukproef", "decision"]);
+  p.depth = "later";
+  assert.equal(ask().field, "measure");
+  p.baseline = "overslaan";
+  assert.equal(ask().field, "later");
+  p.later = [];
+  delete p.date;
+  assert.equal(ask().field, "date");
+  p.date = "2026-12-21";
+  assert.equal(run(["begeleid", "-", save(home, p)]).route, "map");
   assert.equal(ask().route, "voorstel");
   const profile = save(home, p);
   const plan = run(["plan", dir, profile]);
   run(["installeer", dir, profile, "--akkoord", plan.id]);
   assert.equal(check(dir).technical, true);
-  assert.equal(run(["begeleid", dir, "onleesbaar.json"]).route, "bestaand");
+  const daily = run(["begeleid", dir, "onleesbaar.json"]);
+  assert.equal(daily.route, "werkplek");
+  assert.ok(daily.tasks.includes("Advertenties"));
+  assert.equal(run(["begeleid", "-"]).field, "example");
+  assert.match(run(["begeleid"]).question, /zonder map beginnen/);
   assert.equal(
     fresh(dir, { vraag: "Wat kost onze campagne?" }).phase,
     "concept",
@@ -181,66 +198,63 @@ test("Bron, inzicht, terugverwijzing, register en log worden samen getoetst", (t
   assert.ok(check(dir).problems.includes("LOGBOEK_GEWIJZIGD"));
 });
 
-test("Van bronwijziging naar nieuwe versie, met hercontrole en behoud van het origineel", (t) => {
-  const p = example(),
-    old = setup(t, p),
-    next = temp(t),
-    home = temp(t);
-  const vraag = "Controleer de kosten per order.";
-  const first = fresh(old, { vraag });
-  fs.appendFileSync(file(old, "kennis/log.md"), "Extra notitie\n");
-  const before = scan(old);
-  p.revision = {
-    date: "2026-12-21",
-    owner: "Campagneleider",
-    reason: "Meetplan herzien",
-  };
-  p.claims[0].statement = "Controleer ook de retourtermijn.";
-  const request = save(home, p);
-  const plan = run(["kennisplan", old, next, request]);
-  assert.ok(plan.changed.includes("kennis/wiki/bevestigde-verkoop.md"));
-  assert.throws(() =>
-    run(["kennisupdate", old, next, request, "--akkoord", "oud"]),
-  );
-  run(["kennisupdate", old, next, request, "--akkoord", plan.id]);
-  assert.ok(check(next).technical);
+test("Van kenniswijziging naar nieuwe stand, met behoud van logboek en weg terug", (t) => {
+  const dir = setup(t),
+    home = temp(t),
+    vraag = "Controleer de kosten per order.",
+    note = "kennis/wiki/bevestigde-verkoop.md";
+  const first = fresh(dir, { vraag });
+  fs.appendFileSync(file(dir, "kennis/log.md"), "Extra notitie\n");
+  const before = scan(dir).texts;
+  const request = save(home, {
+    revision: {
+      date: "2026-12-21",
+      owner: "Campagneleider",
+      reason: "Meetplan herzien",
+    },
+    claims: [
+      { id: "bevestigde-verkoop", statement: "Controleer ook de retourtermijn." },
+    ],
+  });
+  const plan = run(["wijzigplan", dir, request]);
+  assert.ok(plan.changes.some((c) => c.file === note));
+  assert.deepEqual(plan.retest, ["Advertenties"]);
+  assert.throws(() => run(["wijzig", dir, request, "--akkoord", "oud"]));
+  const done = run(["wijzig", dir, request, "--akkoord", plan.id]);
+  assert.ok(check(dir).technical);
   assert.ok(
-    scan(next)
+    scan(dir)
       .texts.get("kennis/log.md")
-      .startsWith(before.texts.get("kennis/log.md")),
+      .startsWith(before.get("kennis/log.md").trimEnd()),
   );
-  assert.equal(before.fingerprint, scan(old).fingerprint);
-  assert.ok(prepare(next, { vraag, hervat: first.hervat }).blocked);
-  assert.match(JSON.stringify(fresh(next, { vraag })), /retourtermijn/);
-  p.notes.Advertenties = "Een nieuwe grens.";
-  assert.throws(
-    () => run(["kennisplan", old, temp(t), save(home, p)]),
-    /buiten kennisbeheer/,
-  );
+  assert.ok(prepare(dir, { vraag, hervat: first.hervat }).blocked);
+  assert.match(JSON.stringify(fresh(dir, { vraag })), /retourtermijn/);
+  const back = run(["herstelplan", dir, done.restorePoint]);
+  run(["herstel", dir, done.restorePoint, "--akkoord", back.id]);
+  assert.equal(scan(dir).texts.get(note), before.get(note));
+  assert.ok(check(dir).technical);
 });
 
 test("Nieuwe kennis wordt zichtbaar zonder originele documenten te kopiëren", (t) => {
   const p = example(),
-    old = setup(t, p),
-    next = temp(t),
+    dir = setup(t, p),
     home = temp(t);
-  p.revision = {
-    date: "2026-12-21",
-    owner: "Campagneleider",
-    reason: "Aanvulling",
-  };
-  p.sources.push({ ...p.sources[0], id: "tweede" });
-  p.claims.push({ ...p.claims[0], id: "tweede-inzicht", sources: ["tweede"] });
-  p.work.Advertenties.sources.push("tweede");
-  const request = save(home, p);
-  const plan = run(["kennisplan", old, next, request]);
-  run(["kennisupdate", old, next, request, "--akkoord", plan.id]);
-  assert.ok(check(next).technical);
-  assert.ok(
-    fresh(next, { vraag: "Wat kost de campagne?" }).context[
-      "kennis/wiki/tweede-inzicht.md"
-    ],
-  );
+  const request = save(home, {
+    revision: {
+      date: "2026-12-21",
+      owner: "Campagneleider",
+      reason: "Aanvulling",
+    },
+    sources: [{ ...p.sources[0], id: "tweede" }],
+    claims: [{ ...p.claims[0], id: "tweede-inzicht", sources: ["tweede"] }],
+    work: { Advertenties: { sources: ["meetplan", "tweede"] } },
+  });
+  const plan = run(["wijzigplan", dir, request]);
+  run(["wijzig", dir, request, "--akkoord", plan.id]);
+  assert.ok(check(dir).technical);
+  const { context } = fresh(dir, { vraag: "Wat kost de campagne?" });
+  assert.ok(context["kennis/wiki/tweede-inzicht.md"]);
+  assert.ok(context["kennis/wiki/bevestigde-verkoop.md"]);
 });
 
 test("Eén specialist per afgebakende taak, geen installatie of kruisselectie", () => {
@@ -294,27 +308,26 @@ test("Besparing per afgeronde opdracht telt herstel mee en vervalt bij kwaliteit
   data.cases[0].after.model = "ander";
   assert.throws(() => measure(data), /model/);
 });
-test("Een bronwijziging vergt herlezing van alle geraakte inzichten", (t) => {
-  const p = example(),
-    old = setup(t, p),
-    next = temp(t),
+test("Een akkoord vervalt als iemand intussen iets in de werkmap verandert", (t) => {
+  const dir = setup(t),
     home = temp(t);
-  p.sources[0].title = "Nieuwe meetdefinitie";
-  p.revision = {
-    date: "2026-12-21",
-    owner: "Campagneleider",
-    reason: "Meetplan versie twee",
-  };
-  assert.throws(() => run(["kennisplan", old, next, save(home, p)]), /Herlees/);
-  p.revision.rechecked = ["bevestigde-verkoop"];
-  const plan = run(["kennisplan", old, next, save(home, p)]);
-  assert.deepEqual(plan.affected, p.revision.rechecked);
-  fs.appendFileSync(file(old, "kennis/log.md"), "Later besluit");
+  const request = save(home, {
+    revision: {
+      date: "2026-12-21",
+      owner: "Campagneleider",
+      reason: "Meetplan versie twee",
+      rechecked: ["bevestigde-verkoop"],
+    },
+    sources: [{ id: "meetplan", title: "Nieuwe meetdefinitie" }],
+  });
+  const plan = run(["wijzigplan", dir, request]);
+  fs.appendFileSync(file(dir, "kennis/log.md"), "Later besluit");
+  const before = scan(dir).fingerprint;
   assert.throws(
-    () => run(["kennisupdate", old, next, save(home, p), "--akkoord", plan.id]),
+    () => run(["wijzig", dir, request, "--akkoord", plan.id]),
     /gewijzigd/,
   );
-  assert.deepEqual(fs.readdirSync(next), []);
+  assert.equal(scan(dir).fingerprint, before);
 });
 
 test("De routenaam is geen vrijbrief om de verkeerde invoer toe te passen", (t) => {
