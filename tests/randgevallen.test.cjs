@@ -318,6 +318,24 @@ test("De controle slaat het archief over", (t) => {
   assert.ok(summary.skipped.includes("_archive"));
   assert.ok(!summary.findings.some((f) => f.code === "LINK"));
 });
+test("Een verwijzing naar een overgeslagen map is alleen kapot als het doel ontbreekt", (t) => {
+  const fs = require("node:fs"),
+    path = require("node:path"),
+    os = require("node:os");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "fourell-bron-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, "raw"));
+  fs.writeFileSync(path.join(root, "raw", "gesprek met Rob.md"), "NIET-LEZEN");
+  fs.writeFileSync(
+    path.join(root, "AGENTS.md"),
+    "[bron](raw/gesprek%20met%20Rob.md) [weg](raw/weg.md)",
+  );
+  const { summary, texts } = require("../pakket/audit.cjs").scan(root);
+  const links = summary.findings.filter((f) => f.code === "LINK");
+  assert.equal(links.length, 1);
+  assert.match(links[0].action, /raw\/weg\.md/);
+  assert.ok(![...texts.values()].join().includes("NIET-LEZEN"));
+});
 test("Het archiefregister groeit alleen aan en houdt zijn tabel heel", () => {
   const { index, files, FOLDER } = require("../pakket/archief.cjs");
   const item = { date: "2026-12-23", from: "a|b.md", what: "vervallen", reason: "dubbel\nmet c", to: "_archive/x" };
