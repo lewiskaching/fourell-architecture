@@ -224,8 +224,10 @@
       .signal {
         color: var(--accent);
       }
+      .row > .icon {
+        align-self: center;
+      }
       .arrow {
-        font-size: 20px;
         color: var(--dim);
       }
       #reader {
@@ -245,10 +247,22 @@
         gap: 14px;
         font-weight: 650;
       }
-      .kicker {
-        font-size: var(--size);
-        letter-spacing: 0.015em;
-        color: var(--accent);
+      .icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .head {
+        align-items: flex-start;
+        gap: 24px;
+      }
+      #add {
+        flex-shrink: 0;
       }
       h1,
       h2,
@@ -257,11 +271,14 @@
       dd {
         margin: 0;
       }
+      h1:focus {
+        outline: 0;
+      }
       h1 {
         font-size: 2.6rem;
         letter-spacing: -0.04em;
         line-height: 1.17;
-        margin: 14px 0 12px;
+        margin: 0 0 12px;
         text-wrap: balance;
       }
       #summary {
@@ -308,6 +325,69 @@
       p {
         color: #d9dbe0;
       }
+      ul {
+        margin: 0;
+        padding-left: 1.15em;
+        color: #d9dbe0;
+      }
+      li {
+        padding-left: 0.25em;
+      }
+      li + li {
+        margin-top: 7px;
+      }
+      li::marker {
+        color: var(--dim);
+      }
+      #decision {
+        color: var(--ink);
+        font-size: 1.13rem;
+        line-height: 1.52;
+      }
+      .case {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .case:first-child {
+        padding-top: 4px;
+      }
+      .case:last-child {
+        border: 0;
+        padding-bottom: 0;
+      }
+      .case h3 {
+        font-size: 15px;
+        margin-bottom: 3px;
+      }
+      summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        margin: 4px 0 0 -4px;
+        min-height: 40px;
+        padding-right: 6px;
+        font-size: var(--size);
+        font-weight: 700;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary .icon {
+        color: var(--dim);
+        transition: transform 0.16s var(--ease);
+      }
+      summary:hover,
+      summary:hover .icon {
+        color: var(--accent);
+      }
+      details[open] summary .icon {
+        transform: rotate(90deg);
+      }
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        border-radius: var(--r);
+      }
       #prompt {
         border-left: 2px solid var(--accent);
         padding-left: 16px;
@@ -324,6 +404,24 @@
       #empty {
         margin: 20px;
       }
+      #norms small {
+        display: block;
+        margin-top: 2px;
+      }
+      #norms a {
+        color: inherit;
+        text-underline-offset: .22em;
+      }
+      #norms a:hover, #norms a:focus-visible { color: var(--accent); }
+      #extra a {
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        color: var(--ink);
+        text-underline-offset: .22em;
+      }
+      #extra a:hover, #extra a:focus-visible { color: var(--accent); }
+      #extra p { margin: .55rem 0; }
       dialog {
         background: var(--tab);
         color: var(--ink);
@@ -334,8 +432,7 @@
         border-radius: 18px;
       }
       dialog::backdrop {
-        background: #07080bbf;
-        backdrop-filter: blur(4px);
+        background: #07080bd9;
       }
       dialog h2 {
         margin: 0;
@@ -366,6 +463,11 @@
             transform: translateY(4px);
             opacity: 0.78;
           }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        summary .icon {
+          transition: none;
         }
       }
       @media (max-width: 920px) {
@@ -441,6 +543,11 @@
         h1 {
           font-size: 2rem;
         }
+        .head {
+          flex-direction: column;
+          gap: 4px;
+          margin-bottom: 18px;
+        }
       }
       @media (max-width: 520px) {
         header strong {
@@ -453,13 +560,32 @@
           grid-column: 1/-1;
           letter-spacing: -0.035em;
         }
-        .topline {
-          flex-wrap: wrap;
-        }
       }
     </style>
   </head>
   <body>
+    <!-- Tabler Icons 3.60.0, MIT. Zie bibliotheek/Tabler-LICENSE.txt -->
+    <svg hidden>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+        <path d="M21 21l-6 -6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12l5 5l10 -10" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5l0 14" />
+        <path d="M5 12l14 0" />
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 24 24">
+        <path d="M9 6l6 6l-6 6" />
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24">
+        <path d="M5 12l14 0" />
+        <path d="M5 12l6 6" />
+        <path d="M5 12l6 -6" />
+      </symbol>
+    </svg>
     <header>
       WORDMARK<strong>Skillbibliotheek</strong><small>Versie RELEASE</small>
       <button id="selection" aria-haspopup="dialog">
@@ -470,22 +596,12 @@
       <aside aria-label="Skillcatalogus">
         <div class="filters">
           <label class="search"
-            ><svg
-              aria-hidden="true"
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <circle cx="10" cy="10" r="7" />
-              <path d="m15 15 6 6" /></svg
+            ><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg
             ><input
               id="query"
               type="search"
               aria-label="Zoek in skills"
-              placeholder="Zoek een skill of werkproces"
+              placeholder="Zoek op taak of trefwoord"
           /></label>
           <select id="team" aria-label="Afdeling">
             <option value="">Alle afdelingen</option>
@@ -504,15 +620,21 @@
         <div id="rows"></div>
       </aside>
       <section id="reader" aria-label="Skilldetails" tabindex="0">
-        <button id="back">← Terug naar skills</button>
+        <button id="back">
+          <svg class="icon" aria-hidden="true"><use href="#i-back" /></svg>Terug
+          naar skills
+        </button>
         <article id="detail">
-          <div class="topline">
-            <span id="category" class="kicker"></span
-            ><button id="add" class="action"></button>
+          <div class="topline head">
+            <h1 id="title" tabindex="-1"></h1>
+            <button id="add" class="action"></button>
           </div>
-          <h1 id="title" tabindex="-1"></h1>
           <p id="summary"></p>
           <dl>
+            <div>
+              <dt>Afdeling</dt>
+              <dd id="category"></dd>
+            </div>
             <div>
               <dt>Beoordelaar</dt>
               <dd id="role"></dd>
@@ -522,24 +644,39 @@
               <dd id="sensitivity"></dd>
             </div>
             <div>
+              <dt>Status</dt>
+              <dd id="status"></dd>
+            </div>
+            <div>
               <dt>Herzien vóór</dt>
               <dd id="review"></dd>
             </div>
           </dl>
+          <h2>Welk besluit steunt hierop?</h2>
+          <p id="decision"></p>
           <h2>Startvraag</h2>
           <p id="prompt"></p>
+          <h2>Waar een ervaren vakgenoot op let</h2>
+          <ul id="judgement"></ul>
+          <h2>Veelgemaakte fouten</h2>
+          <ul id="traps"></ul>
           <h2>Benodigde invoer</h2>
           <p id="inputs"></p>
           <h2>Werkwijze</h2>
           <p id="process"></p>
           <h2 class="signal">Wanneer stoppen?</h2>
           <p id="stop"></p>
+          <h2>Wie beslist?</h2>
+          <p id="boundary"></p>
           <h2>Controle</h2>
           <p id="check"></p>
-          <h2>Proef met fictieve gegevens</h2>
-          <p id="example"></p>
-          <h2>Verwachte uitkomst</h2>
-          <p id="expected"></p>
+          <div id="normsBlock">
+            <h2>Regels die kunnen veranderen</h2>
+            <ul id="norms"></ul>
+          </div>
+          <h2>Proeven met fictieve gegevens</h2>
+          <div id="cases"></div>
+          <section id="extra" hidden></section>
           <footer id="meta"></footer>
         </article>
       </section>

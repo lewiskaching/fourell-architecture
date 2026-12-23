@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "fictief-herstel",
+      "before": {
+        "model": "voorbeeld-1",
+        "settings": "gelijk",
+        "criteria": "bron en uitzondering",
+        "evidence": "proef A",
+        "accepted": true,
+        "attempts": [
+          {
+            "input": 900,
+            "output": 100
+          }
+        ]
+      },
+      "after": {
+        "model": "voorbeeld-1",
+        "settings": "gelijk",
+        "criteria": "bron en uitzondering",
+        "evidence": "proef B na herstel",
+        "accepted": true,
+        "attempts": [
+          {
+            "input": 600,
+            "output": 100
+          },
+          {
+            "input": 400,
+            "output": 50
+          }
+        ]
+      }
+    }
+  ]
+}

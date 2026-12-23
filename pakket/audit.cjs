@@ -1,24 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
-const { realDate } = require("./scope.cjs");
+const { realDate, hidden, today: day } = require("./scope.cjs");
 const hash = (x) => createHash("sha256").update(x).digest("hex");
-const skip = new Set([
-  "node_modules",
-  "vendor",
-  "__pycache__",
-  "dist",
-  "build",
-  "out",
-  "target",
-  "release",
-  "coverage",
-  "secrets",
-  "credentials",
-  "private",
-  "raw",
-  "archief",
-]);
 const fold = (s) => s.normalize("NFC").toLowerCase();
 const byPath = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 const key = (s, k) =>
@@ -47,17 +31,69 @@ function target(dir) {
     throw Error("Kies een afzonderlijke klantmap.");
   return root;
 }
+const FIRST =
+  "Welke terugkerende opdracht zou je als eerste uit handen willen geven? Vertel hoe de laatste keer verliep.";
 function start(dir) {
   const root = target(dir);
+  if (fs.existsSync(path.join(root, "beheer", "skills.json")))
+    return {
+      route: "werkplek",
+      question: "Welke opdracht wil je nu laten uitvoeren?",
+    };
   const existing = fs
     .readdirSync(root)
     .some((n) => ![".DS_Store", "Thumbs.db", "desktop.ini"].includes(n));
   return {
     route: existing ? "bestaand" : "nieuw",
     question: existing
-      ? "Wil je de map gebruiken zoals die is, of mag ik eerst alleen-lezen onderzoeken wat beter kan?"
-      : "Welke concrete taak moet de eerste medewerker hier beter kunnen uitvoeren?",
+      ? "Wil je deze werkmap gebruiken zoals hij is, of mag ik eerst alleen-lezen onderzoeken wat beter kan?"
+      : FIRST,
   };
+}
+const kinds = {
+  Word: /\.(docx?|odt|rtf)$/i,
+  Excel: /\.(xlsx?|xlsm|ods|csv)$/i,
+  PowerPoint: /\.(pptx?|odp)$/i,
+  pdf: /\.pdf$/i,
+  afbeelding: /\.(png|jpe?g|webp|svg|tiff?|psd|ai|indd)$/i,
+  "e-mail": /\.(eml|msg)$/i,
+};
+// Alleen namen. Kantoorbestanden worden geteld en vergeleken, nooit geopend.
+function documents(entries, skipped, note) {
+  const count = {},
+    groups = new Map(),
+    closed = new Set(skipped);
+  for (const [file, type] of entries) {
+    if (type !== "file" || closed.has(file)) continue;
+    const kind = Object.keys(kinds).find((k) => kinds[k].test(file));
+    if (!kind) continue;
+    count[kind] = (count[kind] || 0) + 1;
+    if (kind === "afbeelding" || kind === "e-mail") continue;
+    const stem = fold(path.posix.basename(file).replace(/\.[^.]+$/, ""))
+      .replace(/\(\d+\)|\b(?:v|versie|version|rev)[ ._-]?\d+(?:[.,]\d+)*\b/g, " ")
+      .replace(/[_.-]+/g, " ")
+      .replace(
+        /\b(?:v|versie|version|rev) ?\d+(?: \d+)*\b|\b(?:kopie|copy|definitief|definitieve|def|final|laatste|nieuw|nieuwe|oud|oude|concept|draft|van|of)\b/g,
+        " ",
+      )
+      .replace(/\s+/g, " ")
+      .trim();
+    if (stem.length > 2)
+      groups.set(stem, [...(groups.get(stem) || []), file]);
+  }
+  for (const [, files] of [...groups]
+    .filter(([, list]) => list.length > 1)
+    .sort((a, b) => b[1].length - a[1].length)
+    .slice(0, 20))
+    note(
+      "controle",
+      "VERSIES",
+      files[0],
+      "Vraag de eigenaar welke versie geldt. Lijkt op " +
+        files.slice(1, 5).join(", ") +
+        (files.length > 5 ? " en " + (files.length - 5) + " andere." : "."),
+    );
+  return count;
 }
 function scan(dir) {
   const root = target(dir),
@@ -69,7 +105,7 @@ function scan(dir) {
     snapshot = [];
   let bytes = 0,
     count = 0,
-    truncated = false;
+    truncated = ""; // de eerste plek die niet gelezen kon worden
   const note = (level, code, file, action) =>
     findings.push({ level, code, file, action });
   function walk(rel, depth) {
@@ -79,12 +115,12 @@ function scan(dir) {
       list = fs.readdirSync(folder, { withFileTypes: true }).sort(byPath);
     } catch {
       skipped.push(rel || ".");
-      truncated = true;
+      truncated ||= rel || ".";
       return;
     }
     for (const entry of list) {
       if (++count > 4000) {
-        truncated = true;
+        truncated ||= rel || ".";
         return;
       }
       const n = entry.name,
@@ -108,10 +144,7 @@ function scan(dir) {
       if (
         type === "other" ||
         n.startsWith(".") ||
-        skip.has(fold(n)) ||
-        /(^|[_. -])(geheim|secret|password|token|key|wachtwoord|credentials?)([_. -]|$)/i.test(
-          n,
-        )
+        hidden(n)
       ) {
         skipped.push(file);
         continue;
@@ -119,7 +152,7 @@ function scan(dir) {
       if (type === "dir") {
         if (depth < 10) walk(file, depth + 1);
         else {
-          truncated = true;
+          truncated ||= file;
           skipped.push(file);
         }
         continue;
@@ -135,14 +168,14 @@ function scan(dir) {
           texts.size >= 600
         ) {
           skipped.push(file);
-          truncated = true;
+          truncated ||= file;
           continue;
         }
         const data = fs.readFileSync(abs);
         bytes += data.length;
         if (data.includes(0)) {
           skipped.push(file);
-          truncated = true;
+          truncated ||= file;
           continue;
         }
         texts.set(
@@ -154,7 +187,7 @@ function scan(dir) {
         );
         snapshot.push(hash(data));
       } catch {
-        truncated = true;
+        truncated ||= file;
         skipped.push(file);
       }
     }
@@ -163,7 +196,7 @@ function scan(dir) {
   const skills = new Map(),
     links = new Set(),
     routes = new Map(),
-    today = new Date().toISOString().slice(0, 10);
+    today = day();
   let linkCount = 0;
   for (const [file, text] of texts) {
     const dir = path.posix.dirname(file);
@@ -252,7 +285,7 @@ function scan(dir) {
         );
     }
     const body = text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
-    for (const m of body.matchAll(/\]\(([^)\n]+)\)/g)) {
+    for (const m of body.matchAll(/(?<!\\)\]\(([^)\n]+)\)/g)) {
       let destination = m[1].split(/[?#]/)[0].trim();
       if (!destination || /^(https?|mailto|tel):/i.test(destination)) continue;
       linkCount++;
@@ -278,7 +311,11 @@ function scan(dir) {
       }
       links.add(resolved);
       routes.get(file).push(resolved);
-      if (!entries.has(resolved) && resolved !== ".")
+      if (
+        !entries.has(resolved) &&
+        resolved !== "." &&
+        file !== "kennis/log.md"
+      )
         note(
           "actie",
           "LINK",
@@ -286,6 +323,62 @@ function scan(dir) {
           "Verifieer verwijzing naar " +
             resolved +
             " en werk de verwijzer bij.",
+        );
+    }
+  }
+  // Controleer ook een bewering die via de taak bereikbaar is maar uit de index verdween.
+  for (const [name, body] of texts) {
+    if (!/^kennis\/(wiki|bronnen)\/[^/]+\.md$/.test(name)) continue;
+    const front = body.match(/^---\n([\s\S]*?)\n---/)?.[1] || "";
+    if (
+      !["bevestigd", "concept", "betwist"].includes(key(front, "status")) ||
+      !realDate(key(front, "review"))
+    )
+      note(
+        "actie",
+        "KENNISSTATUS",
+        name,
+        "Controleer status en herzieningsdatum.",
+      );
+    if (!routes.get("kennis/index.md")?.includes(name))
+      note(
+        "actie",
+        "INDEX",
+        name,
+        "Herstel de vermelding in het kennisregister.",
+      );
+    if (!name.startsWith("kennis/wiki/")) continue;
+    const linked = routes.get(name);
+    const tasks = linked.filter((n) =>
+      /^teams\/[^/]+\/[^/]+\/CONTEXT\.md$/.test(n),
+    );
+    const sources = linked.filter((n) =>
+      /^kennis\/bronnen\/[^/]+\.md$/.test(n),
+    );
+    if (
+      !tasks.length ||
+      !sources.length ||
+      [...sources, ...tasks].some((n) => !routes.get(n)?.includes(name)) ||
+      sources.some((n) => tasks.some((x) => !routes.get(x)?.includes(n)))
+    )
+      note(
+        "actie",
+        "KENNISKETEN",
+        name,
+        "Koppel bron, taak en inzicht in beide richtingen.",
+      );
+    for (const n of sources) {
+      const source = texts.get(n) || "";
+      if (
+        key(front, "status") === "bevestigd" &&
+        (key(source, "status") !== "bevestigd" ||
+          key(front, "review") > key(source, "review"))
+      )
+        note(
+          "actie",
+          "BEWIJS",
+          name,
+          "Herbeoordeel de bewering aan de hand van de bron.",
         );
     }
   }
@@ -323,11 +416,13 @@ function scan(dir) {
     note(
       "stop",
       "ONVOLLEDIG",
-      ".",
+      truncated,
       "Beperk de inventaris tot een vrijgegeven deelmap. Door een leesfout of grens is de scan onvolledig.",
     );
+  const office = documents(entries, skipped, note);
   const summary = {
     markdown: texts.size,
+    documents: office,
     links: linkCount,
     skills: skills.size,
     skipped,
@@ -411,4 +506,4 @@ function improvements(scan) {
   );
   return files;
 }
-module.exports = { target, start, scan, improvements, hash };
+module.exports = { FIRST, target, start, scan, improvements, hash };

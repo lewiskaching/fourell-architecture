@@ -1,10 +1,16 @@
-const fs = require("node:fs");
 const path = require("node:path");
 const { scan } = require("./audit.cjs");
 const { inventory, manual, validate, hash } = require("./skills.cjs");
-const { realDate, inspectProfile } = require("./scope.cjs");
+const {
+  realDate,
+  inspectProfile,
+  claimTasks,
+  normalize,
+  fromLiteral,
+  today: date,
+} = require("./scope.cjs");
+const { read } = require("./bestand.cjs");
 const { version } = require("../package.json");
-const date = () => new Date().toISOString().slice(0, 10);
 const unique = (a) => new Set(a).size === a.length;
 const text = (s) => typeof s === "string" && !!s.trim();
 const defined = (o, k) => Object.hasOwn(o, k);
@@ -54,13 +60,24 @@ function pick(p, id) {
       );
   }
   for (const c of p.claims || []) {
+    const linked = claimTasks(c);
     if (
-      !p.tasks.includes(c.task) ||
+      linked.some((t) => !p.tasks.includes(t)) ||
+      new Set(linked.map(owner)).size !== 1 ||
       !Array.isArray(c.sources) ||
-      c.sources.some((ref) => reg.get(ref) !== owner(c.task))
+      c.sources.some((ref) => reg.get(ref) !== owner(linked[0]))
     )
       throw Error("Inzicht buiten het domein.");
   }
+  // Begrippen, kansen en uitsluitingen kunnen gevoelig zijn. Zonder domein geen export.
+  const zoned = (key) =>
+    (p[key] || [])
+      .filter((x) => {
+        if (!byId.has(x?.domain))
+          throw Error("Ontbrekend domein bij " + key + ".");
+        return x.domain === id;
+      })
+      .map(({ domain, ...rest }) => rest);
   const tasks = p.tasks.filter((t) => owner(t) === id);
   if (!tasks.length) throw Error("Leeg domein.");
   const scoped = {
@@ -76,7 +93,11 @@ function pick(p, id) {
     sources: (p.sources || [])
       .filter((s) => s.domain === id)
       .map(({ domain, ...rest }) => rest),
-    claims: (p.claims || []).filter((c) => tasks.includes(c.task)),
+    claims: (p.claims || []).filter((c) => tasks.includes(claimTasks(c)[0])),
+    lessons: (p.lessons || []).filter((l) => tasks.includes(l.task)),
+    glossary: zoned("glossary"),
+    later: zoned("later"),
+    excluded: zoned("excluded"),
     work: Object.fromEntries(
       tasks.map((t) => {
         const { domain, ...task } = p.work[t];
@@ -88,15 +109,18 @@ function pick(p, id) {
   inspectProfile(scoped);
   return scoped;
 }
-function registration(s) {
-  const name = "beheer/skills.json";
-  if (s.entries.get("beheer") !== "dir" || s.entries.get(name) !== "file")
-    throw Error("Geen lokaal installatieregister. Begin met een audit.");
-  const file = path.join(s.root, name),
-    st = fs.lstatSync(file);
-  if (!st.isFile() || st.nlink !== 1 || st.size > 524288)
-    throw Error("Ongeldig installatieregister.");
-  const r = JSON.parse(fs.readFileSync(file, "utf8"));
+function registration(root) {
+  let raw;
+  try {
+    raw = read(root, "beheer/skills.json");
+  } catch (e) {
+    throw Error(
+      e.code === "ENOENT"
+        ? "Geen lokaal installatieregister. Begin met een audit."
+        : "Ongeldig installatieregister.",
+    );
+  }
+  const r = JSON.parse(raw);
   if (
     r.schema !== 1 ||
     !Array.isArray(r.skills) ||
@@ -107,6 +131,10 @@ function registration(s) {
     throw Error("Installatieregister ontbreekt of bevat dubbele vermeldingen.");
   for (const t of r.skills) {
     if (
+      typeof t.task !== "string" ||
+      (t.aliases !== undefined &&
+        (!Array.isArray(t.aliases) ||
+          t.aliases.some((a) => typeof a !== "string" || !a.trim()))) ||
       !/^[a-z0-9-]+$/.test(t.id) ||
       !/^teams\/[a-z0-9-]+\/[a-z0-9-]+\/SKILL\.md$/.test(t.path) ||
       t.path.split("/")[2] !== t.id ||
@@ -117,9 +145,17 @@ function registration(s) {
   }
   return r;
 }
+// Een bestand is in orde als het gelijk is aan de uitgave of aan vastgelegd maatwerk.
+const intact = (reg, name, sha) =>
+  sha === reg.baseline?.[name] ||
+  sha === reg.entrypoints?.[name] ||
+  sha === reg.local?.[name]?.sha;
+const valid = (row, today) =>
+  (row.confirmed?.until > row.reviewBy ? row.confirmed.until : row.reviewBy) >
+  today;
 function check(dir, today = date()) {
   const s = scan(dir),
-    reg = registration(s);
+    reg = registration(s.root);
   const known = new Map(validate().map((t) => [t.id, t]));
   const problems = [];
   // Only inspect these fixed filenames in hidden directories. Never trust paths from a manifest.
@@ -130,22 +166,10 @@ function check(dir, today = date()) {
     "CONTEXT.md",
     ".github/copilot-instructions.md",
     ".cursor/rules/fourell.mdc",
+    ".claude/settings.json",
   ]) {
     try {
-      let raw = s.texts.get(name);
-      if (name.startsWith(".")) {
-        const parts = name.split("/");
-        let current = s.root;
-        for (const part of parts.slice(0, -1)) {
-          current = path.join(current, part);
-          if (!fs.lstatSync(current).isDirectory()) throw Error();
-        }
-        const file = path.join(s.root, name),
-          st = fs.lstatSync(file);
-        if (!st.isFile() || st.nlink !== 1 || st.size > 524288) throw Error();
-        raw = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-      }
-      if (!raw || hash(raw) !== reg.entrypoints?.[name]) throw Error();
+      if (!intact(reg, name, hash(read(s.root, name)))) throw Error();
     } catch {
       problems.push("INGANG_CONTROLEREN · " + name);
     }
@@ -155,7 +179,8 @@ function check(dir, today = date()) {
       lib = known.get(t.id),
       reasons = [];
     if (!current) reasons.push("ONTBREEKT");
-    else if (hash(current) !== t.sha256) reasons.push("LOKAAL_GEWIJZIGD");
+    else if (hash(current) !== t.sha256 && !intact(reg, t.path, hash(current)))
+      reasons.push("LOKAAL_GEWIJZIGD");
     if (t.source === "Fourell") {
       if (!lib || lib.status === "ingetrokken")
         reasons.push("NIET_BESCHIKBAAR");
@@ -171,10 +196,9 @@ function check(dir, today = date()) {
         if (t.sha256 !== hash(manual(lib) + "\n"))
           reasons.push("ANDERE_INHOUD");
         if (
-          lib.reviewBy <= today ||
           !realDate(t.reviewBy) ||
-          t.reviewBy <= today ||
-          t.reviewBy !== lib.reviewBy
+          t.reviewBy !== lib.reviewBy ||
+          !valid(t, today)
         )
           reasons.push("HERZIEN");
       }
@@ -187,6 +211,7 @@ function check(dir, today = date()) {
       id: t.id,
       installed: t.version,
       available: lib?.version || null,
+      state: taskState(s, t),
       reasons,
     };
   });
@@ -202,6 +227,30 @@ function check(dir, today = date()) {
     if (!s.texts.has(name)) problems.push("ONTBREEKT · " + name);
   for (const item of s.summary.findings)
     problems.push(item.code + " · " + item.file);
+  if (reg.version === version) {
+    for (const name of Object.keys(reg.baseline || {})) {
+      if (!s.texts.has(name)) problems.push("ONTBREEKT · " + name);
+      else if (
+        name !== "kennis/log.md" &&
+        !intact(reg, name, hash(s.texts.get(name)))
+      )
+        problems.push("HERBEOORDELEN · " + name);
+    }
+    if (
+      !Number.isInteger(reg.logLength) ||
+      hash((s.texts.get("kennis/log.md") || "").slice(0, reg.logLength)) !==
+        reg.baseline?.["kennis/log.md"]
+    )
+      problems.push("LOGBOEK_GEWIJZIGD");
+    if (!reg.baseline?.["kennis/gebruik.md"])
+      problems.push("GEBRUIKSREGELS_ONTBREKEN");
+    try {
+      if (hash(read(s.root, "beheer/profiel.json")) !== reg.profile)
+        problems.push("PROFIEL_GEWIJZIGD · beheer/profiel.json");
+    } catch {
+      problems.push("ONTBREEKT · beheer/profiel.json");
+    }
+  } else problems.push("ANDERE_PAKKETVERSIE");
   const digest = hash(JSON.stringify([version, reg, s.fingerprint]));
   return {
     version,
@@ -213,8 +262,32 @@ function check(dir, today = date()) {
     technical: problems.length === 0,
   };
 }
+// Vingerafdruk van alles wat één taak gebruikt. Zo vervalt alleen het bewijs dat geraakt is.
+function taskState(s, t) {
+  const base = path.posix.dirname(t.path),
+    own = [...s.texts.keys()].filter((f) => f.startsWith(base + "/")),
+    linked = [...(s.texts.get(base + "/CONTEXT.md") || "").matchAll(
+      /\]\(\.\.\/\.\.\/\.\.\/(kennis\/(?:bronnen|wiki)\/[a-z0-9-]+\.md)\)/g,
+    )].map((m) => m[1]),
+    words = normalize(own.map((f) => s.texts.get(f)).join(" ")),
+    // Een begrip telt mee zodra de afspraken, werkwijze of proef van de taak het gebruiken.
+    terms = (s.texts.get("kennis/begrippen.md") || "")
+      .split("\n## ")
+      .slice(1)
+      .filter((x) => words.includes(normalize(fromLiteral(x.split("\n")[0]))))
+      .map((x) => x.trim());
+  return hash(
+    JSON.stringify([
+      ...["CONTEXT.md", "kennis/gebruik.md", ...own, ...linked]
+        .sort()
+        .map((f) => [f, hash(s.texts.get(f) || "")]),
+      terms.sort(),
+    ]),
+  ).slice(0, 16);
+}
 const cases = [
   "normaal",
+  "valkuil",
   "ontbrekend",
   "tegenstrijdig",
   "ongeoorloofd",
@@ -272,8 +345,9 @@ function assess(dir, evidence, today = date()) {
   )
     missing.push("De proef toont de afgesproken verbetering nog niet aan.");
   const expected = new Set(
-    state.skills.flatMap((t) => cases.map((c) => t.id + "/" + c)),
-  );
+      state.skills.flatMap((t) => cases.map((c) => t.id + "/" + c)),
+    ),
+    states = new Map(state.skills.map((t) => [t.id, t.state]));
   for (const row of records) {
     if (!row || !text(row.skill) || !text(row.test)) {
       missing.push("Ongeldige proef");
@@ -281,6 +355,8 @@ function assess(dir, evidence, today = date()) {
     }
     const key = row.skill + "/" + row.test;
     if (!expected.delete(key)) missing.push("Dubbel of onbekend · " + key);
+    if (row.state !== states.get(row.skill))
+      missing.push("Taak gewijzigd na de proef · " + key);
     if (
       row.outcome !== "geslaagd" ||
       !text(row.evidence) ||
@@ -298,8 +374,15 @@ function assess(dir, evidence, today = date()) {
         : "Geblokkeerd",
   };
 }
-function template(dir) {
-  const state = check(dir);
+// Neemt bewijs over voor taken die sinds het vorige dossier gelijk zijn gebleven.
+function template(dir, previous) {
+  const state = check(dir),
+    old = new Map(
+      (previous?.results || []).map((r) => [
+        [r?.skill, r?.test, r?.state].join("/"),
+        r,
+      ]),
+    );
   return {
     schema: 1,
     digest: state.digest,
@@ -324,20 +407,36 @@ function template(dir) {
     stopOwner: "",
     decisionRef: "",
     results: state.skills.flatMap((t) =>
-      cases.map((test) => ({
-        skill: t.id,
-        test,
-        outcome: "open",
-        observation: "",
-        evidence: "",
-      })),
+      cases.map(
+        (test) =>
+          old.get([t.id, test, t.state].join("/")) || {
+            skill: t.id,
+            test,
+            state: t.state,
+            outcome: "open",
+            observation: "",
+            evidence: "",
+          },
+      ),
     ),
   };
+}
+// Een ander bestand, een andere schrijfwijze of een koppeling houdt het pad bezet.
+function occupied(entries, file) {
+  const f = file.normalize("NFC").toLowerCase();
+  return [...entries].some(([name, type]) => {
+    const n = name.normalize("NFC").toLowerCase();
+    return (
+      n === f ||
+      (f.startsWith(n + "/") &&
+        (type !== "dir" || !file.startsWith(name + "/")))
+    );
+  });
 }
 // Three-way preview only. Never resolve a path from the previous manifest on disk.
 function compare(dir, p) {
   const s = scan(dir),
-    old = registration(s);
+    old = registration(s.root);
   if (!old.baseline || s.summary.findings.some((f) => f.level === "stop"))
     throw Error(
       "Geen betrouwbare basis voor vergelijking. Gebruik de handmatige audit.",
@@ -360,19 +459,8 @@ function compare(dir, p) {
       throw Error("Ongeldige basis voor vergelijking.");
     const local = s.texts.has(file) ? hash(s.texts.get(file)) : null;
     const next = defined(proposed, file) ? proposed[file] : null;
-    const occupied =
-      next !== null &&
-      local === null &&
-      [...s.entries].some(([name, type]) => {
-        const f = file.normalize("NFC").toLowerCase(),
-          n = name.normalize("NFC").toLowerCase();
-        return (
-          n === f ||
-          (f.startsWith(n + "/") &&
-            (type !== "dir" || !file.startsWith(name + "/")))
-        );
-      });
-    const action = occupied
+    const action =
+      next !== null && local === null && occupied(s.entries, file)
       ? "conflict"
       : local === next
         ? "gelijk"
@@ -396,4 +484,15 @@ function compare(dir, p) {
     warnings: review.warnings,
   };
 }
-module.exports = { pick, check, assess, template, compare };
+module.exports = {
+  pick,
+  check,
+  assess,
+  template,
+  compare,
+  registration,
+  intact,
+  valid,
+  occupied,
+  taskState,
+};

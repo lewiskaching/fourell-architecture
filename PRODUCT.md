@@ -12,7 +12,9 @@ Node.js zonder externe runtime-afhankelijkheden. Eén overdraagbaar HTML-bestand
 De verantwoordelijke voor een klantomgeving begeleidt de installatie. Aanname voor de eerste bibliotheek is een afdelingshoofd dat met een vakspecialist de inhoud en de risico's van de selectie beoordeelt.
 
 ## Product Purpose
-Een klant kiest passende werkinstructies op basis van een interview. Per proces kan de klant de voorgestelde uitvoer, de stopregel en de verwachte testuitkomst beoordelen.
+Een klant kiest passende werkinstructies op basis van een interview. Per proces kan de klant het besluit, het vakoordeel, de valkuilen, de bevoegdheid, de stopregel en de verwachte testuitkomst beoordelen.
+
+Daarna blijft de werkmap kloppen. Correcties van de expert worden regels en proefgevallen, iedere wijziging is terug te draaien en per taak is zichtbaar wat het oplevert.
 
 ## Operating Context
 De klant beheert toegang en vrijgave. Verwerk alleen vrijgegeven voorbeelden in de intake. De bibliotheek toont uitsluitend publieke voorbeeldinhoud van het pakket en bevat geen klantinvoer.
