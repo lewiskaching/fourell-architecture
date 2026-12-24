@@ -386,7 +386,8 @@ test("Zelfstandig proefbedrijf verwijst naar de echte proefbron, zonder het rapp
   assert.ok(
     context.context["kennis/bronnen/meetplan.md"].includes("raw/campagnes.md"),
   );
-  assert.ok(!JSON.stringify(context).includes("840"));
+  // De controlecode in hervat is willekeurig en kan toevallig ook 840 bevatten.
+  assert.ok(!JSON.stringify({ ...context, hervat: null }).includes("840"));
   assert.ok(
     fs.readFileSync(file(dir, "raw/campagnes.md"), "utf8").includes("840"),
   );
