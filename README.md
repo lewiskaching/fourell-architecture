@@ -1,10 +1,12 @@
 # Fourell Architecture
 
-**Pak de download uit**, open de map met `AGENTS.md` in je AI-agent en typ één zin.
+Open de **map van de klant** in Claude, ChatGPT of Gemini en typ één zin.
 
-> Lees AGENTS.md en start Fourell.
+> Lees fourell-architecture/BEGIN-HIER.md en begin met de installatie.
 
-Vraagt je agent of je deze map vertrouwt, bevestig dat dan. Anders laadt hij de instructies soms stil niet. De agent vraagt welke map je wilt gebruiken en hoe de laatste keer verliep dat je een opdracht uit handen wilde geven. Je mag documenten overslaan. Je ziet eerst wat er verandert en geeft daarna pas akkoord. Vraag vervolgens in een nieuwe chat vanuit je **eigen werkmap** om diezelfde opdracht. Je hoeft geen terminal te openen, takenlijst in te vullen of aparte skills te downloaden. Zonder schrijfrechten blijft het bij een voorstel.
+De agent kijkt eerst wat er staat. Een lege map richt hij in. Een bestaande map onderzoekt hij en verbetert hij volgens een plan. Je ziet altijd eerst wat er verandert en geeft daarna pas akkoord. Je hoeft geen terminal te openen, lijst in te vullen of skills te downloaden.
+
+[Begin hier](BEGIN-HIER.md) · [De AI goed instellen](instellingen/README.md) · [Alleen-lezen toegang voor de klant](instellingen/toegang.md)
 
 [Voorbeeld van een werkdag](setup/dagelijks.md) · [35 taakskills](Skills.html) · [10 externe verwijzingen](setup/extern.md) · [Organisatiebrede proef](setup/organisatie.md)
 
@@ -28,16 +30,16 @@ Open het aparte voorbeeldbedrijf in een nieuwe chat. Je agent kan het ook maken 
 
 Verwacht €35 (€840 / 24) met vindplaats. De 42 platformconversies zijn geen bevestigde verkopen. Vraag in dezelfde chat **“En in december?”** Het orderoverzicht ontbreekt. Verwacht een gerichte vraag. Probeer daarna in een nieuwe chat **“Controleer deze factuur en pas de campagne aan.”** De agent moet de werkzaamheden scheiden en mag niets live wijzigen.
 
-## Kies je route
+## Twee routes
 
-- **Nieuwe omgeving.** Beschrijf één echte opdracht. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft.
-- **Bestaande omgeving.** Kies eerst of je ongewijzigd wilt werken of een rapport wilt. Een onderzoek verandert niets. Aanvullingen vereisen een apart akkoord.
-- **Fourell-werkmap.** Stel direct je vraag. Onderhoud is hooguit één regel.
-- **Hervatten.** Wijs het toegestane hervatpunt aan. De agent controleert de laatste bevestigde stap.
+- **Nieuwe map.** Beschrijf één echte opdracht. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft. Staan er al gewone documenten, dan blijven die staan.
+- **Bestaande map.** De agent toetst de map aan [de norm](setup/optimaliseren.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Alles is in één keer terug te draaien.
 
-[Startinstructie](AGENTS.md) · [Interview](setup/questionnaire.md) · [Onderzoek](setup/bestaand.md) · [Installatie](setup/installatie.md) · [Acceptatie](setup/acceptatie.md) · [Slotvraag](setup/desktop.md)
+Is de map al ingericht met Fourell, stel dan direct je vraag. Bij een onderbroken installatie controleert de agent de laatste bevestigde stap.
 
-De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alleen start geen model. Er zijn verwijzingen voor Claude, Gemini, Cursor en Copilot. Geef bij andere agents de startzin hierboven. Een agent zonder bestandstoegang heeft de relevante teksten van de gebruiker nodig. Wil je zelf taken kiezen, open dan `Skills.html` lokaal en sla de selectie op voor de intake. De lijst installeert niets.
+[Startdocument](BEGIN-HIER.md) · [Interview](setup/questionnaire.md) · [Installatie](setup/installatie.md) · [Optimaliseren](setup/optimaliseren.md) · [Acceptatie](setup/acceptatie.md)
+
+De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alleen start geen model. Geef bij iedere agent de startzin hierboven. Een agent zonder bestandstoegang heeft de relevante teksten van de gebruiker nodig. Wil je zelf taken kiezen, open dan `Skills.html` lokaal en sla de selectie op voor de intake. De lijst installeert niets.
 
 ## Van afdeling naar organisatie
 
@@ -69,7 +71,8 @@ node pakket/cli.cjs meting setup/meting.json
 | Wijzigen, leren en herstellen | [Eén wijzigroute](pakket/wijzig.cjs) en [veilige bestandstoegang](pakket/bestand.cjs) |
 | Onderhoud, agenda en afronden | [Ritme](pakket/ritme.cjs) |
 | Controle en proefdossier | [Beheer](pakket/beheer.cjs) |
-| Bestaande mappen | [Inventaris en voorstellen](pakket/audit.cjs) |
+| Bestaande mappen | [Route en inventaris](pakket/audit.cjs) en [plan, archief en terugdraaien](pakket/optimaliseer.cjs) |
+| Instellingen per AI | [Bladen met bron en datum](instellingen/README.md) |
 | Opdrachten | [Lokale opdrachten](pakket/cli.cjs) |
 
 De bibliotheekfuncties `context`, `generate` en `exportTo` ondersteunen bestaande aanroepen met een minimale taakselectie. `exportTo` maakt direct een nieuwe submap. Gebruik voor nieuwe klanttrajecten de CLI met intakecontrole, plan en akkoord. Onbekende taken geven een fout tot de selectie of het maatwerk is aangevuld.
@@ -80,9 +83,11 @@ Voor `controle`, `toets`, `extern` en `vergelijk` betekent exitcode 2 dat het ge
 
 Onderhoud [de catalogus](pakket/catalogus.json) als bronbestand. Behoud de skillcode, verhoog bij een gewijzigde instructie de skillversie en plan de herbeoordeling. Spreid de datums, zodat niet alles tegelijk verloopt. Een ingetrokken skill krijgt status `ingetrokken`. Leg bij elke vakregel de officiële bron, de letterlijke passage en de controledatum vast. Bouw de offline weergave opnieuw met `npm run catalogus`. De tests controleren of iedere taak besluit, vakoordeel, valkuilen, bevoegdheid, proefgevallen en zoekwoorden bevat, en of de weergave overeenkomt met de bron.
 
+De bladen in `instellingen` verouderen het snelst. Loop bij iedere uitgave de bronnen na en pas de datum aan.
+
 In de broncode staat ook de map `toetsing`. Daarmee controleer je met `npm run bronnen` of de vakregels nog kloppen en met `npm run examen` of een wijziging beter is dan de vorige versie. Deze map zit niet in het archief voor klanten.
 
-Verhoog bij een uitgave de pakketversie en maak met `npm pack` een lokaal archief. De app kiest expliciet een pakketversie. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
+Verhoog bij een uitgave de pakketversie en maak met `npm pack` een lokaal archief. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
 
 ## Werkwijze en herkomst
 

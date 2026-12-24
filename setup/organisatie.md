@@ -37,7 +37,7 @@ Zonder terminal maak je op basis van dezelfde toewijzingen een apart, minimaal c
 
 ## 4. Controleer en meet
 
-De technische controle inspecteert het register in `beheer/skills.json`, de bekende agentingangen, geregistreerde versies, controlesommen, contracten en de [Markdown-scan](bestaand.md). Controleer eerst of de zeven vaste ingangen, inclusief de drie verborgen paden, mogen worden gelezen. Houd bestanden stil tijdens de controle. Een geregistreerde controlesom kan een verschil aantonen ten opzichte van de vastgelegde versie. Zij bewijst geen herkomst of identiteit. Bewaar een vertrouwde referentiekopie buiten de werkmap.
+De technische controle inspecteert het register in `beheer/skills.json`, de bekende agentingangen, geregistreerde versies, controlesommen, contracten en de [Markdown-scan](optimaliseren.md#bereik-van-de-technische-controle). Controleer eerst of de zeven vaste ingangen, inclusief de drie verborgen paden, mogen worden gelezen. Houd bestanden stil tijdens de controle. Een geregistreerde controlesom kan een verschil aantonen ten opzichte van de vastgelegde versie. Zij bewijst geen herkomst of identiteit. Bewaar een vertrouwde referentiekopie buiten de werkmap.
 
 Genereer na de technische controle een leeg dossier. Gebruik voor de proefresultaten een aparte beveiligde locatie buiten de beoordeelde map. Schrijven in die map kan de momentopname veranderen. De volgende opdracht maakt een nieuw bestand. Kies een ongebruikte naam.
 

@@ -2,7 +2,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { version } = require("../package.json");
 const { generate, inspectProfile } = require("./workspace.cjs");
-const { target, start, scan, improvements, hash } = require("./audit.cjs");
+const { target, start, scan, hash, WORK } = require("./audit.cjs");
+const { occupied } = require("./beheer.cjs");
 const { place } = require("./bestand.cjs");
 function profile(file) {
   if (
@@ -18,46 +19,30 @@ function profile(file) {
   return JSON.parse(raw.toString(wide ? "utf16le" : "utf8").replace(/^\uFEFF/, ""));
 }
 function propose(dir, p) {
-  const root = target(dir);
-  const route = start(root).route;
-  let files, summary, fingerprint, selection;
-  if (route === "nieuw") {
-    if (!p)
-      throw Error("Voor een nieuwe installatie is een intakeprofiel nodig.");
-    selection = inspectProfile(p);
-    if (!selection.ready) return { route, selection };
-    files = generate(p);
-    fingerprint = hash(JSON.stringify(p));
-  } else {
-    if (p)
-      throw Error(
-        "De map bevat al gegevens. Kies gebruiken zoals hij is of vraag eerst toestemming voor een audit.",
-      );
-    const state = scan(root);
-    files = improvements(state);
-    summary = state.summary;
-    fingerprint = state.fingerprint;
+  const root = target(dir),
+    route = start(root).route;
+  if (route === "werkplek")
+    throw Error("Dit is al een Fourell-werkmap. Gebruik wijzigplan en wijzig.");
+  if (!p) throw Error("Voor een nieuwe installatie is een intakeprofiel nodig.");
+  const selection = inspectProfile(p);
+  if (!selection.ready) return { route, selection };
+  const files = generate(p),
+    changes = Object.keys(files).sort();
+  // In een gevulde map komt de inrichting ernaast. Een bestaand bestand wordt nooit geraakt.
+  if (route !== "nieuw") {
+    const { entries, summary } = scan(root),
+      taken = changes.filter((f) => occupied(entries, f) || fs.existsSync(path.join(root, f)));
+    if (summary.findings.some((f) => f.level === "stop"))
+      throw Error("Deze map is te groot of niet volledig leesbaar. Richt een aparte lege werkmap in en verwijs daar naar deze documenten.");
+    if (taken.length)
+      throw Error("Deze plekken zijn al in gebruik: " + taken.join(", ") + ". Volg setup/optimaliseren.md, of kies een aparte lege werkmap.");
   }
-  const changes = Object.keys(files).sort();
-  const id = changes.length
-    ? hash(
-        JSON.stringify({
-          version,
-          root,
-          route,
-          fingerprint,
-          summary,
-          selection,
-          files,
-        }),
-      ).slice(0, 20)
-    : null;
-  // Kantoorbestanden blijven waar ze zijn. De werkomgeving verwijst ernaar als bron.
-  const advice =
-    summary && !changes.length && Object.keys(summary.documents).length
-      ? "Laat deze map ongemoeid. Richt een aparte lege werkmap in en wijs daar per taak het geldige document als bron aan."
-      : undefined;
-  return { version, root, route, selection, summary, advice, changes, id, files };
+  const id = hash(JSON.stringify({ version, root, route, profile: p, selection, files })).slice(0, 20);
+  return { version, root, route, selection, changes, id, files };
+}
+function audit(dir) {
+  const { root, summary } = scan(dir);
+  return { version, root, route: start(root).route, summary };
 }
 function apply(dir, p, id) {
   const plan = propose(dir, p);
@@ -133,8 +118,8 @@ function run(args) {
     return require("./skills.cjs").specialist(dir, args.slice(2));
   if (cmd === "begeleid" && args.length <= 3) {
     const { guide } = require("./begeleiding.cjs");
-    if (!dir || (dir !== "-" && start(dir).route !== "nieuw")) return guide(dir);
-    return guide(dir, file ? profile(file) : {});
+    if (!dir || (dir !== "-" && start(dir).route === "werkplek")) return guide(dir);
+    return guide(dir, file ? profile(file) : undefined);
   }
   if (cmd === "opdracht" && args.length === 3)
     return require("./werk.cjs").prepare(
@@ -188,13 +173,25 @@ function run(args) {
     const { files, ...info } = propose(dir, profile(file));
     return info;
   }
-  if (cmd === "audit" && args.length === 2) return propose(dir);
-  if (cmd === "installeer" && args.length === 5 && flag === "--akkoord")
-    return apply(dir, profile(file), id);
-  if (cmd === "verbeter" && args.length === 4 && file === "--akkoord")
-    return apply(dir, undefined, flag);
+  if (cmd === "audit" && args.length === 2) return audit(dir);
+  if (["optimaliseer", "terug"].includes(cmd) && (args.length === 2 || (args.length === 4 && file === "--akkoord"))) {
+    const lib = require("./optimaliseer.cjs");
+    if (cmd === "terug") return lib.revert(dir, flag);
+    const plan = lib.propose(dir);
+    return file ? lib.commit(plan, flag) : lib.visible(plan);
+  }
+  if (cmd === "installeer" && args.length === 5 && flag === "--akkoord") {
+    const done = apply(dir, profile(file), id),
+      work = path.join(target(dir), WORK);
+    // Het profiel staat nu in beheer/profiel.json. De werkversie is niet meer nodig.
+    if (path.resolve(file) === path.join(work, "profiel.json")) {
+      fs.rmSync(path.resolve(file));
+      if (!fs.readdirSync(work).length) fs.rmdirSync(work);
+    }
+    return done;
+  }
   throw Error(
-    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP of verbeter MAP --akkoord ID.",
+    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP, optimaliseer MAP [--akkoord ID] of terug MAP [--akkoord ID].",
   );
 }
 if (require.main === module) {

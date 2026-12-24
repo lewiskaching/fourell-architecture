@@ -5,13 +5,15 @@ const MAP =
 
 // De klant praat met de agent. Een opgeslagen profiel is zelf het hervatpunt.
 // Een streepje als map betekent dat het gesprek alvast zonder werkmap loopt.
-function guide(dir, p = {}) {
+function guide(dir, given) {
+  const p = given || {};
   if (!dir) return { route: "map", question: MAP };
   const loose = dir === "-";
   if (!loose) {
     const route = start(dir);
     if (route.route === "werkplek") return { ...route, ...workplace(dir) };
-    if (route.route !== "nieuw") return route;
+    // Met een profiel gaat het om vakgenoten naast wat er al staat.
+    if (route.route === "bestaand" && !given) return route;
   }
   if (p.domains || p.access === "apart")
     return {

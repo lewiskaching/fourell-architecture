@@ -27,17 +27,21 @@ test("Iedere ingang wijst naar de intake en de startmap blijft buiten de install
     assert.match(fs.readFileSync(file, "utf8"), /AGENTS\.md/);
   }
   assert.throws(() => start("."), /buiten/);
-  const entry = fs.readFileSync("AGENTS.md", "utf8");
-  assert.match(entry, /Welke map/);
-  assert.match(entry, /zoals hij is/);
+  assert.match(fs.readFileSync("AGENTS.md", "utf8"), /\]\(BEGIN-HIER\.md\)/);
+  const entry = fs.readFileSync("BEGIN-HIER.md", "utf8");
+  for (const { route } of [{ route: "nieuw" }, { route: "documenten" }, { route: "bestaand" }, { route: "werkplek" }])
+    assert.match(entry, new RegExp("\\| `" + route + "`"), route);
   for (const file of [
     "AGENTS.md",
+    "BEGIN-HIER.md",
     "CONTEXT.md",
     "README.md",
-    ...fs
-      .readdirSync("setup")
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => "setup/" + f),
+    ...["setup", "instellingen"].flatMap((d) =>
+      fs
+        .readdirSync(d)
+        .filter((f) => f.endsWith(".md"))
+        .map((f) => d + "/" + f),
+    ),
   ]) {
     for (const [, url] of fs
       .readFileSync(file, "utf8")
@@ -54,9 +58,8 @@ test("Routekeuze kijkt alleen naar aanwezige inhoud, inclusief verborgen of bina
   const dir = temp(t);
   assert.equal(start(dir).route, "nieuw");
   write(dir, ".klant", "privé");
-  assert.equal(start(dir).route, "bestaand");
-  const report = run(["audit", dir]);
-  assert.equal(report.id, null);
+  assert.equal(start(dir).route, "documenten");
+  assert.equal(run(["audit", dir]).summary.markdown, 0);
   assert.deepEqual(fs.readdirSync(dir), [".klant"]);
 });
 test("Onvolledige intake geeft vervolgvragen en kan niet installeren", (t) => {
@@ -108,8 +111,7 @@ test("Maatwerk, eigenaar, bronnen, kenniskaarten en overdracht overleven de inst
     [],
   );
   assert.ok(result.after.findings.some((f) => f.code === "ONBEVESTIGD"));
-  assert.equal(propose(dir).id, null);
-  assert.throws(() => apply(dir, p, id), /al gegevens/);
+  assert.throws(() => apply(dir, p, id), /al een Fourell-werkmap/);
 });
 test("Onbekend werk en foutieve verwijzingen worden nooit stilzwijgend overgeslagen", () => {
   const p = example();
@@ -174,7 +176,7 @@ test("Audit signaleert kapotte links, onbevestigde kennis en processen zonder ei
       "---\nname: dubbel\ndescription: opdracht\n---\n# Werk",
     );
   write(dir, ".git/privé.md", "privé");
-  const result = propose(dir);
+  const result = run(["audit", dir]);
   const codes = result.summary.findings.map((x) => x.code);
   for (const code of [
     "EIGENAAR",
@@ -193,34 +195,11 @@ test("Audit signaleert kapotte links, onbevestigde kennis en processen zonder ei
   assert.equal(result.summary.markdown, 5);
   assert.equal(fs.existsSync(path.join(dir, "AGENTS.md")), false);
 });
-test("Behoud van lokaal maatwerk en herhaalbare verbetering na actuele goedkeuring", (t) => {
-  const dir = temp(t);
-  write(dir, "AGENTS.md", "# Eigen ingang");
-  write(dir, "kennis/log.md", "historie");
-  const first = propose(dir);
-  assert.deepEqual(first.changes, ["CONTEXT.md", "kennis/index.md"]);
-  write(dir, "AGENTS.md", "# Gewijzigd");
-  assert.throws(() => apply(dir, null, first.id), /gewijzigd/);
-  assert.equal(fs.existsSync(path.join(dir, "CONTEXT.md")), false);
-  const next = run(["audit", dir]);
-  const result = run(["verbeter", dir, "--akkoord", next.id]);
-  assert.deepEqual(result.after.findings, []);
-  assert.equal(
-    fs.readFileSync(path.join(dir, "AGENTS.md"), "utf8"),
-    "# Gewijzigd",
-  );
-  assert.equal(
-    fs.readFileSync(path.join(dir, "kennis/log.md"), "utf8"),
-    "historie",
-  );
-  assert.equal(propose(dir).id, null);
-});
-test("Onvolledige scan en mapkoppelingen kunnen geen bestaande inhoud vervangen", (t) => {
+test("Een onvolledige scan of koppeling kan geen inrichting naast bestaand werk zetten", (t) => {
   const dir = temp(t),
     external = temp(t);
-  write(dir, "README.md", "Eerste bron");
   write(dir, "groot.md", "a".repeat(524289));
-  assert.equal(propose(dir).id, null);
+  assert.throws(() => propose(dir, example()), /niet volledig leesbaar/);
   const other = temp(t);
   write(other, "README.md", "Eerste bron");
   write(external, "verborgen.md", "niet lezen");
@@ -229,10 +208,8 @@ test("Onvolledige scan en mapkoppelingen kunnen geen bestaande inhoud vervangen"
     path.join(other, "kennis"),
     process.platform === "win32" ? "junction" : "dir",
   );
-  const plan = propose(other);
-  assert.equal(plan.summary.markdown, 1);
-  assert.deepEqual(plan.changes, ["AGENTS.md", "CONTEXT.md"]);
-  apply(other, null, plan.id);
+  assert.equal(run(["audit", other]).summary.markdown, 1);
+  assert.throws(() => propose(other, example()), /al in gebruik: .*kennis/);
   assert.deepEqual(fs.readdirSync(external), ["verborgen.md"]);
 });
 test("Nieuwe klant zonder aangemelde bron kan een volledig technische proef afronden", (t) => {
@@ -285,26 +262,13 @@ test("Een overdracht naar de eigen keten vraagt eerst verduidelijking", () => {
   p.work.Advertenties.next = "Boekhouding";
   assert.throws(() => inspectProfile(p), /circulaire overdracht/);
 });
-test("Behouden van bestandsnamen bij verschillende schrijfwijze en externe verwijzingen", (t) => {
+test("Een andere schrijfwijze van dezelfde naam telt als bezet", (t) => {
   const dir = temp(t);
   write(dir, "agents.md", "# Bestaande werkwijze");
-  write(dir, "Kennis/Oud.md", "[buiten](../../../privé.md)");
-  const plan = propose(dir);
-  assert.deepEqual(plan.changes, ["CONTEXT.md"]);
-  assert.ok(plan.summary.findings.some((f) => f.code === "BUITEN_MAP"));
-  apply(dir, null, plan.id);
-  assert.equal(
-    fs.readFileSync(path.join(dir, "agents.md"), "utf8"),
-    "# Bestaande werkwijze",
-  );
-});
-test("Een voorstelcode voor bestaande mappen vervalt bij gewijzigde scope, inclusief nieuwe bestanden", (t) => {
-  const dir = temp(t);
-  write(dir, "README.md", "Uitleg");
-  const plan = propose(dir);
-  write(dir, "akkoord.md", "Nieuw bewijs");
-  assert.throws(() => apply(dir, null, plan.id), /gewijzigd/);
-  assert.equal(fs.existsSync(path.join(dir, "AGENTS.md")), false);
+  write(dir, "Handboek/Oud.md", "[buiten](../../../privé.md)");
+  assert.ok(run(["audit", dir]).summary.findings.some((f) => f.code === "BUITEN_MAP"));
+  assert.throws(() => propose(dir, example()), /al in gebruik: AGENTS\.md/);
+  assert.equal(fs.readFileSync(path.join(dir, "agents.md"), "utf8"), "# Bestaande werkwijze");
 });
 test("Een gewone bedrijfsmap met kantoorbestanden geeft een bruikbaar beeld zonder iets te openen", (t) => {
   const dir = temp(t);
@@ -329,8 +293,7 @@ test("Een gewone bedrijfsmap met kantoorbestanden geeft een bruikbaar beeld zond
   const versions = plan.summary.findings.filter((f) => f.code === "VERSIES");
   assert.equal(versions.length, 1);
   assert.match(versions[0].action, /v2 definitief/);
-  assert.match(plan.advice, /aparte lege werkmap/);
-  assert.equal(plan.id, null);
+  assert.equal(plan.route, "documenten");
   assert.doesNotMatch(JSON.stringify(plan), /GEHEIME-INHOUD/);
 });
 test("Begrippen, lessen en kansen blijven binnen hun eigen afdeling", () => {

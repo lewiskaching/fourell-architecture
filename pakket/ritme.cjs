@@ -2,7 +2,7 @@ const { scan, hash } = require("./audit.cjs");
 const { check, registration, intact } = require("./beheer.cjs");
 const { peek } = require("./bestand.cjs");
 const { selected, inspectProfile, today: now } = require("./scope.cjs");
-const { reviews, DESKTOP } = require("./onderdelen.cjs");
+const { reviews } = require("./onderdelen.cjs");
 const { version } = require("../package.json");
 const MANY = 7; // ponytail: vaste grens, per taak instelbaar maken als dat in de praktijk knelt
 const shift = (day, n) =>
@@ -164,7 +164,7 @@ function short(text) {
   }
   return [...out, row].join("\r\n");
 }
-// De slotvraag hoort alleen bij een inrichting die technisch klopt.
+// De slotvraag leidt naar het eerste echte werk en hoort alleen bij een inrichting die technisch klopt.
 function finish(dir) {
   const state = check(dir);
   if (!state.technical)
@@ -193,8 +193,8 @@ function finish(dir) {
     review: r.overdue[0] || r.soon[0] || reviews(p, tasks, report.sources)[0] || null,
     rhythm: r.first,
     restore: "Elke wijziging bewaart eerst de vorige stand.",
-    answers: "setup/desktop.md",
-    question: DESKTOP,
+    settings: "instellingen/README.md",
+    question: "Welke echte opdracht probeer je als eerste, in een nieuwe chat vanuit deze map?",
   };
 }
 module.exports = { rhythm, agenda, finish };
