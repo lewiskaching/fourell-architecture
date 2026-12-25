@@ -2,7 +2,7 @@
 
 ## Eén vraag tegelijk
 
-Voer deze stappen zelf als agent uit. De klant kiest, vertelt en beoordeelt. Begin met `node pakket/cli.cjs begeleid` en geef na de mapkeuze `node pakket/cli.cjs begeleid "MAP"`. Is er nog geen map, gebruik dan `-` als map. De vraag naar de locatie komt dan als laatste. Wacht bij een bestaande omgeving op de routekeuze. In een nieuwe map kan de agent na toestemming buiten die map en buiten de repo een leeg profiel `{}` bijhouden. Gebruik `node pakket/cli.cjs begeleid "MAP" "PROFIEL.json"` na een antwoord of onderbreking. Dit leest het profiel en geeft de eerstvolgende vraag of route terug. Hergebruik het aangewezen profiel alleen na controle van klant, doelmap en open keuzes.
+Voer deze stappen zelf als agent uit. De klant kiest, vertelt en beoordeelt. MAP is de klantmap, meestal `"."`. PROFIEL.json is `_voorstel/profiel.json` in die map. Begin met een leeg profiel `{}` en vul het na ieder antwoord aan. `node pakket/cli.cjs begeleid "MAP" "PROFIEL.json"` leest het profiel en geeft de eerstvolgende vraag of route terug, ook na een onderbreking. Is er nog geen map, gebruik dan `-` als map. De vraag naar de locatie komt dan als laatste. Hergebruik het aangewezen profiel alleen na controle van klant, doelmap en open keuzes.
 
 - Vraag een anoniem praktijkvoorbeeld. Leg indien toegestaan een korte omschrijving vast in `example`. De suggesties zijn kandidaten. Bevestig de taaknamen met de klant. `taken` geeft alleen team, naam en code terug.
 - Noteer voor gelijke leesrechten `access` als `samen`. Bij `apart` ga je naar [de organisatieroute](organisatie.md). Oudere profielen zonder dit veld blijven technisch leesbaar. Controleer de keuze vóór een voorstel.
@@ -13,7 +13,7 @@ Voer deze stappen zelf als agent uit. De klant kiest, vertelt en beoordeelt. Beg
 
 ## Voorbereiden
 
-Vraag of het conceptprofiel buiten de repository mag worden bewaard. Gebruik desgewenst [het fictieve profiel](voorbeeld.json) als veldgids. Begin leeg en verwijder alle voorbeeldgegevens. Leg geen directe identificatiegegevens vast als een rol volstaat.
+Meld dat je de antwoorden in `_voorstel/` bewaart. Na de installatie staat het profiel in `beheer/profiel.json` en verdwijnt de werkversie. Gebruik desgewenst [het fictieve profiel](voorbeeld.json) als veldgids. Begin leeg en verwijder alle voorbeeldgegevens. Leg geen directe identificatiegegevens vast als een rol volstaat.
 
 - `schema` is 1. `date` is de bevestigingsdatum in YYYY-MM-DD. `name`, `about`, `goal` en `policy` beschrijven het bedrijf, doel en toegestane gebruik. Extra profielvelden staan in [de veldlijst](../pakket/profile.json).
 - `tasks` bevat exact de gekozen taaknamen. `notes` bevat de bevestigde regel per naam. `work` bevat per naam `input`, `output` inclusief ontvanger, `accept` en `owner`. De algemene `owner` mag alleen als de klant deze rol ook voor die taak heeft bevestigd. `next` mag naar een andere geselecteerde taak wijzen.
@@ -25,15 +25,15 @@ Vraag of het conceptprofiel buiten de repository mag worden bewaard. Gebruik des
 
 ## Met lokale uitvoering
 
-Voer vanaf de hoofdmap met Node.js 24 de opdrachten apart uit. Gebruik absolute, door de klant gekozen paden als argumenten. Een profiel staat buiten de lege doelmap.
+Voer vanaf de hoofdmap met Node.js 24 de opdrachten apart uit. Staat je sessie in de klantmap, zet dan het pad naar het startpakket voor `pakket/cli.cjs`.
 
-1. `node pakket/cli.cjs start "MAP"` controleert de route. Bij een gevulde map stop je en volg je [bestaand](bestaand.md).
+1. `node pakket/cli.cjs start "MAP"` controleert de route. Bij `documenten` komt de inrichting naast de bestaande bestanden. Geen enkel bestaand bestand wordt aangeraakt. Bij `bestaand` volg je [optimaliseren](optimaliseren.md).
 2. `node pakket/cli.cjs intake "PROFIEL.json"` geeft ontbrekende keuzes en bronwaarschuwingen. Stel de eerste open vraag, pas het profiel met toestemming aan en herhaal. Verhelp ongeldige invoer samen met de klant.
 3. `node pakket/cli.cjs plan "MAP" "PROFIEL.json"` geeft selectie, bestanden en een voorstelcode. Toon ook het bedrijfsprofiel, beperkingen, maatwerk en uitgestelde keuzes. Laat de eigenaar het concrete plan controleren.
 4. Wacht op expliciet akkoord. Gebruik pas daarna `node pakket/cli.cjs installeer "MAP" "PROFIEL.json" --akkoord CODE` met de actuele code. Deze bindt het voorstel aan de inhoud en de doelmap. Het is geen authenticatie of bewijs van toestemming.
 5. Beoordeel de nieuwe scan en voer [de proeven](acceptatie.md) uit. Bij een onderbreking is gedeeltelijke uitvoer mogelijk. Bewaar de lijst van aangemaakte bestanden, controleer de kopie en begin niet blind opnieuw.
-6. Laat de klant de eigen werkmap één keer zelf openen in de agent en de vraag over het vertrouwen van de map bevestigen. Claude Code laadt in een niet-vertrouwde map de instructies niet en meldt dat niet altijd. Controleer het met de vraag “Welke taken staan in je instructies?”
-7. `node pakket/cli.cjs afronden "MAP"` geeft taken, eigenaren, open punten en de eerste herziening. Deze opdracht eindigt met [de slotvraag](desktop.md). Klopt de inrichting technisch nog niet, dan krijg je de herstelpunten en stel je de slotvraag niet.
+6. Laat de klant de eigen werkmap één keer zelf openen in een nieuwe chat en de vraag over het vertrouwen van de map bevestigen. Claude Code laadt in een niet-vertrouwde map de instructies niet en meldt dat niet altijd. Controleer het met de vraag “Welke taken staan in je instructies?”
+7. `node pakket/cli.cjs afronden "MAP"` geeft taken, eigenaren, open punten en de eerste herziening. Klopt de inrichting technisch nog niet, dan krijg je de herstelpunten. Rond anders af met [de instellingen](../instellingen/README.md) en de eerste echte opdracht in een nieuwe chat.
 
 ## Zonder terminal
 

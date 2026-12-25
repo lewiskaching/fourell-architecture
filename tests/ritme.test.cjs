@@ -140,13 +140,13 @@ test("Na een les blijven de proeven van ongewijzigde taken geldig", (t) => {
   assert.ok(assess(dir, next, today).missing.some((m) => m.includes("advertenties")));
 });
 
-test("Afronden eindigt met de vraag over de desktopapp, en alleen bij een geslaagde controle", (t) => {
+test("Afronden leidt naar de eerste echte opdracht, en alleen bij een geslaagde controle", (t) => {
   const dir = setup(t, example()),
     done = run(["afronden", dir]);
   assert.equal(Object.keys(done).at(-1), "question");
   assert.equal(
     done.question,
-    "Wil je ook de Fourell-desktopapp installeren en deze werkmap daarin openen?",
+    "Welke echte opdracht probeer je als eerste, in een nieuwe chat vanuit deze map?",
   );
   fs.unlinkSync(path.join(dir, "CONTEXT.md"));
   const broken = run(["afronden", dir]);

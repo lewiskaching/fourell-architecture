@@ -1,8 +1,13 @@
 // Teksten die een klantmap zichzelf laten uitleggen en onderhouden. Geen bestandsacties.
 const { catalog, slug, claimTasks, literal } = require("./scope.cjs");
 const profileFields = require("./profile.json");
-const DESKTOP =
-  "Wil je ook de Fourell-desktopapp installeren en deze werkmap daarin openen?";
+// De enige instellingen die het pakket zelf in een klantmap zet. Zie instellingen/claude.md.
+const SETTINGS = {
+  permissions: {
+    ask: ["mcp__*", "WebFetch", "WebSearch"],
+    deny: ["Read(./.env)", "Read(./.env.*)"],
+  },
+};
 const line = (s) =>
   literal(s)
     .replace(/\|/g, "\\|")
@@ -180,16 +185,7 @@ function pages(p, tasks, report) {
     "",
     "De technische controles werken als de agent het Fourell-startpakket gebruikt. Leest een agent de bestanden rechtstreeks, dan zijn het afspraken en blijft controle door een mens nodig.",
   ].join("\n");
-  files[".claude/settings.json"] = JSON.stringify(
-    {
-      permissions: {
-        ask: ["mcp__*", "WebFetch", "WebSearch"],
-        deny: ["Read(./.env)", "Read(./.env.*)"],
-      },
-    },
-    null,
-    2,
-  );
+  files[".claude/settings.json"] = JSON.stringify(SETTINGS, null, 2);
   return { files, next: dates[0]?.date };
 }
-module.exports = { DESKTOP, line, stored, reviews, pages, slug };
+module.exports = { SETTINGS, line, stored, reviews, pages, slug };
