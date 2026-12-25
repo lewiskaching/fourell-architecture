@@ -7,6 +7,82 @@
   "goal": "Een campagnebesluit kunnen herleiden tot kosten en gecontroleerde conversies.",
   "owner": "Projectleider",
   "policy": "Alleen vrijgegeven testgegevens in de lokale omgeving. Alleen advies en concepten. Geen externe verzending.",
+  "closing": "Klopt. Niets gemist.",
+  "architecture": {
+    "asked": ["truth", "decisions", "risks", "expertise", "changes"],
+    "chain": [
+      {
+        "step": "Aanvraag",
+        "owner": "Projectleider",
+        "output": "Briefing met doel en budget",
+        "friction": "Budget ontbreekt vaak en wordt later nagevraagd"
+      },
+      {
+        "step": "Campagne",
+        "owner": "Campagneleider",
+        "output": "Lopende advertenties",
+        "friction": "Kosten en verkopen staan in twee systemen"
+      },
+      {
+        "step": "Afrekening",
+        "owner": "Controller",
+        "output": "Factuur",
+        "friction": "Uren worden met de hand overgetypt"
+      }
+    ],
+    "truth": [
+      {
+        "what": "Verkopen",
+        "where": "Orderoverzicht van de klant, niet het advertentieplatform",
+        "owner": "Campagneleider"
+      }
+    ],
+    "decisions": [
+      {
+        "what": "Budget verhogen",
+        "who": "Campagneleider"
+      },
+      {
+        "what": "Korting boven 10 procent",
+        "who": "Directeur"
+      }
+    ],
+    "risks": [
+      {
+        "what": "In 2025 liep een campagne een maand door op gemelde in plaats van bevestigde verkopen",
+        "guard": "Zonder bevestigde verkopen geen budgetadvies"
+      }
+    ],
+    "expertise": [
+      {
+        "who": "Studiochef",
+        "what": "Welke drukker welke afloop nodig heeft",
+        "plan": "Per drukker een vaste regel bij het drukwerk"
+      }
+    ],
+    "changes": [
+      {
+        "when": "2027-06-01",
+        "what": "Nieuw urenprogramma",
+        "effect": "Geldige plek voor uren en stap Afrekening herzien"
+      }
+    ],
+    "choices": [
+      {
+        "choice": "Beginnen met het campagnebesluit",
+        "why": "Komt maandelijks terug en is snel te controleren",
+        "instead": "Eerst de facturatie, omdat het urenprogramma nog wisselt"
+      }
+    ],
+    "continuity": {
+      "users": "Projectleider, campagneleider en controller",
+      "place": "Gedeelde map van het bureau",
+      "owner": "Projectleider",
+      "deputy": "Campagneleider",
+      "backup": "Dagelijkse kopie op de bedrijfsschijf",
+      "review": "2027-03-21"
+    }
+  },
   "tools": [
     "e-Boekhouden.nl"
   ],

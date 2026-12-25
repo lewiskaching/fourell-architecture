@@ -18,7 +18,7 @@ Een medewerker kan de voorgestelde lijst downloaden. Gebruik vanuit de startmap 
 
 Neem [het fictieve domeinprofiel](domeinen.json) als veldgids. Een domein is een groep gebruikers met dezelfde toegang. Gebruik voor elk domein een aparte lege locatie met door IT ingestelde rechten. Deel het gecombineerde profiel, de commandologs en de installatiemap van de beheerder nooit met een team. Een domein krijgt de eigen omschrijving, eigenaar, beleid, taakafspraken en toegewezen bronnen. Algemene profielvelden uit het gecombineerde bestand worden weggelaten. Controleer vrije tekst handmatig op informatie over andere teams.
 
-Maak voor iedere taak, bron, begrip, latere kans en uitsluiting de toewijzing expliciet via `domain`. Een les volgt het domein van haar taak. Een overdracht of verwijzing tussen twee domeinen stopt de samenstelling. Laat voor een legitieme overdracht eerst een afzonderlijke, beperkte bron door de eigenaar vrijgeven. Gebruik bij gelijknamige taken in verschillende domeinen afzonderlijke profielen.
+Maak voor iedere taak, bron, begrip, latere kans en uitsluiting de toewijzing expliciet via `domain`. Een les volgt het domein van haar taak. Zet `architecture` bij het domein zelf. Een bedrijfsbrede blauwdruk noemt risico's en mensen van andere teams en wordt daarom geweigerd. Een overdracht of verwijzing tussen twee domeinen stopt de samenstelling. Laat voor een legitieme overdracht eerst een afzonderlijke, beperkte bron door de eigenaar vrijgeven. Gebruik bij gelijknamige taken in verschillende domeinen afzonderlijke profielen.
 
 Voer vanaf de hoofdmap één opdracht tegelijk uit. Voor de tweede groep vervang je studio en de doelmap. Gebruik in productie een vrijgegeven profiel buiten de repository.
 

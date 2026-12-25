@@ -62,6 +62,9 @@ Er is één route voor iedere blijvende verandering. Die geldt voor lessen, feit
 | Een feit of inzicht | `claims` met de bestaande `id`, of een nieuwe |
 | Een bron | `sources` met de `id`. Koppel een nieuwe bron ook aan de taak met `work[taak].sources`. Zet herlezen inzichten in `revision.rechecked`, de andere op `concept` |
 | Een taak erbij | `tasks` met de naam, plus `work` en `notes`. Zij verdwijnt vanzelf uit `later` |
+| De blauwdruk | `architecture` met alleen het onderdeel dat verandert. Een lijst geef je volledig op |
+| Een aangekondigde verandering is ingevoerd | `architecture.changes` zonder die regel. Pas eerst de map aan. Zolang de regel blijft staan, noemt het onderhoud haar als eerste |
+| Een geslaagde proef of teruggezette kopie | `architecture.continuity` met `tested` en `reviewer`, of met `restored` |
 | Een nieuwe meting | `work[taak].measure.results` met alleen de nieuwe regel |
 | Een taak vervalt | `revision.retire` met de naam |
 | Iemand paste een bestand met de hand aan | `revision.keep` om de aanpassing vast te leggen, `revision.take` om de nieuwe versie te gebruiken. Voor `kennis/log.md` en `beheer/profiel.json` bestaat alleen `keep` |
@@ -73,7 +76,7 @@ Een werkmap van vóór 0.10.0 bewaart nog geen profiel. Geef bij de eerste wijzi
 
 ## Vast ritme
 
-Vraag iedere maand `node pakket/cli.cjs onderhoud "WERKMAP"` op. Het antwoord noemt **één** eerste handeling. Los eerst losse aanpassingen op, daarna verlopen werkwijzen, dan de meting en als laatste de volgende kans. Hetzelfde overzicht staat leesbaar in `beheer/ritme.md`.
+Vraag iedere maand `node pakket/cli.cjs onderhoud "WERKMAP"` op. Het antwoord noemt **één** eerste handeling. Los eerst losse aanpassingen op, daarna wat verlopen is of binnenkort verandert, dan een ontbrekende blauwdruk, de reservekopie, de meting en als laatste de volgende kans. In een eigen inrichting zonder Fourell-register toetst dezelfde opdracht de map aan [de norm](norm.md). Hetzelfde overzicht staat leesbaar in `beheer/ritme.md`.
 
 Er draait niets vanzelf op de achtergrond. `node pakket/cli.cjs agenda "WERKMAP" "fourell.ics"` maakt een kalenderbestand met een maandelijkse herinnering en de herzieningsdatums. Er staat geen bedrijfsinformatie in. Het bestand verstuurt geen uitnodiging. De klant opent het zelf in de eigen agenda.
 
@@ -81,7 +84,7 @@ Verloopt een ingebouwde taakskill voordat er een nieuwe uitgave is, dan kan de e
 
 ## Houd het verbruik controleerbaar
 
-De agent gebruikt `taken` voor korte zoekresultaten en vraagt alleen bij behoefte de details op. De lokale opdracht controleert zowel de geselecteerde bestandsinhoud als de compacte JSON-uitvoer op een grens van standaard 7.800 UTF-8-bytes. `budget` mag van 512 tot 24.000 bytes lopen. Dit zijn afzonderlijke grenzen. Het tellen van bytes is reproduceerbaar en modelonafhankelijk. Instructies van de gastapp, de chat, de uiteindelijke bronpassage, redenering en het antwoord vallen buiten deze meting. Bij overschrijding stopt de opdracht zonder gedeeltelijk bewijs. Deel het werk op, lees gerichte passages en bewaar alle controlepunten.
+De agent gebruikt `taken` voor korte zoekresultaten en vraagt alleen bij behoefte de details op. De lokale opdracht controleert zowel de geselecteerde bestandsinhoud als de compacte JSON-uitvoer op een grens van standaard 14.000 UTF-8-bytes. `budget` mag van 512 tot 24.000 bytes lopen. Dit zijn afzonderlijke grenzen. Het tellen van bytes is reproduceerbaar en modelonafhankelijk. Instructies van de gastapp, de chat, de uiteindelijke bronpassage, redenering en het antwoord vallen buiten deze meting. Bij overschrijding stopt de opdracht zonder gedeeltelijk bewijs. Deel het werk op, lees gerichte passages en bewaar alle controlepunten.
 
 Controleer de werkelijke tokens met de gebruiksrapporten van het model. Gebruik [de fictieve meting](meting.json) als veldgids voor `node pakket/cli.cjs meting "METING.json"`. Houd per casus model, instellingen, criteria en bronversie gelijk. Tel alle modelaanroepen inclusief mislukte pogingen en herstel op. Gebruik totale invoer inclusief cache voor zover de provider die rapporteert. Tel dezelfde tokens nooit dubbel. Een lagere telling betekent niet vanzelf lagere kosten. Bij een afgewezen eindresultaat vervalt de besparingsclaim. De meting controleert de aangeleverde cijfers en leest zelf geen abonnement uit.
 

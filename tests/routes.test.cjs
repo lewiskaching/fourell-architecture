@@ -26,7 +26,10 @@ test("Iedere ingang wijst naar de intake en de startmap blijft buiten de install
   ]) {
     assert.match(fs.readFileSync(file, "utf8"), /AGENTS\.md/);
   }
-  assert.throws(() => start("."), /buiten/);
+  assert.equal(start(".").route, "klantmap");
+  assert.match(start(".").question, /Voor welke map/);
+  assert.throws(() => start("pakket"), /buiten/);
+  assert.throws(() => propose(".", example()), /buiten/);
   assert.match(fs.readFileSync("AGENTS.md", "utf8"), /\]\(BEGIN-HIER\.md\)/);
   const entry = fs.readFileSync("BEGIN-HIER.md", "utf8");
   for (const { route } of [{ route: "nieuw" }, { route: "documenten" }, { route: "bestaand" }, { route: "werkplek" }])

@@ -2,9 +2,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { version } = require("../package.json");
 const { generate, inspectProfile } = require("./workspace.cjs");
-const { target, start, scan, hash, WORK } = require("./audit.cjs");
+const { target, start, scan, hash, WORK, INTAKE } = require("./audit.cjs");
 const { occupied } = require("./beheer.cjs");
-const { place } = require("./bestand.cjs");
+const { place, decode } = require("./bestand.cjs");
 function profile(file) {
   if (
     !file ||
@@ -13,10 +13,7 @@ function profile(file) {
     fs.statSync(file).size > 1024 * 1024
   )
     throw Error("Kies een lokaal JSON-profiel van maximaal 1 MiB.");
-  // Windows PowerShell 5 bewaart uitvoer als UTF-16.
-  const raw = fs.readFileSync(file),
-    wide = raw[0] === 0xff && raw[1] === 0xfe;
-  return JSON.parse(raw.toString(wide ? "utf16le" : "utf8").replace(/^\uFEFF/, ""));
+  return JSON.parse(decode(fs.readFileSync(file)));
 }
 function propose(dir, p) {
   const root = target(dir),
@@ -103,8 +100,24 @@ function run(args) {
       plan = lib.restore(dir, file);
     return cmd === "herstel" ? lib.commit(plan, id) : lib.visible(plan);
   }
+  if (cmd === "keuring" && args.length === 2)
+    return require("./keuring.cjs").inspect(dir);
+  if (cmd === "blauwdruk" && (args.length === 2 || args.length === 3)) {
+    const p = profile(dir);
+    require("./blauwdruk.cjs").validate(p.architecture);
+    const text = require("./blauwdruk.cjs").blueprint(p) + "\n";
+    if (!file) return text;
+    // Zelf schrijven, want de terminal van Windows verminkt soms de tekens. Alleen een concept mag vervangen worden.
+    if (!/\.md$/i.test(file)) throw Error("Kies een bestandsnaam die eindigt op .md.");
+    fs.mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
+    fs.writeFileSync(file, text, { flag: path.resolve(file).split(path.sep).includes(WORK) ? "w" : "wx" });
+    return { written: path.resolve(file) };
+  }
+  // Een eigen inrichting zonder Fourell-register krijgt haar onderhoud uit de keuring.
   if (cmd === "onderhoud" && args.length === 2)
-    return require("./ritme.cjs").rhythm(dir);
+    return start(dir).route === "werkplek"
+      ? require("./ritme.cjs").rhythm(dir)
+      : require("./keuring.cjs").inspect(dir);
   if (cmd === "agenda" && (args.length === 2 || args.length === 3)) {
     const text = require("./ritme.cjs").agenda(dir);
     if (!file) return text;
@@ -119,7 +132,8 @@ function run(args) {
   if (cmd === "begeleid" && args.length <= 3) {
     const { guide } = require("./begeleiding.cjs");
     if (!dir || (dir !== "-" && start(dir).route === "werkplek")) return guide(dir);
-    return guide(dir, file ? profile(file) : undefined);
+    const saved = dir === "-" ? "" : path.join(dir, INTAKE);
+    return guide(dir, file ? profile(file) : saved && fs.existsSync(saved) ? profile(saved) : undefined);
   }
   if (cmd === "opdracht" && args.length === 3)
     return require("./werk.cjs").prepare(
@@ -191,7 +205,7 @@ function run(args) {
     return done;
   }
   throw Error(
-    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP, optimaliseer MAP [--akkoord ID] of terug MAP [--akkoord ID].",
+    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, keuring MAP, blauwdruk PROFIEL.json [BESTAND.md], agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP, optimaliseer MAP [--akkoord ID] of terug MAP [--akkoord ID].",
   );
 }
 if (require.main === module) {

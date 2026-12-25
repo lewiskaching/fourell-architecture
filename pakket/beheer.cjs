@@ -80,13 +80,17 @@ function pick(p, id) {
       .map(({ domain, ...rest }) => rest);
   const tasks = p.tasks.filter((t) => owner(t) === id);
   if (!tasks.length) throw Error("Leeg domein.");
+  // Een bedrijfsbrede blauwdruk noemt risico's en mensen van andere teams.
+  if (p.architecture) throw Error("Zet architecture per domein. Ieder team ziet alleen de eigen blauwdruk.");
   const scoped = {
     schema: 1,
+    architecture: zone.architecture,
     name: zone.label,
     date: p.date,
     about: zone.about,
     goal: zone.goal,
     policy: zone.policy,
+    closing: zone.closing,
     owner: zone.owner,
     tasks,
     custom: (p.custom || []).filter((t) => tasks.includes(t.name)),
@@ -225,7 +229,8 @@ function check(dir, today = date()) {
     "kennis/profiel.md",
   ])
     if (!s.texts.has(name)) problems.push("ONTBREEKT · " + name);
-  for (const item of s.summary.findings)
+  // Versies van een kantoorbestand zijn een vraag aan de klant, geen fout in de inrichting.
+  for (const item of s.summary.findings.filter((f) => f.code !== "VERSIES"))
     problems.push(item.code + " · " + item.file);
   if (reg.version === version) {
     for (const name of Object.keys(reg.baseline || {})) {

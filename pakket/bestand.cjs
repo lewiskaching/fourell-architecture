@@ -30,6 +30,9 @@ function peek(root, name) {
     throw e;
   }
 }
+// Windows PowerShell 5 bewaart uitvoer als UTF-16.
+const decode = (raw) =>
+  raw.toString(raw[0] === 0xff && raw[1] === 0xfe ? "utf16le" : "utf8").replace(/^\uFEFF/, "").replace(/\r/g, "");
 // Maakt ontbrekende mappen en weigert koppelingen onderweg.
 function place(root, name) {
   const list = parts(name),
@@ -62,4 +65,4 @@ function put(root, name, body) {
   if (fs.readFileSync(dest, "utf8") !== body)
     throw Error("Controle na schrijven mislukt");
 }
-module.exports = { read, peek, place, put };
+module.exports = { read, peek, decode, place, put };

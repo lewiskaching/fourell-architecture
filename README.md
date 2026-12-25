@@ -1,12 +1,12 @@
 # Fourell Architecture
 
-Open de **map van de klant** in Claude, ChatGPT of Gemini en typ één zin.
+Open **deze map** in Claude, ChatGPT of Gemini en typ één zin.
 
-> Lees fourell-architecture/BEGIN-HIER.md en begin met de installatie.
+> Lees de instructies hoe we dit moeten installeren.
 
-De agent kijkt eerst wat er staat. Een lege map richt hij in. Een bestaande map onderzoekt hij en verbetert hij volgens een plan. Je ziet altijd eerst wat er verandert en geeft daarna pas akkoord. Je hoeft geen terminal te openen, lijst in te vullen of skills te downloaden.
+De agent vraagt voor welke map van je bedrijf het is en kijkt wat daar staat. Een lege map richt hij in. Een bestaande map onderzoekt hij en verbetert hij volgens een plan. Je ziet altijd eerst wat er verandert en geeft daarna pas akkoord. Je hoeft geen terminal te openen, lijst in te vullen of skills te downloaden.
 
-[Begin hier](BEGIN-HIER.md) · [De AI goed instellen](instellingen/README.md) · [Alleen-lezen toegang voor de klant](instellingen/toegang.md)
+[Begin hier](BEGIN-HIER.md) · [De AI goed instellen](instellingen/README.md) · [Zo krijgt de klant een kopie](instellingen/toegang.md)
 
 [Voorbeeld van een werkdag](setup/dagelijks.md) · [35 taakskills](Skills.html) · [10 externe verwijzingen](setup/extern.md) · [Organisatiebrede proef](setup/organisatie.md)
 
@@ -14,10 +14,12 @@ De agent kijkt eerst wat er staat. Een lege map richt hij in. Een bestaande map 
 
 Een werkmap van gewone tekstbestanden waarin iedere gekozen taak op vakniveau is uitgewerkt en met je bedrijf meegroeit.
 
+- **Een blauwdruk van je bedrijf.** Doel, keten, geldige gegevens, beslissers, duurste fouten, kennis die in één hoofd zit en wat er verandert. Met de ontwerpkeuzes en de reden erbij.
 - **Een vakgenoot per taak.** Elke taak bevat het besluit waar het om draait, wat een senior controleert, veelgemaakte fouten, de grens van de bevoegdheid en moeilijke proefgevallen. Jullie eigen regels gaan voor.
 - **Correcties blijven bewaard.** Zegt een expert “voortaan zo”, dan wordt dat een regel én een proefgeval. Niemand hoeft het een tweede keer uit te leggen.
 - **Eén veilige weg om te veranderen.** Eerst een voorstel, dan akkoord, met de vorige stand als herstelpunt. Eigen aanpassingen worden nooit stil overschreven.
-- **Een vast ritme.** Het onderhoud noemt één eerste handeling. Verlopen kennis draagt geen conclusies.
+- **Een keuring vóór oplevering.** [Zestien punten](setup/norm.md) voor orde, kwaliteit en continuïteit. Tot die zijn aangetoond, heet de installatie niet klaar.
+- **Een vast ritme.** Een eigenaar, een vervanger en een maandelijkse eerste handeling. Verlopen kennis draagt geen conclusies.
 - **Zichtbare waarde.** Per taak een nulmeting en een vergelijking, en daarna de volgende kans.
 
 De eerste versie van een taak is een concept tot je eigen specialist haar heeft beoordeeld. De agent geeft advies en concepten. Versturen, boeken, betalen en publiceren doet een bevoegd persoon.
@@ -32,14 +34,14 @@ Verwacht €35 (€840 / 24) met vindplaats. De 42 platformconversies zijn geen 
 
 ## Twee routes
 
-- **Nieuwe map.** Beschrijf één echte opdracht. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft. Staan er al gewone documenten, dan blijven die staan.
-- **Bestaande map.** De agent toetst de map aan [de norm](setup/optimaliseren.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Alles is in één keer terug te draaien.
+- **Nieuwe map.** Vertel waar je over een jaar wilt staan en loop één echte opdracht door. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft. Staan er al gewone documenten, dan blijven die staan.
+- **Bestaande map.** De agent toetst de map aan [de norm](setup/norm.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Alles is in één keer terug te draaien. Mappen die je uitsluit leest de agent niet, en in Claude komt er een technisch leesverbod op.
 
-Is de map al ingericht met Fourell, stel dan direct je vraag. Bij een onderbroken installatie controleert de agent de laatste bevestigde stap.
+Is de map al ingericht, open dan die map en stel direct je vraag. Typ je de startzin opnieuw, dan kijkt de agent na of alles nog klopt. Bij een onderbroken installatie controleert de agent de laatste bevestigde stap.
 
-[Startdocument](BEGIN-HIER.md) · [Interview](setup/questionnaire.md) · [Installatie](setup/installatie.md) · [Optimaliseren](setup/optimaliseren.md) · [Acceptatie](setup/acceptatie.md)
+[Startdocument](BEGIN-HIER.md) · [Interview](setup/questionnaire.md) · [Ontwerp](setup/ontwerp.md) · [Norm](setup/norm.md) · [Installatie](setup/uitvoeren.md) · [Optimaliseren](setup/optimaliseren.md) · [Acceptatie](setup/acceptatie.md)
 
-De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alleen start geen model. Geef bij iedere agent de startzin hierboven. Een agent zonder bestandstoegang heeft de relevante teksten van de gebruiker nodig. Wil je zelf taken kiezen, open dan `Skills.html` lokaal en sla de selectie op voor de intake. De lijst installeert niets.
+De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alleen start geen model. De startzin hierboven werkt ook vanuit de map van het bedrijf. Zet er dan het pad naar `BEGIN-HIER.md` in. Een agent zonder bestandstoegang heeft de relevante teksten van de gebruiker nodig. Wil je zelf taken kiezen, open dan `Skills.html` lokaal en sla de selectie op voor de intake. De lijst installeert niets.
 
 ## Van afdeling naar organisatie
 
@@ -66,6 +68,7 @@ node pakket/cli.cjs meting setup/meting.json
 | Interview en stopmomenten | [Vragen](setup/questionnaire.md), [volgorde](pakket/begeleiding.cjs) en [overdracht](setup/overdracht.md) |
 | Selectie en profielregels | [Controles](pakket/scope.cjs) en [profielvelden](pakket/profile.json) |
 | Klantmap | [Generator](pakket/workspace.cjs) en [startpagina, ritme, kansen en waarborgen](pakket/onderdelen.cjs) |
+| Blauwdruk en keuring | [Vragen en tekst van de blauwdruk](pakket/blauwdruk.cjs), [keuring](pakket/keuring.cjs) en [norm](setup/norm.md) |
 | Vakinhoud | [Catalogus](pakket/catalogus.json) en [opmaak van skill en proef](pakket/skills.cjs) |
 | Dagelijkse opdracht | [Route, controles en context](pakket/werk.cjs) |
 | Wijzigen, leren en herstellen | [Eén wijzigroute](pakket/wijzig.cjs) en [veilige bestandstoegang](pakket/bestand.cjs) |

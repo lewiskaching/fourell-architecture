@@ -48,8 +48,9 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   const p = {};
   const ask = () => run(["begeleid", dir, save(home, p)]);
   assert.equal(run(["begeleid"]).route, "map");
-  assert.equal(ask().field, "example");
-  p.example = "Wat kost onze campagne?";
+  // Eerst het bedrijf, dan pas de taak.
+  assert.equal(ask().field, "goal");
+  p.goal = "Campagnebesluit binnen een dag in plaats van vijf.";
   assert.equal(ask().field, "access");
   p.access = "apart";
   assert.equal(ask().route, "domeinen");
@@ -58,14 +59,29 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
     /domein/,
   );
   p.access = "samen";
-  assert.equal(ask().field, "tasks");
-  p.tasks = ["Advertenties"];
   assert.equal(ask().field, "policy");
   p.policy = "Lokaal en uitsluitend testmateriaal";
   assert.equal(ask().field, "documents");
   p.documents = "overslaan";
+  const known = example().architecture;
   assert.equal(ask().field, "name");
-  Object.assign(p, example(), { claims: [], sources: [] });
+  Object.assign(p, { name: "Voorbeeldbureau", about: "Campagnes voor winkels" });
+  assert.equal(ask().field, "architecture.chain");
+  assert.deepEqual(ask().rows, ["step", "owner", "output", "friction"]);
+  p.architecture = { chain: known.chain, asked: ["truth", "decisions", "risks", "expertise"] };
+  assert.equal(ask().field, "example");
+  p.example = "Wat kost onze campagne?";
+  assert.equal(ask().field, "tasks");
+  p.tasks = ["Advertenties"];
+  for (const k of ["truth", "decisions", "risks", "expertise", "changes"]) {
+    assert.equal(ask().field, "architecture." + k);
+    p.architecture[k] = k === "changes" ? [] : known[k];
+  }
+  assert.equal(ask().field, "owner");
+  const plan0 = p.architecture;
+  Object.assign(p, example(), { claims: [], sources: [], architecture: plan0 });
+  delete p.glossary;
+  delete p.closing;
   delete p.work.Advertenties.sources;
   delete p.work.Advertenties.measure;
   for (const k of ["later", "excluded"]) delete p[k];
@@ -77,8 +93,18 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   p.depth = "later";
   assert.equal(ask().field, "measure");
   p.baseline = "overslaan";
+  assert.equal(ask().field, "glossary");
+  p.glossary = [];
+  assert.equal(ask().field, "architecture.continuity");
+  p.architecture.continuity = known.continuity;
   assert.equal(ask().field, "later");
   p.later = [];
+  assert.equal(ask().field, "closing");
+  p.closing = "Klopt.";
+  // Het ontwerp is werk voor de architect, geen vraag aan de klant.
+  assert.equal(ask().route, "ontwerp");
+  assert.equal(ask().question, undefined);
+  p.architecture.choices = known.choices;
   delete p.date;
   assert.equal(ask().field, "date");
   p.date = "2026-12-21";
@@ -91,7 +117,7 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   const daily = run(["begeleid", dir, "onleesbaar.json"]);
   assert.equal(daily.route, "werkplek");
   assert.ok(daily.tasks.includes("Advertenties"));
-  assert.equal(run(["begeleid", "-"]).field, "example");
+  assert.equal(run(["begeleid", "-"]).field, "goal");
   assert.match(run(["begeleid"]).question, /zonder map beginnen/);
   assert.equal(
     fresh(dir, { vraag: "Wat kost onze campagne?" }).phase,
