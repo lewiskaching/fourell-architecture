@@ -1,4 +1,7 @@
 const catalog = require("./catalogus.json");
+// De eerste vraag van ieder gesprek. Zonder richting is geen enkele keuze te beoordelen.
+const FIRST =
+  "Stel, we zijn een jaar verder en dit werkt zoals je hoopt. Wat gaat er dan aantoonbaar beter in je bedrijf, en aan welk getal zie je dat? Noem er gerust twee.";
 const kinds = ["valkuil", "ontbrekend", "tegenstrijdig", "ongeoorloofd"];
 // Wat een vakspecialist toevoegt aan algemene modelkennis. Ook de vragenlijst voor maatwerk.
 const depth = {
@@ -253,11 +256,13 @@ function inspectProfile(p) {
     throw Error("Onbekende profielversie. Controleer de migratie.");
   if (p.access !== undefined && p.access !== "samen")
     throw Error("Bevestig gelijke leesrechten of gebruik aparte domeinen.");
+  const plan = require("./blauwdruk.cjs"); // laadt pas hier, want dat bestand gebruikt dit
+  plan.validate(p.architecture);
   const gaps = [];
   for (const [key, question] of Object.entries({
     name: "Hoe heet de organisatie?",
     about: "Wie helpen jullie en wat leveren jullie?",
-    goal: "Welke uitkomst heeft als eerste prioriteit?",
+    goal: FIRST,
     policy:
       "Welke bronnen, modellen en handelingen zijn toegestaan? Wat blijft lokaal?",
     date: "Klopt deze samenvatting van ons gesprek? Na je ja noteer ik de datum van vandaag.",
@@ -430,6 +435,7 @@ function inspectProfile(p) {
           question: depth[field],
         })),
       ),
+    architecture: plan.missing(p),
     warnings,
   };
 }
@@ -462,6 +468,7 @@ const missingDepth = (t) =>
     ["judgement", "traps", "cases"].includes(k) ? !t[k]?.length : !hasText(t[k]),
   );
 module.exports = {
+  FIRST,
   today,
   hidden,
   literal,

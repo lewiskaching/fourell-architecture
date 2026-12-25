@@ -1,7 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
-const { realDate, hidden, today: day } = require("./scope.cjs");
+const { FIRST, realDate, hidden, today: day } = require("./scope.cjs");
+const { decode } = require("./bestand.cjs");
 const hash = (x) => createHash("sha256").update(x).digest("hex");
 const fold = (s) => s.normalize("NFC").toLowerCase();
 const byPath = (a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
@@ -12,6 +13,19 @@ const key = (s, k) =>
     .replace(/^["']|["']$/g, "");
 // Werkmap van de agent tijdens een intake of plan. Geen inhoud van de klant.
 const WORK = "_voorstel";
+const INTAKE = WORK + "/profiel.json";
+// Wat de eigenaar niet wil laten lezen, één pad per regel. Tijdens het onderzoek in de werkmap, daarna in de hoofdmap.
+const SHUT = "niet-lezen.txt";
+function shut(root) {
+  return [WORK + "/" + SHUT, SHUT].flatMap((name) => {
+    const file = path.join(root, name);
+    if (!fs.existsSync(file)) return [];
+    return decode(fs.readFileSync(file))
+      .split("\n")
+      .map((l) => l.trim().replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/+$/, ""))
+      .filter((l) => l && !l.startsWith("#"));
+  });
+}
 const PACK = fs.realpathSync(path.join(__dirname, ".."));
 // Staat er een startpakket ín de klantmap, dan is dit de plek vanaf de hoofdmap. Anders null.
 // Ook een tweede kopie telt, als die direct in de hoofdmap staat.
@@ -29,6 +43,12 @@ function OWN(root) {
     })?.name ?? null
   );
 }
+const contains = (parent, child) => {
+  const rel = path.relative(parent, child);
+  return (
+    rel !== ".." && !rel.startsWith(".." + path.sep) && !path.isAbsolute(rel)
+  );
+};
 function target(dir) {
   if (
     !dir ||
@@ -37,29 +57,50 @@ function target(dir) {
   )
     throw Error("Kies een bestaande, lokale map zonder doorverwijzing.");
   const root = fs.realpathSync(dir);
-  const contains = (parent, child) => {
-    const rel = path.relative(parent, child);
-    return (
-      rel !== ".." && !rel.startsWith(".." + path.sep) && !path.isAbsolute(rel)
-    );
-  };
   if (contains(PACK, root))
     throw Error("Kies een klantmap buiten het startpakket.");
   if (root === path.parse(root).root)
     throw Error("Kies een afzonderlijke klantmap.");
   return root;
 }
-const FIRST =
-  "Welke terugkerende opdracht zou je als eerste uit handen willen geven? Vertel hoe de laatste keer verliep.";
 const AGENTS = /^(\.claude|\.cursor|\.codex|\.gemini|\.agents|\.github)$/i;
-// Kijkt alleen of er iets staat en in welke vorm. Vier uitkomsten, elk met de eerste vraag.
+const WHERE =
+  "Voor welke map doen we dit? Sleep de map hierheen of plak de locatie. Is er nog geen map, zeg dan waar ik haar mag maken.";
+const AGAIN = "Deze map is al ingericht. Zal ik nakijken of alles nog klopt, of wil je een opdracht laten uitvoeren?";
+// Kijkt alleen of er iets staat en in welke vorm. Zes uitkomsten, elk met de eerste vraag.
 function start(dir) {
+  if (dir && fs.existsSync(dir) && fs.realpathSync(dir) === PACK) return { route: "klantmap", question: WHERE };
+  if (dir && !fs.existsSync(dir)) {
+    const above = path.dirname(path.resolve(dir));
+    if (!fs.existsSync(above)) throw Error("Deze map bestaat niet, en de map erboven ook niet. Controleer de locatie.");
+    if (contains(PACK, fs.realpathSync(above))) throw Error("Kies een klantmap buiten het startpakket.");
+    return {
+      route: "nieuw",
+      question: FIRST,
+      create: "Deze map bestaat nog niet. Vroeg de klant om haar hier te maken, maak dan alleen deze lege map aan. Controleer anders de schrijfwijze.",
+    };
+  }
   const root = target(dir);
   if (fs.existsSync(path.join(root, "beheer", "skills.json")))
-    return {
-      route: "werkplek",
-      question: "Welke opdracht wil je nu laten uitvoeren?",
-    };
+    return { route: "werkplek", question: AGAIN };
+  const found = first(root);
+  // Een eigen inrichting met blauwdruk is af, tenzij er een nieuw plan klaarligt.
+  if (
+    found.route === "bestaand" &&
+    !fs.existsSync(path.join(root, WORK, "plan.json")) &&
+    [...scan(root).texts.values()].some((t) => t.startsWith("---\ntype: architectuur\n"))
+  )
+    return { route: "ingericht", question: AGAIN };
+  // Is er een intake en nog geen blauwdruk, dan was het gesprek niet af.
+  return fs.existsSync(path.join(root, INTAKE))
+    ? {
+        ...found,
+        question: "We zijn hier al eerder begonnen. Is er sinds de vorige keer iets veranderd?",
+        resume: "Vraag daarna de volgende open vraag op met begeleid en " + INTAKE + ".",
+      }
+    : found;
+}
+function first(root) {
   // Wat het gereedschap zelf achterlaat, maakt een lege map niet gevuld.
   const own = [".DS_Store", "Thumbs.db", "desktop.ini", WORK, OWN(root)],
     trace = (n) =>
@@ -128,6 +169,8 @@ function scan(dir) {
     skipped = [],
     seen = new Set(),
     snapshot = [],
+    off = shut(root),
+    closedBy = new Set(off.map(fold)),
     own = OWN(root);
   let bytes = 0,
     count = 0,
@@ -175,7 +218,8 @@ function scan(dir) {
       if (
         type === "other" ||
         n.startsWith(".") ||
-        hidden(n)
+        hidden(n) ||
+        closedBy.has(fold(file))
       ) {
         skipped.push(file);
         continue;
@@ -224,6 +268,10 @@ function scan(dir) {
     }
   }
   walk("", 0);
+  // Een tikfout mag nooit stil betekenen dat iets toch wordt gelezen.
+  for (const n of off)
+    if (!seen.has(fold(n)))
+      note("actie", "UITGESLOTEN", n, "Deze plek uit " + SHUT + " bestaat niet. Controleer de schrijfwijze.");
   // Een overgeslagen map wordt niet gelezen. Of een verwijzing daarheen klopt, mag wel gezien worden.
   const closed = new Set(skipped.filter((n) => entries.get(n) === "dir"));
   const exists = (n) =>
@@ -267,8 +315,13 @@ function scan(dir) {
         );
     }
     if (path.posix.basename(file) === "CONTEXT.md") {
-      for (const heading of ["Inputs", "Process", "Outputs", "Check"]) {
-        if (!new RegExp("^## " + heading + "\\s*$", "mi").test(text))
+      for (const [heading, words] of Object.entries({
+        Inputs: "Inputs|Invoer|Wat erin gaat",
+        Process: "Process|Werkwijze|Stappen",
+        Outputs: "Outputs|Uitvoer|Wat eruit komt",
+        Check: "Check|Controle",
+      })) {
+        if (!new RegExp("^## (" + words + ")\\s*$", "mi").test(text))
           note(
             "controle",
             "CONTRACT",
@@ -469,8 +522,9 @@ function scan(dir) {
     root,
     entries,
     texts,
+    off,
     summary,
     fingerprint: hash(JSON.stringify(snapshot)),
   };
 }
-module.exports = { FIRST, WORK, OWN, target, start, scan, hash };
+module.exports = { FIRST, WORK, INTAKE, OWN, target, start, scan, hash };

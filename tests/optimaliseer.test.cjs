@@ -156,6 +156,46 @@ test("Het plan blijft binnen de map, spaart originelen en laat geen kapotte verw
   assert.ok(!has(root, "_archive"));
 });
 
+test("Een uitgesloten plek krijgt ook een technisch leesverbod", (t) => {
+  const root = company(t),
+    file = ".claude/settings.json",
+    what = "Reden",
+    say = () => run(["optimaliseer", root]).warnings.find((w) => w.includes(file)),
+    wide = (deny) => JSON.stringify({ permissions: { ...SETTINGS.permissions, deny: [...SETTINGS.permissions.deny, ...deny] } });
+  put(root, "personeel/loon.md", "geheim");
+  put(root, "_voorstel/niet-lezen.txt", "personeel\n");
+  plan(root, [point({ action: "nieuw", path: "a.md", what })], { "a.md": "x" });
+  assert.match(say(), /nieuw/);
+  // Zonder concept komt de vaste inhoud mee, en pas na akkoord staat zij in de map.
+  plan(root, [point({ action: "nieuw", path: "a.md", what }, { action: "nieuw", path: file, what })], { "a.md": "x" });
+  assert.equal(say(), undefined);
+  assert.ok(!has(root, file));
+  run(["optimaliseer", root, "--akkoord", run(["optimaliseer", root]).id]);
+  const body = fs.readFileSync(path.join(root, file), "utf8");
+  assert.deepEqual(JSON.parse(body), JSON.parse(wide(["Read(./personeel/**)"])));
+  fs.rmSync(path.join(root, ".claude"), { recursive: true });
+  // Een veilige versie van een eerdere ronde wordt aangevuld.
+  put(root, file, wide([]));
+  plan(root, [point({ action: "aanpassen", path: file, what })]);
+  run(["optimaliseer", root, "--akkoord", run(["optimaliseer", root]).id]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, file), "utf8")), JSON.parse(body));
+  run(["terug", root, "--akkoord", run(["terug", root]).id]);
+  assert.equal(fs.readFileSync(path.join(root, file), "utf8"), wide([]));
+  fs.rmSync(path.join(root, ".claude"), { recursive: true });
+  // Iets anders dan een leesverbod komt er niet door.
+  for (const bad of [wide(["Bash(*)"]), JSON.stringify({ ...JSON.parse(body), hooks: {} }), JSON.stringify({ permissions: { ...SETTINGS.permissions, allow: ["Bash(*)"] } })]) {
+    plan(root, [point({ action: "nieuw", path: file, what })], { [file]: bad });
+    assert.throws(() => run(["optimaliseer", root]), /exact de instellingen/);
+  }
+  // Eigen instellingen van de klant blijven van de klant.
+  put(root, file, '{"hooks":{}}');
+  fs.rmSync(path.join(root, "_voorstel/nieuw"), { recursive: true });
+  plan(root, [point({ action: "nieuw", path: "b.md", what })], { "b.md": "x" });
+  assert.match(say(), /Vraag de eigenaar/);
+  plan(root, [point({ action: "aanpassen", path: file, what })], {});
+  assert.throws(() => run(["optimaliseer", root]), /eigen instellingen van de klant/);
+});
+
 test("Een koppeling naar buiten wordt nergens gevolgd", (t) => {
   const root = company(t),
     other = company(t);
@@ -172,9 +212,9 @@ test("Vakgenoten komen naast bestaande documenten en raken er geen aan", (t) => 
   const p = structuredClone(require("../setup/voorbeeld.json"));
   p.sources[0].status = p.claims[0].status = "bevestigd";
   p.sources[0].review = "2099-01-01";
-  put(root, "_voorstel/profiel.json", JSON.stringify(p));
   assert.equal(start(root).route, "documenten");
-  assert.equal(run(["begeleid", root]).field, "example");
+  assert.equal(run(["begeleid", root]).field, "goal");
+  put(root, "_voorstel/profiel.json", JSON.stringify(p));
   assert.equal(run(["begeleid", root, path.join(root, "_voorstel/profiel.json")]).route, "voorstel");
   const profile = path.join(root, "_voorstel/profiel.json");
   run(["installeer", root, profile, "--akkoord", run(["plan", root, profile]).id]);

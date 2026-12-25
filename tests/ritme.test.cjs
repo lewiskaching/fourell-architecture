@@ -18,6 +18,7 @@ function example() {
   const p = structuredClone(require("../setup/voorbeeld.json"));
   p.sources[0].status = p.claims[0].status = "bevestigd";
   p.sources[0].review = "2099-01-01";
+  p.architecture.continuity.restored = "2026-12-21";
   return p;
 }
 function setup(t, p) {

@@ -86,7 +86,7 @@ function meanings(root, reg, words) {
 function prepare(dir, request, today = day()) {
   if (typeof request?.vraag !== "string" || !request.vraag.trim())
     return ask("Wat wil je aan het einde in handen hebben?");
-  const { vraag, taak, budget = 7800, hervat, bevestigd } = request;
+  const { vraag, taak, budget = 14000, hervat, bevestigd } = request;
   if (Buffer.byteLength(vraag) > 24000)
     return stop("Deel de vraag op in kleinere stappen.");
   if (!Number.isInteger(budget) || budget < 512 || budget > 24000)

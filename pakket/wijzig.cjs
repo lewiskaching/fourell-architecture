@@ -40,6 +40,7 @@ function merge(base, patch) {
   for (const [k, v] of Object.entries(patch)) {
     if (["__proto__", "constructor", "prototype"].includes(k))
       throw Error("Ongeldig veld in de wijziging.");
+    if (v === undefined) continue; // niet genoemd is niet gewijzigd
     if (v === null) delete out[k];
     else out[k] = plain(v) ? merge(plain(out[k]) ? out[k] : {}, v) : v;
   }

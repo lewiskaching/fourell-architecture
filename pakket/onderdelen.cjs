@@ -1,5 +1,5 @@
 // Teksten die een klantmap zichzelf laten uitleggen en onderhouden. Geen bestandsacties.
-const { catalog, slug, claimTasks, literal } = require("./scope.cjs");
+const { catalog, slug, claimTasks, literal, realDate } = require("./scope.cjs");
 const profileFields = require("./profile.json");
 // De enige instellingen die het pakket zelf in een klantmap zet. Zie instellingen/claude.md.
 const SETTINGS = {
@@ -23,15 +23,22 @@ function stored(p, tasks) {
     used = new Set(names.flatMap((n) => p.work?.[n]?.sources || []));
   const out = { schema: 1 };
   for (const k of [
+    "architecture",
     "name",
     "date",
     "access",
     "website",
     "about",
     "policy",
+    "closing",
     ...profileFields.map(([k]) => k),
   ])
     if (p[k] !== undefined) out[k] = p[k];
+  // Welke vragen zijn gesteld, telt alleen tijdens het interview.
+  if (out.architecture) {
+    const { asked, ...rest } = out.architecture;
+    out.architecture = rest;
+  }
   return {
     ...out,
     tasks: names,
@@ -51,6 +58,21 @@ function stored(p, tasks) {
     excluded: p.excluded || [],
   };
 }
+// Een aangekondigde verandering komt twee maanden vooraf in beeld. Dan is er nog tijd om de map aan te passen.
+function planned(p) {
+  const a = p.architecture || {},
+    early = (d) => new Date(Date.parse(d) - 60 * 86400000).toISOString().slice(0, 10);
+  return [
+    ...(realDate(a.continuity?.review) ? [{ id: "blauwdruk", what: "Blauwdruk", date: a.continuity.review }] : []),
+    ...(a.changes || [])
+      .filter((c) => realDate(c.when))
+      .map((c) => ({
+        id: "verandering",
+        what: "Verandering: " + c.what,
+        date: early(c.when) > (p.date || "") ? early(c.when) : c.when,
+      })),
+  ];
+}
 // Alle datums waarop iets opnieuw beoordeeld moet worden, vroegste eerst.
 function reviews(p, tasks, sources) {
   return [
@@ -65,9 +87,12 @@ function reviews(p, tasks, sources) {
         };
       }),
     ...sources.map((s) => ({ id: s.id, what: "Bron " + s.id, date: s.review })),
+    ...planned(p),
   ].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 }
 function pages(p, tasks, report) {
+  const care = p.architecture?.continuity || {},
+    keeper = care.owner ? line(care.owner) + (care.deputy ? ", of anders " + line(care.deputy) : "") : "Projectverantwoordelijke";
   const dates = reviews(p, tasks, report.sources),
     files = {};
   files["START.md"] = [
@@ -88,6 +113,8 @@ function pages(p, tasks, report) {
         (w.owner || p.owner ? " Beoordeling door " + line(w.owner || p.owner) + "." : "")
       );
     }),
+    "",
+    "Ben je nieuw, lees dan eerst [hoe het bedrijf werkt](kennis/architectuur.md). Per team staat alles in [het teamoverzicht](teams/_index.md).",
     "",
     "## Zo haal je er het meeste uit",
     "- Noem het besluit dat je moet nemen en voor wie het resultaat is.",
@@ -119,11 +146,14 @@ function pages(p, tasks, report) {
     "| Wanneer | Wat | Wie | Klaar als |",
     "| --- | --- | --- | --- |",
     "| Bij elke correctie | Les vastleggen met een voorbeeld en het juiste antwoord | Vakspecialist | De regel staat bij de taak en het voorbeeld in de vakproef |",
-    "| Iedere maand, 20 minuten | Onderhoud opvragen en de ene genoemde handeling afronden | Projectverantwoordelijke | Geen verlopen onderdelen en geen losse aanpassingen |",
+    "| Iedere maand, 20 minuten | Onderhoud opvragen en de ene genoemde handeling afronden | " + keeper + " | Geen verlopen onderdelen en geen losse aanpassingen |",
     "| Ieder kwartaal | Meting naast de nulmeting leggen, daarna uitbreiden, bijstellen of stoppen | Taakeigenaar | Het besluit staat in het logboek |",
     "| Vóór een herzieningsdatum | Vakproef herhalen en de werkwijze opnieuw bevestigen | Vakspecialist | De nieuwe datum is vastgelegd |",
     "| Bij een nieuwe collega of rol | [Startpagina](../START.md) doorlopen en maprechten controleren | Leidinggevende | De eerste vraag geeft een bruikbaar concept |",
-    "| Bij een nieuwe pakketversie | Wijziging eerst op een kopie van deze map proberen | Projectverantwoordelijke | De vakproeven slagen op de kopie |",
+    "| Ieder jaar | Een reservekopie terugzetten op een andere plek en haar openen | " + keeper + " | De teruggezette map beantwoordt een gewone vraag |",
+    "| Vóór vertrek of lang verlof van een vakspecialist | Diens kennis als les of vaste regel vastleggen | Leidinggevende | De vervanger krijgt met de map hetzelfde antwoord |",
+    "| Bij een verandering in het bedrijf | Eerst [de blauwdruk](../kennis/architectuur.md) bijwerken, daarna de taken | " + keeper + " | De keuze en de reden staan in de blauwdruk |",
+    "| Bij een nieuwe pakketversie | Wijziging eerst op een kopie van deze map proberen | " + keeper + " | De vakproeven slagen op de kopie |",
     "",
     "## Eerstvolgende herzieningen",
     ...(dates.length

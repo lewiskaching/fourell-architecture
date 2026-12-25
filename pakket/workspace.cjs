@@ -10,6 +10,7 @@ const {
 } = require("./scope.cjs");
 const { manual, trial, inventory, hash, validate } = require("./skills.cjs");
 const { stored, pages, line } = require("./onderdelen.cjs");
+const { blueprint, daily } = require("./blauwdruk.cjs");
 const profileFields = require("./profile.json");
 const { version } = require("../package.json");
 const quote = (s) =>
@@ -109,7 +110,7 @@ ${tasks
   .map((t) => "| " + line(t.name) + " | [" + folder(t) + "](" + folder(t) + "/SKILL.md) |")
   .join("\n")}${agreements(p, tasks, report.lessons || [])}
 
-Bij kennisvragen of nieuwe bronnen volg je [kennisbeheer](kennis/CONTEXT.md). Bij hervatten, testen, een blijvende correctie of een wijziging volg je [beheer](beheer/CONTEXT.md). Laat de gebruiker de organisatie niet opnieuw beschrijven. Een bestand proef.md is alleen voor de beoordelaar.${
+Bij kennisvragen of nieuwe bronnen volg je [kennisbeheer](kennis/CONTEXT.md). Bij hervatten, testen, een blijvende correctie of een wijziging volg je [beheer](beheer/CONTEXT.md). Laat de gebruiker de organisatie niet opnieuw beschrijven. Een bestand proef.md is alleen voor de beoordelaar. Waarom de map zo is opgezet staat in [de blauwdruk](kennis/architectuur.md).${
       extra.next
         ? `
 
@@ -126,7 +127,9 @@ Eerstvolgende herziening: ${extra.next}. Is die datum voorbij, meld dat één ke
       quote(
         p.policy ||
           "Onbekend. Vraag de verantwoordelijke welke gegevens en modellen toegestaan zijn.",
-      ),
+      ) +
+      (daily(p) ? "\n\n" + daily(p) : ""),
+    "kennis/architectuur.md": blueprint(p, true),
     "CONTEXT.md": `# Een vraag van een medewerker
 
 ## Inputs
@@ -169,7 +172,7 @@ Corrigeert de vakspecialist je, herstel het resultaat en vraag “Geldt dit alle
     "kennis/index.md":
       `# Kennisregister
 
-[Profiel](profiel.md) · [Wijzigingen](log.md) · [Werkwijze](CONTEXT.md)
+[Profiel](profiel.md) · [Blauwdruk](architectuur.md) · [Wijzigingen](log.md) · [Werkwijze](CONTEXT.md)
 
 ## Bronnen per onderwerp
 

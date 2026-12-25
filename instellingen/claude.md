@@ -39,7 +39,7 @@ Anthropic biedt [plugins voor kantoorwerk](https://github.com/anthropics/knowled
 
 ## Rechten in de map
 
-De installatie zet in `.claude/settings.json` dat Claude vraagt vóór iedere koppeling of webzoekopdracht en geen bestanden met geheimen leest. Voeg vertrouwelijke mappen toe onder `deny`, bijvoorbeeld `"Read(./personeel/**)"`.
+De installatie zet in `.claude/settings.json` dat Claude vraagt vóór iedere koppeling of webzoekopdracht en geen bestanden met geheimen leest. Voeg vertrouwelijke mappen toe onder `deny`, bijvoorbeeld `"Read(./personeel/**)"`. Claude opent die map dan niet en slaat haar over bij zoeken.
 
 Wil je onze repository op deze computer extra beschermen, zet dan dit in de persoonlijke instellingen. Pas het pad aan. Een schijfletter schrijf je als `//c/`.
 

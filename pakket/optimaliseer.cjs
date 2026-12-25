@@ -5,6 +5,7 @@ const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
 const { scan, hash, WORK, OWN } = require("./audit.cjs");
 const { hidden, today: now } = require("./scope.cjs");
+const { decode } = require("./bestand.cjs");
 const { SETTINGS } = require("./onderdelen.cjs");
 const archive = require("./archief.cjs");
 const { version } = require("../package.json");
@@ -51,7 +52,7 @@ function locate(root, raw) {
     throw Error("dit is geen geldig pad binnen de map.");
   if ([archive.FOLDER, WORK].some((f) => within(name, f)))
     throw Error("deze map beheert het startpakket zelf.");
-  if (name !== ".claude/settings.json" && parts.some((p) => p.startsWith(".")))
+  if (name !== CLAUDE && parts.some((p) => p.startsWith(".")))
     throw Error("verborgen bestanden blijven buiten het plan.");
   return { name, st: look(root, name) };
 }
@@ -80,7 +81,9 @@ function draft(root, name) {
   if (!st) return null;
   if (!st.isFile() || st.size > MAX || !TEXT.test(name))
     throw Error("het concept is geen klein tekstbestand.");
-  return clean(fs.readFileSync(path.join(root, DRAFTS, name), "utf8"));
+  const text = decode(fs.readFileSync(path.join(root, DRAFTS, name)));
+  if (/[\0\uFFFD]/.test(text)) throw Error("het concept is niet als UTF-8 bewaard. Schrijf het opnieuw.");
+  return text;
 }
 function drafts(root, rel = "") {
   const dir = path.join(root, DRAFTS, rel);
@@ -118,6 +121,8 @@ function step(state, used, nr, c) {
     throw Error("is of bevat een origineel. Dat blijft staan zoals het is.");
   if (name.split("/").some(hidden) && !(action === "nieuw" && within(name, "raw")))
     throw Error("deze naam wijst op gevoelige of technische inhoud. Laat dit aan de eigenaar.");
+  if (state.off.some((n) => covered.some((x) => within(x, n)) || within(n, name)))
+    throw Error("de eigenaar heeft deze plek uitgesloten. Laat haar staan.");
   if (OWN(root) && within(OWN(root), name)) throw Error("hierin staat het startpakket zelf.");
   if (st && !st.isDirectory() && st.nlink !== 1) throw Error("is een gekoppeld bestand.");
   claim(name);
@@ -129,7 +134,10 @@ function step(state, used, nr, c) {
     at = s.to = to.name;
   }
   if (action === "archiveren") return s;
-  const body = st?.isDirectory() ? null : draft(root, at);
+  let body = st?.isDirectory() ? null : draft(root, at);
+  if (name === CLAUDE && action === "aanpassen" && !safe(current(root)))
+    throw Error("dit zijn eigen instellingen van de klant. Vraag de eigenaar om ze zelf aan te passen.");
+  if (name === CLAUDE && at === name && body === null) body = lock(state, current(root)).body;
   if (action === "verplaatsen" && body === null) return s;
   if (st?.isDirectory()) throw Error("is een map. Noem de bestanden.");
   if (body === null) throw Error("het concept ontbreekt op " + DRAFTS + "/" + at + ".");
@@ -148,10 +156,49 @@ function step(state, used, nr, c) {
       throw Error("het concept is geen geldige JSON.");
     }
     // Instellingen kunnen opdrachten starten. Alleen de vaste, veilige versie mag mee.
-    if (at === ".claude/settings.json" && !isDeepStrictEqual(value, SETTINGS))
+    if (at === CLAUDE && !safe(value))
       throw Error("gebruik hiervoor exact de instellingen uit instellingen/claude.md.");
   }
   return { ...s, body };
+}
+// Een uitgesloten plek krijgt voor Claude ook een technisch leesverbod. Dat geldt ook bij zoeken.
+const CLAUDE = ".claude/settings.json";
+const LOCK = /^Read\(\.\/.+\)$/;
+const denied = (value) => (Array.isArray(value?.permissions?.deny) ? value.permissions.deny : []);
+function safe(value) {
+  const known = SETTINGS.permissions.deny,
+    deny = denied(value).filter((d) => known.includes(d) || !LOCK.test(d));
+  return isDeepStrictEqual({ ...value, permissions: { ...value?.permissions, deny } }, SETTINGS);
+}
+function current(root) {
+  try {
+    return JSON.parse(decode(fs.readFileSync(path.join(root, CLAUDE))));
+  } catch {
+    return null;
+  }
+}
+// De inhoud ligt vast en maakt de rechten alleen strenger. De agent hoeft haar dus niet zelf te schrijven.
+function lock({ root, off }, value) {
+  const missing = off
+    .map((n) => {
+      const st = fs.statSync(path.join(root, n), { throwIfNoEntry: false });
+      return st && "Read(./" + n + (st.isDirectory() ? "/**)" : ")");
+    })
+    .filter((d) => d && !denied(value).includes(d));
+  const deny = [...new Set([...SETTINGS.permissions.deny, ...denied(value), ...missing])];
+  return { missing, body: JSON.stringify({ permissions: { ...SETTINGS.permissions, deny } }, null, 2) };
+}
+function unlocked(state, steps) {
+  const next = steps.find((s) => s.path === CLAUDE && s.body),
+    own = fs.existsSync(path.join(state.root, CLAUDE)),
+    { missing } = lock(state, next ? JSON.parse(next.body) : current(state.root));
+  if (!missing.length) return [];
+  return [
+    !next && own && !safe(current(state.root))
+      ? "Vraag de eigenaar om in " + CLAUDE + " onder permissions.deny toe te voegen: " + JSON.stringify(missing)
+      : "Zet de uitgesloten plekken ook op slot voor Claude. Neem " + CLAUDE + " op in het plan, met als actie " +
+        (own ? "aanpassen" : "nieuw") + ". Schrijf geen concept, de vaste inhoud komt vanzelf mee.",
+  ];
 }
 // Reken de map na zoals zij wordt. Geen werkende verwijzing mag daarna stuk zijn.
 function broken({ root, entries, texts }, steps) {
@@ -250,7 +297,8 @@ function propose(dir) {
     points,
     warnings: drafts(root)
       .filter((d) => !steps.some((s) => s.body !== undefined && (s.to || s.path) === d))
-      .map((d) => "Concept zonder punt in het plan: " + d),
+      .map((d) => "Concept zonder punt in het plan: " + d)
+      .concat(unlocked(state, steps)),
     before: count(summary),
     id: hash(JSON.stringify([version, root, state.fingerprint, raw, stamp])).slice(0, 20),
     steps,
@@ -486,4 +534,4 @@ function revert(dir, id) {
   );
   return { route: "teruggedraaid", points: plan.points, after: count(scan(root).summary) };
 }
-module.exports = { PLAN, DRAFTS, propose, visible, commit, revert };
+module.exports = { PLAN, DRAFTS, targets, resolve, propose, visible, commit, revert };

@@ -1,0 +1,43 @@
+# De norm
+
+Zestien punten voor iedere map, nieuw of bestaand. Ze zijn verdeeld over orde, kwaliteit en continuïteit. `node pakket/cli.cjs keuring "MAP"` toetst wat techniek kan zien en wijzigt niets. De rest beoordeel jij, met een bestand als bewijs.
+
+| Nr | Vraag | Goed als | Wie toetst |
+| --- | --- | --- | --- |
+| | **Orde** | | |
+| 1 | Weet een nieuwe AI waar zij is? | `AGENTS.md` in de hoofdmap verwijst per taak naar de juiste plek. Kort, zonder de inhoud zelf. `CLAUDE.md` bevat alleen `@AGENTS.md`. `GEMINI.md` bevat alleen `@./AGENTS.md`. | Keuring |
+| 2 | Heeft elke taak een contract? | Er staat wat erin gaat, wat er gebeurt, wat eruit komt en wie controleert. | Keuring of jij |
+| 3 | Doet elke map één ding? | De naam zegt wat erin zit. Geen restmappen. Vaste regels staan los van lopend werk. | Jij |
+| 4 | Staat elk feit op één plek? | Andere plekken verwijzen. Geen kopieën of versies die uit elkaar lopen. | Keuring |
+| 5 | Is alles te vinden? | Vanaf het startbestand is ieder bestand via verwijzingen te bereiken. Geen kapotte verwijzing. | Keuring |
+| | **Kwaliteit** | | |
+| 6 | Is kennis te vertrouwen? | Bron, datum, eigenaar en herzieningsdatum zijn te vinden. Tegenspraak is gemarkeerd. | Keuring en eigenaar |
+| 7 | Verandert er niets ongemerkt? | Originelen worden nooit herschreven. Vervallen werk staat in `_archive`, herkenbaar als archief. | Keuring |
+| 8 | Laadt een taak alleen wat nodig is? | Startbestand, contract, regels en wat het contract aanwijst samen onder ongeveer 8.000 tokens. | Keuring |
+| 9 | Zit er een vakgenoot in het belangrijkste werk? | De werkwijze noemt het besluit waar het om draait, waar een senior op let, bekende valkuilen en wanneer je stopt. Een stappenlijst alleen is niet genoeg. | Jij en specialist |
+| 10 | Zijn grenzen en beslissers duidelijk? | Er staat welke gegevens gelden en wie wat beslist, met bedrag of grens. Wat niet gelezen mag worden, staat in `niet-lezen.txt`. Geen wachtwoorden of sleutels in de map. | Keuring en jij |
+| 11 | Is de uitkomst bewezen? | Een nieuwe chat voerde een echte opdracht goed uit. Een vakspecialist beoordeelde dat, met naam en datum, het afgelopen jaar. | Klant |
+| | **Continuïteit** | | |
+| 12 | Is de opzet uitgelegd? | De blauwdruk noemt doel, keten, duurste fouten, kennis in één hoofd, veranderingen en ontwerpkeuzes met reden. | Keuring |
+| 13 | Is er een eigenaar en een vervanger? | Twee verschillende mensen of rollen. | Klant |
+| 14 | Is de map terug te halen? | Er staat wie de map gebruikt en waar zij staat. Er is een reservekopie, en die is het afgelopen jaar echt teruggezet en geopend. | Klant |
+| 15 | Is te zien wat er veranderde? | Een logboek waar alleen iets bij komt. Een correctie van de expert heeft een vaste plek en komt terug in het werk. | Keuring en jij |
+| 16 | Staat de volgende herziening vast? | De datum staat in de blauwdruk en in `AGENTS.md`, hooguit een jaar vooruit. In `AGENTS.md` mag een eerdere datum van een taak of bron staan. | Keuring |
+
+## Het oordeel
+
+- **Nog niet klaar.** Er is een punt dat jij kunt herstellen. Doe dat en keur opnieuw.
+- **Klaar voor de proef.** Jouw werk is af. De klant moet nog iets doen of bevestigen, meestal de vakproef en het terugzetten van een kopie.
+- **Klaar.** Alle punten zijn aangetoond. Alleen dan noem je de installatie klaar.
+
+Is iets gevraagd en is er echt niets, schrijf dan onder die kop `> Besproken. Hier is niets bekend.` Dat telt als antwoord. `[invullen]`, “weet ik niet” en “nog te bepalen” tellen niet.
+
+Zet een punt nooit op groen door een datum, naam of proef in te vullen die er niet was. Een open punt is eerlijk. Een ingevuld gat ontdekt de klant pas als het misgaat.
+
+## Bewijs van de klant vastleggen
+
+Heeft de klant de proef gedaan of een kopie teruggezet, leg dan de datum vast onder `architecture.continuity`: `tested` met `reviewer`, en `restored`. In een Fourell-werkmap gaat dat via [de gewone wijziging](dagelijks.md#wijzigen-en-leren). In een andere map pas je na akkoord de kop van de blauwdruk aan: `vakproef`, `beoordelaar` en `hersteltest`.
+
+## Geen mal
+
+Werkt een eigen oplossing van de klant even goed, laat die staan en noem dat. Voeg geen map of bestand toe zonder taak die het gebruikt. De keuring leest tekstbestanden en ziet geen toegangsrechten, geen kantoorbestanden en geen juistheid. Dat oordeel blijft bij jou en de eigenaar.

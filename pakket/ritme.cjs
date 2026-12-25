@@ -38,6 +38,13 @@ function rhythm(dir, today = now()) {
       (v) => !((v.last?.date ?? v.since) >= shift(today, -92)),
     ),
     next = p.later[0] || null,
+    care = p.architecture?.continuity,
+    unsafe =
+      care && !(care.restored >= shift(today, -365))
+        ? care.restored
+          ? "Laatst teruggezet op " + care.restored
+          : "Nog nooit teruggezet"
+        : null,
     step = (kind, what, action) => ({ kind, what, action });
   return {
     date: today,
@@ -58,7 +65,22 @@ function rhythm(dir, today = now()) {
             ? step(
                 "herzien",
                 overdue[0].what,
-                "Herhaal de vakproef met de specialist en leg een nieuwe datum vast.",
+                {
+                  blauwdruk: "Loop de blauwdruk met de eigenaar na. Klopt zij nog met het bedrijf? Leg een nieuwe datum vast.",
+                  verandering: "Bespreek wat deze verandering voor de map betekent. Werk eerst de blauwdruk bij, daarna de taken.",
+                }[overdue[0].id] || "Herhaal de vakproef met de specialist en leg een nieuwe datum vast.",
+              )
+            : !p.architecture
+            ? step(
+                "blauwdruk",
+                "Deze map heeft nog geen blauwdruk",
+                "Loop deel 1 van het interview met de eigenaar door en leg de antwoorden vast als architecture.",
+              )
+            : unsafe
+            ? step(
+                "reservekopie",
+                unsafe,
+                "Zet een kopie van deze map terug op een andere plek, open haar en leg de datum vast.",
               )
             : full
               ? step(
@@ -142,7 +164,10 @@ function agenda(dir, today = now()) {
         event(
           d.what,
           shift(d.date, -14) > today ? shift(d.date, -14) : today,
-          known.has(d.id) ? "Fourell herzien: " + d.what : "Fourell bron herzien",
+          known.has(d.id)
+            ? "Fourell herzien: " + d.what
+            : { blauwdruk: "Fourell blauwdruk nalopen", verandering: "Fourell verandering voorbereiden" }[d.id] ||
+              "Fourell bron herzien",
         ),
       ),
       "END:VCALENDAR",
@@ -192,6 +217,7 @@ function finish(dir) {
     ],
     review: r.overdue[0] || r.soon[0] || reviews(p, tasks, report.sources)[0] || null,
     rhythm: r.first,
+    keuring: require("./keuring.cjs").inspect(dir),
     restore: "Elke wijziging bewaart eerst de vorige stand.",
     settings: "instellingen/README.md",
     question: "Welke echte opdracht probeer je als eerste, in een nieuwe chat vanuit deze map?",
