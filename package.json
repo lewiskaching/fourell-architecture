@@ -1,6 +1,6 @@
 {
   "name": "fourell-architecture",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "description": "Startpakket en generator voor de kennisarchitectuur van organisaties",
   "main": "pakket/workspace.cjs",
@@ -28,6 +28,7 @@
     "catalogus": "node bibliotheek/bouw.cjs",
     "bronnen": "node toetsing/bronnen.cjs",
     "examen": "node toetsing/examen.cjs",
-    "weglaatproef": "node toetsing/weglaat.cjs"
+    "weglaatproef": "node toetsing/weglaat.cjs",
+    "uitgave": "node -e \"require('node:fs').mkdirSync('release',{recursive:true})\" && npm pack --pack-destination release"
   }
 }

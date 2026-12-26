@@ -15,16 +15,33 @@ const key = (s, k) =>
 const WORK = "_voorstel";
 const INTAKE = WORK + "/profiel.json";
 // Wat de eigenaar niet wil laten lezen, één pad per regel. Tijdens het onderzoek in de werkmap, daarna in de hoofdmap.
-const SHUT = "niet-lezen.txt";
+const SHUT = "niet-lezen.txt",
+  ABSENT = /\s+#\s*mag ontbreken(, nagekeken)?\s*$/i;
+// Geeft per plek het pad en of zij mag ontbreken. Dezelfde plek in beide lijsten telt één keer.
 function shut(root) {
-  return [WORK + "/" + SHUT, SHUT].flatMap((name) => {
+  const out = new Map();
+  for (const name of [WORK + "/" + SHUT, SHUT]) {
     const file = path.join(root, name);
-    if (!fs.existsSync(file)) return [];
-    return decode(fs.readFileSync(file))
-      .split("\n")
-      .map((l) => l.trim().replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/+$/, ""))
-      .filter((l) => l && !l.startsWith("#"));
-  });
+    if (!fs.existsSync(file)) continue;
+    for (const raw of decode(fs.readFileSync(file)).split("\n")) {
+      const n = raw.replace(ABSENT, "").trim().replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/+$/, "");
+      if (!n || n.startsWith("#")) continue;
+      const mark = raw.match(ABSENT),
+        old = out.get(fold(n));
+      out.set(fold(n), { name: n, absent: !!mark || !!old?.absent, sure: !!mark?.[1] || !!old?.sure });
+    }
+  }
+  return [...out.values()];
+}
+// Hoeveel letters verschillen twee namen? Genoeg om een tikfout te herkennen.
+function apart(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]));
+    row = next;
+  }
+  return row[b.length];
 }
 const PACK = fs.realpathSync(path.join(__dirname, ".."));
 // Staat er een startpakket ín de klantmap, dan is dit de plek vanaf de hoofdmap. Anders null.
@@ -169,7 +186,8 @@ function scan(dir) {
     skipped = [],
     seen = new Set(),
     snapshot = [],
-    off = shut(root),
+    shutters = shut(root),
+    off = shutters.map((x) => x.name),
     closedBy = new Set(off.map(fold)),
     own = OWN(root);
   let bytes = 0,
@@ -268,10 +286,16 @@ function scan(dir) {
     }
   }
   walk("", 0);
-  // Een tikfout mag nooit stil betekenen dat iets toch wordt gelezen.
-  for (const n of off)
-    if (!seen.has(fold(n)))
-      note("actie", "UITGESLOTEN", n, "Deze plek uit " + SHUT + " bestaat niet. Controleer de schrijfwijze.");
+  // Een tikfout mag nooit stil betekenen dat iets toch wordt gelezen. Ook niet als de plek mag ontbreken.
+  for (const { name: n, absent, sure } of shutters) {
+    if (seen.has(fold(n)) || sure) continue;
+    const near = [...entries.keys()].find(
+      (e) => path.posix.dirname(fold(e)) === path.posix.dirname(fold(n)) && !closedBy.has(fold(e)) && apart(fold(e), fold(n)) <= (n.length > 5 ? 2 : 1),
+    );
+    if (near) note("actie", "UITGESLOTEN", n, "Deze plek uit " + SHUT + " bestaat niet, " + near + " wel. Controleer de schrijfwijze. Klopt zij toch, zet dan “ # mag ontbreken, nagekeken” achter de regel.");
+    else if (!absent)
+      note("actie", "UITGESLOTEN", n, "Deze plek uit " + SHUT + " bestaat niet. Controleer de schrijfwijze. Klopt zij en is er nu niets, zet dan “ # mag ontbreken” achter de regel.");
+  }
   // Een overgeslagen map wordt niet gelezen. Of een verwijzing daarheen klopt, mag wel gezien worden.
   const closed = new Set(skipped.filter((n) => entries.get(n) === "dir"));
   const exists = (n) =>

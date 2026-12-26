@@ -58,6 +58,38 @@ function filled(text, title) {
         : /^> (?!\\?\[invullen)\S/m.test(body);
     });
 }
+// Een keuzetabel noemt dossiers waarvan een opdracht er één leest. Dat telt pas als de tekst het zegt. Bij twijfel telt alles mee.
+const word = (list) => new RegExp("(?<!\\p{L})(" + list + ")(?!\\p{L})", "iu");
+const TOGETHER = word("alle|allemaal|samen|verplicht|of meer|meerdere"),
+  PICK = word("kies|(lees|open|laad|gebruik|pak) (alleen|(hooguit |precies )?één)"),
+  ALWAYS = word("altijd|elke?|iedere?"),
+  FITS = word("past|passende|hoort bij|welke?|wanneer"),
+  KEY = word("opdracht|taak|vraag|situatie|onderwerp|soort|type|vak|wanneer|als|voor");
+const TABLE = /^\s*\|/,
+  LIST = /^\s*([-*+]|\d+[.)])\s|^\s{2,}\S/;
+function choices(text) {
+  const lines = text.split("\n"),
+    fixed = [],
+    groups = [];
+  for (let i = 0; i < lines.length; ) {
+    const kind = TABLE.test(lines[i]) ? TABLE : /^\s*([-*+]|\d+[.)])\s/.test(lines[i]) ? LIST : null;
+    if (!kind) {
+      fixed.push(lines[i++]);
+      continue;
+    }
+    const from = i;
+    while (i < lines.length && kind.test(lines[i])) i++;
+    const block = lines.slice(from, i),
+      above = lines.slice(0, from).join("\n").trimEnd().split(/\n\s*\n/).at(-1),
+      table = kind === TABLE,
+      one =
+        !TOGETHER.test(above) &&
+        (PICK.test(above) || (table && !ALWAYS.test(above) && (FITS.test(above) || KEY.test(block[0]))));
+    if (one) groups.push(table ? block.slice(2) : block);
+    else fixed.push(...block);
+  }
+  return { fixed: fixed.join("\n"), groups };
+}
 // Wat is te vinden vanaf het startbestand? Een verwijzing naar een map telt voor alles wat erin staat.
 function lost(texts, entries) {
   const seen = new Set(),
@@ -131,22 +163,33 @@ function inspect(dir, today = now()) {
   const shared = ["AGENTS.md", "CONTEXT.md", "kennis/gebruik.md"].filter((f) => texts.has(f)),
     size = (list) => list.reduce((n, f) => n + Buffer.byteLength(texts.get(f)), 0),
     // Wat een bestand binnen de eigen map aanwijst, wordt meegelezen. Losse dossiers ernaast niet.
-    linked = (f, inside) =>
-      targets(texts.get(f)).flatMap((t) => resolve(f, t)).filter((to) => texts.has(to) && !shared.includes(to) && to.startsWith(inside)),
-    heavy = (name, list) => (size([...new Set([...shared, ...list])]) > BYTES ? [name + ": meer dan ongeveer 8.000 tokens"] : []);
+    linked = (f, inside, text = texts.get(f)) =>
+      targets(text).flatMap((t) => resolve(f, t)).filter((to) => texts.has(to) && !shared.includes(to) && to.startsWith(inside)),
+    // Van iedere keuze telt alleen het zwaarste dossier mee.
+    heavy = (name, list, groups = []) => {
+      const fixed = new Set([...shared, ...list]),
+        most = groups.map((rows) => Math.max(0, ...rows.map((r) => size([...new Set(r)].filter((f) => !fixed.has(f))))));
+      return most.reduce((n, x) => n + x, size([...fixed])) > BYTES ? [name + ": meer dan ongeveer 8.000 tokens"] : [];
+    };
   point(8, "kwaliteit", "Een taak laadt alleen wat nodig is", [
     ...[...texts.keys()]
       .filter((f) => f.endsWith("/CONTEXT.md"))
       .flatMap((f) => {
         const d = path.posix.dirname(f) + "/",
-          own = [f, d + "SKILL.md", d + "afspraken.md"].filter((x) => texts.has(x));
-        return heavy(d.slice(0, -1), [...own, ...own.flatMap((x) => linked(x, d)).filter((x) => !x.endsWith("/proef.md") && !x.startsWith(d + "output/"))]);
+          own = [f, d + "SKILL.md", d + "afspraken.md"].filter((x) => texts.has(x)),
+          read = (x, text) => linked(x, d, text).filter((to) => !to.endsWith("/proef.md") && !to.startsWith(d + "output/")),
+          split = own.map((x) => ({ x, ...choices(texts.get(x)) }));
+        return heavy(
+          d.slice(0, -1),
+          [...own, ...split.flatMap(({ x, fixed }) => read(x, fixed))],
+          split.flatMap(({ x, groups }) => groups.map((rows) => rows.map((r) => read(x, r)))),
+        );
       }),
     // Zonder contracten telt elke werkwijze waar het startbestand naar wijst.
     ...(own || !agents ? [] : linked("AGENTS.md", "")
       .filter((f) => !f.endsWith("/CONTEXT.md") && !isLog(f) && !/(^|\/)raw\//.test(f))
       .flatMap((f) => heavy(f, [f]))),
-  ], "Splits de taak of verplaats naslag naar een eigen bestand.");
+  ], "Splits de taak of verplaats naslag naar een eigen bestand. Leest een opdracht er maar één, zet dan boven de tabel “Kies het dossier dat past”.");
   point(10, "kwaliteit", "Grenzen en beslissers zijn duidelijk", [
     ...codes(10),
     ...need(

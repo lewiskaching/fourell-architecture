@@ -92,7 +92,7 @@ De bladen in `instellingen` verouderen het snelst. Loop bij iedere uitgave de br
 
 In de broncode staat ook de map `toetsing`. Daarmee controleer je met `npm run bronnen` of de vakregels nog kloppen en met `npm run examen` of een wijziging beter is dan de vorige versie. `npm run weglaatproef` laat bij een nieuw AI-model zien of een werkinstructie nog iets toevoegt. Deze map zit niet in het archief voor klanten.
 
-Verhoog bij een uitgave de pakketversie en maak met `npm pack` een lokaal archief. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
+Verhoog bij een uitgave de pakketversie en maak met `npm run uitgave` een lokaal archief in `release/`. Haal een ouder archief daar weg. Een test meldt een archief dat bij een andere versie hoort. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
 
 ## Werkwijze en herkomst
 

@@ -13,7 +13,7 @@ Zestien punten voor iedere map, nieuw of bestaand. Ze zijn verdeeld over orde, k
 | | **Kwaliteit** | | |
 | 6 | Is kennis te vertrouwen? | Bron, datum, eigenaar en herzieningsdatum zijn te vinden. Tegenspraak is gemarkeerd. | Keuring en eigenaar |
 | 7 | Verandert er niets ongemerkt? | Originelen worden nooit herschreven. Vervallen werk staat in `_archive`, herkenbaar als archief. | Keuring |
-| 8 | Laadt een taak alleen wat nodig is? | Startbestand, contract, regels en wat het contract aanwijst samen onder ongeveer 8.000 tokens. | Keuring |
+| 8 | Laadt een taak alleen wat nodig is? | Startbestand, contract, regels en wat het contract aanwijst samen onder ongeveer 8.000 tokens. Kiest een opdracht één dossier uit een lijst, dan telt alleen het zwaarste. Zet er dan boven: “Kies het dossier dat past.” | Keuring |
 | 9 | Zit er een vakgenoot in het belangrijkste werk? | De werkwijze noemt het besluit waar het om draait, waar een senior op let, bekende valkuilen en wanneer je stopt. Een stappenlijst alleen is niet genoeg. | Jij en specialist |
 | 10 | Zijn grenzen en beslissers duidelijk? | Er staat welke gegevens gelden en wie wat beslist, met bedrag of grens. Wat niet gelezen mag worden, staat in `niet-lezen.txt`. Geen wachtwoorden of sleutels in de map. | Keuring en jij |
 | 11 | Is de uitkomst bewezen? | Een nieuwe chat voerde een echte opdracht goed uit. Een vakspecialist beoordeelde dat, met naam en datum, het afgelopen jaar. | Klant |

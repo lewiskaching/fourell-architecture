@@ -15,7 +15,26 @@ const PLAN = WORK + "/plan.json",
   LOGS = ["kennis/log.md", "log.md", "logboek.md"],
   ACTIONS = ["archiveren", "verplaatsen", "aanpassen", "nieuw"], // ook de volgorde van uitvoeren
   TEXT = /\.(md|txt|json)$/i,
-  MAX = 1024 * 1024;
+  MAX = 1024 * 1024,
+  HEAVY = 10 * MAX; // een beeld voor het web is zelden groter
+// Een beeld telt alleen als de eerste bytes bij de naam horen.
+const IMAGE = {
+  png: (b) => b.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")),
+  jpg: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  gif: (b) => /^GIF8[79]a/.test(b.toString("latin1", 0, 6)),
+  webp: (b) => b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP",
+  svg: vector,
+};
+const kind = (name) => path.posix.extname(name).slice(1).toLowerCase().replace("jpeg", "jpg");
+// Een svg is tekst die een browser uitvoert. Alleen vormen, geen script en niets van buiten.
+function vector(b) {
+  const s = b.toString("utf8");
+  return (
+    /^\uFEFF?\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<svg[\s>]/i.test(s) &&
+    !/<!(DOCTYPE|ENTITY)|<\?(?!xml\s)|<\s*([\w-]+:)?(script|foreignObject|iframe|object|embed|handler|listener)\b|[\s/"']on[a-z]+\s*=|@import|javascript:|attributeName\s*=\s*["']?\s*([\w-]+:)?href/i.test(s) &&
+    [...s.matchAll(/(?:href|src)\s*=\s*["']?\s*([^"'\s>]*)|url\(\s*["']?\s*([^"')\s]*)/gi)].every(([, a, u]) => /^(#|data:image\/(png|jpe?g|webp|gif);base64,|$)/i.test(a ?? u))
+  );
+}
 const up = path.posix.dirname;
 const same = (n) => n.normalize("NFC").toLowerCase();
 const within = (name, folder) => (same(name) + "/").startsWith(same(folder) + "/");
@@ -79,8 +98,15 @@ const resolve = (file, { to, link }) =>
 function draft(root, name) {
   const st = look(root, DRAFTS + "/" + name);
   if (!st) return null;
-  if (!st.isFile() || st.size > MAX || !TEXT.test(name))
-    throw Error("het concept is geen klein tekstbestand.");
+  const image = Object.hasOwn(IMAGE, kind(name));
+  if (!st.isFile() || (!image && !TEXT.test(name)))
+    throw Error("het concept is geen tekst of beeld. Toegestaan zijn md, txt, json, " + Object.keys(IMAGE).join(", ") + ".");
+  if (st.size > (image ? HEAVY : MAX)) throw Error("het concept is te groot. Tekst mag 1 MB zijn, een beeld 10 MB.");
+  if (image) {
+    const raw = fs.readFileSync(path.join(root, DRAFTS, name));
+    if (!IMAGE[kind(name)](raw)) throw Error("de inhoud is geen " + (kind(name) === "svg" ? "veilige svg. Een script of een verwijzing naar buiten mag niet" : kind(name)) + ".");
+    return raw;
+  }
   const text = decode(fs.readFileSync(path.join(root, DRAFTS, name)));
   if (/[\0\uFFFD]/.test(text)) throw Error("het concept is niet als UTF-8 bewaard. Schrijf het opnieuw.");
   return text;
@@ -142,9 +168,8 @@ function step(state, used, nr, c) {
   if (st?.isDirectory()) throw Error("is een map. Noem de bestanden.");
   if (body === null) throw Error("het concept ontbreekt op " + DRAFTS + "/" + at + ".");
   if (action === "aanpassen") {
-    if (!TEXT.test(name)) throw Error("alleen tekstbestanden zijn aan te passen.");
-    const old = clean(fs.readFileSync(path.join(root, name), "utf8"));
-    if (old === body) throw Error("het concept is gelijk aan het huidige bestand.");
+    const old = Buffer.isBuffer(body) ? fs.readFileSync(path.join(root, name)) : clean(fs.readFileSync(path.join(root, name), "utf8"));
+    if (Buffer.isBuffer(body) ? old.equals(body) : old === body) throw Error("het concept is gelijk aan het huidige bestand.");
     if (isLog(name) && !body.startsWith(old.trimEnd()))
       throw Error("een logboek wordt alleen aangevuld. Laat de oude tekst staan.");
   }
@@ -159,7 +184,7 @@ function step(state, used, nr, c) {
     if (at === CLAUDE && !safe(value))
       throw Error("gebruik hiervoor exact de instellingen uit instellingen/claude.md.");
   }
-  return { ...s, body };
+  return Buffer.isBuffer(body) ? { ...s, beeld: { soort: kind(at), bytes: body.length, controlegetal: hash(body) }, body } : { ...s, body };
 }
 // Een uitgesloten plek krijgt voor Claude ook een technisch leesverbod. Dat geldt ook bij zoeken.
 const CLAUDE = ".claude/settings.json";
@@ -281,7 +306,8 @@ function propose(dir) {
   if (wrong.length) throw Error("Pas het plan aan.\n" + wrong.slice(0, 30).join("\n"));
   const stamp = steps.map((s) => {
     const x = look(root, s.path);
-    return [s, x?.size, x?.mtimeMs];
+    // Van een beeld telt het controlegetal, dat al bij de stap staat.
+    return [Buffer.isBuffer(s.body) ? { ...s, body: null } : s, x?.size, x?.mtimeMs];
   });
   return {
     route: "optimaliseren",
@@ -408,7 +434,8 @@ function commit(plan, id) {
         fs.rmSync(temp, { force: true });
         throw e;
       }
-      done.push({ kind: "write", name: at, old, sha: hash(s.body) });
+      done.push({ kind: "write", name: at, old, sha: hash(s.body), ...(s.beeld ? { beeld: true } : {}) });
+      if (!fs.readFileSync(path.join(root, at)).equals(Buffer.from(s.body))) throw Error("Controle na schrijven mislukt bij " + at + ".");
     }
     file = add(free(root, ledger), (f) =>
       fs.writeFileSync(
@@ -496,7 +523,7 @@ function revert(dir, id) {
     if (s.kind === "write") {
       const f = path.join(root, s.name);
       if (!fs.existsSync(f)) problems.push(s.name + " staat er niet meer");
-      else if (hash(clean(fs.readFileSync(f, "utf8"))) !== s.sha) problems.push(s.name + " is daarna aangepast");
+      else if (hash(s.beeld ? fs.readFileSync(f) : clean(fs.readFileSync(f, "utf8"))) !== s.sha) problems.push(s.name + " is daarna aangepast");
     } else {
       if (!fs.existsSync(path.join(root, s.to))) problems.push(s.to + " staat er niet meer");
       if (fs.existsSync(path.join(root, s.from)) && !steps.some((x) => x.kind === "write" && !x.old && within(x.name, s.from)))
