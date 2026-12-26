@@ -1,6 +1,6 @@
 # De AI goed instellen
 
-Een goede werkmap werkt pas als de AI haar leest, haar regels volgt en niet te veel mag. Dat regel je één keer per persoon. Nagekeken op 24 december 2026. Namen van knoppen veranderen snel. Klopt een naam niet meer, volg dan de bron onder het blad.
+Een goede werkmap werkt pas als de AI haar leest, haar regels volgt en niet te veel mag. Dat regel je één keer per persoon. Nagekeken op 24 december 2026, Claude op 26 december. Namen van knoppen veranderen snel. Klopt een naam niet meer, volg dan de bron onder het blad.
 
 ## Kies het juiste programma
 
@@ -8,7 +8,7 @@ De AI moet de map op de computer kunnen openen en `AGENTS.md` zelf lezen. Dat ka
 
 | AI | Gebruik dit | Niet hiervoor | Abonnement voor een team |
 | --- | --- | --- | --- |
-| [Claude](claude.md) | Claude-app, onderdeel **Code** | Gewone chat, Projects | Team |
+| [Claude](claude.md) | Claude-app, onderdeel **Code** | Gewone chat. Projects pas later | Team |
 | [ChatGPT](chatgpt.md) | ChatGPT-app, onderdeel **Codex** | Chat in de browser, eigen GPT's | Business |
 | [Gemini](gemini.md) | **Antigravity** | Gemini-app en browser: lokale mappen werken niet in Nederland | Zakelijk account |
 

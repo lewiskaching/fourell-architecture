@@ -16,10 +16,12 @@ Een werkmap van gewone tekstbestanden waarin iedere gekozen taak op vakniveau is
 
 - **Een blauwdruk van je bedrijf.** Doel, keten, geldige gegevens, beslissers, duurste fouten, kennis die in één hoofd zit en wat er verandert. Met de ontwerpkeuzes en de reden erbij.
 - **Een vakgenoot per taak.** Elke taak bevat het besluit waar het om draait, wat een senior controleert, veelgemaakte fouten, de grens van de bevoegdheid en moeilijke proefgevallen. Jullie eigen regels gaan voor.
+- **Werk dat zichzelf natrekt.** De AI rekent na, leest het gemaakte bestand terug en zoekt tegenbewijs voordat zij oplevert. Zij zegt erbij wat niet is gecontroleerd.
+- **Ruimte én grenzen.** Jullie leggen vast wat de AI zonder vragen mag afmaken. Stopregels, beslissers en versturen vallen daar nooit onder.
 - **Correcties blijven bewaard.** Zegt een expert “voortaan zo”, dan wordt dat een regel én een proefgeval. Niemand hoeft het een tweede keer uit te leggen.
 - **Eén veilige weg om te veranderen.** Eerst een voorstel, dan akkoord, met de vorige stand als herstelpunt. Eigen aanpassingen worden nooit stil overschreven.
 - **Een keuring vóór oplevering.** [Zestien punten](setup/norm.md) voor orde, kwaliteit en continuïteit. Tot die zijn aangetoond, heet de installatie niet klaar.
-- **Een vast ritme.** Een eigenaar, een vervanger en een maandelijkse eerste handeling. Verlopen kennis draagt geen conclusies.
+- **Een vast ritme.** Een eigenaar, een vervanger en een maandelijkse eerste handeling. Verlopen kennis draagt geen conclusies. In de Claude-app kan de controle [vanzelf starten](instellingen/claude.md#onderhoud-dat-vanzelf-start). Zij wijzigt niets.
 - **Zichtbare waarde.** Per taak een nulmeting en een vergelijking, en daarna de volgende kans.
 
 De eerste versie van een taak is een concept tot je eigen specialist haar heeft beoordeeld. De agent geeft advies en concepten. Versturen, boeken, betalen en publiceren doet een bevoegd persoon.
@@ -88,7 +90,7 @@ Onderhoud [de catalogus](pakket/catalogus.json) als bronbestand. Behoud de skill
 
 De bladen in `instellingen` verouderen het snelst. Loop bij iedere uitgave de bronnen na en pas de datum aan.
 
-In de broncode staat ook de map `toetsing`. Daarmee controleer je met `npm run bronnen` of de vakregels nog kloppen en met `npm run examen` of een wijziging beter is dan de vorige versie. Deze map zit niet in het archief voor klanten.
+In de broncode staat ook de map `toetsing`. Daarmee controleer je met `npm run bronnen` of de vakregels nog kloppen en met `npm run examen` of een wijziging beter is dan de vorige versie. `npm run weglaatproef` laat bij een nieuw AI-model zien of een werkinstructie nog iets toevoegt. Deze map zit niet in het archief voor klanten.
 
 Verhoog bij een uitgave de pakketversie en maak met `npm pack` een lokaal archief. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
 

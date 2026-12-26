@@ -73,6 +73,8 @@ function planned(p) {
       })),
   ];
 }
+// Wat de AI nog niet kon, is over een kwartaal een nieuwe poging waard. Modellen worden beter.
+const again = (r) => new Date(Date.parse(r.tried) + 92 * 86400000).toISOString().slice(0, 10);
 // Alle datums waarop iets opnieuw beoordeeld moet worden, vroegste eerst.
 function reviews(p, tasks, sources) {
   return [
@@ -153,7 +155,12 @@ function pages(p, tasks, report) {
     "| Ieder jaar | Een reservekopie terugzetten op een andere plek en haar openen | " + keeper + " | De teruggezette map beantwoordt een gewone vraag |",
     "| Vóór vertrek of lang verlof van een vakspecialist | Diens kennis als les of vaste regel vastleggen | Leidinggevende | De vervanger krijgt met de map hetzelfde antwoord |",
     "| Bij een verandering in het bedrijf | Eerst [de blauwdruk](../kennis/architectuur.md) bijwerken, daarna de taken | " + keeper + " | De keuze en de reden staan in de blauwdruk |",
+    "| Bij een nieuw AI-model | Vakproeven herhalen, opnieuw proberen wat [eerder niet lukte](kansen.md) en werkinstructies schrappen die niets meer toevoegen | " + keeper + " | De vakproeven slagen en stopregels en bevoegdheden staan er nog |",
     "| Bij een nieuwe pakketversie | Wijziging eerst op een kopie van deze map proberen | " + keeper + " | De vakproeven slagen op de kopie |",
+    "",
+    "## Vanzelf laten starten",
+    "Kan je AI-programma een taak plannen op deze computer, laat het dan iedere week deze opdracht uitvoeren vanuit deze map. Zet de stand op eerst vragen. Dan kan er zonder jou niets veranderen. Kan je programma dit niet, dan werkt een herinnering in je agenda net zo goed.",
+    "> Doe het onderhoud zonder toezicht, zoals beheer/CONTEXT.md beschrijft. Meld in hooguit vijf regels wat aandacht vraagt en doe één voorstel. Is er niets, zeg dan alleen dat alles actueel is.",
     "",
     "## Eerstvolgende herzieningen",
     ...(dates.length
@@ -185,12 +192,12 @@ function pages(p, tasks, report) {
   ].join("\n");
   const list = (rows, none) =>
     rows?.length
-      ? rows.map((r) => "- **" + line(r.task) + "** · " + line(r.why))
+      ? rows.map((r) => "- **" + line(r.task) + "** · " + line(r.why) + (r.tried ? " Niet gelukt op " + r.tried + ", opnieuw proberen vanaf " + again(r) + "." : ""))
       : [none];
   files["beheer/kansen.md"] = [
     "# Kansen en grenzen",
     "",
-    "Bovenaan staat de volgende kans. Pak er één tegelijk op, nadat de vorige aantoonbaar werkt.",
+    "Bovenaan staat de volgende kans. Pak er één tegelijk op, nadat de vorige aantoonbaar werkt. Lukte iets nog niet, probeer het na een kwartaal of bij een nieuw AI-model opnieuw.",
     "",
     "## Later",
     ...list(p.later, "Nog geen kansen vastgelegd. Vraag bij het volgende onderhoud welk werk steeds blijft liggen."),
@@ -218,4 +225,4 @@ function pages(p, tasks, report) {
   files[".claude/settings.json"] = JSON.stringify(SETTINGS, null, 2);
   return { files, next: dates[0]?.date };
 }
-module.exports = { SETTINGS, line, stored, reviews, pages, slug };
+module.exports = { SETTINGS, line, stored, reviews, again, pages, slug };

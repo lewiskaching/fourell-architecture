@@ -1,12 +1,14 @@
 # Claude instellen
 
-Nagekeken in de documentatie van Anthropic op 24 december 2026.
+Nagekeken in de documentatie van Anthropic op 26 december 2026.
 
 ## Het programma
 
 Gebruik de Claude-app op Windows of Mac, onderdeel **Code**. Daar is vastgelegd dat Claude [de instructies](https://code.claude.com/docs/en/memory), [de rechten](https://code.claude.com/docs/en/permissions) en [de skills](https://code.claude.com/docs/en/skills) uit de map leest. Een betaald abonnement is nodig. Voor een bedrijf ligt Team voor de hand.
 
-Cowork kan ook in mappen werken, maar draait bij persoonlijke abonnementen [in de cloud](https://support.claude.com/en/articles/15520349). Of Cowork alle regels uit onze map vanzelf leest, staat niet vast. Begin daar elk gesprek met “Lees AGENTS.md”. Een gewone chat of een Project heeft geen lokale map.
+Cowork kan ook in mappen werken, maar draait bij persoonlijke abonnementen [in de cloud](https://support.claude.com/en/articles/15520349). Of Cowork alle regels uit onze map vanzelf leest, staat niet vast. Begin daar elk gesprek met “Lees AGENTS.md”. Een gewone chat heeft geen lokale map.
+
+**Projects** bestaat in twee soorten. Het oude soort bewaart gesprekken en documenten en opent geen map op de computer. In [het nieuwe soort](https://code.claude.com/docs/en/claude-projects) verdeelt Claude groot werk over meerdere sessies. Die draaien standaard in de cloud. Een sessie op de eigen computer kan ook, maar vraagt een extra koppeling en werkt dan met zo min mogelijk vragen. Begin er pas mee als de taken in de map bewezen zijn, en laat vertrouwelijke gegevens op de computer.
 
 ## Per persoon
 
@@ -14,6 +16,7 @@ Cowork kan ook in mappen werken, maar draait bij persoonlijke abonnementen [in d
 | --- | --- | --- |
 | Map | De hoofdmap van de klant, als vertrouwd bevestigd | Zonder die bevestiging laadt Claude de regels stil niet. In onze proef verzon zij toen een uurprijs |
 | Stand van toestemming | **Manual** bij installatie en in de eerste weken. **Plan** bij groot werk | [Manual](https://code.claude.com/docs/en/desktop) laat elke wijziging eerst zien |
+| **Auto** | Pas na geslaagde proeven, voor werk dat onder “Wat de AI zelf mag afmaken” staat | Claude [vraagt minder](https://code.claude.com/docs/en/permission-modes) en een tweede model keurt haar handelingen. Dat is geen garantie. Een afspraak uit het gesprek kan in een lang gesprek wegvallen. Zet een echte grens daarom in de rechten |
 | **Bypass permissions** | Nooit | Haalt alle controles weg |
 | Model | Het sterkste model bij installatie en moeilijk oordeel, Sonnet voor dagelijks werk | Betere afweging waar die telt |
 | [Effort](https://support.claude.com/en/articles/8664678) | **High** | Volgens Anthropic de beste balans |
@@ -28,6 +31,18 @@ Cowork kan ook in mappen werken, maar draait bij persoonlijke abonnementen [in d
 1. **Organization settings → Organization and access → Organization instructions.** [Hooguit 3.000 tekens](https://support.claude.com/en/articles/14546867). Zet hier alleen wat voor iedereen geldt, bijvoorbeeld welke gegevens nooit in een chat mogen. Deze tekst gaat vóór persoonlijke instructies.
 2. **Organization settings → Data and Privacy → Rate chats.** Zet dit uit als feedback geen gesprekken mag meesturen.
 3. **Organization settings → Plugins & skills.** Bepaal wat er [voor iedereen klaarstaat](https://claude.com/docs/plugins/platform-support).
+
+## Onderhoud dat vanzelf start
+
+De Claude-app kan [een taak op deze computer plannen](https://code.claude.com/docs/en/desktop-scheduled-tasks). De klant zet haar zelf aan.
+
+1. Open **Code → Scheduled → New task**. Kies **Local** of **Set up manually** als de app daarnaar vraagt.
+2. Zet **Only on this computer** aan en kies bij **Local folder** de hoofdmap van de klant.
+3. Kies de stand **Manual**. Lezen gaat dan vanzelf. Iedere wijziging blijft wachten tot er iemand ja zegt.
+4. Kies **Weekly** en plak de opdracht die in de map in `beheer/ritme.md` staat.
+5. Klik één keer op **Run now** en lees het antwoord samen.
+
+De app moet open staan en de computer wakker zijn. Een gemiste beurt van de afgelopen zeven dagen haalt de app één keer in. Kies geen taak in de cloud, want die ziet de map op de computer niet.
 
 ## Plugins en koppelingen
 
@@ -58,3 +73,5 @@ Zo'n verbod dekt de bestandsfuncties van Claude en [herkende opdrachten, niet el
 - `CLAUDE.md` bevat één regel die `AGENTS.md` laadt. Zo is er één versie van de regels voor iedere AI. Een recente Claude leest `AGENTS.md` ook [zonder die regel](https://code.claude.com/docs/en/memory), maar niet in elke situatie. Laat haar dus staan.
 - Houd instructies [kort, concreet en controleerbaar](https://code.claude.com/docs/en/best-practices). Onder 200 regels per bestand.
 - Begin voor een nieuw onderwerp een nieuwe chat.
+- Geeft Claude matige antwoorden, typ dan `/context`. Dat toont wat er al meegelezen wordt voordat het werk begint. Zet plugins en koppelingen uit die de map niet gebruikt.
+- Bij een nieuw model probeer je opnieuw wat eerder niet lukte. Dat staat in de map bij `beheer/kansen.md`.

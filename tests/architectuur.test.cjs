@@ -97,6 +97,8 @@ test("Geldige gegevens en beslissers lezen mee bij iedere taak, de rest van de b
   assert.match(files["kennis/gebruik.md"], /Budget verhogen \| Campagneleider/);
   // De rem op de duurste fout werkt alleen als het dagelijkse werk haar leest.
   assert.match(files["kennis/gebruik.md"], /Zonder bevestigde verkopen geen budgetadvies/);
+  // Vrije ruimte staat nooit zonder de grens erbij.
+  assert.match(files["kennis/gebruik.md"], /Wat de AI zelf mag afmaken[\s\S]*Tot en met een conceptadvies[\s\S]*stopregel[\s\S]*Versturen, betalen, boeken, publiceren en verwijderen doet een mens/);
   assert.doesNotMatch(files["kennis/gebruik.md"], /Studiochef|urenprogramma/);
   assert.match(files["kennis/architectuur.md"], /Studiochef/);
   assert.match(files["AGENTS.md"], /\]\(kennis\/architectuur\.md\)/);
@@ -198,7 +200,7 @@ test("Een bestaande inrichting krijgt dezelfde blauwdruk, vragen en keuring", (t
   p.policy = "Loonstroken nooit lezen.";
   assert.equal(ask().field, "policy");
   p.access = "apart";
-  for (const k of ["chain", "truth", "decisions", "risks", "expertise", "changes"]) {
+  for (const k of ["chain", "truth", "decisions", "risks", "free", "expertise", "changes"]) {
     assert.equal(ask().field, "architecture." + k);
     p.architecture[k] = known[k];
     if (k === "chain") continue;
@@ -281,7 +283,7 @@ test("Een eerlijk leeg antwoord haalt de keuring, een invulplek niet", (t) => {
 test("Een volle blauwdruk houdt het dagelijkse werk niet tegen", (t) => {
   const p = example(),
     row = (a, b) => Array.from({ length: 8 }, (_, i) => ({ [a]: ("Regel " + i + " ").padEnd(80, "x"), [b]: "y".repeat(80) }));
-  Object.assign(p.architecture, { truth: row("what", "where"), decisions: row("what", "who"), risks: row("what", "guard") });
+  Object.assign(p.architecture, { truth: row("what", "where"), decisions: row("what", "who"), risks: row("what", "guard"), free: row("what", "limit").slice(0, 2) });
   const dir = temp(t);
   apply(dir, p, propose(dir, p).id);
   const { prepare } = require("../pakket/werk.cjs");

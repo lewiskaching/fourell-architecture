@@ -36,6 +36,13 @@ const PARTS = {
     question:
       "Welke fout heeft jullie tot nu toe het meest gekost, en waaraan had iemand hem eerder kunnen zien?",
   },
+  free: {
+    title: "Wat de AI zelf mag afmaken",
+    cols: { what: "Werk", limit: "Tot waar" },
+    need: ["what"],
+    question:
+      "Wat mag de AI gewoon afmaken zonder eerst te vragen, en waarover hoeft zij zich bij jullie geen zorgen te maken?",
+  },
   expertise: {
     title: "Kennis die nu in één hoofd zit",
     cols: { who: "Wie", what: "Wat", plan: "Hoe het wordt vastgelegd" },
@@ -70,7 +77,7 @@ const KEEP = {
   review: "herziening",
 };
 // Deze onderwerpen komen vaak terloops langs. Een losse opmerking is nog geen antwoord op de vraag.
-const HEARD = ["truth", "decisions", "risks", "expertise", "changes"];
+const HEARD = ["truth", "decisions", "risks", "free", "expertise", "changes"];
 const WHERE =
   "Wie gaan er met deze map werken, en waar komt zij te staan: op één computer, in een gedeelde map zoals OneDrive of SharePoint, of op een server?";
 const CARE =
@@ -108,7 +115,7 @@ function validate(a) {
         );
   }
   if (Buffer.byteLength(daily({ architecture: a })) > TOTAL)
-    wrong("truth, decisions en risks gaan bij iedere taak mee en zijn samen te lang. Kort de regels in en houd per onderdeel de belangrijkste over.");
+    wrong("truth, decisions, risks en free gaan bij iedere taak mee en zijn samen te lang. Kort de regels in en houd per onderdeel de belangrijkste over.");
   const c = a.continuity;
   if (c === undefined) return;
   if (
@@ -170,8 +177,10 @@ function table(k, rows) {
     "",
   ];
 }
-// Deze drie horen bij iedere taak. In een nieuwe map staan ze daarom bij het gegevensgebruik.
-const DAILY = ["truth", "decisions", "risks"];
+// Deze vier horen bij iedere taak. In een nieuwe map staan ze daarom bij het gegevensgebruik.
+const DAILY = ["truth", "decisions", "risks", "free"];
+const FREE =
+  "Werk dit helemaal af zonder tussentijds om toestemming te vragen en meld wat je deed. Het blijft een concept. Een stopregel, een bevoegdheid en de tabel met beslissers gaan altijd voor. Versturen, betalen, boeken, publiceren en verwijderen doet een mens.";
 const daily = (p) =>
   DAILY.flatMap((k) =>
     p.architecture?.[k]
@@ -179,6 +188,7 @@ const daily = (p) =>
           ...table(k, p.architecture[k]),
           ...(k === "decisions" && p.architecture[k].length ? ["Noemt een werkwijze een andere rol, dan geldt deze tabel.", ""] : []),
           ...(k === "risks" && p.architecture[k].length ? ["Raakt een opdracht zo'n fout, pas dan eerst de rem toe en noem haar in je antwoord.", ""] : []),
+          ...(k === "free" && p.architecture[k].length ? [FREE, ""] : []),
         ]
       : [],
   )
@@ -207,7 +217,7 @@ function blueprint(p, split = false) {
     "",
     ...table("chain", a.chain),
     ...(split
-      ? ["## Gegevens, besluiten en remmen", "", "Welke gegevens gelden, wie beslist en wat de duurste fouten waren, staat bij [gegevensgebruik](gebruik.md). Iedere taak leest dat mee.", ""]
+      ? ["## Gegevens, besluiten en remmen", "", "Welke gegevens gelden, wie beslist, wat de duurste fouten waren en wat de AI zelf mag afmaken, staat bij [gegevensgebruik](gebruik.md). Iedere taak leest dat mee.", ""]
       : [
           ...DAILY.flatMap((k) => table(k, a[k])),
           ...note("Grens voor AI", p.policy),
@@ -221,7 +231,7 @@ function blueprint(p, split = false) {
     "- **Bijhouden.** " + who(c.owner, "[invullen]") + " houdt deze map bij. Bij afwezigheid neemt " + who(c.deputy, "[invullen]") + " het over.",
     "- **Reservekopie.** " + who(c.backup, "[invullen]") + ". Zet ieder jaar één keer een kopie terug op een andere plek en open haar. Een kopie die nooit is teruggezet, is geen zekerheid.",
     "- **Andere AI.** De map is gewone tekst. Claude, ChatGPT en Gemini lezen haar allemaal vanuit AGENTS.md. Stap je over, dan verhuist zij mee.",
-    "- **Iedere maand.** Vraag de AI: “Doe het onderhoud van deze map.” Rond de ene handeling af die zij noemt.",
+    "- **Iedere maand.** Vraag de AI: “Doe het onderhoud van deze map.” Rond de ene handeling af die zij noemt. Loopt dit als geplande taak zonder toezicht, dan leest zij alleen en doet zij één voorstel.",
     "- **Bij een verandering hierboven.** Pas eerst deze blauwdruk aan en daarna de map.",
     ...(split
       ? ["", "Het volledige onderhoud staat in [het ritme](../beheer/ritme.md)."]
@@ -235,6 +245,7 @@ function blueprint(p, split = false) {
           "4. Zijn er correcties van de expert die nog niet in een werkwijze staan? Verwerk ze met zijn of haar akkoord.",
           "5. Werkt elke verwijzing, en staat ieder feit nog op één plek?",
           "6. Heeft een vakspecialist het afgelopen jaar een echte uitkomst beoordeeld?",
+          "7. Is er een nieuw AI-model? Probeer opnieuw wat eerder niet lukte. Schrap een werkinstructie als het resultaat zonder haar even goed is. Stopregels en bevoegdheden blijven staan.",
         ]),
     "",
     "## Zo groeit de map",

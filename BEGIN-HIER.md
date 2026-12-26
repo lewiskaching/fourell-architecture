@@ -76,6 +76,6 @@ Vraag: “Deze map is al ingericht. Zal ik nakijken of alles nog klopt, of wil j
 2. **Instellingen.** Loop de lijst na voor de AI die de klant gebruikt: [Claude](instellingen/claude.md), [ChatGPT](instellingen/chatgpt.md) of [Gemini](instellingen/gemini.md). Jij wijst aan, de klant klikt zelf.
 3. **Leest de AI de map?** Laat de klant een **nieuwe chat** openen vanuit de eigen map, de map als vertrouwd bevestigen en vragen: “Welke taken ken je in deze map? Antwoord zonder bestanden te openen.” Noemt de AI geen taken, dan zijn de regels niet geladen en verzint zij straks gegevens. Ga dan niet verder.
 4. **Proef.** Laat de klant in die chat de echte opdracht uit het gesprek stellen. Beoordeel het antwoord met [de proeven](setup/acceptatie.md). Een vakspecialist geeft het oordeel, niet jij.
-5. **Overdracht.** Noem wat klaar is, wat nog openstaat, wie de map bijhoudt, wie dat overneemt en wanneer de eerste herziening is. Zet de herinnering met de klant in de agenda.
+5. **Overdracht.** Noem wat klaar is, wat nog openstaat, wie de map bijhoudt, wie dat overneemt en welke herzieningsdatum in `AGENTS.md` staat. Bied aan dat het onderhoud [vanzelf start](instellingen/claude.md#onderhoud-dat-vanzelf-start) als de klant met de Claude-app werkt. Zet anders de herinnering samen in de agenda.
 
 Noem de installatie pas klaar als de keuring “klaar” geeft. Dat betekent ook dat de proef is geslaagd en een kopie is teruggezet. Is dat nog niet gebeurd, zeg dan precies wat er nog moet en wie dat doet.

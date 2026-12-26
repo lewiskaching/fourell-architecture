@@ -6,7 +6,7 @@ Zestien punten voor iedere map, nieuw of bestaand. Ze zijn verdeeld over orde, k
 | --- | --- | --- | --- |
 | | **Orde** | | |
 | 1 | Weet een nieuwe AI waar zij is? | `AGENTS.md` in de hoofdmap verwijst per taak naar de juiste plek. Kort, zonder de inhoud zelf. `CLAUDE.md` bevat alleen `@AGENTS.md`. `GEMINI.md` bevat alleen `@./AGENTS.md`. | Keuring |
-| 2 | Heeft elke taak een contract? | Er staat wat erin gaat, wat er gebeurt, wat eruit komt en wie controleert. | Keuring of jij |
+| 2 | Heeft elke taak een contract? | Er staat wat erin gaat, wat er gebeurt en wat eruit komt. Er staat hoe de AI haar eigen werk natrekt en wie daarna controleert. | Keuring of jij |
 | 3 | Doet elke map één ding? | De naam zegt wat erin zit. Geen restmappen. Vaste regels staan los van lopend werk. | Jij |
 | 4 | Staat elk feit op één plek? | Andere plekken verwijzen. Geen kopieën of versies die uit elkaar lopen. | Keuring |
 | 5 | Is alles te vinden? | Vanaf het startbestand is ieder bestand via verwijzingen te bereiken. Geen kapotte verwijzing. | Keuring |

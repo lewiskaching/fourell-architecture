@@ -9,7 +9,7 @@
   "policy": "Alleen vrijgegeven testgegevens in de lokale omgeving. Alleen advies en concepten. Geen externe verzending.",
   "closing": "Klopt. Niets gemist.",
   "architecture": {
-    "asked": ["truth", "decisions", "risks", "expertise", "changes"],
+    "asked": ["truth", "decisions", "risks", "free", "expertise", "changes"],
     "chain": [
       {
         "step": "Aanvraag",
@@ -51,6 +51,12 @@
       {
         "what": "In 2025 liep een campagne een maand door op gemelde in plaats van bevestigde verkopen",
         "guard": "Zonder bevestigde verkopen geen budgetadvies"
+      }
+    ],
+    "free": [
+      {
+        "what": "Kosten en verkopen uit de vrijgegeven overzichten narekenen en naast elkaar zetten",
+        "limit": "Tot en met een conceptadvies"
       }
     ],
     "expertise": [

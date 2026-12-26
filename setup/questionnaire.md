@@ -31,6 +31,7 @@ Dit bepaalt de blauwdruk. Zonder dit deel wordt het een verzameling losse taken.
 | Geldige gegevens | In welke programma’s en lijsten staan jullie klanten, prijzen en planning? Zeggen er twee iets anders, welke geldt dan, en wie past die aan? | `truth` | Waar elk feit staat |
 | Besluiten | Welke beslissingen mag alleen jij of een vaste collega nemen? Vanaf welk bedrag of welke grens? | `decisions` | Waar iedere taak stopt |
 | Duurste fout | Welke fout heeft jullie tot nu toe het meest gekost, en waaraan had iemand hem eerder kunnen zien? | `risks` | De rem in de werkwijze en het moeilijkste proefgeval |
+| Vrije ruimte | Wat mag de AI gewoon afmaken zonder eerst te vragen, en waarover hoeft zij zich bij jullie geen zorgen te maken? | `free` | Waar de AI doorwerkt in plaats van wacht |
 | Kennis in één hoofd | Als één collega morgen drie maanden wegvalt, bij wie heb je dan het grootste probleem? Wat weet die persoon dat nergens staat? | `expertise` | Wat het eerst wordt vastgelegd |
 | Verandering | Wat verandert er de komende twee jaar? Denk aan mensen, vestigingen, aanbod en programma’s. | `changes` | Wat je nu al apart zet, en wanneer je herziet |
 | Woorden | Welk woord betekent bij jullie iets anders dan een buitenstaander denkt? Bijvoorbeeld wat precies telt als klant, order of klaar. | `glossary` | Eén betekenis in elke taak |
@@ -39,6 +40,7 @@ Dit bepaalt de blauwdruk. Zonder dit deel wordt het een verzameling losse taken.
 
 - De vraag naar het bedrijf stel je alleen als de website, een document of de map het antwoord niet geeft.
 - Vraag bij de geldige gegevens altijd naar de prijzen. Daar kost een oude lijst het snelst geld.
+- Stel de vraag naar de vrije ruimte na de duurste fout. Dan weet de klant wat er op het spel staat. Leg vast tot waar het mag, zoals “tot en met een concept”. Noemt de klant iets dat een beslisser of stopregel raakt, leg dat dan voor als tegenspraak. Versturen, betalen, boeken, publiceren en verwijderen horen nooit in `free`.
 - Zegt de klant “er verandert niets”, leg dan een lege lijst vast. Dan is te zien dat het is besproken. Laat het veld weg als je het niet hebt gevraagd.
 - Bij een bestaande map horen hier ook de grens (`policy`), de controle van het belangrijkste werk (`accept`) en de tijd per week (`baseline`) bij. `begeleid` vraagt ze.
 - Noteer bij mensen de rol en wat zij weten. Leg nooit de reden van afwezigheid, gezondheid of een oordeel over iemand vast. De hele werkmap kan dit lezen.

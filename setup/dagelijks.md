@@ -35,6 +35,15 @@ Zonder Node of pakket leest de agent het taakcontract en de gekoppelde stukken z
 
 Corrigeert een expert het resultaat, vraag dan één ding. **“Geldt dit alleen nu, of voortaan?”** Bij alleen nu pas je het antwoord aan. Bij voortaan leg je het vast. Zo wordt een correctie maar één keer gegeven.
 
+Vraag jezelf bij iedere misser af **wat je had moeten weten om dit goed te doen**. Dat bepaalt waar de verbetering hoort.
+
+| Oorzaak | Verbetering |
+| --- | --- |
+| Een feit, bron of begrip ontbrak | `claims`, `sources` of `glossary` |
+| Een regel van het bedrijf ontbrak | `lessons`, met voorbeeld en juist antwoord |
+| Het stond er al en is overgeslagen | Inkorten of op een betere plek zetten. Geen tweede regel over hetzelfde |
+| De AI kan dit nog niet | `later` met de datum in `tried`. Na een kwartaal volgt een nieuwe poging |
+
 Er is één route voor iedere blijvende verandering. Die geldt voor lessen, feiten, regels, nieuwe taken, vervallen taken en een nieuwe pakketversie. Zet in een wijziging alleen wat verandert. Lessen, inzichten, bronnen, begrippen en metingen komen erbij. Een gewone lijst binnen een taak, zoals `sources`, `aliases` of `traps`, geef je volledig op, want die vervangt de oude. Alles wat verdwijnt staat in het voorstel onder `removed`. Lees dat voor.
 
 ```json
@@ -66,6 +75,7 @@ Er is één route voor iedere blijvende verandering. Die geldt voor lessen, feit
 | Een aangekondigde verandering is ingevoerd | `architecture.changes` zonder die regel. Pas eerst de map aan. Zolang de regel blijft staan, noemt het onderhoud haar als eerste |
 | Een geslaagde proef of teruggezette kopie | `architecture.continuity` met `tested` en `reviewer`, of met `restored` |
 | Een nieuwe meting | `work[taak].measure.results` met alleen de nieuwe regel |
+| Werk dat de AI nog niet kan | `later` met `task`, `why` en `tried`. Geef de hele lijst op |
 | Een taak vervalt | `revision.retire` met de naam |
 | Iemand paste een bestand met de hand aan | `revision.keep` om de aanpassing vast te leggen, `revision.take` om de nieuwe versie te gebruiken. Voor `kennis/log.md` en `beheer/profiel.json` bestaat alleen `keep` |
 | Iets verwijderen uit een lijst | De regel met zijn code en `"remove": true` |
@@ -78,7 +88,9 @@ Een werkmap van vóór 0.10.0 bewaart nog geen profiel. Geef bij de eerste wijzi
 
 Vraag iedere maand `node pakket/cli.cjs onderhoud "WERKMAP"` op. Het antwoord noemt **één** eerste handeling. Los eerst losse aanpassingen op, daarna wat verlopen is of binnenkort verandert, dan een ontbrekende blauwdruk, de reservekopie, de meting en als laatste de volgende kans. In een eigen inrichting zonder Fourell-register toetst dezelfde opdracht de map aan [de norm](norm.md). Hetzelfde overzicht staat leesbaar in `beheer/ritme.md`.
 
-Er draait niets vanzelf op de achtergrond. `node pakket/cli.cjs agenda "WERKMAP" "fourell.ics"` maakt een kalenderbestand met een maandelijkse herinnering en de herzieningsdatums. Er staat geen bedrijfsinformatie in. Het bestand verstuurt geen uitnodiging. De klant opent het zelf in de eigen agenda.
+**Vanzelf laten starten.** Staat de map op één computer en werkt de klant met de Claude-app, stel dan een [geplande taak](../instellingen/claude.md#onderhoud-dat-vanzelf-start) voor. Zo'n controle leest alleen en doet één voorstel. De klant zet haar zelf aan.
+
+In iedere andere AI blijft een herinnering nodig. `node pakket/cli.cjs agenda "WERKMAP" "fourell.ics"` maakt een kalenderbestand met een maandelijkse herinnering en de herzieningsdatums. Er staat geen bedrijfsinformatie in. Het bestand verstuurt geen uitnodiging. De klant opent het zelf in de eigen agenda.
 
 Verloopt een ingebouwde taakskill voordat er een nieuwe uitgave is, dan kan de eigen specialist haar na een geslaagde vakproef hooguit zes maanden herbevestigen. Zet dan in `work[taak].confirmed` de velden `owner`, `date` en `until`. Een ingetrokken skill blijft geblokkeerd.
 

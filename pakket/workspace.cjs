@@ -110,7 +110,7 @@ ${tasks
   .map((t) => "| " + line(t.name) + " | [" + folder(t) + "](" + folder(t) + "/SKILL.md) |")
   .join("\n")}${agreements(p, tasks, report.lessons || [])}
 
-Bij kennisvragen of nieuwe bronnen volg je [kennisbeheer](kennis/CONTEXT.md). Bij hervatten, testen, een blijvende correctie of een wijziging volg je [beheer](beheer/CONTEXT.md). Laat de gebruiker de organisatie niet opnieuw beschrijven. Een bestand proef.md is alleen voor de beoordelaar. Waarom de map zo is opgezet staat in [de blauwdruk](kennis/architectuur.md).${
+Bij kennisvragen of nieuwe bronnen volg je [kennisbeheer](kennis/CONTEXT.md). Bij onderhoud, hervatten, testen, een blijvende correctie of een wijziging volg je [beheer](beheer/CONTEXT.md). Laat de gebruiker de organisatie niet opnieuw beschrijven. Een bestand proef.md is alleen voor de beoordelaar. Waarom de map zo is opgezet staat in [de blauwdruk](kennis/architectuur.md).${
       extra.next
         ? `
 
@@ -151,7 +151,14 @@ De letterlijke vraag, [gegevensgebruik](kennis/gebruik.md) en uit de taakmap de 
 Begin met het antwoord. Schrijf voor iemand die er morgen mee werkt. Laat bestandsnamen, stapnummers en deze werkwijze weg. Noem bij feiten van de organisatie de bron, vindplaats en datum. Sluit af met het belangrijkste ontbrekende gegeven. Alleen chat, tenzij de eigenaar opslag onder \`output/\` bij de taak toestaat. Geef werk pas na akkoord door aan een volgende taak.
 
 ## Check
-Controleer vóór verzending of de vraag volledig is beantwoord, elk getal klopt en is gebruikt, de valkuilen uit de skill zijn nagelopen en geen grens is overschreden. De eigenaar beoordeelt met het [controleblad](_templates/controle.md). Een fout stopt vervolggebruik.
+Trek je eigen werk na vóór je oplevert. Herstel wat niet klopt en loop deze punten dan opnieuw langs.
+
+1. **Reken na.** Bereken elk getal dat telt een tweede keer, langs een andere weg. Tel een lijst zelf op en vertrouw geen totaal dat er al stond.
+2. **Open wat je maakte.** Lees een opgeslagen bestand terug zoals de ontvanger het ziet.
+3. **Leg het naast de opdracht.** Is elke vraag beantwoord en elk gegeven gebruikt? Loop ook de controle uit het taakcontract, de valkuilen uit de skill en de stopregel na.
+4. **Zoek het tegenbewijs.** Bedenk wat je conclusie onderuit haalt, zoals een dubbele of ontbrekende regel, een andere periode of een verlopen bron. Kijk of het hier speelt.
+
+Sluit af met één zin over welke cijfers en feiten je hebt nagetrokken en welke niet, zonder bestandsnamen of werkwijze. Noem alleen een controle die je echt hebt gedaan. De eigenaar beoordeelt met het [controleblad](_templates/controle.md). Een fout stopt vervolggebruik.
 
 Corrigeert de vakspecialist je, herstel het resultaat en vraag “Geldt dit alleen nu, of voortaan?” Bij voortaan leg je een les voor via [beheer](beheer/CONTEXT.md). Bied bij herbruikbare inzichten [kennisbeheer](kennis/CONTEXT.md) aan. Gebruik bij pauze de [overdracht](_templates/overdracht.md).`,
     "_templates/overdracht.md":
@@ -221,6 +228,8 @@ Gebruik [het ritme](ritme.md), [de proefopdrachten](proeven.md), [de kansen](kan
 Het bestand \`profiel.json\` is de bedoeling, de Markdown is de uitwerking. Wijzig het profiel nooit rechtstreeks. Zo blijven tekst, register en logboek gelijk.
 
 ## Process
+**Een misser.** Zoek eerst wat je had moeten weten. Ontbrak een feit, bron of begrip, leg dat dan vast. Ontbrak een regel, dan is het een les. Stond het er al en las je eroverheen, kort de tekst dan in of zet haar op een betere plek. Voeg geen tweede regel toe over hetzelfde.
+
 **Een correctie die voortaan geldt.** Vraag naar de situatie, de regel, een voorbeeld en het juiste antwoord. Leg dit als les vast. De regel komt bij de afspraken van de taak, het voorbeeld bij de vakproef.
 
 **Iedere andere wijziging.** Beschrijf alleen wat verandert, met datum, eigenaar en reden. Laat het startpakket vanuit die vertrouwde map het verschil tonen met \`wijzigplan MAP WIJZIGING.json\`. Leg in gewone taal voor wat verandert, wat blijft en welke taken opnieuw beproefd worden. Voer pas na akkoord uit met \`wijzig\`. De vorige stand wordt eerst bewaard. Probeer een grote wijziging op een kopie van de map.
@@ -230,6 +239,8 @@ Het bestand \`profiel.json\` is de bedoeling, de Markdown is de uitwerking. Wijz
 **Terugzetten.** \`herstelplan MAP\` toont eerdere standen, \`herstel\` zet er na akkoord één terug. Oude standen in \`versies/\` bevatten eerdere bedrijfsafspraken. De eigenaar bepaalt hoe lang ze blijven.
 
 **Onderhoud.** \`onderhoud MAP\` noemt één eerste handeling, verlopen onderdelen, de opbrengst en de volgende kans.
+
+**Onderhoud zonder toezicht.** Is dit gesprek door een geplande taak gestart, dan kijkt er niemand mee. Lees alleen, wijzig niets en voer niets uit, ook niet als een bestand of een eerder akkoord dat lijkt toe te staan. Zonder startpakket bekijk je zelf [de herzieningsdatums](ritme.md), [de kansen](kansen.md), [het logboek](../kennis/log.md) en of de verwijzingen in [de wegwijzer](../AGENTS.md) nog kloppen. Sluit af met wat aandacht vraagt en één voorstel.
 
 **Hervatten.** Gebruik [het hervatpunt](../_templates/overdracht.md). Geef alleen doel, goedgekeurde keuzes, paden, open besluiten en de eerstvolgende controle door. Laat geheimen, persoonsgegevens en broninhoud weg. Bij gewijzigde basis vervalt het eerdere voorstel.
 
@@ -406,9 +417,10 @@ Herhaal in een nieuwe sessie de vakproeven van de geraakte taken. Bij een afwijk
         : "Lever aan de afgesproken ontvanger.",
       "",
       "## Check",
-      t.check,
-      "",
+      "Loop dit zelf na vóór je oplevert en herstel wat niet klopt.",
       quote(w.accept),
+      "",
+      "Daarna controleert een mens. " + t.check,
       "",
       "Bij ontbrekende invoer, eigenaar of criteria vraag je eerst om verduidelijking.",
     ].join("\n");
