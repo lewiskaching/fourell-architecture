@@ -40,6 +40,29 @@ npm run examen -- afspraken --ook instructie
 | slechter | Aantoonbaar lager, of meer dan 2 punten gezakt | Niet doorvoeren, of één keer herhalen met `--herhaal 5` |
 | ONGELDIG | Te veel mislukte vragen of de kostengrens bereikt | Oorzaak verhelpen en opnieuw |
 
+## Verdient elke instructie haar plek nog?
+
+Nieuwe AI-modellen hebben minder uitleg nodig. Deze proef stelt dezelfde vragen aan de volledige werkmap en aan kalere versies, zonder de werkwijze, zonder de vakkennis of zonder beide. Draai haar bij een nieuw model en voordat je instructies toevoegt.
+
+```sh
+npm run weglaatproef -- vakvragen --max 25
+npm run weglaatproef -- afspraken --model opus --zonder beide
+```
+
+- `SCHRAPPEN` betekent dat de kalere versie aantoonbaar beter is.
+- `HOUDEN` betekent dat zij meer dan 2 punten zakt of aantoonbaar slechter is.
+- `geen aantoonbaar verschil` is geen reden om te schrappen. Herhaal met `--herhaal 3` als je twijfelt.
+
+Afspraken van de klant, stopregels, bevoegdheden en gegevensgebruik doen niet mee. Die blijven altijd staan.
+
+Op 26 december 2026 was geen enkele kale versie beter. Het verschil met de volledige map lag tussen 0 en 3,1 punten, telkens binnen de meetmarge.
+
+| Vragen | Model | Volledig | Zonder werkwijze | Zonder vakkennis | Zonder beide |
+| --- | --- | --- | --- | --- | --- |
+| 39 vakvragen | Sonnet | 94,0% | 91,9% | 92,7% | 92,3% |
+| 39 vakvragen | Opus | 95,3% | niet gemeten | niet gemeten | 94,0% |
+| 32 afspraken | Sonnet | 96,9% | 96,9% | 93,8% | 96,9% |
+
 ## Spelregels
 
 1. **Wie een voorstel schrijft, leest het examen niet.** Dat geldt ook voor een agent. Anders leert het pakket de antwoorden in plaats van het vak. De uitslag toont daarom alleen totalen.

@@ -13,11 +13,12 @@ Het profiel uit [het interview](questionnaire.md), bij een bestaande map ook wat
 3. **Kies de vorm.** Wat herhaalt zich in dit bedrijf: een klant, een project, een vakgebied, een processtap? Neem die eenheid als map. Bij een nieuwe inrichting is dat team en taak. Bij een bestaande map versterk je de vorm die er al is.
 4. **Geef ieder feit één plek.** Loop de rijen van `truth` langs. Blijft het origineel in een ander programma, leg dan alleen vast waar het staat en wie het bijhoudt. Kopieer het niet.
 5. **Zet elke rem op zijn plek.** Iedere rij van `risks` en `decisions` moet terugkomen in de werkwijze waar het misgaat, als stopregel of controle. Een rem die alleen in de blauwdruk staat, werkt niet. Maak van de duurste fout een proefgeval. Bij een nieuwe inrichting is dat een regel in `lessons` bij die taak, met de situatie als `example` en het juiste antwoord als `expected`. Noemt de vakkennis uit het pakket een rol die hier niet bestaat, zet dan in `notes` wie het bij dit bedrijf is.
-6. **Pas de map aan op wie haar gebruikt.** Werken er meer mensen in, zet lopend werk dan per klant of project in een eigen bestand. Dan schrijven twee mensen niet over elkaar heen. Kan iemand bij de gedeelde map die niet alles mag zien, dan hoort dat deel er niet in.
-7. **Haal kennis uit het ene hoofd.** Geef iedere rij van `expertise` een vorm: een vaste regel, een proefgeval of een gesprek met een datum. Vertrekt iemand binnenkort, zet dat dan vóór nieuwe taken.
-8. **Ontwerp voor wat komt.** Zet bij iedere rij van `changes` wat er dan verandert in de map. Bouw het nog niet. Zorg alleen dat het straks op één plek te wijzigen is.
-9. **Schrijf je keuzes op.** Twee tot vijf rijen in `choices`, met de reden en wat je niet hebt gekozen. Schrijf het zo dat iemand die het er niet mee eens is, je reden kan controleren.
-10. **Kies de herziening.** Zet `continuity.review` op hooguit drie maanden na vandaag.
+6. **Geef de AI ruimte waar het kan.** Een AI die overal om toestemming vraagt, kost de klant tijd. Zet in `free` wat zij zelf afmaakt, en tot waar. Leg iedere rij naast `decisions` en `risks`. Botst zij, dan wint de rem.
+7. **Pas de map aan op wie haar gebruikt.** Werken er meer mensen in, zet lopend werk dan per klant of project in een eigen bestand. Dan schrijven twee mensen niet over elkaar heen. Kan iemand bij de gedeelde map die niet alles mag zien, dan hoort dat deel er niet in.
+8. **Haal kennis uit het ene hoofd.** Geef iedere rij van `expertise` een vorm: een vaste regel, een proefgeval of een gesprek met een datum. Vertrekt iemand binnenkort, zet dat dan vóór nieuwe taken.
+9. **Ontwerp voor wat komt.** Zet bij iedere rij van `changes` wat er dan verandert in de map. Bouw het nog niet. Zorg alleen dat het straks op één plek te wijzigen is.
+10. **Schrijf je keuzes op.** Twee tot vijf rijen in `choices`, met de reden en wat je niet hebt gekozen. Schrijf het zo dat iemand die het er niet mee eens is, je reden kan controleren.
+11. **Kies de herziening.** Zet `continuity.review` op hooguit drie maanden na vandaag.
 
 ## Toets je eigen ontwerp
 
@@ -63,6 +64,9 @@ herziening: "2027-03-25"
 ## Duurste fouten en de rem erop
 | Fout | Rem |
 
+## Wat de AI zelf mag afmaken
+| Werk | Tot waar |
+
 ## Grens voor AI
 ## Nulmeting
 ## Woorden met een eigen betekenis
@@ -92,4 +96,4 @@ Toon de klant het ontwerp in gewone taal, in hooguit twaalf regels: het doel, wa
 
 ## Check
 
-De klant herkent het bedrijf en is het eens met de keuzes. Elke rij van `risks` en `decisions` is terug te vinden in een werkwijze, afspraak of proefgeval, en iedere taak leest de geldige gegevens, de beslissers en de duurste fouten mee. Daarna [de norm](norm.md).
+De klant herkent het bedrijf en is het eens met de keuzes. Elke rij van `risks` en `decisions` is terug te vinden in een werkwijze, afspraak of proefgeval, en iedere taak leest de geldige gegevens, de beslissers, de duurste fouten en de vrije ruimte mee. Daarna [de norm](norm.md).

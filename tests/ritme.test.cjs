@@ -76,6 +76,37 @@ test("Veel lessen bij één taak leidt tot het advies om samen te voegen", (t) =
   assert.equal(r.lessons.Advertenties, 8);
 });
 
+test("Wat de AI nog niet kon, komt na een kwartaal terug en niet eerder", (t) => {
+  const p = example();
+  for (const x of p.tasks) p.work[x].measure = { ...measure, date: "2026-12-20", results: [{ date: "2026-12-20", value: 50, samples: 1 }] };
+  p.later = [
+    { task: "SEO", why: "Klanten vinden ons niet", tried: "2026-12-20" },
+    { task: "Webdesign", why: "Kost veel tijd" },
+  ];
+  const dir = setup(t, p);
+  assert.equal(rhythm(dir, "2026-12-28").next.task, "Webdesign");
+  const r = rhythm(dir, "2027-03-22").next;
+  assert.equal(r.task, "SEO");
+  assert.match(generate(p)["beheer/kansen.md"], /SEO.*Niet gelukt op 2026-12-20, opnieuw proberen vanaf 2027-03-22/);
+  assert.match(agenda(dir, "2026-12-28"), /DTSTART;VALUE=DATE:20270322\r\nSUMMARY:Fourell opnieuw proberen/);
+  // Alleen onlangs geprobeerd werk over: dan is er nu geen kans.
+  p.later = [p.later[0]];
+  assert.equal(rhythm(setup(t, p), "2026-12-28").first.kind, "geen");
+  for (const tried of ["2099-01-01", "gisteren", 5]) {
+    p.later = [{ task: "SEO", why: "x", tried }];
+    assert.throws(() => inspectProfile(p), /tried/);
+  }
+});
+
+test("Onderhoud zonder toezicht leest alleen, en de AI trekt haar eigen werk na", () => {
+  const files = generate(example());
+  assert.match(files["beheer/ritme.md"], /zonder toezicht/);
+  assert.match(files["beheer/CONTEXT.md"], /Lees alleen, wijzig niets en voer niets uit/);
+  assert.match(files["CONTEXT.md"].split("## Check")[1], /Bereken elk getal[\s\S]*Lees een opgeslagen bestand terug[\s\S]*stopregel[\s\S]*Noem alleen een controle die je echt hebt gedaan/);
+  for (const [f, text] of Object.entries(files))
+    if (/^teams\/.*CONTEXT\.md$/.test(f)) assert.match(text, /Loop dit zelf na vóór je oplevert[\s\S]*Daarna controleert een mens/, f);
+});
+
 test("De eigen agenda krijgt een geldig herinneringsbestand zonder bedrijfsinhoud", (t) => {
   const dir = setup(t, example()),
     ics = agenda(dir, today);

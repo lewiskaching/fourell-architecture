@@ -113,7 +113,7 @@ function inspect(dir, today = now()) {
   ], "Maak een korte wegwijzer in AGENTS.md en laat de andere twee daarnaar verwijzen.");
   if ([...texts.keys()].some((f) => f.endsWith("/CONTEXT.md")))
     point(2, "orde", "Elke taak heeft een contract", codes(2), "Vul invoer, werkwijze, uitvoer, controle en eigenaar aan.");
-  else judge.unshift({ nr: 2, vraag: "Zegt elke werkwijze wat erin gaat, wat eruit komt en wie controleert?" });
+  else judge.unshift({ nr: 2, vraag: "Zegt elke werkwijze wat erin gaat, wat eruit komt, hoe de AI het zelf natrekt en wie controleert?" });
   // In een nieuwe inrichting blijven de documenten van de klant staan. Alleen de klant ruimt daar op.
   point(4, "orde", "Elk feit staat op één plek", codes(4), "Vraag welke versie geldt. De andere gaat naar het archief.",
     own && summary.findings.every((f) => !SCANNED[4].includes(f.code) || f.code === "VERSIES") ? "klant" : "agent");

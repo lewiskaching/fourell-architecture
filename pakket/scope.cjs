@@ -242,6 +242,8 @@ function checkNotes(p, tasks) {
   for (const k of ["later", "excluded"])
     if (listOf(p, k).some((x) => !hasText(x?.task) || !hasText(x.why)))
       throw Error("Noem bij uitgesteld en uitgesloten werk task en why.");
+  if (listOf(p, "later").some((x) => x.tried !== undefined && (!realDate(x.tried) || x.tried > today())))
+    throw Error("tried is de datum waarop de AI dit werk echt heeft geprobeerd en ligt niet in de toekomst.");
   const names = tasks.map((t) => t.name);
   return listOf(p, "lessons").filter((l) => names.includes(l.task));
 }

@@ -2,7 +2,7 @@ const { scan, hash } = require("./audit.cjs");
 const { check, registration, intact } = require("./beheer.cjs");
 const { peek } = require("./bestand.cjs");
 const { selected, inspectProfile, today: now } = require("./scope.cjs");
-const { reviews } = require("./onderdelen.cjs");
+const { reviews, again } = require("./onderdelen.cjs");
 const { version } = require("../package.json");
 const MANY = 7; // ponytail: vaste grens, per taak instelbaar maken als dat in de praktijk knelt
 const shift = (day, n) =>
@@ -37,7 +37,8 @@ function rhythm(dir, today = now()) {
     stale = value.find(
       (v) => !((v.last?.date ?? v.since) >= shift(today, -92)),
     ),
-    next = p.later[0] || null,
+    // Wat onlangs niet lukte, wacht tot het weer een poging waard is. Daarna gaat het voor.
+    next = p.later.find((l) => l.tried && again(l) <= today) || p.later.find((l) => !l.tried) || null,
     care = p.architecture?.continuity,
     unsafe =
       care && !(care.restored >= shift(today, -365))
@@ -100,7 +101,9 @@ function rhythm(dir, today = now()) {
                   ? step(
                       "uitbreiden",
                       next.task,
-                      "Bespreek of deze kans nu de meeste waarde heeft.",
+                      next.tried
+                        ? "Geef de AI dezelfde opdracht nog eens en laat de specialist beoordelen. Lukt het, richt de taak dan in. Lukt het niet, leg de nieuwe datum vast."
+                        : "Bespreek of deze kans nu de meeste waarde heeft.",
                     )
                   : step(
                       "geen",
@@ -169,6 +172,9 @@ function agenda(dir, today = now()) {
             : { blauwdruk: "Fourell blauwdruk nalopen", verandering: "Fourell verandering voorbereiden" }[d.id] ||
               "Fourell bron herzien",
         ),
+      ),
+      ...(p.later || []).filter((l) => l.tried).flatMap((l) =>
+        event("opnieuw" + l.task, again(l) > today ? again(l) : today, "Fourell opnieuw proberen"),
       ),
       "END:VCALENDAR",
     ]

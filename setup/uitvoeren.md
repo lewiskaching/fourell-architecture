@@ -22,7 +22,7 @@ Meld dat je de antwoorden in `_voorstel/` bewaart. Na de installatie staat het p
 - `tasks` bevat exact de gekozen taaknamen. `notes` bevat de bevestigde regel per naam. `work` bevat per naam `input`, `output` inclusief ontvanger, `accept` en `owner`. De algemene `owner` mag alleen als de klant deze rol ook voor die taak heeft bevestigd. `next` mag naar een andere geselecteerde taak wijzen.
 - `work[taak].measure` bevat `name`, `unit`, `direction` (`lager` of `hoger`), `before`, `target`, `source`, `date` en later `results` met per meting `date`, `value`, `samples` en `evidence`.
 - `lessons` bevat regels die de expert al gaf, elk met `id`, `date`, `task`, `owner`, `situation`, `rule` en als proefgeval `example` en `expected`.
-- `later` en `excluded` bevatten per regel `task` en `why`. De eerste regel van `later` is de volgende kans. `glossary` bevat `term`, `meaning` en `owner`.
+- `later` en `excluded` bevatten per regel `task` en `why`. De eerste regel van `later` is de volgende kans. Heeft de AI zulk werk echt geprobeerd en lukte het niet, zet dan de datum in `tried`. Na een kwartaal noemt het onderhoud het opnieuw. `glossary` bevat `term`, `meaning` en `owner`.
 - Voeg onbekend werk toe aan `custom` met `team`, `name`, `question`, `process`, `check` en de vakdiepgang uit [het interview](questionnaire.md#diepgang-van-de-senior-expert). Kies een unieke korte naam en teamnaam. Gebruik zo nodig in overleg een Latijnse schrijfwijze voor de map. Neem de taak ook op in `tasks`.
 - `sources` is optioneel. Gebruik unieke korte codes en per bron een titel, toegestane vindplaats, eigenaar, brondatum, herzieningsdatum en status (concept, bevestigd of betwist). Koppel alleen toegestane codes via `work[taak].sources`. Een verwijzing kopieert of verifieert geen inhoud. Vul geen verzonnen datums in. Vraag de eigenaar één keer per bron wanneer hij haar opnieuw wil beoordelen.
 - Gebruik `claims` alleen voor daadwerkelijk gelezen en toegestane inzichten. Geef per inzicht een unieke `id`, een lijst `tasks` met alle taken die het feit gebruiken, bewering via `statement`, exacte vindplaats via `locator`, eigenaar, status en een lijst `sources` met de aan die taken toegewezen broncodes. Eén feit staat dus op één plek, ook als meer teams het nodig hebben. De strengste bronstatus en vroegste herzieningsdatum begrenzen het gebruik. Bewaar betwiste uitspraken apart en laat de eigenaar het verschil beoordelen.
@@ -46,7 +46,7 @@ De kwaliteit mag hier niet lager zijn. Er kijkt alleen geen programma mee, dus l
 
 1. Stel iedere vraag uit de tabel van [het interview](questionnaire.md#deel-1-het-bedrijf) en vink haar pas af als zij is gesteld. Doe daarna deel 2 en de afsluitende vraag.
 2. Schrijf de blauwdruk met de koppen uit [het ontwerp](ontwerp.md#vorm).
-3. Zet de geldige gegevens, de beslissers en de duurste fouten met hun rem in `kennis/gebruik.md`, onder dezelfde koppen. Laat elke taak dat bestand lezen. In de blauwdruk verwijs je er dan naar.
+3. Zet de geldige gegevens, de beslissers, de duurste fouten met hun rem en wat de AI zelf mag afmaken in `kennis/gebruik.md`, onder dezelfde koppen. Laat elke taak dat bestand lezen. In de blauwdruk verwijs je er dan naar.
 4. Geef ieder bestand met de naam `CONTEXT.md` de vier koppen Inputs, Process, Outputs en Check. Dat geldt ook voor `kennis/CONTEXT.md` en `beheer/CONTEXT.md`.
 5. Loop vóór de oplevering alle zestien punten van [de norm](norm.md) na en noem per punt het bestand dat het bewijst. Meld dat de technische keuring nog moet gebeuren.
 

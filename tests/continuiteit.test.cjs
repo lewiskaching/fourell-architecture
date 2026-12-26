@@ -68,12 +68,12 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   Object.assign(p, { name: "Voorbeeldbureau", about: "Campagnes voor winkels" });
   assert.equal(ask().field, "architecture.chain");
   assert.deepEqual(ask().rows, ["step", "owner", "output", "friction"]);
-  p.architecture = { chain: known.chain, asked: ["truth", "decisions", "risks", "expertise"] };
+  p.architecture = { chain: known.chain, asked: ["truth", "decisions", "risks", "free", "expertise"] };
   assert.equal(ask().field, "example");
   p.example = "Wat kost onze campagne?";
   assert.equal(ask().field, "tasks");
   p.tasks = ["Advertenties"];
-  for (const k of ["truth", "decisions", "risks", "expertise", "changes"]) {
+  for (const k of ["truth", "decisions", "risks", "free", "expertise", "changes"]) {
     assert.equal(ask().field, "architecture." + k);
     p.architecture[k] = k === "changes" ? [] : known[k];
   }

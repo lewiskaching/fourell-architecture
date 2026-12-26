@@ -109,7 +109,7 @@ function guide(dir, given) {
       suggestions: choices.map((t) => t.task).slice(0, 5),
     };
   }
-  const wide = lack("truth", "decisions", "risks", "expertise", "changes");
+  const wide = lack("truth", "decisions", "risks", "free", "expertise", "changes");
   if (wide) return talk(wide);
   const gone = report.gaps.find((g) => g.field !== "date");
   if (gone) return ask(gone.field, gone.question, gone.task);

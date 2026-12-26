@@ -1,6 +1,6 @@
 {
   "name": "fourell-architecture",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "description": "Startpakket en generator voor de kennisarchitectuur van organisaties",
   "main": "pakket/workspace.cjs",
@@ -27,6 +27,7 @@
     "skills": "node pakket/cli.cjs skills",
     "catalogus": "node bibliotheek/bouw.cjs",
     "bronnen": "node toetsing/bronnen.cjs",
-    "examen": "node toetsing/examen.cjs"
+    "examen": "node toetsing/examen.cjs",
+    "weglaatproef": "node toetsing/weglaat.cjs"
   }
 }
