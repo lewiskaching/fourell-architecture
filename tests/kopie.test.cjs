@@ -36,6 +36,11 @@ test("Een kopie wordt teruggezet en vergeleken, en meldt wat is overgeslagen", (
   assert.match(r.vervolg, /telt niet als tweede plek/);
   assert.notEqual(run(["kopie", dir, to]).kopie, r.kopie);
   assert.equal(fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith("terugzetten-")).length, before);
+  // Een accent kan op twee manieren zijn opgeslagen. De geschiedenis bevat ook wat is uitgesloten.
+  put(dir, "Priv\u00e9/x.md".normalize("NFD"), "GEHEIM");
+  put(dir, ".git/HEAD", "ref: refs/heads/main\n");
+  put(dir, "niet-lezen.txt", "personeel\nPriv\u00e9\n");
+  assert.deepEqual(run(["kopie", dir, to]).overgeslagen.map((x) => x.plek.normalize("NFC")).sort(), [".git", "Priv\u00e9", "personeel"]);
   assert.throws(() => run(["kopie", dir, path.join(dir, "beeld")]), /geen reservekopie/);
   assert.throws(() => run(["kopie", dir, path.join(to, "bestaat-niet")]), /bestaande plek/);
 });
@@ -50,6 +55,9 @@ test("Oude versies van Git worden doorzocht zonder ooit een waarde te tonen", (t
   git("init", "-q");
   put(dir, "config.txt", "naam=x\nsleutel " + key + "\n");
   put(dir, "map met spatie/notitie.md", "Wachtwoord: " + word + "\n");
+  // Een map die haar eigen bestanden als onleesbaar markeert, wordt toch doorzocht.
+  put(dir, ".gitattributes", "*.txt -diff\n");
+  put(dir, "personeel/lijst.md", "Wachtwoord: " + word + "\n");
   git("add", "-A");
   git("commit", "-qm", "een");
   put(dir, "config.txt", "naam=x\n");
@@ -60,8 +68,12 @@ test("Oude versies van Git worden doorzocht zonder ooit een waarde te tonen", (t
   const trap = path.join(dir, "gestart").replaceAll("\\", "/");
   for (const k of ["core.fsmonitor", "diff.external", "gpg.program", "core.pager"]) git("config", k, "touch '" + trap + "'");
   git("config", "log.showSignature", "true");
+  put(dir, "niet-lezen.txt", "personeel\n");
+  // Een programma uit de map zelf wordt nooit gestart.
+  for (const n of ["git.exe", "git", "git.cmd"]) put(dir, n, "geen programma");
   const r = run(["geschiedenis", dir]);
   assert.deepEqual(r.gevonden.map((x) => [x.soort, x.plek]), [
+    ["uitgesloten plek met oude versies, niet onderzocht", "personeel"],
     ["sleutel van een clouddienst", "config.txt"],
     ["mogelijk wachtwoord", "map met spatie/notitie.md"],
   ]);
@@ -70,4 +82,7 @@ test("Oude versies van Git worden doorzocht zonder ooit een waarde te tonen", (t
   assert.equal(out.status, 0);
   for (const secret of [key, word]) assert.ok(!(out.stdout + out.stderr).includes(secret));
   assert.ok(!fs.existsSync(trap));
+  // Een geschiedenis die ergens anders vandaan komt, wordt gemeld en niet gevolgd.
+  put(dir, "los/.git", "gitdir: //elders.invalid/deel\n");
+  assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, ["los"]);
 });

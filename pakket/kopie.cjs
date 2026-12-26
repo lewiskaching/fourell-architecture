@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   crypto = require("node:crypto"),
   { spawnSync } = require("node:child_process");
-const { target, shut } = require("./audit.cjs");
+const { target, shut, fold } = require("./audit.cjs");
 const { today } = require("./scope.cjs");
 const LIMIT = 200000; // ponytail: bestanden. Daarboven hoort een echt back-upprogramma
 const inside = (parent, child) => {
@@ -23,7 +23,8 @@ function digest(file) {
   }
   return h.digest("hex");
 }
-function walk(root, closed = []) {
+const sealed = (root) => shut(root).map((n) => fold(n.name));
+function walk(root, closed = [], history = false) {
   const files = [],
     dirs = [],
     skipped = [],
@@ -39,8 +40,10 @@ function walk(root, closed = []) {
     }
     for (const d of rows) {
       const rel = at ? at + "/" + d.name : d.name,
-        low = rel.toLowerCase();
+        low = fold(rel);
       if (closed.some((n) => low === n || low.startsWith(n + "/"))) skipped.push({ plek: rel, reden: "Staat in niet-lezen.txt. Laat de eigenaar dit zelf veiligstellen" });
+      // De geschiedenis bevat ook oude versies van uitgesloten bestanden.
+      else if (closed.length && history && d.name === ".git") skipped.push({ plek: rel, reden: "De geschiedenis van Git kan uitgesloten bestanden bevatten. Laat de eigenaar haar zelf veiligstellen" });
       else if (d.isDirectory()) dirs.push(rel), todo.push(rel);
       else if (d.isFile()) files.push(rel);
       else skipped.push({ plek: rel, reden: "Een doorverwijzing of bijzonder bestand" });
@@ -78,7 +81,7 @@ function backup(dir, to, date = today()) {
   const place = fs.realpathSync(to);
   if (inside(root, place)) throw Error("Een kopie in dezelfde map is geen reservekopie. Kies een andere plek.");
   if (inside(path.join(__dirname, ".."), place)) throw Error("Kies een plek buiten het startpakket.");
-  const seen = walk(root, shut(root).map((n) => n.name.toLowerCase())),
+  const seen = walk(root, sealed(root), true),
     base = path.join(place, path.basename(root) + "-reservekopie-" + date);
   let copy = base;
   for (let i = 2; fs.existsSync(copy); i++) copy = base + "-" + i;
@@ -125,34 +128,59 @@ const KEYS = [
   ["wachtwoord in een webadres", "[a-z]://[^/ :@]+:[^/ @]{3,}@"],
   ["mogelijk wachtwoord", "(wachtwoord|password|passwd|secret|api[_-]?key|token)[\"' ]*[:=][\"' ]*[^ \"'<>{}$()]{8,}", true],
 ];
-// De instellingen van een vreemde map mogen hier geen programma starten.
-const git = (cwd, args) =>
-  spawnSync("git", ["--no-pager", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-c", "log.showSignature=false", "-c", "core.quotePath=false", ...args], {
-    cwd,
+// Alleen een geïnstalleerde Git, nooit een programma uit de onderzochte map.
+function program(root) {
+  const name = process.platform === "win32" ? "git.exe" : "git";
+  for (const d of (process.env.PATH || process.env.Path || "").split(path.delimiter)) {
+    if (!path.isAbsolute(d) || !fs.existsSync(path.join(d, name))) continue;
+    const file = fs.realpathSync(path.join(d, name));
+    if (!inside(root, file)) return file;
+  }
+  return null;
+}
+// De instellingen van een vreemde map mogen hier geen programma starten en geen verbinding maken.
+const runner = (exe) => (repo, args) =>
+  spawnSync(exe, ["--no-pager", "-C", repo, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-c", "log.showSignature=false", "-c", "core.quotePath=false", ...args], {
+    cwd: path.dirname(exe),
     encoding: "utf8",
     maxBuffer: 1 << 28,
     windowsHide: true,
-    env: { ...process.env, GIT_OPTIONAL_LOCKS: "0", GIT_NO_LAZY_FETCH: "1", GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1" },
+    env: { ...process.env, GIT_OPTIONAL_LOCKS: "0", GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "none", GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1" },
   });
+// Een geschiedenis die naar een andere plek wijst, wordt niet gevolgd.
+const own = (dir) => {
+  const at = path.join(dir, ".git");
+  return !fs.existsSync(at) || (fs.lstatSync(at).isDirectory() && !["commondir", "objects/info/alternates"].some((f) => fs.existsSync(path.join(at, f))));
+};
 function history(dir) {
   const root = target(dir),
-    closed = shut(root).map((n) => n.name.toLowerCase()),
+    closed = sealed(root),
+    exe = program(root),
+    git = runner(exe),
     { dirs, files } = walk(root, closed),
-    repos = [
-      ...new Set([
-        ...(git(root, ["rev-parse", "--is-inside-work-tree"]).stdout?.trim() === "true" ? [""] : []),
-        ...[...dirs, ...files].filter((f) => /(^|\/)\.git$/.test(f)).map((f) => f.slice(0, -5)),
-      ]),
-    ],
+    nested = [...dirs, ...files].filter((f) => /(^|\/)\.git$/.test(f)).map((f) => f.slice(0, -5)),
     found = new Map(),
     failed = [];
-  if (repos.length && git(root, ["--version"]).error) throw Error("Er is geschiedenis van Git, maar Git zelf is hier niet te starten. Meld dat dit niet is onderzocht.");
-  for (const repo of repos)
+  if (!exe && nested.length) throw Error("Er is geschiedenis van Git, maar Git zelf is hier niet gevonden. Meld dat dit niet is onderzocht.");
+  const repos = [...new Set([...(exe && own(root) && git(root, ["rev-parse", "--is-inside-work-tree"]).stdout?.trim() === "true" ? [""] : []), ...nested])];
+  for (const repo of repos) {
+    const at = path.join(root, repo);
+    if (!own(at)) {
+      failed.push(repo || ".");
+      continue;
+    }
+    // Wat de klant uitsloot, wordt ook in oude versies niet doorzocht. Dat het er staat, moet hij wel weten.
+    const mine = closed.filter((n) => !repo || n.startsWith(fold(repo) + "/")).map((n) => (repo ? n.slice(fold(repo).length + 1) : n)),
+      spell = (n) => [...new Set([n.normalize("NFC"), n.normalize("NFD")])];
+    for (const n of mine)
+      if (git(at, ["rev-list", "--all", "-n1", "--", ...spell(n).map((x) => ":(icase,literal)" + x)]).stdout?.trim())
+        found.set("uitgesloten" + repo + n, { soort: "uitgesloten plek met oude versies, niet onderzocht", plek: (repo ? repo + "/" : "") + n });
+    const skip = mine.flatMap(spell).map((x) => ":(exclude,icase,literal)" + x);
     for (const [kind, rule, loose] of KEYS) {
-      const r = git(path.join(root, repo), ["log", "--all", "--reflog", "--no-ext-diff", "--no-textconv", "--diff-merges=first-parent", "--no-renames", "--relative", "--name-only", "--format=%x00%h %as", ...(loose ? ["-i"] : []), "-G" + rule, "--", "."]);
+      const r = git(at, ["log", "--all", "--reflog", "--text", "--no-ext-diff", "--no-textconv", "--no-show-signature", "--diff-merges=first-parent", "--no-renames", "--relative", "--name-only", "--format=%x00%h %as", ...(loose ? ["-i"] : []), "-G" + rule, "--", ".", ...skip]);
       if (r.status !== 0) {
         // Een lege geschiedenis is geen fout. Een geweigerde toegang wel.
-        const any = git(path.join(root, repo), ["rev-list", "--all", "-n1"]);
+        const any = git(at, ["rev-list", "--all", "-n1"]);
         if (any.status !== 0 || any.stdout.trim()) failed.push(repo || ".");
         break;
       }
@@ -166,6 +194,7 @@ function history(dir) {
         }
       }
     }
+  }
   const rows = [...found.values()].sort((a, b) => /^mogelijk/.test(a.soort) - /^mogelijk/.test(b.soort));
   return {
     route: "geschiedenis",
@@ -178,7 +207,7 @@ function history(dir) {
       : failed.length
         ? "Niet alles is onderzocht. Meld dat aan de eigenaar."
         : repos.length
-          ? "Geen bekende vormen gevonden. Een wachtwoord zonder herkenbare vorm blijft onzichtbaar."
+          ? "Geen bekende vormen gevonden. Een wachtwoord zonder herkenbare vorm of in een kantoorbestand blijft onzichtbaar."
           : "Deze map heeft geen geschiedenis van Git.",
   };
 }
