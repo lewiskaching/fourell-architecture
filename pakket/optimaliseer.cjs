@@ -26,14 +26,38 @@ const IMAGE = {
   svg: vector,
 };
 const kind = (name) => path.posix.extname(name).slice(1).toLowerCase().replace("jpeg", "jpg");
-// Een svg is tekst die een browser uitvoert. Alleen vormen, geen script en niets van buiten.
+// Een svg is tekst die een browser uitvoert. Daarom een lijst van wat mag. Al het andere wordt geweigerd, ook wat onbekend is.
+const names = (s) => new Set(s.split(" "));
+const SHAPES = names("svg g defs symbol use path rect circle ellipse line polyline polygon text tspan title desc linearGradient radialGradient stop clipPath mask pattern image style"),
+  ATTRS = names("xmlns xmlns:xlink xml:space version id class style role lang type href xlink:href d x y x1 y1 x2 y2 cx cy r rx ry fx fy dx dy width height viewBox preserveAspectRatio points transform opacity color display visibility overflow offset fill fill-opacity fill-rule clip-path clip-rule clipPathUnits mask maskUnits maskContentUnits gradientUnits gradientTransform spreadMethod patternUnits patternContentUnits patternTransform stop-color stop-opacity stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset vector-effect shape-rendering text-rendering font-family font-size font-weight font-style letter-spacing text-anchor dominant-baseline enable-background"),
+  CALLS = names("rgb rgba hsl hsla matrix translate scale rotate skewX skewY"),
+  SPACES = { xmlns: "http://www.w3.org/2000/svg", "xmlns:xlink": "http://www.w3.org/1999/xlink" };
+// Geen tekencodes, schuine strepen of at-regels. Zo kan een verwijzing zich niet verstoppen.
+const plainStyle = (s) =>
+  !/[&\\@/<]/.test(s) && [...s.matchAll(/([\w-]*)\s*\(\s*(["']?#)?/g)].every(([, call, own]) => CALLS.has(call) || (call === "url" && own));
 function vector(b) {
-  const s = b.toString("utf8");
-  return (
-    /^\uFEFF?\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<svg[\s>]/i.test(s) &&
-    !/<!(DOCTYPE|ENTITY)|<\?(?!xml\s)|<\s*([\w-]+:)?(script|foreignObject|iframe|object|embed|handler|listener)\b|[\s/"']on[a-z]+\s*=|@import|javascript:|attributeName\s*=\s*["']?\s*([\w-]+:)?href/i.test(s) &&
-    [...s.matchAll(/(?:href|src)\s*=\s*["']?\s*([^"'\s>]*)|url\(\s*["']?\s*([^"')\s]*)/gi)].every(([, a, u]) => /^(#|data:image\/(png|jpe?g|webp|gif);base64,|$)/i.test(a ?? u))
-  );
+  let s;
+  try {
+    s = new TextDecoder("utf-8", { fatal: true }).decode(b);
+  } catch {
+    return false;
+  }
+  s = s.replace(/^\s*<\?xml [^<>?]*\?>/, "").replace(/<!--(?:(?!--)[^])*-->/g, "");
+  const tag = /<(\/?)([A-Za-z]+)((?:\s+[A-Za-z][\w:-]*\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*(\/?)>/g,
+    tags = [...s.matchAll(tag)];
+  if (tags[0]?.[2] !== "svg" || s.slice(0, tags[0].index).trim() || /[<>]/.test(s.replace(tag, ""))) return false;
+  return tags.every((m, i) => {
+    const [all, , name, attrs] = m;
+    if (!SHAPES.has(name)) return false;
+    if (name === "style" && !plainStyle(s.slice(m.index + all.length, tags[i + 1]?.index ?? s.length))) return false;
+    return [...attrs.matchAll(/([A-Za-z][\w:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].every(([, key, x, y]) => {
+      const value = x ?? y;
+      if (SPACES[key]) return value === SPACES[key];
+      if (/^(xlink:)?href$/.test(key)) return /^#[\w.-]+$/.test(value) || (name === "image" && /^data:image\/(png|jpeg|gif|webp);base64,[\w+/=\s]+$/.test(value));
+      if (/^(data-|aria-)[a-z-]+$/.test(key)) return !/[&\\]/.test(value);
+      return ATTRS.has(key) && (key === "type" ? value === "text/css" : plainStyle(value));
+    });
+  });
 }
 const up = path.posix.dirname;
 const same = (n) => n.normalize("NFC").toLowerCase();
@@ -104,7 +128,7 @@ function draft(root, name) {
   if (st.size > (image ? HEAVY : MAX)) throw Error("het concept is te groot. Tekst mag 1 MB zijn, een beeld 10 MB.");
   if (image) {
     const raw = fs.readFileSync(path.join(root, DRAFTS, name));
-    if (!IMAGE[kind(name)](raw)) throw Error("de inhoud is geen " + (kind(name) === "svg" ? "veilige svg. Een script of een verwijzing naar buiten mag niet" : kind(name)) + ".");
+    if (!IMAGE[kind(name)](raw)) throw Error("de inhoud is geen " + (kind(name) === "svg" ? "eenvoudige, veilige svg. Alleen vormen en tekst mogen. Exporteer haar opnieuw als gewone svg of neem een png" : kind(name)) + ".");
     return raw;
   }
   const text = decode(fs.readFileSync(path.join(root, DRAFTS, name)));

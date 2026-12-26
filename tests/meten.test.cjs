@@ -106,6 +106,10 @@ test("Een logo kan mee in het plan en komt byte voor byte terug", (t) => {
     ],
     { "merk/logo.png": PNG, "merk/logo.svg": svg, "merk/oud.jpg": other, "AGENTS.md": "# Start\n\n![logo](merk/logo.png)\n" },
   );
+  // Zo exporteren tekenprogramma's een logo.
+  put(dir, "_voorstel/nieuw/merk/logo.svg", '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Export -->\n<svg id="Laag_1" data-name="Laag 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 9 9"><defs><style>.cls-1{fill:#0a5;}.cls-2{fill:url(#v);}</style><linearGradient id="v" gradientTransform="rotate(45)"><stop offset="0" stop-color="#fff"/></linearGradient></defs><g><path class="cls-1" d="M0,0h9v9z" transform="translate(1 2)"/><use xlink:href="#v"/></g><title>caf&#233;</title></svg>');
+  assert.ok(run(["optimaliseer", dir]).id);
+  put(dir, "_voorstel/nieuw/merk/logo.svg", svg);
   const shown = run(["optimaliseer", dir]).points[0].changes[0];
   // De klant ziet wat voor bestand het is, en het controlegetal hoort bij het akkoord.
   assert.equal(shown.beeld.soort, "png");
@@ -139,6 +143,14 @@ test("Een logo kan mee in het plan en komt byte voor byte terug", (t) => {
     '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://elders.nl/x.png"/></svg>',
     '<!DOCTYPE svg [<!ENTITY x SYSTEM "file:///c:/x">]><svg xmlns="http://www.w3.org/2000/svg">&x;</svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><style>@import url(//elders.nl/a.css)</style></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><style>a{background:u\\72l(//elders.nl/a)}</style></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><style>a{background:image-set("https://elders.nl/a.png" 1x)}</style></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><rect style="fill:u&#114;l(//elders.nl/a)"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><a href="#a"><animate attributeName="&#104;ref" values="x"/></a></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml"><h:body/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="url(vreemd.svg#a)"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><g onbekend="1"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><g <g/></svg>',
     "gewone tekst",
   ])
     refuse("a.svg", bad, /svg/);
