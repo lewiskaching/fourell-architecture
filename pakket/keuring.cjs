@@ -5,9 +5,9 @@ const fs = require("node:fs"),
 const { scan } = require("./audit.cjs");
 const { check } = require("./beheer.cjs");
 const { targets, resolve } = require("./optimaliseer.cjs");
-const { realDate, today: now } = require("./scope.cjs");
+const { realDate, today: now, named } = require("./scope.cjs");
 const archive = require("./archief.cjs");
-const { PARTS } = require("./blauwdruk.cjs");
+const { PARTS, NONE } = require("./blauwdruk.cjs");
 const LINES = 120,
   POINTER = 5, // regels. Ruimte voor een kop of één instelling van het programma zelf
   BYTES = 32000; // ponytail: ongeveer 8.000 tokens, geteld als vier bytes per token
@@ -146,6 +146,12 @@ function inspect(dir, today = now()) {
   if ([...texts.keys()].some((f) => f.endsWith("/CONTEXT.md")))
     point(2, "orde", "Elke taak heeft een contract", codes(2), "Vul invoer, werkwijze, uitvoer, controle en eigenaar aan.");
   else judge.unshift({ nr: 2, vraag: "Zegt elke werkwijze wat erin gaat, wat eruit komt, hoe de AI het zelf natrekt en wie controleert?" });
+  // De vaklaag is herbruikbaar. In een eigen vorm telt alleen wat zelf zegt dat het vakkennis is.
+  const craft = [...texts].filter(([f, t]) => !/^_(archive|templates)\//.test(f) && ((own && /^teams\/.*\/SKILL\.md$/.test(f)) || front(t).laag === "vak")),
+    company = [c.bedrijf, ...(c.merken || "").split(",")].map((n) => n?.trim()).filter((n) => n?.length > 2);
+  if (craft.length && company.length)
+    point(3, "orde", "Vakkennis staat los van bedrijfskennis", craft.flatMap(([f, t]) => named(t, company).map((n) => f + ": noemt " + n)),
+      "Verplaats wat alleen voor dit bedrijf geldt naar de bedrijfsafspraken.");
   // In een nieuwe inrichting blijven de documenten van de klant staan. Alleen de klant ruimt daar op.
   point(4, "orde", "Elk feit staat op één plek", codes(4), "Vraag welke versie geldt. De andere gaat naar het archief.",
     own && summary.findings.every((f) => !SCANNED[4].includes(f.code) || f.code === "VERSIES") ? "klant" : "agent");
@@ -197,10 +203,20 @@ function inspect(dir, today = now()) {
       [filled(all, "Wie beslist"), "Nergens staat wie wat beslist"],
     ),
   ], "Vraag het de klant en leg het vast in de blauwdruk.");
-  point(11, "kwaliteit", "De uitkomst is bewezen", need(
-    [recent(c.vakproef), "Er is het afgelopen jaar geen geslaagde vakproef vastgelegd"],
-    [known(c.beoordelaar), "Er staat niet wie de proef heeft beoordeeld"],
-  ), "Laat een nieuwe chat een echte opdracht doen en laat een vakspecialist het resultaat beoordelen.", "klant");
+  // Eerst de blinde proef door twee andere AI's. Daarna pas is de klant aan zet.
+  const grade = parseFloat((c.cijfer || "").replace(",", ".")),
+    tried = c.cijfer === NONE ? known(c.zwakstepunt) : recent(c.blindeproef) && grade > 0 && known(c.zwakstepunt),
+    weak = tried && grade < 8;
+  if (!tried)
+    point(11, "kwaliteit", "De uitkomst is bewezen", ["Er is geen blinde proef van het afgelopen jaar vastgelegd, met cijfer en zwakste punt"],
+      "Doe de blinde proef uit setup/acceptatie.md en leg de uitkomst vast. Kan het niet, leg dan vast waarom.");
+  else
+    point(11, "kwaliteit", "De uitkomst is bewezen", need(
+      [!weak, "De blinde proef bleef onder een 8: laagste cijfer " + c.cijfer + ", zwakste punt: " + c.zwakstepunt],
+      [c.cijfer !== NONE, "De blinde proef is niet gedaan: " + c.zwakstepunt],
+      [recent(c.vakproef), "Er is het afgelopen jaar geen geslaagde vakproef vastgelegd"],
+      [known(c.beoordelaar), "Er staat niet wie de proef heeft beoordeeld"],
+    ), "Laat een nieuwe chat een echte opdracht doen en laat een vakspecialist het resultaat beoordelen.", "klant");
 
   point(12, "continuiteit", "De opzet is uitgelegd", !plan
     ? ["Er is geen blauwdruk"]
@@ -216,7 +232,7 @@ function inspect(dir, today = now()) {
     [known(c.gebruikers) && known(c.plek), "Er staat niet wie de map gebruikt en waar zij staat"],
     [known(c.reservekopie), "Er staat niet waar de reservekopie is"],
     [recent(c.hersteltest), "Er is het afgelopen jaar geen kopie teruggezet"],
-  ), "Laat de klant een kopie op een andere plek terugzetten, openen en de datum doorgeven.", "klant");
+  ), "Maak met akkoord van de klant een kopie op een ander apparaat, met de opdracht kopie. Die zet haar terug en vergelijkt alles.", "klant");
   point(15, "continuiteit", "Wijzigingen zijn terug te lezen", need([[...texts.keys()].some(isLog), "Er is geen logboek"]), "Begin een logboek waar alleen iets bij komt.");
   point(16, "continuiteit", "De volgende herziening staat vast", need(
     [realDate(c.herziening) && c.herziening > today, c.herziening ? "De herziening van " + c.herziening + " is voorbij" : "Er is geen datum voor de volgende herziening"],
@@ -235,7 +251,7 @@ function inspect(dir, today = now()) {
     route: "keuring",
     map: root,
     datum: today,
-    oordeel: mine.length ? "nog niet klaar" : open.length ? "klaar voor de proef" : "klaar",
+    oordeel: mine.length ? "nog niet klaar" : weak ? "onaf concept" : open.length ? "klaar voor de proef" : "klaar",
     orde: score("orde"),
     kwaliteit: score("kwaliteit"),
     continuiteit: score("continuiteit"),

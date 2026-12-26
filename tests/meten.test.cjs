@@ -151,6 +151,11 @@ test("Een logo kan mee in het plan en komt byte voor byte terug", (t) => {
     '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="url(vreemd.svg#a)"/></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><g onbekend="1"/></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><g <g/></svg>',
+    '<?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><g/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><title>\u001b(J</title></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><style><g/>@import "//elders.nl/a.css";</style></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><style>a{fill:red}<g/></style></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><!--><script>1</script>--></svg>',
     "gewone tekst",
   ])
     refuse("a.svg", bad, /svg/);

@@ -10,8 +10,8 @@ Voer deze stappen zelf als agent uit. De klant kiest, vertelt en beoordeelt. MAP
 - Leg een korte omschrijving van het eerste werk vast in `example`, zonder namen van klanten. De suggesties zijn kandidaten. Bevestig de taaknamen met de klant. `taken` geeft alleen team, naam en code terug.
 - Noteer voor gelijke leesrechten `access` als `samen`. Bij `apart` ga je naar [de organisatieroute](organisatie.md). Oudere profielen zonder dit veld blijven technisch leesbaar. Controleer de keuze vóór een voorstel.
 - Vul `policy` vóór documentinname. Bij overslaan wordt `documents` gelijk aan `overslaan`. Bij een website zonder leesrecht registreer je alleen de verwijzing en sla je de inname over. Gebruik geen ingevuld voorbeeld als klantprofiel.
-- Een vraag met `task` hoort bij die taak in `work`. Vragen naar vakdiepgang (`decision`, `judgement`, `traps`, `stop`, `boundary`, `cases`) horen bij de maatwerktaak in `custom`. Het veld `rule` gaat naar `notes[taak]`. In `work[taak].aliases` mogen maximaal twaalf korte termen staan. Een naam die twee taken aanwijst vraagt verduidelijking.
-- Na de verplichte antwoorden vraagt `begeleid` nog naar diepgang, een nulmeting, begrippen en latere of uitgesloten taken. De klant mag elk punt overslaan met `depth` op `later`, `baseline` op `overslaan` of een lege lijst `glossary` of `later`. Overgeslagen diepgang blijft zichtbaar in het voorstel.
+- Een vraag met `task` hoort bij die taak in `work`. Noemt een vraag `tasks`, dan geldt het antwoord voor al die taken. `vakkennis` is jouw werk: volg [het vakrecept](vakrecept.md) en vul de velden in bij `custom`. In `work[taak].aliases` mogen maximaal twaalf korte termen staan. Een naam die twee taken aanwijst vraagt verduidelijking.
+- De route `zelf` is werk voor jou, geen vraag aan de klant. Overslaan mag met `depth` op `later` en `baseline` op `overslaan`. Wat ontbreekt en wat niet is gevraagd, staat in het voorstel. Vertel dat erbij.
 - Controleer bij `voorstel` ook de uitgestelde werkzaamheden en [mogelijke overlap](extern.md). Toon vóór installatie de taakselectie en het plan. Bied na de proef één startzin in de eigen woorden van de medewerker aan.
 
 ## Voorbereiden
@@ -20,10 +20,12 @@ Meld dat je de antwoorden in `_voorstel/` bewaart. Na de installatie staat het p
 
 - `schema` is 1. `date` is de bevestigingsdatum in YYYY-MM-DD. `name`, `about`, `goal` en `policy` beschrijven het bedrijf, doel en toegestane gebruik. Extra profielvelden staan in [de veldlijst](../pakket/profile.json).
 - `tasks` bevat exact de gekozen taaknamen. `notes` bevat de bevestigde regel per naam. `work` bevat per naam `input`, `output` inclusief ontvanger, `accept` en `owner`. De algemene `owner` mag alleen als de klant deze rol ook voor die taak heeft bevestigd. `next` mag naar een andere geselecteerde taak wijzen.
-- `work[taak].measure` bevat `name`, `unit`, `direction` (`lager` of `hoger`), `before`, `target`, `source`, `date` en later `results` met per meting `date`, `value`, `samples` en `evidence`.
+- `work[taak].measure` bevat `name`, `unit`, `direction` (`lager` of `hoger`), `target`, `source`, `date`, `before` als die bekend is, en later `results` met per meting `date`, `value`, `samples` en `evidence`.
 - `lessons` bevat regels die de expert al gaf, elk met `id`, `date`, `task`, `owner`, `situation`, `rule` en als proefgeval `example` en `expected`.
+- `examples` bevat door de klant goedgekeurde voorbeelden, elk met `task`, `what`, `where` (de vindplaats), `take` (wel overnemen), `leave` (niet overnemen), `owner` en `date`. Alleen de klant keurt een voorbeeld goed.
+- `brands` bevat de merknamen van het bedrijf. Die horen niet in vakkennis.
 - `later` en `excluded` bevatten per regel `task` en `why`. De eerste regel van `later` is de volgende kans. Heeft de AI zulk werk echt geprobeerd en lukte het niet, zet dan de datum in `tried`. Na een kwartaal noemt het onderhoud het opnieuw. `glossary` bevat `term`, `meaning` en `owner`.
-- Voeg onbekend werk toe aan `custom` met `team`, `name`, `question`, `process`, `check` en de vakdiepgang uit [het interview](questionnaire.md#diepgang-van-de-senior-expert). Kies een unieke korte naam en teamnaam. Gebruik zo nodig in overleg een Latijnse schrijfwijze voor de map. Neem de taak ook op in `tasks`.
+- Voeg onbekend werk toe aan `custom` met `team`, `name`, `question`, `process`, `check` en de onderdelen van [het vakrecept](vakrecept.md). Kies een unieke korte naam en teamnaam. Gebruik zo nodig in overleg een Latijnse schrijfwijze voor de map. Neem de taak ook op in `tasks`.
 - `sources` is optioneel. Gebruik unieke korte codes en per bron een titel, toegestane vindplaats, eigenaar, brondatum, herzieningsdatum en status (concept, bevestigd of betwist). Koppel alleen toegestane codes via `work[taak].sources`. Een verwijzing kopieert of verifieert geen inhoud. Vul geen verzonnen datums in. Vraag de eigenaar één keer per bron wanneer hij haar opnieuw wil beoordelen.
 - Gebruik `claims` alleen voor daadwerkelijk gelezen en toegestane inzichten. Geef per inzicht een unieke `id`, een lijst `tasks` met alle taken die het feit gebruiken, bewering via `statement`, exacte vindplaats via `locator`, eigenaar, status en een lijst `sources` met de aan die taken toegewezen broncodes. Eén feit staat dus op één plek, ook als meer teams het nodig hebben. De strengste bronstatus en vroegste herzieningsdatum begrenzen het gebruik. Bewaar betwiste uitspraken apart en laat de eigenaar het verschil beoordelen.
 
@@ -35,7 +37,7 @@ Voer vanaf de hoofdmap met Node.js 24 de opdrachten apart uit. Staat je sessie i
 2. `node pakket/cli.cjs intake "PROFIEL.json"` geeft ontbrekende keuzes en bronwaarschuwingen. Stel de eerste open vraag, pas het profiel met toestemming aan en herhaal. Verhelp ongeldige invoer samen met de klant.
 3. `node pakket/cli.cjs plan "MAP" "PROFIEL.json"` geeft selectie, bestanden en een voorstelcode. Toon ook het bedrijfsprofiel, beperkingen, maatwerk en uitgestelde keuzes. Laat de eigenaar het concrete plan controleren.
 4. Wacht op expliciet akkoord. Gebruik pas daarna `node pakket/cli.cjs installeer "MAP" "PROFIEL.json" --akkoord CODE` met de actuele code. Deze bindt het voorstel aan de inhoud en de doelmap. Het is geen authenticatie of bewijs van toestemming.
-5. Beoordeel de nieuwe scan en voer [de proeven](acceptatie.md) uit. Bij een onderbreking is gedeeltelijke uitvoer mogelijk. Bewaar de lijst van aangemaakte bestanden, controleer de kopie en begin niet blind opnieuw.
+5. Beoordeel de nieuwe scan en doe [de blinde proef](acceptatie.md#blinde-proef-vóór-oplevering). Bij een onderbreking is gedeeltelijke uitvoer mogelijk. Bewaar de lijst van aangemaakte bestanden, controleer de kopie en begin niet blind opnieuw.
 6. `node pakket/cli.cjs keuring "MAP"` toetst de map aan [de norm](norm.md). Herstel eerst alles waar `wie` op `agent` staat.
 7. Laat de klant de eigen werkmap één keer zelf openen in een nieuwe chat en de vraag over het vertrouwen van de map bevestigen. Claude Code laadt in een niet-vertrouwde map de instructies niet en meldt dat niet altijd. Controleer het met de vraag “Welke taken staan in je instructies?”
 8. `node pakket/cli.cjs afronden "MAP"` geeft taken, eigenaren, open punten en de eerste herziening. Klopt de inrichting technisch nog niet, dan krijg je de herstelpunten. Rond anders af met [de instellingen](../instellingen/README.md) en de eerste echte opdracht in een nieuwe chat.
@@ -44,11 +46,11 @@ Voer vanaf de hoofdmap met Node.js 24 de opdrachten apart uit. Staat je sessie i
 
 De kwaliteit mag hier niet lager zijn. Er kijkt alleen geen programma mee, dus loop deze lijst zelf af.
 
-1. Stel iedere vraag uit de tabel van [het interview](questionnaire.md#deel-1-het-bedrijf) en vink haar pas af als zij is gesteld. Doe daarna deel 2 en de afsluitende vraag.
+1. Stel iedere vraag uit de tabel van [het interview](questionnaire.md#de-vragen) en vink haar pas af als zij is gesteld.
 2. Schrijf de blauwdruk met de koppen uit [het ontwerp](ontwerp.md#vorm).
 3. Zet de geldige gegevens, de beslissers, de duurste fouten met hun rem en wat de AI zelf mag afmaken in `kennis/gebruik.md`, onder dezelfde koppen. Laat elke taak dat bestand lezen. In de blauwdruk verwijs je er dan naar.
 4. Geef ieder bestand met de naam `CONTEXT.md` de vier koppen Inputs, Process, Outputs en Check. Dat geldt ook voor `kennis/CONTEXT.md` en `beheer/CONTEXT.md`.
-5. Loop vóór de oplevering alle zestien punten van [de norm](norm.md) na en noem per punt het bestand dat het bewijst. Meld dat de technische keuring nog moet gebeuren.
+5. Loop vóór de oplevering alle zestien punten van [de norm](norm.md) na en noem per punt het bestand dat het bewijst. Doe ook [de blinde proef](acceptatie.md#blinde-proef-vóór-oplevering). Meld dat de technische keuring en een vergeleken reservekopie nog moeten gebeuren.
 
 Loop hetzelfde profiel en dezelfde controles handmatig door. Toon de doelpaden en inhoud voor akkoord. Gebruik [de generator](../pakket/workspace.cjs) als referentie voor de precieze teksten en relatieve links. Gebruik de ICM-vorm voor een organisatie met een kleine router, taakcontracten en herbruikbare sjablonen. Maak alleen geselecteerde mappen aan.
 

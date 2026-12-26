@@ -156,21 +156,12 @@ function prepare(dir, request, today = day()) {
       chosen.path,
     );
   if (
-    /^(?:maak|doe|check|verbeter|fix|regel|bekijk|analyseer)?\s*(?:de |mijn |onze )?(?:dit|dat|het|iets|beter|even|goed|even beter)?$/.test(
+    /^(?:maak|doe|check|verbeter|fix|regel|bekijk|analyseer)?(?:\s*\b(?:de|mijn|onze|dit|dat|het|iets|beter|even|goed)\b)*$/.test(
       words.trim(),
     ) ||
     phrases(chosen).some((a) => words === normalize(a))
   )
     return ask(skill?.question || "Welk resultaat wil je precies?", [task]);
-  if (
-    !taak &&
-    !hervat &&
-    /\b(beter|optimaliseer|verbeter|fix|regelen|iets mee)\b/i.test(vraag) &&
-    words.trim().split(/\s+/).length <= 7
-  )
-    return ask(skill?.question || "Waaraan moet het resultaat voldoen?", [
-      task,
-    ]);
   const context = {};
   let used = 0;
   function take(file) {
@@ -264,7 +255,7 @@ function prepare(dir, request, today = day()) {
     taak: task,
     vraag,
     instructie:
-      "Past deze taak niet bij de bedoeling, kies dan een andere. Werk als ervaren vakgenoot en gebruik al je eigen vakkennis. Behoud doel, beperkingen en ontkenningen. Toets de conclusie die al in de vraag zit en reken haar na. Werk elke berekening uit voor elk genoemd onderdeel en elke optie. Loop de valkuilen na. Geef het antwoord eerst, dan reden, wat het laat kantelen, een uitvoerbaar alternatief en het belangrijkste ontbrekende gegeven. Houd alleen de conclusie tegen die daarvan afhangt. Verzin niets en beweer in een concept nooit dat iets is gecontroleerd, besproken of toegezegd zonder bron. Verifieer feiten van de organisatie bij het origineel. Alleen een concept in de chat, zonder bestandsnamen.",
+      "Past deze taak niet bij de bedoeling, kies dan een andere. Werk als ervaren vakgenoot en gebruik al je eigen vakkennis. Behoud doel, beperkingen en ontkenningen. Toets de conclusie die al in de vraag zit en reken haar na. Werk elke berekening uit voor elk genoemd onderdeel en elke optie. Loop de valkuilen na. Geef het antwoord eerst, dan reden, wat het laat kantelen, een uitvoerbaar alternatief en het belangrijkste ontbrekende gegeven. Houd alleen de conclusie tegen die daarvan afhangt. Verzin niets en beweer in een concept nooit dat iets is gecontroleerd, besproken of toegezegd zonder bron. Verifieer feiten van de organisatie bij het origineel. Vul aan wat ontbreekt, noem je aannames en stel hooguit één vraag, na het concept. Alleen een concept in de chat, zonder bestandsnamen.",
     ...(begrippen ? { begrippen } : {}),
     werkopdracht: {
       resultaat: output,

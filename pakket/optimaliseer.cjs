@@ -42,14 +42,18 @@ function vector(b) {
   } catch {
     return false;
   }
-  s = s.replace(/^\s*<\?xml [^<>?]*\?>/, "").replace(/<!--(?:(?!--)[^])*-->/g, "");
+  // Een andere tekencode of een stuurteken laat een browser iets anders lezen dan deze controle.
+  const head = s.match(/^\s*<\?xml ([^<>?]*)\?>/);
+  if (/[^\P{Cc}\t\r\n]/u.test(s) || (head && !/^version="1\.[01]"(\s+encoding="utf-8")?(\s+standalone="(yes|no)")?\s*$/i.test(head[1]))) return false;
+  s = s.slice(head?.[0].length || 0).replace(/<!--(?:(?!--)[^<>])*-->/g, "");
   const tag = /<(\/?)([A-Za-z]+)((?:\s+[A-Za-z][\w:-]*\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*(\/?)>/g,
     tags = [...s.matchAll(tag)];
   if (tags[0]?.[2] !== "svg" || s.slice(0, tags[0].index).trim() || /[<>]/.test(s.replace(tag, ""))) return false;
   return tags.every((m, i) => {
     const [all, , name, attrs] = m;
     if (!SHAPES.has(name)) return false;
-    if (name === "style" && !plainStyle(s.slice(m.index + all.length, tags[i + 1]?.index ?? s.length))) return false;
+    // Een stijlblok loopt tot zijn eigen einde, zonder iets ertussen. Anders blijft een deel ongezien.
+    if (name === "style" && !m[1] && (m[4] || tags[i + 1]?.[0] !== "</style>" || !plainStyle(s.slice(m.index + all.length, tags[i + 1].index)))) return false;
     return [...attrs.matchAll(/([A-Za-z][\w:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].every(([, key, x, y]) => {
       const value = x ?? y;
       if (SPACES[key]) return value === SPACES[key];

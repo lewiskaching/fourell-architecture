@@ -27,6 +27,7 @@ const keyed = {
   sources: "id",
   claims: "id",
   lessons: "id",
+  examples: "what",
   custom: "name",
   glossary: "term",
   later: "task",
@@ -218,7 +219,7 @@ function change(dir, patch, zone) {
     lost = before
       ? orphans(p).filter(({ list, value }) =>
           Array.isArray(rest[list])
-            ? rest[list].some((r) => (list === "lessons" ? r.task : r.id) === value)
+            ? rest[list].some((r) => (["lessons", "examples"].includes(list) ? r.task : r.id) === value)
             : Object.hasOwn(rest[list] || {}, value),
         )
       : [];

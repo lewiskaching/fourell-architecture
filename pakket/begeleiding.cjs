@@ -1,32 +1,42 @@
 const { inspectProfile, catalog } = require("./scope.cjs");
 const { start, FIRST } = require("./audit.cjs");
-const { missing } = require("./blauwdruk.cjs");
+const { missing, unasked } = require("./blauwdruk.cjs");
 const MAP =
   "Welke map wil je voor je organisatie openen? Je kunt ook eerst zonder map beginnen.";
+// Hooguit twaalf vragen bij een nieuwe map en tien bij een bestaande. Een nieuwe vraag vervangt een oude.
+const LIMIT = {
+  question: "Wat mag niet iedereen in het bedrijf zien, en wat mag een AI bij jullie nooit lezen of doen?",
+  rows: ["access", "policy"],
+  after: "Zet access op samen als iedereen alles mag zien, en anders op apart. Zet de rest in policy.",
+};
+const READ = {
+  question:
+    "Hoe heet het bedrijf, en waar kan ik alvast over jullie lezen? Denk aan de website, een prijslijst of een afgeronde opdracht zonder namen.",
+  rows: ["name", "about", "documents"],
+  after:
+    "Lees eerst zelf en vul name, about en eventueel brands in. Zet documents op gelezen of overslaan. Zoek je daarna nog wat zij leveren en aan wie, neem dat dan mee in de vraag over de keten.",
+};
 const JOB =
   "Welk werk daaruit wil je als eerste uit handen geven? Vertel hoe de laatste keer verliep.";
-
-const LIMIT =
-  "Wat mag niet iedereen in het bedrijf zien, en wat mag een AI bij jullie nooit lezen?";
 const GOOD =
-  "Wie controleert het resultaat van jullie belangrijkste werk, en waaraan ziet die persoon dat het goed is?";
-const COUNT =
-  "Hoe vaak per week doen jullie dit, hoeveel tijd kost het per keer, en wanneer ben je tevreden? Een schatting is genoeg, dan zien we later wat het oplevert.";
-const WHO = [
-  "name",
-  "Hoe heet het bedrijf, wat leveren jullie en aan wie?",
-  "Vul name en about in. Staat het antwoord al in de map of op de website, neem het dan zelf over en sla deze vraag over.",
-];
-// Wat al is gezegd, legt de agent voor in plaats van het opnieuw te vragen.
-const DERIVE = "Volgt het antwoord al uit wat hier staat, vul het dan zelf in en sla deze vraag over.";
+  "Wie controleert het resultaat van dit werk, en waaraan ziet die persoon dat het goed is? Wat doen jullie hierin bewust anders dan anderen?";
+const COUNT = {
+  question:
+    "Hoe vaak per week doen jullie dit, hoeveel tijd kost het per keer, en wanneer ben je tevreden? Een schatting is genoeg, dan zien we later wat het oplevert.",
+  after:
+    "Is het doel kwaliteit, stel deze vraag dan niet. Leg als maatstaf het laagste cijfer bij een blinde proef vast, met 8 als streefwaarde.",
+};
 const APART =
   "Niet iedereen mag alles zien. Laat de eigenaar dat deel naar een eigen map met eigen rechten verplaatsen en houd het tot die tijd in niet-lezen.txt. Zie setup/organisatie.md.";
-const WORDS =
-  "Welk woord betekent bij jullie iets anders dan een buitenstaander denkt? Bijvoorbeeld wat precies telt als klant, order of klaar.";
 // Vat eerst het hele gesprek samen. Deze vraag haalt op wat niemand vroeg.
-const CLOSE = "Wat klopt hier niet, en wat had ik moeten vragen?";
-
-const ask = (field, question, task) => ({ route: "nieuw", field, task, question });
+const CLOSE = {
+  question: "Wat klopt hier niet, en wat had ik moeten vragen?",
+  after: "Vat eerst alles samen, met je eigen aannames en wat nog open blijft. Zet bij een ja ook date op vandaag.",
+};
+const has = (v) => typeof v === "string" && !!v.trim();
+const ask = (field, q, more) => ({ route: "nieuw", field, ...(typeof q === "string" ? { question: q } : q), ...more });
+// Werk voor de agent. Wie dit aan de klant vraagt, maakt het gesprek onnodig lang.
+const self = (field, next, more) => ({ route: "zelf", field, ...more, next: "Geen vraag aan de klant. " + next });
 const design = ({ field, rows }) => ({
   route: "ontwerp",
   field,
@@ -36,24 +46,22 @@ const design = ({ field, rows }) => ({
 // Een bestaande inrichting krijgt dezelfde blauwdruk, met alleen de vragen die de map zelf niet beantwoordt.
 function company(p) {
   require("./blauwdruk.cjs").validate(p.architecture);
-  if (!p.goal?.trim()) return { ...ask("goal", FIRST), route: "bestaand" };
-  const talk = (field, question, more) => ({ ...ask(field, question), ...more, route: "bestaand" }),
-    open = missing(p),
-    o = open[0];
-  if (!p.name?.trim() || !p.about?.trim()) return talk(WHO[0], WHO[1], { after: WHO[2] });
-  if (!p.policy?.trim() || !p.access)
-    return talk("policy", LIMIT, { after: "Zet access op samen als iedereen alles mag zien, en anders op apart." });
-  if (o?.question && o.field !== "architecture.continuity") return talk(o.field, o.question, o);
-  if (!p.accept?.trim()) return talk("accept", GOOD, { after: "Zet het antwoord in de werkwijze van dat werk, bij de controle." });
-  if (!p.baseline?.trim()) return talk("baseline", COUNT);
-  if (!p.glossary) return talk("glossary", WORDS);
-  if (o?.question) return talk(o.field, o.question, o);
-  if (!p.closing?.trim()) return talk("closing", CLOSE);
-  const rights = p.access === "apart" ? { rechten: APART } : {};
-  if (o) return { ...design(o), ...rights };
+  const talk = (...a) => ({ ...ask(...a), route: "bestaand" }),
+    o = missing(p)[0];
+  if (!has(p.goal)) return talk("goal", FIRST);
+  if (!has(p.policy) || !p.access) return talk("policy", LIMIT);
+  if (!has(p.name) || !has(p.about))
+    return self("name", "Haal naam, aanbod en doelgroep uit de map of van de website en vul name, about en eventueel brands in. Vind je het nergens, vraag het dan.", { rows: ["name", "about"] });
+  if (o?.question && o.field !== "architecture.continuity") return talk(o.field, o);
+  if (!has(p.accept)) return talk("accept", GOOD, { after: "Zet het antwoord in de werkwijze van dat werk, bij de controle." });
+  if (!has(p.baseline)) return talk("baseline", COUNT);
+  if (o?.question) return talk(o.field, o);
+  if (!has(p.closing)) return talk("closing", CLOSE);
+  const more = { ...(p.access === "apart" ? { rechten: APART } : {}), open: unasked(p) };
+  if (o) return { ...design(o), ...more };
   return {
     route: "plan",
-    ...rights,
+    ...more,
     next: "Leg het plan voor volgens setup/optimaliseren.md. Neem de blauwdruk en de herzieningsdatum in AGENTS.md als eigen punt op.",
   };
 }
@@ -76,66 +84,54 @@ function guide(dir, given) {
       question: "Met welk afgeschermd team beginnen we?",
       guide: "setup/organisatie.md",
     };
-  const report = inspectProfile(p);
-  if (!p.goal?.trim()) return ask("goal", FIRST);
-  if (p.access !== "samen")
-    return ask("access", LIMIT);
-  // Eerst het bedrijf, dan pas de taak. Zo dient elke taak het doel en past zij in de keten.
-  const open = missing(p),
-    lack = (...names) => open.find((o) => names.some((n) => o.field === "architecture." + n)),
-    talk = (o) => ({ ...ask(o.field, o.question), ...o });
-  const gap = report.gaps.find((g) => g.field === "policy");
-  if (gap) return ask(gap.field, gap.question);
+  const report = inspectProfile(p),
+    open = missing(p),
+    lack = (n) => open.find((o) => o.field === "architecture." + n),
+    talk = (o) => ask(o.field, o);
+  if (!has(p.goal)) return ask("goal", FIRST);
+  if (p.access !== "samen" || !has(p.policy)) return ask("access", LIMIT);
   // Eerst lezen, dan pas vragen. Een voorstel dat iemand verbetert kost minder tijd dan een open vraag.
-  if (!p.sources?.length && p.documents !== "overslaan")
-    return ask(
-      "documents",
-      "Waar kan ik alvast over jullie lezen? Denk aan de website, een prijslijst of een afgeronde opdracht zonder namen. Overslaan mag.",
-    );
-  if (!p.name?.trim() || !p.about?.trim()) return { ...ask(WHO[0], WHO[1]), after: WHO[2] };
+  if (!has(p.name) || !has(p.about) || (!p.sources?.length && !has(p.documents))) return ask("documents", READ);
+  // Eerst het bedrijf, dan pas de taak. Zo dient elke taak het doel en past zij in de keten.
   if (lack("chain")) return talk(lack("chain"));
-  if (!p.tasks?.length && !p.example?.trim()) return ask("example", JOB);
+  if (!p.tasks?.length && !has(p.example)) return ask("example", JOB);
   if (!p.tasks?.length) {
     const choices = require("./werk.cjs").options(
       catalog.map((t) => ({ task: t.name, id: t.id })),
       p.example,
     );
-    return {
-      ...ask(
-        "tasks",
-        "Ik stel voor dat we hiermee beginnen. Klopt dat, of hoort er nog iets bij?",
-      ),
-      after: "Kies zelf de best passende taak en noem haar in de vraag.",
-      suggestions: choices.map((t) => t.task).slice(0, 5),
-    };
+    return self(
+      "tasks",
+      "Kies zelf de taak die dit werk oplevert en het doel dient. Staat zij niet in de catalogus, voeg haar dan toe aan custom volgens setup/vakrecept.md. Noem je keuze in de volgende vraag en zet ander werk uit de keten in later.",
+      { suggestions: choices.map((t) => t.task).slice(0, 5) },
+    );
   }
-  const wide = lack("truth", "decisions", "risks", "free", "expertise", "changes");
-  if (wide) return talk(wide);
-  const gone = report.gaps.find((g) => g.field !== "date");
-  if (gone) return ask(gone.field, gone.question, gone.task);
-  // Diepgang, nulmeting en uitsluitingen maken het beter. Overslaan mag, vergeten niet.
+  for (const k of ["decisions", "risks"]) if (lack(k)) return talk(lack(k));
+  const gone = report.gaps.filter((g) => g.task),
+    check = gone.filter((g) => ["owner", "accept"].includes(g.field));
+  if (check.length)
+    return ask("work", GOOD, {
+      tasks: [...new Set(check.map((g) => g.task))],
+      rows: ["owner", "accept", "notes"],
+      after: "Eén vraag voor alle taken samen. Wat zij bewust anders doen, gaat naar notes. Is er niets, laat notes dan weg.",
+    });
+  if (gone.length)
+    return self("work", "Vul input en output zelf in vanuit de keten en het voorbeeld, en leg ze voor bij de samenvatting.", {
+      tasks: [...new Set(gone.map((g) => g.task))],
+      rows: [...new Set(gone.map((g) => g.field))],
+    });
+  // Vakkennis is het werk van de architect. De specialist verbetert haar daarna.
   const deep = p.depth !== "later" && report.depth[0];
   if (deep)
-    return {
-      ...ask(deep.field, deep.question, deep.task),
-      ...({
-        stop: { known: p.work?.[deep.task]?.accept, after: DERIVE },
-        boundary: { known: p.architecture?.decisions, after: DERIVE },
-      }[deep.field] || {}),
-    };
-  if (p.baseline !== "overslaan" && !p.tasks.some((t) => p.work?.[t]?.measure))
-    return ask("measure", COUNT, p.tasks[0]);
-  if (!p.glossary) return ask("glossary", WORDS);
+    return self("vakkennis", "Onderzoek dit vak volgens setup/vakrecept.md en vul de onderdelen in bij custom. Kan het nu niet, zet dan depth op later. De taak blijft zichtbaar onvolledig.", {
+      task: deep.task,
+      missing: report.depth.filter((d) => d.task === deep.task).map(({ field, question }) => ({ field, question })),
+    });
+  if (p.baseline !== "overslaan" && !p.tasks.some((t) => p.work?.[t]?.measure)) return ask("measure", COUNT, { task: p.tasks[0] });
   if (lack("continuity")) return talk(lack("continuity"));
-  if (!p.later && !p.excluded)
-    return ask(
-      "later",
-      "Welk ander werk komt hierna in aanmerking, of wil je bewust buiten deze inrichting houden?",
-    );
-  if (!p.closing?.trim()) return ask("closing", CLOSE);
+  if (!has(p.closing)) return ask("closing", CLOSE);
   if (lack("choices")) return design(lack("choices"));
-  const date = report.gaps[0];
-  if (date) return ask(date.field, date.question);
+  if (report.gaps[0]) return self(report.gaps[0].field, "Zet date op de dag waarop de klant de samenvatting bevestigde.");
   if (loose)
     return {
       route: "map",
@@ -151,7 +147,8 @@ function guide(dir, given) {
         : []),
     ],
     depth: report.depth,
-    next: "Toon het plan in gewone taal en vraag “Mag ik precies deze inrichting aanmaken op de getoonde locaties?”",
+    open: report.unasked,
+    next: "Toon het plan in gewone taal, met wat nog niet is gevraagd. Vraag daarna: “Mag ik precies deze inrichting aanmaken op de getoonde locaties, er zelf drie proefopdrachten mee doen en de werkwijze verbeteren als die tegenvallen?”",
   };
 }
 // Een opgeleverde map begint met werk. Onderhoud is één regel, nooit een tweede intake.
@@ -160,7 +157,7 @@ function workplace(dir) {
     const r = require("./ritme.cjs").rhythm(dir);
     return {
       tasks: r.value.map((v) => v.task),
-      onderhoud: ["meting", "uitbreiden", "geen"].includes(r.first.kind)
+      onderhoud: ["meting", "vragen", "uitbreiden", "geen"].includes(r.first.kind)
         ? null
         : r.first,
     };

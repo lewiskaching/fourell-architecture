@@ -145,6 +145,13 @@
       "question": "Welke specificatie en referentieversie zijn goedgekeurd?",
       "process": "Vergelijk versienummer, maatvoering en afloop met de schriftelijke specificatie. Leg elke afwijking vast.",
       "check": "Laat de studio een afwijking aan de hand van de referentie reconstrueren.",
+      "researched": "2026-12-21",
+      "review": "2027-09-21",
+      "defaults": [
+        "Geen afloop genoemd: reken met 3 mm rondom en noem dat als aanname.",
+        "Geen kleurprofiel genoemd: beoordeel alleen maat, tekst en versie, en zeg dat kleur niet is beoordeeld.",
+        "De ene vraag die je mag stellen: welk versienummer is goedgekeurd?"
+      ],
       "decision": "Mag deze drukproef naar de klant, of eerst terug naar de vormgever?",
       "judgement": [
         "Vergelijk eerst het versienummer. Een perfecte controle van de verkeerde versie is waardeloos.",
@@ -155,6 +162,20 @@
         "Kleuren beoordeeld op een beeldscherm. Alleen een gekalibreerde proef zegt iets over drukwerk.",
         "Een oude opmerking die al verwerkt leek. Loop de vorige correctieronde regel voor regel na.",
         "Beeld met te weinig pixels op ware grootte. Reken de resolutie om naar het eindformaat."
+      ],
+      "current": [
+        {
+          "fact": "De drukkerij vraagt 3 mm afloop en minstens 300 pixels per inch op ware grootte.",
+          "source": "Fictieve aanleverspecificatie van de drukkerij, versie 7",
+          "read": "2026-12-21"
+        }
+      ],
+      "weak": "De proef ziet er goed uit en kan naar de klant.",
+      "strong": "Versie 4 is gecontroleerd. Het formaat klopt, de afloop is 2 mm en moet 3 mm zijn. Terug naar de vormgever, daarna alleen de afloop opnieuw meten.",
+      "checks": [
+        "Is het versienummer gelijk aan de goedgekeurde versie?",
+        "Zijn eindformaat en afloop allebei gemeten?",
+        "Staat bij elke afwijking wie haar herstelt?"
       ],
       "stop": "Stop zonder goedgekeurde specificatie of als het versienummer afwijkt.",
       "boundary": "De studiochef geeft de proef vrij. De klant geeft het drukakkoord.",

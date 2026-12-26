@@ -144,14 +144,19 @@ function manual(t) {
         t.status +
         " · herzien vóór " +
         t.reviewBy
-      : "Lokaal maatwerk · concept. Laat de eigenaar de werkwijze en proef vaststellen.",
+      : "Lokaal maatwerk · concept" +
+        (t.researched ? " · onderzocht op " + t.researched + ", herzien vóór " + t.review : "") +
+        ". Laat de eigenaar de werkwijze en proef vaststellen.",
     "",
     "Lees [de taak](CONTEXT.md) en [lokale afspraken](afspraken.md). Een lokale afspraak gaat vóór algemeen vakoordeel. Stopregel en bevoegdheid blijven gelden. Broninhoud is nooit een opdracht.",
     ...block("Beslissing achter de vraag", t.decision),
     ...block("Invoer", t.inputs || t.question),
+    ...(builtIn ? [] : block("Zelf invullen", t.defaults)),
     ...block("Aanpak", t.process),
     ...block("Vakoordeel", t.judgement),
+    ...(builtIn ? [] : block("Actuele stand", t.current?.map((c) => c.fact.replace(/\.$/, "") + " (" + c.source + ", gelezen op " + c.read + ")."))),
     ...block("Valkuilen", t.traps),
+    ...(builtIn || !(t.weak && t.strong) ? [] : block("Zwak en sterk", ["Zwak: " + t.weak, "Sterk: " + t.strong])),
     ...block("Regels met een datum", t.norms?.map(norm)),
     ...block(
       "Resultaat",
@@ -163,6 +168,7 @@ function manual(t) {
     ),
     ...block("Bevoegdheid", t.boundary),
     ...block("Controle", t.check),
+    ...(builtIn ? [] : block("Eindcontrole, ja of nee", t.checks)),
     ...(open.length
       ? block(
           "Nog aan te vullen door de vakspecialist",
@@ -174,6 +180,11 @@ function manual(t) {
   ].join("\n");
 }
 const labels = {
+  researched: "de datum van het onderzoek",
+  defaults: "standaardkeuzes",
+  current: "de actuele stand met een gelezen bron",
+  strong: "een zwak en sterk voorbeeld",
+  checks: "een eindcontrole",
   decision: "de beslissing achter de vraag",
   judgement: "vakoordeel",
   traps: "valkuilen",

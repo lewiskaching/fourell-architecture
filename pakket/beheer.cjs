@@ -99,6 +99,8 @@ function pick(p, id) {
       .map(({ domain, ...rest }) => rest),
     claims: (p.claims || []).filter((c) => tasks.includes(claimTasks(c)[0])),
     lessons: (p.lessons || []).filter((l) => tasks.includes(l.task)),
+    examples: (p.examples || []).filter((e) => tasks.includes(e.task)),
+    brands: zone.brands,
     glossary: zoned("glossary"),
     later: zoned("later"),
     excluded: zoned("excluded"),

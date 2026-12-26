@@ -54,28 +54,30 @@ Vraag: “Deze map is al ingericht. Zal ik nakijken of alles nog klopt, of wil j
 
 ## Route A. Nieuw inrichten
 
-1. **Gesprek.** Volg [het interview](setup/questionnaire.md). Begin met: “Stel, we zijn een jaar verder en dit werkt zoals je hoopt. Wat gaat er dan aantoonbaar beter in je bedrijf, en aan welk getal zie je dat? Noem er gerust twee.” Bewaar antwoorden in `_voorstel/profiel.json`, met dezelfde velden als [het voorbeeld](setup/voorbeeld.json). `node pakket/cli.cjs begeleid "MAP" "PROFIEL.json"` noemt steeds de volgende open vraag.
+1. **Gesprek.** Volg [het interview](setup/questionnaire.md). Zeg dat het hooguit twaalf vragen zijn. Begin met: “Stel, we zijn een jaar verder en dit werkt zoals je hoopt. Wat gaat er dan beter in je bedrijf, en waaraan zie je dat? Een getal mag, zoals minder uren. Kwaliteit mag ook, zoals werk dat een vakgenoot een 8 geeft.” Bewaar antwoorden in `_voorstel/profiel.json`, met dezelfde velden als [het voorbeeld](setup/voorbeeld.json). `node pakket/cli.cjs begeleid "MAP" "PROFIEL.json"` noemt steeds de volgende open vraag. Staat het werk niet in de catalogus, onderzoek het vak dan zelf met [het vakrecept](setup/vakrecept.md).
 2. **Rechten.** Mogen niet alle gebruikers alles zien, dan komt er per groep een aparte map. Volg [de organisatieroute](setup/organisatie.md).
 3. **Ontwerp.** Zegt `begeleid` dat het ontwerp aan de beurt is, volg dan [het ontwerp](setup/ontwerp.md). Dit is jouw werk, geen vraag aan de klant.
 4. **Voorstel.** Volg [de installatie](setup/uitvoeren.md). Toon de blauwdruk in gewone taal, wat elke taak oplevert, wie controleert en waar het stopt. Noem ook wat er nog ontbreekt.
-5. **Akkoord en uitvoeren.** Vraag: “Mag ik precies dit aanmaken in deze map?” Voer daarna alleen dat uit.
+5. **Akkoord en uitvoeren.** Vraag: “Mag ik precies dit aanmaken in deze map, er zelf drie proefopdrachten mee doen en de werkwijze verbeteren als die tegenvallen?” Voer daarna alleen dat uit.
 6. Ga naar [stap 2](#stap-2-keuren-en-opleveren).
 
 ## Route B. Bestaand optimaliseren
 
 1. **Grens.** Vraag: “Ik onderzoek deze map zonder iets te wijzigen en leg daarna een plan voor. Welke mappen of bestanden mag ik niet lezen?” Zet elk genoemd pad op een eigen regel in `_voorstel/niet-lezen.txt`, vóór je verder kijkt. De opdrachten slaan die plekken dan over. Open ze zelf ook niet.
 2. **Onderzoek.** Volg [optimaliseren](setup/optimaliseren.md) en toets de map aan [de norm](setup/norm.md). Zoek ook zelf op hoe het bedrijf werkt. Vertel in drie zinnen wat opvalt.
-3. **Gesprek.** Stel alleen de vragen uit [het interview](setup/questionnaire.md) waarop de map geen antwoord geeft. Leg je eigen lezing voor en laat die verbeteren.
+3. **Gesprek.** Stel alleen de vragen uit [het interview](setup/questionnaire.md) waarop de map geen antwoord geeft, hooguit tien. Leg je eigen lezing voor en laat die verbeteren. Vraag wel altijd naar grenzen, rechten, beslissers en een vervanger.
 4. **Ontwerp en plan.** Maak [het ontwerp](setup/ontwerp.md) en leg per punt voor wat er beter wordt, waaruit dat blijkt en wat er verandert. De klant kiest per punt. Mag niet iedereen alles zien, volg dan ook [aparte rechten](setup/optimaliseren.md#aparte-rechten).
-5. **Akkoord en uitvoeren.** Alleen de gekozen punten. Oude versies gaan naar `_archive`. Alles is in één keer terug te draaien.
+5. **Akkoord en uitvoeren.** Vraag ook of je daarna zelf drie proefopdrachten mag doen en de nieuwe werkwijze mag verbeteren als die tegenvallen. Voer alleen de gekozen punten uit. Oude versies gaan naar `_archive`. Alles is in één keer terug te draaien.
 6. Ga naar [stap 2](#stap-2-keuren-en-opleveren).
 
 ## Stap 2. Keuren en opleveren
 
-1. **Keuring.** Voer `node pakket/cli.cjs keuring "MAP"` uit. Herstel alles waar `wie` op `agent` staat en keur opnieuw, tot het oordeel “klaar voor de proef” is. Beantwoord ook zelf de vragen onder `beoordeel`, met een bestand als bewijs. Zonder Node loop je [de norm](setup/norm.md) met de hand na. Verandert een herstel iets wat niet in het akkoord zat, vraag dan opnieuw akkoord.
-2. **Instellingen.** Loop de lijst na voor de AI die de klant gebruikt: [Claude](instellingen/claude.md), [ChatGPT](instellingen/chatgpt.md) of [Gemini](instellingen/gemini.md). Jij wijst aan, de klant klikt zelf.
-3. **Leest de AI de map?** Laat de klant een **nieuwe chat** openen vanuit de eigen map, de map als vertrouwd bevestigen en vragen: “Welke taken ken je in deze map? Antwoord zonder bestanden te openen.” Noemt de AI geen taken, dan zijn de regels niet geladen en verzint zij straks gegevens. Ga dan niet verder.
-4. **Proef.** Laat de klant in die chat de echte opdracht uit het gesprek stellen. Beoordeel het antwoord met [de proeven](setup/acceptatie.md). Een vakspecialist geeft het oordeel, niet jij.
-5. **Overdracht.** Noem wat klaar is, wat nog openstaat, wie de map bijhoudt, wie dat overneemt en welke herzieningsdatum in `AGENTS.md` staat. Bied aan dat het onderhoud [vanzelf start](instellingen/claude.md#onderhoud-dat-vanzelf-start) als de klant met de Claude-app werkt. Zet anders de herinnering samen in de agenda.
+1. **Keuring.** Voer `node pakket/cli.cjs keuring "MAP"` uit en herstel alles waar `wie` op `agent` staat. Beantwoord ook zelf de vragen onder `beoordeel`, met een bestand als bewijs. Zonder Node loop je [de norm](setup/norm.md) met de hand na. Verandert een herstel iets wat niet in het akkoord zat, vraag dan opnieuw akkoord.
+2. **Blinde proef.** Laat nieuwe agents drie opdrachten van één zin doen en laat andere agents die beoordelen, volgens [de blinde proef](setup/acceptatie.md#blinde-proef-vóór-oplevering). Onder een 8 herstel je de map en probeer je een nieuwe opdracht. Leg cijfer en zwakste punt vast en keur opnieuw. Nu is het oordeel “klaar voor de proef”, of “onaf concept” als het na twee rondes onder een 8 bleef. Zeg dat dan ook zo.
+3. **Instellingen.** Loop de lijst na voor de AI die de klant gebruikt: [Claude](instellingen/claude.md), [ChatGPT](instellingen/chatgpt.md) of [Gemini](instellingen/gemini.md). Jij wijst aan, de klant klikt zelf.
+4. **Leest de AI de map?** Laat de klant een **nieuwe chat** openen vanuit de eigen map, de map als vertrouwd bevestigen en vragen: “Welke taken ken je in deze map? Antwoord zonder bestanden te openen.” Noemt de AI geen taken, dan zijn de regels niet geladen en verzint zij straks gegevens. Ga dan niet verder.
+5. **Proef door de klant.** Laat de klant in die chat de echte opdracht uit het gesprek stellen. Beoordeel het antwoord met [de vakproef](setup/acceptatie.md#vakproef-door-de-klant). Een vakspecialist geeft het oordeel, niet jij.
+6. **Reservekopie.** Vraag naar een plek op een ander apparaat. Voer na akkoord `node pakket/cli.cjs kopie "MAP" "PLEK"` uit. Dat kopieert, zet terug op een tijdelijke plek en vergelijkt alles. Meld wat is overgeslagen. Een kopie op dezelfde schijf telt niet.
+7. **Overdracht.** Noem het cijfer en het zwakste punt van de blinde proef, wat klaar is, wat nog niet is gevraagd, wat openstaat, wie de map bijhoudt, wie dat overneemt en welke herzieningsdatum in `AGENTS.md` staat. Bied aan dat het onderhoud [vanzelf start](instellingen/claude.md#onderhoud-dat-vanzelf-start) als de klant met de Claude-app werkt. Zet anders de herinnering samen in de agenda.
 
 Noem de installatie pas klaar als de keuring “klaar” geeft. Dat betekent ook dat de proef is geslaagd en een kopie is teruggezet. Is dat nog niet gebeurd, zeg dan precies wat er nog moet en wie dat doet.

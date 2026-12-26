@@ -551,4 +551,4 @@ function scan(dir) {
     fingerprint: hash(JSON.stringify(snapshot)),
   };
 }
-module.exports = { FIRST, WORK, INTAKE, OWN, target, start, scan, hash };
+module.exports = { FIRST, WORK, INTAKE, OWN, target, start, scan, shut, hash };

@@ -77,20 +77,21 @@ test("Herzieningen zijn gespreid en gevoelig werk komt het eerst aan de beurt", 
 
 test("Maatwerk krijgt dezelfde diepgang en ontbrekende diepgang blijft zichtbaar", () => {
   const p = example();
-  for (const k of ["decision", "judgement", "traps", "stop", "boundary", "cases"])
-    delete p.custom[0][k];
+  const full = structuredClone(p.custom[0]),
+    parts = ["researched", "decision", "defaults", "judgement", "current", "traps", "strong", "stop", "boundary", "checks", "cases"];
+  for (const k of [...parts, "review", "weak"]) delete p.custom[0][k];
   const thin = inspectProfile(p);
   assert.equal(thin.ready, true);
   assert.deepEqual(
     thin.depth.map((d) => d.field),
-    ["decision", "judgement", "traps", "stop", "boundary", "cases"],
+    parts,
   );
   assert.ok(thin.depth.every((d) => d.task === "Drukproef" && d.question));
   assert.match(
     generate(p)["teams/studio/drukproef/SKILL.md"],
     /Nog aan te vullen door de vakspecialist/,
   );
-  Object.assign(p.custom[0], {
+  Object.assign(p.custom[0], full, {
     decision: "Kan dit zonder herdruk de pers op?",
     judgement: ["Controleer eerst de afloop.", "Meet de gevouwen maat.", "Een zwarte tekst staat in één kleur."],
     traps: ["Een pdf op 100% kan verkleind zijn geplaatst."],
@@ -104,6 +105,16 @@ test("Maatwerk krijgt dezelfde diepgang en ontbrekende diepgang blijft zichtbaar
     skill = files["teams/studio/drukproef/SKILL.md"];
   assert.match(skill, /De studiochef keurt goed/);
   assert.match(skill, /Controleer eerst de afloop/);
+  // Het recept komt volledig in het dossier: tempo, eigen keuzes, gelezen bron, zwak en sterk, eindcontrole.
+  assert.match(skill, /onderzocht op 2026-12-21, herzien vóór 2027-09-21[\s\S]*## Zelf invullen[\s\S]*## Actuele stand[\s\S]*gelezen op 2026-12-21[\s\S]*## Zwak en sterk[\s\S]*## Eindcontrole, ja of nee/);
+  assert.match(files["beheer/ritme.md"], /Drukproef[^\n]*2027-09-21|2027-09-21[^\n]*Drukproef/);
+  for (const [bad, why] of [
+    [{ current: [{ fact: "x", source: "y" }] }, /read/],
+    [{ current: [{ fact: "x", source: "y", read: "2099-01-01" }] }, /read/],
+    [{ review: "2029-01-01" }, /hooguit een jaar/],
+    [{ review: undefined }, /researched/],
+  ])
+    assert.throws(() => inspectProfile({ ...p, custom: [{ ...p.custom[0], ...bad }] }), why);
   assert.doesNotMatch(skill, /Nog aan te vullen|Afkeuren met vindplaats/);
   assert.match(trial(p.custom[0]), /Afkeuren met vindplaats/);
   assert.throws(
@@ -119,4 +130,21 @@ test("Het taakcontract noemt de echte gevoeligheid en bevoegdheid", () => {
   assert.match(finance, /^bevoegdheid: concept$/m);
   assert.doesNotMatch(JSON.stringify(files), /ai-level|governance: internal/);
   assert.match(files["teams/studio/drukproef/CONTEXT.md"], /^gevoeligheid: onbeoordeeld$/m);
+});
+
+test("Een goedgekeurd voorbeeld staat bij de taak, en alleen de klant keurt het goed", () => {
+  const p = example(),
+    good = { task: "Drukproef", what: "Folder voorjaar", where: "Archief, map 12", take: "De rustige opbouw", leave: "Het oude logo", owner: "Studiochef", date: "2026-12-20" };
+  p.examples = [good];
+  p.brands = ["Zonneveld"];
+  const files = generate(p);
+  assert.match(files["teams/studio/drukproef/afspraken.md"], /Goedgekeurde voorbeelden[\s\S]*Folder voorjaar[\s\S]*Wel overnemen: De rustige opbouw[\s\S]*Niet overnemen: Het oude logo[\s\S]*Studiochef/);
+  assert.doesNotMatch(files["teams/marketing/advertenties/afspraken.md"], /Folder voorjaar/);
+  assert.match(files["CONTEXT.md"], /ware grootte en op telefoonformaat/);
+  assert.match(files["_templates/vakrecept.md"], /Zo werkt een senior/);
+  for (const k of ["owner", "date", "leave", "task"]) assert.throws(() => inspectProfile({ ...p, examples: [{ ...good, [k]: "" }] }), /Alleen de klant/);
+  // Een merknaam in de vakkennis wordt gemeld, een gewoon woord niet.
+  p.custom[0].traps.push("Bij Zonneveld is het blauw anders.");
+  assert.match(inspectProfile(p).warnings.join("\n"), /vakkennis van Drukproef noemt Zonneveld/);
+  assert.equal(inspectProfile({ ...p, brands: ["zonneveldje"] }).warnings.filter((w) => /noemt/.test(w)).length, 0);
 });

@@ -100,6 +100,8 @@ function run(args) {
       plan = lib.restore(dir, file);
     return cmd === "herstel" ? lib.commit(plan, id) : lib.visible(plan);
   }
+  if (cmd === "kopie" && args.length === 3) return require("./kopie.cjs").backup(dir, file);
+  if (cmd === "geschiedenis" && args.length === 2) return require("./kopie.cjs").history(dir);
   if (cmd === "keuring" && args.length === 2)
     return require("./keuring.cjs").inspect(dir);
   if (cmd === "blauwdruk" && (args.length === 2 || args.length === 3)) {
@@ -205,7 +207,7 @@ function run(args) {
     return done;
   }
   throw Error(
-    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, keuring MAP, blauwdruk PROFIEL.json [BESTAND.md], agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP, optimaliseer MAP [--akkoord ID] of terug MAP [--akkoord ID].",
+    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, keuring MAP, kopie MAP PLEK, geschiedenis MAP, blauwdruk PROFIEL.json [BESTAND.md], agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP, optimaliseer MAP [--akkoord ID] of terug MAP [--akkoord ID].",
   );
 }
 if (require.main === module) {
