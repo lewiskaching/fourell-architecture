@@ -19,13 +19,13 @@ Doe dit na de uitvoering en vóór je de map oplevert. Het akkoord op het plan g
 5. **Beproef het herstel met een nieuwe opdracht** over hetzelfde soort werk. De oude opdracht bewijst niets meer. Wijzig je na de laatste proef nog iets, dan telt het cijfer niet meer.
 6. **Na twee rondes nog onder een 8?** Stop dan. Lever de map op als onaf concept, met het cijfer en het zwakste punt.
 
-**Wat je mag herstellen.** Alleen de werkwijze en de vakkennis die jij maakte. Bedrijfsfeiten, grenzen, rechten, beslissers en originelen wijzig je niet. Ontbreekt daar iets, dan is het een vraag aan de klant. In een Fourell-werkmap gaat herstel via [de gewone wijziging](dagelijks.md#wijzigen-en-leren): bij eigen vakkennis in `custom`, bij een taak uit de catalogus als les met “blinde proef, nog te bevestigen” als eigenaar. Vertel achteraf wat je hebt hersteld. Herstel met een regel die voor elke volgende opdracht geldt, niet met een zin over deze ene. Een losse regel erbij is zelden de oplossing. Kijk eerst of een bestaande regel onduidelijk is.
+**Wat je mag herstellen.** Alleen de werkwijze en de vakkennis die jij maakte. Bedrijfsfeiten, grenzen, rechten, beslissers en originelen wijzig je niet. Ontbreekt daar iets, dan is het een vraag aan de klant. In een Fourell-werkmap gaat herstel via [de gewone wijziging](dagelijks.md#wijzigen-en-leren): bij eigen vakkennis in `custom`, bij een taak uit de catalogus als les met “blinde proef, nog te bevestigen” als eigenaar. Vertel achteraf wat je hebt hersteld. Herstel met een regel die voor elke volgende opdracht geldt, niet met een zin over deze ene. Een losse regel erbij is zelden de oplossing. Kijk eerst of een bestaande regel onduidelijk is of een lege plek voorschrijft waar een ervaren vakgenoot iets invult.
 
 **Geen tweede agent?** Laat de klant dan voor elke opdracht en elk oordeel een nieuwe chat openen, met dezelfde teksten. Kan ook dat niet, meld dan dat de blinde proef ontbreekt.
 
 **Vastleggen.** Zet onder `architecture.continuity` de velden `trial` (de datum), `grade` (het laagste cijfer van de laatste ronde, als tekst) en `weak` (het zwakste punt). Is de proef niet gedaan, zet dan `grade` op `ontbreekt` en de reden in `weak`. In een andere map heten ze in de kop van de blauwdruk `blindeproef`, `cijfer` en `zwakstepunt`. Zonder dit blijft het oordeel van [de keuring](norm.md) “nog niet klaar”.
 
-Een 8 van een AI is geen oordeel van een vakspecialist. Zeg dat er altijd bij.
+Een 8 van een AI is geen oordeel van een vakspecialist. Zeg dat er altijd bij. Het cijfer is ook grof: in onze proef legde een andere AI bij 5 van 12 dezelfde resultaten de grens van 8 anders. Het zwakste punt zegt daarom meer dan het cijfer.
 
 ## Vakproef door de klant
 

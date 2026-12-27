@@ -18,8 +18,8 @@ Mag het werk alleen door een bevoegd persoon gedaan worden, zoals een diagnose, 
 | --- | --- | --- |
 | Onderzocht op, herzien vóór | Vandaag, en een datum op het tempo van het vak: ongeveer 3 maanden bij snelle platformen, 6 tot 12 maanden bij duurzaam vak | `researched`, `review` |
 | Besluit | Het ene besluit waar het werk om draait | `decision` |
-| Zelf invullen | Per gegeven de standaardkeuze als de opdracht het niet zegt, en de ene vraag die je mag stellen als het echt niet zonder kan | `defaults` |
-| Zo werkt een senior | De stappen in de volgorde waarin een ervaren vakgenoot ze zet | `process` |
+| Zelf invullen | Per gegeven de gangbare keuze als de opdracht het niet zegt, als hele zin die zo in het werk past. Een lege plek voorschrijven is geen keuze. En de ene vraag die je mag stellen als het echt niet zonder kan | `defaults` |
+| Zo werkt een senior | De stappen in de volgorde waarin een ervaren vakgenoot ze zet, en de onderdelen die een ontvanger altijd verwacht | `process` |
 | Vakoordeel | Minstens drie regels met een grens of maat en de reden | `judgement` |
 | Actuele stand | Regels en maten die nu gelden, elk met de bron en de dag waarop jij die las | `current` met `fact`, `source`, `read` |
 | Valkuilen | Wat vaak misgaat en waaraan je dat vroeg ziet | `traps` |
