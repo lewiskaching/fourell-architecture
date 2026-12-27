@@ -6,7 +6,7 @@ const fs = require("node:fs"),
 const { wipe, copy, drop } = require("../pakket/bestand.cjs");
 const { execFileSync } = require("node:child_process");
 const { run, propose, apply } = require("../pakket/cli.cjs");
-const { start, scan } = require("../pakket/audit.cjs");
+const { start, scan, hash } = require("../pakket/audit.cjs");
 const { check } = require("../pakket/beheer.cjs");
 const { SETTINGS } = require("../pakket/onderdelen.cjs");
 
@@ -274,6 +274,26 @@ test("Een aangepaste registratie kan nooit een map of iets anders laten wissen",
     assert.throws(() => run(["terug", root, "--akkoord", run(["terug", root]).id]), /Ongeldige registratie/, JSON.stringify(step));
     assert.deepEqual(state(root), before);
   }
+  // Een koppeling naar buiten wordt nooit gevolgd, ook niet via een andere schuine streep of nadat een stap haar terugzet.
+  const other = company(t),
+    link = (at) => fs.symlinkSync(other, path.join(root, at), process.platform === "win32" ? "junction" : "dir"),
+    text = "Uurtarief\n";
+  put(other, "doel.md", text);
+  link("uit");
+  put(root, file, JSON.stringify({ ...body, steps: [{ kind: "write", name: "uit\\doel.md", old: null, sha: hash(text) }] }));
+  assert.throws(() => run(["terug", root]), /Ongeldige registratie/);
+  put(root, "map/uit/doel.md", text);
+  put(root, "_archive/" + day + "/kwaad/a.md", "x");
+  link("_archive/" + day + "/kwaad/uit");
+  put(root, file, JSON.stringify({ ...body, steps: [
+    { kind: "write", name: "map/uit/doel.md", old: null, sha: hash(text) },
+    { kind: "move", from: "map", to: "_archive/" + day + "/kwaad" },
+    { kind: "move", from: "elders", to: "map" },
+  ] }));
+  const { id } = run(["terug", root]);
+  assert.ok(id);
+  assert.throws(() => run(["terug", root, "--akkoord", id]), /Niet alles is teruggezet.*doel\.md/);
+  assert.equal(get(other, "doel.md"), text);
   // Ook de wisfunctie zelf weigert een map.
   assert.throws(() => drop(path.join(root, "raw")));
   assert.ok(has(root, "raw/gesprek.md"));

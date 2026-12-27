@@ -381,6 +381,8 @@ function undo(root, done) {
   const failed = [];
   for (const s of [...done].reverse())
     try {
+      // Opnieuw kijken, want een eerdere stap kan een koppeling hebben teruggezet.
+      for (const n of [s.name, s.from, s.to, s.old]) if (n) look(root, n);
       if (s.kind === "move") {
         folder(root, s.from);
         fs.renameSync(path.join(root, s.to), path.join(root, s.from));
@@ -543,7 +545,7 @@ function revert(dir, id) {
     steps = body.steps.filter((s) => s.kind === "move" || !isLog(s.name)),
     problems = [];
   // De registratie is een gewoon bestand in de klantmap en kan zijn aangepast.
-  const plain = (n) => typeof n === "string" && !path.isAbsolute(n) && !/^[a-z]:/i.test(n) && n.split(/[\\/]/).every((x) => x && x !== "." && x !== "..");
+  const plain = (n) => typeof n === "string" && !path.isAbsolute(n) && !/^[a-z]:/i.test(n) && !n.includes("\\") && n.split("/").every((x) => x && x !== "." && x !== "..");
   for (const s of body.steps) {
     const names = s.kind === "write" ? [s.name, ...(s.old ? [s.old] : [])] : s.kind === "move" ? [s.from, s.to] : [null];
     if (!names.every(plain)) throw Error("Ongeldige registratie in " + file + ".");
