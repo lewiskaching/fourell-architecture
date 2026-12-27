@@ -4,14 +4,15 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe } = require("../pakket/bestand.cjs");
 const { run } = require("../pakket/cli.cjs");
 const { inspect } = require("../pakket/keuring.cjs");
 const { scan } = require("../pakket/audit.cjs");
 const { version } = require("../package.json");
 
 function temp(t) {
-  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "Fourell meten ")));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell meten ")));
+  t.after(() => wipe(dir));
   return dir;
 }
 const put = (root, name, body) => {
@@ -41,8 +42,20 @@ test("Een keuzetabel telt de vaste bestanden plus het zwaarste dossier", (t) => 
   put(dir, "marketing/vak-7.md", LONG.repeat(3));
   assert.match(eight(dir).bewijs.join(), /marketing/);
   put(dir, "marketing/vak-7.md", LONG);
+  // Een aanbod van een paar bestanden per keuze telt per keuze, ook als de regel doorloopt.
+  const few = names.slice(0, 5),
+    bullets = (above, mark = (i) => "-") => "# Marketing\n\n" + above + "\n\n" + few.map((n, i) => mark(i) + " Lees [" + n + "](" + n + ".md)").join("\n") + "\n";
+  put(dir, "marketing/CONTEXT.md", bullets("Lees alleen wat bij de opdracht past."));
+  assert.equal(eight(dir), undefined);
+  put(dir, "marketing/CONTEXT.md", make("Kies het dossier dat past. Doorloop daarna de stappen uit de werkwijze.", "Dossier | Voor"));
+  assert.equal(eight(dir), undefined);
   // Bestanden die samen verplicht zijn, blijven samen tellen. Ook in een tabel, en ook bij twijfel.
   for (const text of [
+    bullets("Lees alleen de volgende bestanden:"),
+    bullets("Kies eerst de vorm. Doorloop daarna de stappen."),
+    bullets("Kies eerst de vorm.", (i) => i + 1 + "."),
+    make("Lees vooraf deze vijf bestanden.", "Bestand | Onderwerp", few),
+    "# Marketing\n\nKies het dossier dat past.\n\n- Offerte: lees [a](vak-1.md),\n  daarna [b](vak-2.md)\n  en ook [c](vak-3.md).\n- Klacht: lees [d](vak-4.md).\n",
     make("Lees deze bestanden altijd allemaal.", "Bestand | Opdracht"),
     make("Nodig voor ieder werk.", "Bestand | Waarom"),
     "# Marketing\n\nLees " + names.map((n) => "[" + n + "](" + n + ".md)").join(", ") + ".\n",
@@ -69,11 +82,29 @@ test("Wat bewust is uitgesloten mag ontbreken, een tikfout niet", (t) => {
   assert.doesNotMatch(JSON.stringify(run(["audit", dir])), /weg\.md/);
   // Lijkt de naam op iets dat er wel staat, dan is het waarschijnlijk een tikfout.
   put(dir, "niet-lezen.txt", "personel # mag ontbreken\n");
-  fs.rmSync(path.join(dir, "_voorstel"), { recursive: true });
+  wipe(path.join(dir, "_voorstel"));
   assert.equal(found().length, 1);
   assert.match(found()[0].action, /personeel/);
   // De eigenaar heeft het laatste woord. Anders blijft een map met dossier 1 en dossier 2 voor altijd geblokkeerd.
   put(dir, "niet-lezen.txt", "personel # mag ontbreken, nagekeken\n");
+  assert.deepEqual(found(), []);
+  // Een schuine streep of sterretje om de map heen sluit de map gewoon.
+  for (const line of ["/personeel", "personeel/*", "./personeel/**", "personeel//loon.md"]) {
+    put(dir, "niet-lezen.txt", line + "\n");
+    assert.deepEqual(found(), [], line);
+    assert.doesNotMatch(JSON.stringify(run(["audit", dir])), /weg\.md/, line);
+  }
+  // Ook een tikfout in de bovenliggende map, een andere plek of een ander bestandstype valt op.
+  put(dir, "HR/salarissen/lijst.md", "geheim");
+  put(dir, "beleid.md", "geheim");
+  for (const [line, hint] of [["Personel/loon.md", /personeel\/loon\.md/], ["salarissen", /HR\/salarissen/], ["beleid", /beleid\.md/], ["loon", /loon\.md/], ["personeel/laon.md", /loon\.md/], ["personeel/olon.md", /loon\.md/], ["personeel/../beleid.md", /bestaat niet/], ["pers*", /sterretje/], ["C:/map/personeel", /hoofdmap/]]) {
+    put(dir, "niet-lezen.txt", line + (/\.\./.test(line) ? "\n" : " # mag ontbreken\n"));
+    assert.equal(found().length, 1, line);
+    assert.match(found()[0].action, hint);
+  }
+  // Wat al onder een gesloten map valt of verborgen is, bestaat gewoon.
+  put(dir, ".prive/x.md", "geheim");
+  put(dir, "niet-lezen.txt", "personeel\npersoneel/loon.md\n.prive\n");
   assert.deepEqual(found(), []);
   // Verschijnt het bestand later, dan is het gewoon beschermd.
   put(dir, "niet-lezen.txt", "notitie.md # mag ontbreken\npersoneel\n");
@@ -126,7 +157,7 @@ test("Een logo kan mee in het plan en komt byte voor byte terug", (t) => {
   assert.ok(raw("merk/oud.jpg").equals(JPG));
 
   const refuse = (name, body, why) => {
-    fs.rmSync(path.join(dir, "_voorstel"), { recursive: true, force: true });
+    wipe(path.join(dir, "_voorstel"));
     plan([{ action: "nieuw", path: name, what }], { [name]: body });
     assert.throws(() => run(["optimaliseer", dir]), why, name);
   };

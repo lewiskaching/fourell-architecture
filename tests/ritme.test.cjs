@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe } = require("../pakket/bestand.cjs");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const { rhythm, agenda } = require("../pakket/ritme.cjs");
 const { template, assess } = require("../pakket/beheer.cjs");
@@ -10,8 +11,8 @@ const { scan } = require("../pakket/audit.cjs");
 const { generate, inspectProfile } = require("..");
 const today = "2026-12-22";
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell ritme "));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell ritme "));
+  t.after(() => wipe(dir));
   return dir;
 }
 function example() {

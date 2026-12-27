@@ -3,13 +3,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe } = require("../pakket/bestand.cjs");
 const { scan, start } = require("../pakket/audit.cjs");
 const { propose, apply, run } = require("../pakket/cli.cjs");
 const { generate, inspectProfile, catalog } = require("..");
 const example = () => structuredClone(require("../setup/voorbeeld.json"));
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fourell-proef-"));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é fourell-proef-"));
+  t.after(() => wipe(dir));
   return dir;
 }
 function write(root, file, data) {

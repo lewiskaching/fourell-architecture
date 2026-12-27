@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe } = require("../pakket/bestand.cjs");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const { prepare } = require("../pakket/werk.cjs");
 const { check } = require("../pakket/beheer.cjs");
@@ -11,8 +12,8 @@ const { generate, inspectProfile } = require("..");
 const today = new Date().toLocaleDateString("sv-SE");
 const rule = "teams/marketing/advertenties/afspraken.md";
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell rand "));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell rand "));
+  t.after(() => wipe(dir));
   return dir;
 }
 function example() {
@@ -219,7 +220,7 @@ test("Een onleesbare notitie wordt genoemd, een UTF-16-dossier wordt gelezen", (
   const map = setup(t);
   fs.writeFileSync(map.at("notitie.md"), Buffer.from("\ufeffTekst", "utf16le"));
   assert.throws(() => map.plan({ notes: { Advertenties: "N." } }), /notitie\.md/);
-  fs.rmSync(map.at("notitie.md"));
+  wipe(map.at("notitie.md"));
   const file = path.join(temp(t), "dossier.json");
   fs.writeFileSync(file, Buffer.from("\ufeff" + JSON.stringify(run(["proefblad", map.dir])), "utf16le"));
   assert.equal(run(["toets", map.dir, file]).verdict, "Geblokkeerd");
@@ -246,7 +247,7 @@ test("Een domeinmap zonder profiel volgt dezelfde route met een domeincode", (t)
   const zone = p.domains[0].id;
   run(["domeininstallatie", dir, file, zone, "--akkoord", run(["domeinplan", dir, file, zone]).id]);
   // Zo ziet een map van vóór 0.10.0 eruit.
-  fs.rmSync(path.join(dir, "beheer/profiel.json"));
+  wipe(path.join(dir, "beheer/profiel.json"));
   write({ ...p, revision: { date: today, owner: "Beheer", reason: "Nieuwe uitgave" } });
   assert.throws(() => run(["wijzigplan", dir, file]), /domein/);
   const { id } = run(["wijzigplan", dir, file, zone]);
@@ -278,7 +279,7 @@ test("Een wijziging die tegelijk met een andere loopt verliest nooit stil werk",
 
   fs.writeFileSync(at("beheer/wijziging.bezig"), "");
   assert.throws(() => change({ notes: { Advertenties: "Derde." } }), /andere wijziging/);
-  fs.rmSync(at("beheer/wijziging.bezig"));
+  wipe(at("beheer/wijziging.bezig"));
   assert.equal(change({ notes: { Advertenties: "Derde." } }).technical, true);
   assert.equal(fs.existsSync(at("beheer/wijziging.bezig")), false);
 });
@@ -306,8 +307,8 @@ test("De controle slaat het archief over", (t) => {
   const fs = require("node:fs"),
     path = require("node:path"),
     os = require("node:os");
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "fourell-archief-"));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "é fourell-archief-"));
+  t.after(() => wipe(root));
   fs.mkdirSync(path.join(root, "_archive", "2026-12-23"), { recursive: true });
   fs.writeFileSync(path.join(root, "AGENTS.md"), "# Start\n");
   fs.writeFileSync(
@@ -322,8 +323,8 @@ test("Een verwijzing naar een overgeslagen map is alleen kapot als het doel ontb
   const fs = require("node:fs"),
     path = require("node:path"),
     os = require("node:os");
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "fourell-bron-"));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "é fourell-bron-"));
+  t.after(() => wipe(root));
   fs.mkdirSync(path.join(root, "raw"));
   fs.writeFileSync(path.join(root, "raw", "gesprek met Rob.md"), "NIET-LEZEN");
   fs.writeFileSync(

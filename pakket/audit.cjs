@@ -24,7 +24,7 @@ function shut(root) {
     const file = path.join(root, name);
     if (!fs.existsSync(file)) continue;
     for (const raw of decode(fs.readFileSync(file)).split("\n")) {
-      const n = raw.replace(ABSENT, "").trim().replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/+$/, "");
+      const n = raw.replace(ABSENT, "").trim().replace(/[\\/]+/g, "/").replace(/^(\.?\/)+/, "").replace(/(\/\**)+$/, "");
       if (!n || n.startsWith("#")) continue;
       const mark = raw.match(ABSENT),
         old = out.get(fold(n));
@@ -42,6 +42,41 @@ function apart(a, b) {
     row = next;
   }
   return row[b.length];
+}
+// Twee omgewisselde letters zijn ook één tikfout.
+const close = (a, b) => Math.abs(a.length - b.length) < 3 && (apart(a, b) <= (b.length > 5 ? 2 : 1) || [...a].sort().join() === [...b].sort().join());
+// Een tikfout mag nooit stil betekenen dat iets toch wordt gelezen of gekopieerd. Ook niet als de plek mag ontbreken.
+function astray(root, shutters, names) {
+  const all = shutters.map((s) => fold(s.name)),
+    list = [...names].map((name) => ({ name, low: fold(name), p: fold(name).split("/") })),
+    seen = new Set(list.map((e) => e.low)),
+    // Alleen als de regel letterlijk klopt. Een pad met een omweg sluit niets af.
+    real = (name) => {
+      try {
+        return fold(path.relative(fs.realpathSync.native(root), fs.realpathSync.native(path.join(root, name))).replaceAll("\\", "/")) === fold(name);
+      } catch {
+        return false;
+      }
+    },
+    under = (x, or) => all.some((s) => (or && x === s) || x.startsWith(s + "/"));
+  return shutters.flatMap(({ name, absent, sure }) => {
+    const n = fold(name),
+      p = n.split("/"),
+      say = (action) => [{ name, action }];
+    if (/[*?:]/.test(n)) return say("Deze regel uit " + SHUT + " werkt niet. Noem de map of het bestand zelf, vanaf de hoofdmap en zonder sterretje.");
+    if (sure || seen.has(n) || under(n) || real(name)) return [];
+    // Bijna dezelfde naam op dezelfde plek, of precies deze naam ergens anders.
+    const near = list.find(({ low, p: q }) => {
+      const tail = q.slice(-p.length).join("/");
+      return (
+        ((q.length === p.length && q.every((x, i) => close(x, p[i]))) ||
+          tail === n || tail.replace(/(?<=[^/])\.[^./]+$/, "") === n) &&
+        !under(low, true)
+      );
+    });
+    if (near) return say("Deze plek uit " + SHUT + " bestaat niet, " + near.name + " wel. Controleer de schrijfwijze. Klopt zij toch, zet dan “ # mag ontbreken, nagekeken” achter de regel.");
+    return absent ? [] : say("Deze plek uit " + SHUT + " bestaat niet. Controleer de schrijfwijze. Klopt zij en is er nu niets, zet dan “ # mag ontbreken” achter de regel.");
+  });
 }
 const PACK = fs.realpathSync(path.join(__dirname, ".."));
 // Staat er een startpakket ín de klantmap, dan is dit de plek vanaf de hoofdmap. Anders null.
@@ -287,16 +322,7 @@ function scan(dir) {
     }
   }
   walk("", 0);
-  // Een tikfout mag nooit stil betekenen dat iets toch wordt gelezen. Ook niet als de plek mag ontbreken.
-  for (const { name: n, absent, sure } of shutters) {
-    if (seen.has(fold(n)) || sure) continue;
-    const near = [...entries.keys()].find(
-      (e) => path.posix.dirname(fold(e)) === path.posix.dirname(fold(n)) && !closedBy.has(fold(e)) && apart(fold(e), fold(n)) <= (n.length > 5 ? 2 : 1),
-    );
-    if (near) note("actie", "UITGESLOTEN", n, "Deze plek uit " + SHUT + " bestaat niet, " + near + " wel. Controleer de schrijfwijze. Klopt zij toch, zet dan “ # mag ontbreken, nagekeken” achter de regel.");
-    else if (!absent)
-      note("actie", "UITGESLOTEN", n, "Deze plek uit " + SHUT + " bestaat niet. Controleer de schrijfwijze. Klopt zij en is er nu niets, zet dan “ # mag ontbreken” achter de regel.");
-  }
+  for (const { name, action } of astray(root, shutters, entries.keys())) note("actie", "UITGESLOTEN", name, action);
   // Een overgeslagen map wordt niet gelezen. Of een verwijzing daarheen klopt, mag wel gezien worden.
   const closed = new Set(skipped.filter((n) => entries.get(n) === "dir"));
   const exists = (n) =>
@@ -552,4 +578,4 @@ function scan(dir) {
     fingerprint: hash(JSON.stringify(snapshot)),
   };
 }
-module.exports = { FIRST, WORK, INTAKE, OWN, target, start, scan, shut, fold, hash };
+module.exports = { FIRST, WORK, INTAKE, OWN, target, start, scan, shut, astray, fold, hash };

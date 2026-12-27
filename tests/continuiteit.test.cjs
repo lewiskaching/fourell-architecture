@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   path = require("node:path"),
   os = require("node:os");
+const { wipe } = require("../pakket/bestand.cjs");
 const { execFileSync } = require("node:child_process");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const { prepare } = require("../pakket/werk.cjs");
@@ -11,8 +12,8 @@ const { scan } = require("../pakket/audit.cjs");
 const { check } = require("../pakket/beheer.cjs");
 const { catalog, inspectProfile } = require("..");
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell test "));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell test "));
+  t.after(() => wipe(dir));
   return dir;
 }
 function example() {

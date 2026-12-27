@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe } = require("../pakket/bestand.cjs");
 const { catalog } = require("..");
 const { options, prepare } = require("../pakket/werk.cjs");
 const { propose, apply } = require("../pakket/cli.cjs");
@@ -40,8 +41,8 @@ test("Een langere term wint van een kortere term op dezelfde woorden", () => {
 });
 
 test("Begrippen van het bedrijf gaan alleen mee als ze in de vraag staan", (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell taal "));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell taal "));
+  t.after(() => wipe(dir));
   const p = structuredClone(require("../setup/voorbeeld.json"));
   p.sources[0].status = p.claims[0].status = "bevestigd";
   p.sources[0].review = "2099-01-01";

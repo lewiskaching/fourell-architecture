@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe, copy } = require("../pakket/bestand.cjs");
 const { propose, apply, run } = require("../pakket/cli.cjs");
 const { pick, check } = require("../pakket/beheer.cjs");
 const { validate, blueprint, PARTS } = require("../pakket/blauwdruk.cjs");
@@ -11,8 +12,8 @@ const { rhythm } = require("../pakket/ritme.cjs");
 const { generate } = require("..");
 const today = "2026-12-25";
 function temp(t) {
-  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "Fourell blauwdruk ")));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell blauwdruk ")));
+  t.after(() => wipe(dir));
   return dir;
 }
 function example() {
@@ -168,7 +169,7 @@ test("De keuring zakt op precies het punt dat kapot is", (t) => {
   assert.deepEqual(nrs(inspect(base, today)), []);
   const broken = (change) => {
     const dir = temp(t);
-    fs.cpSync(base, dir, { recursive: true });
+    copy(base, dir);
     change(dir);
     return nrs(inspect(dir, today));
   };
@@ -355,6 +356,23 @@ test("Nog open is geen antwoord, en een leeg bijveld houdt niets tegen", (t) => 
   assert.ok(made((a) => (a.decisions = [{ what: "Korting", who: "Weet ik niet" }])).nrs.includes(10));
   // Een echte regel die toevallig met geen of open begint, blijft een antwoord.
   assert.ok(!made((a) => (a.truth = [{ what: "Openstaande facturen", where: "Geen lijst, alleen het boekhoudpakket" }])).nrs.includes(10));
+  // Een zwakste punt is een gewone zin en mag met elk woord beginnen.
+  for (const weak of ["Geen concrete leverdatum in de offerte", "Nog niet elke prijs heeft een bron", "Open plek bij de leverdatum"])
+    assert.doesNotMatch(made((a) => Object.assign(a.continuity, { trial: today, grade: "8,5", weak })).said, /geen blinde proef/, weak);
+  assert.match(made((a) => Object.assign(a.continuity, { trial: today, grade: "6", weak: "Geen marge per optie" })).said, /onder een 8/);
+  for (const weak of ["Geen.", "Nog te bepalen", "Weet ik niet"])
+    assert.match(made((a) => Object.assign(a.continuity, { trial: today, grade: "8,5", weak })).said, /geen blinde proef/, weak);
+  // Ook als losse regel onder een kop telt een uitgebleven antwoord niet.
+  const dir = temp(t),
+    p = example();
+  apply(dir, p, propose(dir, p).id);
+  const f = "kennis/gebruik.md",
+    whole = fs.readFileSync(path.join(dir, f), "utf8");
+  assert.match(whole, /\n## Wie beslist\n/);
+  for (const [line, open] of [["> Weet ik niet.", true], ["> Nog te bepalen", true], ["> Nog niet gevraagd.", true], ["> Besproken. Hier is niets bekend.", false]]) {
+    put(dir, f, whole.replace(/(\n## Wie beslist\n\n)[\s\S]*?(?=\n## )/, "$1" + line + "\n"));
+    assert.equal(/wie wat beslist/.test(JSON.stringify(inspect(dir, today).open)), open, line);
+  }
   const empty = made((a) => {
     a.chain = [{ step: "Aanvraag", owner: "Verkoop", output: "", friction: "" }];
     a.continuity.place = "Een gedeelde map.";

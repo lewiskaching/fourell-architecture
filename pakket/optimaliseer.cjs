@@ -5,7 +5,7 @@ const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
 const { scan, hash, WORK, OWN } = require("./audit.cjs");
 const { hidden, today: now } = require("./scope.cjs");
-const { decode } = require("./bestand.cjs");
+const { decode, wipe } = require("./bestand.cjs");
 const { SETTINGS } = require("./onderdelen.cjs");
 const archive = require("./archief.cjs");
 const { version } = require("../package.json");
@@ -387,7 +387,7 @@ function undo(root, done) {
         prune(root, up(s.to));
       } else if (s.old) fs.copyFileSync(path.join(root, s.old), path.join(root, s.name));
       else {
-        fs.rmSync(path.join(root, s.name), { force: true });
+        wipe(path.join(root, s.name));
         prune(root, up(s.name));
       }
     } catch {
@@ -459,7 +459,7 @@ function commit(plan, id) {
       try {
         fs.renameSync(temp, path.join(root, at));
       } catch (e) {
-        fs.rmSync(temp, { force: true });
+        wipe(temp);
         throw e;
       }
       done.push({ kind: "write", name: at, old, sha: hash(s.body), ...(s.beeld ? { beeld: true } : {}) });
@@ -481,11 +481,11 @@ function commit(plan, id) {
       "Oude versies staan in `" + base + "`",
     ]);
   } catch (e) {
-    for (const [f, raw] of saved) raw === null ? fs.rmSync(f, { force: true }) : fs.writeFileSync(f, raw);
+    for (const [f, raw] of saved) raw === null ? wipe(f) : fs.writeFileSync(f, raw);
     const failed = undo(root, done);
     if (!failed.length) {
       for (const name of extra) {
-        fs.rmSync(path.join(root, name), { force: true });
+        wipe(path.join(root, name));
         prune(root, up(name));
       }
       try {
@@ -504,10 +504,10 @@ function commit(plan, id) {
   for (const s of plan.steps)
     if (s.body !== undefined) {
       const name = DRAFTS + "/" + (s.to || s.path);
-      fs.rmSync(path.join(root, name), { force: true });
+      wipe(path.join(root, name));
       prune(root, up(name));
     }
-  fs.rmSync(path.join(root, PLAN), { force: true });
+  wipe(path.join(root, PLAN));
   prune(root, WORK);
   const after = scan(root).summary;
   return {

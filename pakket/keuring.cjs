@@ -40,6 +40,8 @@ const front = (text) =>
   );
 // In een tabel mag een echte regel met “geen” beginnen. Alleen een antwoord dat uitblijft telt niet.
 const BLANK = /^\s*(\\?\[invullen|(nog (open|onbekend|te bepalen|niet (bekend|bepaald|gevraagd))|onbekend|weet ik niet|weten we niet|tbd)(?![\p{L}]))/iu;
+// Een zwakste punt of een reden is een gewone zin. Alleen een zin die niets zegt, telt niet.
+const said = (v) => /[\p{L}\p{N}]/u.test(v || "") && !BLANK.test(v) && !/^\W*(geen|nee|niets|niemand|open|n\.?v\.?t)\W*$/iu.test(v);
 // Een kop telt pas als eronder iets staat wat bij dit bedrijf hoort.
 // Dezelfde kop mag op twee plekken staan, met op de ene plek alleen een verwijzing.
 const parts = Object.values(PARTS);
@@ -57,18 +59,33 @@ function filled(text, title) {
             const cells = r.split(/(?<!\\)\|/).slice(1);
             return must.every((i) => cells[i]?.trim() && !/\[invullen/.test(cells[i]) && !BLANK.test(cells[i]));
           })
-        : /^> (?!\\?\[invullen)\S/m.test(body);
+        : body.split("\n").some((l) => /^> \S/.test(l) && ((part?.open && /^> Nog niet gevraagd/.test(l)) || !BLANK.test(l.slice(2))));
     });
 }
 // Een keuzetabel noemt dossiers waarvan een opdracht er één leest. Dat telt pas als de tekst het zegt. Bij twijfel telt alles mee.
 const word = (list) => new RegExp("(?<!\\p{L})(" + list + ")(?!\\p{L})", "iu");
-const TOGETHER = word("alle|allemaal|samen|verplicht|of meer|meerdere"),
-  PICK = word("kies|(lees|open|laad|gebruik|pak) (alleen|(hooguit |precies )?één)"),
+const DO = "lees|open|laad|gebruik|pak|neem|bekijk",
+  TOGETHER = word("alle|allemaal|samen|verplicht|of meer|meerdere|beide|allebei"),
+  PICK = word("kies|(" + DO + ") (alleen )?(hooguit |precies )?één"),
+  ONLY = word("(" + DO + ") alleen"),
+  READ = word(DO),
+  // Een rij stappen is geen rij keuzes.
+  STEPS = word("doorloop|stappen|volgorde"),
+  STEP = new RegExp("^\\s*\\d+[.)]\\s+(" + DO + ")(?!\\p{L})", "iu"),
   ALWAYS = word("altijd|elke?|iedere?"),
-  FITS = word("past|passende|hoort bij|welke?|wanneer"),
+  FITS = word("past|passende|juiste|hoort bij|nodig (hebt|is)|welke?|wanneer"),
   KEY = word("opdracht|taak|vraag|situatie|onderwerp|soort|type|vak|wanneer|als|voor");
 const TABLE = /^\s*\|/,
   LIST = /^\s*([-*+]|\d+[.)])\s|^\s{2,}\S/;
+// Een keuze kan over meer regels lopen. Wat inspringt, hoort bij de keuze erboven.
+function items(block) {
+  const list = [],
+    edge = block[0].search(/\S/);
+  for (const l of block)
+    if (!list.length || (/^\s*([-*+]|\d+[.)])\s/.test(l) && l.search(/\S/) <= edge)) list.push(l);
+    else list[list.length - 1] += "\n" + l;
+  return list;
+}
 function choices(text) {
   const lines = text.split("\n"),
     fixed = [],
@@ -86,8 +103,9 @@ function choices(text) {
       table = kind === TABLE,
       one =
         !TOGETHER.test(above) &&
-        (PICK.test(above) || (table && !ALWAYS.test(above) && (FITS.test(above) || KEY.test(block[0]))));
-    if (one) groups.push(table ? block.slice(2) : block);
+        (table || !(STEPS.test(above) || STEP.test(block[0]))) &&
+        (PICK.test(above) || (ONLY.test(above) && FITS.test(above)) || (table && !ALWAYS.test(above) && (FITS.test(above) || (!READ.test(above) && KEY.test(block[0])))));
+    if (one) groups.push(table ? block.slice(2) : items(block));
     else fixed.push(...block);
   }
   return { fixed: fixed.join("\n"), groups };
@@ -207,7 +225,7 @@ function inspect(dir, today = now()) {
   ], "Vraag het de klant en leg het vast in de blauwdruk.");
   // Eerst de blinde proef door twee andere AI's. Daarna pas is de klant aan zet.
   const grade = parseFloat((c.cijfer || "").replace(",", ".")),
-    tried = c.cijfer === NONE ? known(c.zwakstepunt) : recent(c.blindeproef) && grade > 0 && known(c.zwakstepunt),
+    tried = said(c.zwakstepunt) && (c.cijfer === NONE || (recent(c.blindeproef) && grade > 0)),
     weak = tried && grade < 8;
   if (!tried)
     point(11, "kwaliteit", "De uitkomst is bewezen", ["Er is geen blinde proef van het afgelopen jaar vastgelegd, met cijfer en zwakste punt"],

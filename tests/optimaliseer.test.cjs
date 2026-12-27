@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe, copy } = require("../pakket/bestand.cjs");
 const { execFileSync } = require("node:child_process");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const { start, scan } = require("../pakket/audit.cjs");
@@ -23,8 +24,8 @@ const state = (root, dir = "") =>
     return n === "_archive" ? [] : e.isDirectory() ? state(root, n) : [[n, get(root, n)]];
   });
 function company(t) {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "Fourell optimaal ")));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell optimaal ")));
+  t.after(() => wipe(root));
   put(root, "AGENTS.md", "# Start\n\n[Prijzen](prijzen v1.md) en [offerte](offerte.md) en [weg](bestaat-al-lang-niet.md)\n");
   put(root, "prijzen v1.md", "Uurtarief €60. Zie [offerte](offerte.md).\n");
   put(root, "offerte.md", "Gebruik `prijzen v1.md`.\n");
@@ -132,7 +133,7 @@ test("Het plan blijft binnen de map, spaart originelen en laat geen kapotte verw
   const root = company(t),
     outside = path.join(path.dirname(root), "buiten.md");
   const refuse = (changes, pattern, files) => {
-    fs.rmSync(path.join(root, "_voorstel"), { recursive: true, force: true });
+    wipe(path.join(root, "_voorstel"));
     plan(root, [point(...changes)], files);
     assert.throws(() => run(["optimaliseer", root]), pattern);
   };
@@ -173,7 +174,7 @@ test("Een uitgesloten plek krijgt ook een technisch leesverbod", (t) => {
   run(["optimaliseer", root, "--akkoord", run(["optimaliseer", root]).id]);
   const body = fs.readFileSync(path.join(root, file), "utf8");
   assert.deepEqual(JSON.parse(body), JSON.parse(wide(["Read(./personeel/**)"])));
-  fs.rmSync(path.join(root, ".claude"), { recursive: true });
+  wipe(path.join(root, ".claude"));
   // Een veilige versie van een eerdere ronde wordt aangevuld.
   put(root, file, wide([]));
   plan(root, [point({ action: "aanpassen", path: file, what })]);
@@ -181,7 +182,7 @@ test("Een uitgesloten plek krijgt ook een technisch leesverbod", (t) => {
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, file), "utf8")), JSON.parse(body));
   run(["terug", root, "--akkoord", run(["terug", root]).id]);
   assert.equal(fs.readFileSync(path.join(root, file), "utf8"), wide([]));
-  fs.rmSync(path.join(root, ".claude"), { recursive: true });
+  wipe(path.join(root, ".claude"));
   // Iets anders dan een leesverbod komt er niet door.
   for (const bad of [wide(["Bash(*)"]), JSON.stringify({ ...JSON.parse(body), hooks: {} }), JSON.stringify({ permissions: { ...SETTINGS.permissions, allow: ["Bash(*)"] } })]) {
     plan(root, [point({ action: "nieuw", path: file, what })], { [file]: bad });
@@ -189,7 +190,7 @@ test("Een uitgesloten plek krijgt ook een technisch leesverbod", (t) => {
   }
   // Eigen instellingen van de klant blijven van de klant.
   put(root, file, '{"hooks":{}}');
-  fs.rmSync(path.join(root, "_voorstel/nieuw"), { recursive: true });
+  wipe(path.join(root, "_voorstel/nieuw"));
   plan(root, [point({ action: "nieuw", path: "b.md", what })], { "b.md": "x" });
   assert.match(say(), /Vraag de eigenaar/);
   plan(root, [point({ action: "aanpassen", path: file, what })], {});
@@ -206,8 +207,8 @@ test("Een koppeling naar buiten wordt nergens gevolgd", (t) => {
 });
 
 test("Vakgenoten komen naast bestaande documenten en raken er geen aan", (t) => {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "Fourell kantoor ")));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell kantoor ")));
+  t.after(() => wipe(root));
   put(root, "Offertes/Offerte Bakker.docx", "WORD");
   const p = structuredClone(require("../setup/voorbeeld.json"));
   p.sources[0].status = p.claims[0].status = "bevestigd";
@@ -231,14 +232,14 @@ test("Vakgenoten komen naast bestaande documenten en raken er geen aan", (t) => 
 });
 
 test("Sporen van het gereedschap en het startpakket zelf tellen niet als klantinhoud", (t) => {
-  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "Fourell leeg ")));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell leeg ")));
+  t.after(() => wipe(root));
   put(root, "_voorstel/profiel.json", "{}");
   put(root, ".claude/settings.local.json", "{}");
   assert.equal(start(root).route, "nieuw");
   // Het pakket in de klantmap, zoals bij een kopie vanuit die map.
   const pack = path.join(root, "fourell-architecture");
-  for (const n of ["pakket", "package.json"]) fs.cpSync(n, path.join(pack, n), { recursive: true });
+  for (const n of ["pakket", "package.json"]) copy(n, path.join(pack, n));
   put(pack, "AGENTS.md", "# Pakket");
   const cli = (...a) => JSON.parse(execFileSync(process.execPath, [path.join(pack, "pakket/cli.cjs"), ...a], { cwd: root, encoding: "utf8" }));
   assert.equal(cli("begeleid", ".").route, "nieuw");
@@ -249,6 +250,6 @@ test("Sporen van het gereedschap en het startpakket zelf tellen niet als klantin
   assert.throws(() => start("pakket"), /buiten/);
   // Ook als het gereedschap vanaf een andere plek draait, is de kopie geen klantinhoud.
   assert.equal(scan(root).summary.markdown, 1);
-  fs.rmSync(path.join(root, "notitie.md"));
+  wipe(path.join(root, "notitie.md"));
   assert.equal(start(root).route, "nieuw");
 });

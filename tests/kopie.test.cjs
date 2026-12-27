@@ -5,10 +5,15 @@ const test = require("node:test"),
   os = require("node:os"),
   path = require("node:path"),
   { execFileSync, spawnSync } = require("node:child_process");
+const { wipe } = require("../pakket/bestand.cjs");
 const { run } = require("../pakket/cli.cjs");
+// Een eigen tijdelijke map, met een accent zoals bij een gebruikersnaam. Zo telt ook niets van een ander programma mee.
+const home = fs.mkdtempSync(path.join(os.tmpdir(), "kopie José "));
+for (const k of ["TEMP", "TMP", "TMPDIR"]) process.env[k] = home;
+test.after(() => wipe(home));
 const temp = (t) => {
-  const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "kopie-")));
-  t.after(() => fs.rmSync(d, { recursive: true, force: true }));
+  const d = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "é kopie-")));
+  t.after(() => wipe(d));
   return d;
 };
 const put = (dir, f, body) => {
@@ -42,6 +47,12 @@ test("Een kopie wordt teruggezet en vergeleken, en meldt wat is overgeslagen", (
   for (const n of ["HEAD", "objects/x", "refs/x"]) put(dir, "oud.bundel/" + n, "x");
   put(dir, "niet-lezen.txt", "personeel\nPriv\u00e9\n");
   assert.deepEqual(run(["kopie", dir, to]).overgeslagen.map((x) => x.plek.normalize("NFC")).sort(), [".git", "Priv\u00e9", "oud.bundel", "personeel"]);
+  // Een tikfout mag niet betekenen dat iets toch in de kopie komt.
+  put(dir, "niet-lezen.txt", "personel\n");
+  const count = fs.readdirSync(to).length;
+  assert.throws(() => run(["kopie", dir, to]), /niet-lezen\.txt[\s\S]*personeel/);
+  assert.equal(fs.readdirSync(to).length, count);
+  put(dir, "niet-lezen.txt", "personeel\n");
   assert.throws(() => run(["kopie", dir, path.join(dir, "beeld")]), /geen reservekopie/);
   assert.throws(() => run(["kopie", dir, path.join(to, "bestaat-niet")]), /bestaande plek/);
 });
@@ -63,7 +74,7 @@ test("Oude versies van Git worden doorzocht zonder ooit een waarde te tonen", (t
   git("add", "-A");
   git("commit", "-qm", "een");
   put(dir, "config.txt", "naam=x\n");
-  fs.rmSync(path.join(dir, "map met spatie"), { recursive: true });
+  wipe(path.join(dir, "map met spatie"));
   git("add", "-A");
   git("commit", "-qm", "twee");
   // Een vreemde map mag via haar eigen instellingen geen programma starten.
@@ -99,12 +110,88 @@ test("Oude versies van Git worden doorzocht zonder ooit een waarde te tonen", (t
   for (const [f, text] of [["objects/info/alternates", "//elders.invalid/deel"], ["worktrees/a/HEAD", "f".repeat(40)], ["refs/heads/kapot", "f".repeat(40)]]) {
     put(dir, ".git/" + f, text + "\n");
     assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, [".", "los"], f);
-    fs.rmSync(path.join(dir, ".git", f.startsWith("worktrees") ? "worktrees" : f), { recursive: true });
+    wipe(path.join(dir, ".git", f.startsWith("worktrees") ? "worktrees" : f));
   }
   assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, ["los"]);
   const pack = path.join(dir, ".git/objects");
-  for (const d of fs.readdirSync(pack)) if (/^[0-9a-f]{2}$/.test(d)) fs.rmSync(path.join(pack, d), { recursive: true });
+  for (const d of fs.readdirSync(pack)) if (/^[0-9a-f]{2}$/.test(d)) wipe(path.join(pack, d));
   const broken = run(["geschiedenis", dir]);
   assert.deepEqual([broken.nietOnderzocht, broken.blocked], [[".", "los"], true]);
   assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith("fourell-geschiedenis-")), []);
+});
+
+test("Een geschiedenis op een onverwachte plek of onder een andere naam telt niet als schoon", (t) => {
+  const git = (cwd, ...a) => execFileSync("git", ["-c", "user.name=x", "-c", "user.email=x@example.invalid", "-c", "core.autocrlf=false", "-c", "init.defaultBranch=main", ...a], { cwd, stdio: "pipe", encoding: "utf8" }).trim(),
+    key = "AKIA" + "Q".repeat(16),
+    look = (...p) => run(["geschiedenis", path.join(...p)]),
+    where = (r) => r.gevonden.map((x) => x.plek),
+    save = (dir, text) => (git(dir, "add", "-A"), git(dir, "commit", "-qm", text)),
+    dir = temp(t);
+  git(dir, "init", "-q");
+  put(dir, "klant/c.txt", key);
+  save(dir, "een");
+  // De map heet nu anders dan toen, alleen in hoofdletters.
+  fs.renameSync(path.join(dir, "klant"), path.join(dir, "tussen"));
+  fs.renameSync(path.join(dir, "tussen"), path.join(dir, "Klant"));
+  assert.deepEqual(where(look(dir, "Klant")), ["c.txt"]);
+  if (process.platform === "win32") assert.deepEqual(where(look(dir, "KLANT")), ["c.txt"]);
+  // Een vervangen versie en een zijtak die is opgeruimd, staan nog gewoon in de map.
+  const old = temp(t);
+  git(old, "init", "-q");
+  put(old, "c.txt", key);
+  save(old, "een");
+  const first = git(old, "rev-parse", "HEAD");
+  put(old, "c.txt", "schoon");
+  save(old, "twee");
+  git(old, "checkout", "-q", "--orphan", "los", first);
+  put(old, "c.txt", "schoon");
+  save(old, "een, opgeschoond");
+  git(old, "replace", first, git(old, "rev-parse", "HEAD"));
+  git(old, "checkout", "-q", "main");
+  git(old, "branch", "-qD", "los");
+  assert.deepEqual(where(look(old)), ["c.txt"]);
+  const side = temp(t);
+  git(side, "init", "-q");
+  put(side, "a.md", "x");
+  save(side, "een");
+  git(side, "checkout", "-qb", "zij");
+  put(side, "b.txt", key);
+  save(side, "erin");
+  wipe(path.join(side, "b.txt"));
+  save(side, "eruit");
+  git(side, "checkout", "-q", "main");
+  put(side, "a.md", "y");
+  save(side, "verder");
+  git(side, "merge", "-q", "--no-ff", "-m", "samen", "zij");
+  git(side, "branch", "-qd", "zij");
+  wipe(path.join(side, ".git/logs"));
+  assert.deepEqual(where(look(side)), ["b.txt"]);
+  // Een sleutel in de beschrijving van een versie is net zo goed gelekt.
+  git(side, "commit", "-q", "--allow-empty", "-m", "sleutel " + key);
+  const said = look(side);
+  assert.ok(where(said).includes("de beschrijving van een versie"));
+  assert.ok(!JSON.stringify(said).includes(key));
+  // Een kale geschiedenis zonder werkbestanden, in de map of als de map zelf.
+  const host = temp(t);
+  put(host, "AGENTS.md", "# x");
+  git(host, "clone", "-q", "--bare", old, path.join(host, "archief.bundel"));
+  assert.deepEqual(where(look(host)), ["archief.bundel/c.txt"]);
+  assert.deepEqual(where(look(host, "archief.bundel")), ["c.txt"]);
+  // Een doorverwijzing wordt niet gevolgd, maar wel gemeld. Een uitgesloten plek ook.
+  const link = temp(t);
+  put(link, "project/x.md", "x");
+  fs.symlinkSync(path.join(old, ".git"), path.join(link, "project/.git"), process.platform === "win32" ? "junction" : "dir");
+  assert.deepEqual([look(link).nietOnderzocht, look(link).blocked], [["project"], true]);
+  const shut = temp(t);
+  put(shut, "klant/c.txt", key);
+  git(path.join(shut, "klant"), "init", "-q");
+  save(path.join(shut, "klant"), "een");
+  put(shut, "niet-lezen.txt", "klant\n");
+  assert.deepEqual([look(shut).gevonden, look(shut).uitgesloten], [[], ["klant"]]);
+  assert.match(look(shut).vervolg, /klant/);
+});
+
+test("Het pakket gebruikt geen wis- of kopieerfunctie die bij een accent stil faalt", () => {
+  for (const f of fs.readdirSync("pakket").filter((n) => n.endsWith(".cjs")))
+    assert.doesNotMatch(fs.readFileSync(path.join("pakket", f), "utf8"), /\bfs\.(rmSync|cpSync)\(/, f);
 });

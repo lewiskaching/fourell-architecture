@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   path = require("node:path"),
   os = require("node:os");
+const { wipe } = require("../pakket/bestand.cjs");
 const { version } = require("../package.json");
 const { catalog, generate, context, inspectProfile } = require("..");
 const { pick, check, assess, template } = require("../pakket/beheer.cjs");
@@ -11,8 +12,8 @@ const { run, propose, apply } = require("../pakket/cli.cjs");
 const intake = () => structuredClone(require("../setup/domeinen.json"));
 const today = "2026-12-21";
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell team "));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell team "));
+  t.after(() => wipe(dir));
   return dir;
 }
 function setup(t) {

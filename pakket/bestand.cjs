@@ -59,10 +59,29 @@ function put(root, name, body) {
     fs.writeFileSync(temp, body, { flag: "wx", mode });
     fs.renameSync(temp, dest);
   } catch (e) {
-    if (e.code !== "EEXIST") fs.rmSync(temp, { force: true });
+    if (e.code !== "EEXIST") wipe(temp);
     throw e;
   }
   if (fs.readFileSync(dest, "utf8") !== body)
     throw Error("Controle na schrijven mislukt");
 }
-module.exports = { read, peek, decode, place, put };
+// Bij een pad met een accent wist fs.rmSync op Windows soms niets, zonder fout, en stopt fs.cpSync het programma.
+// Deze twee werken overal. Een koppeling wordt zelf gewist, nooit wat erachter zit.
+function wipe(at) {
+  let dir;
+  try {
+    dir = fs.lstatSync(at).isDirectory();
+  } catch (e) {
+    if (e.code === "ENOENT") return;
+    throw e;
+  }
+  if (!dir) return fs.unlinkSync(at);
+  for (const n of fs.readdirSync(at)) wipe(path.join(at, n));
+  fs.rmdirSync(at);
+}
+function copy(from, to) {
+  if (!fs.statSync(from).isDirectory()) return fs.copyFileSync(from, to);
+  fs.mkdirSync(to, { recursive: true });
+  for (const n of fs.readdirSync(from)) copy(path.join(from, n), path.join(to, n));
+}
+module.exports = { read, peek, decode, place, put, wipe, copy };

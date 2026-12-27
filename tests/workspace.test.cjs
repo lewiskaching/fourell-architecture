@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { generate, context, catalog, exportTo } = require("..");
 const fs = require("node:fs"),
   path = require("node:path");
+const { wipe } = require("../pakket/bestand.cjs");
 const p = {
   date: "2026-01-01",
   name: "../test",
@@ -41,7 +42,7 @@ test("Alle skills kunnen afzonderlijk worden gekozen", () => {
 });
 test("Tweede export overschrijft geen bestaande bestanden", (t) => {
   const dir = fs.mkdtempSync(path.resolve(".test-data-"));
-  t.after(() => fs.rmSync(dir, { recursive: true }));
+  t.after(() => wipe(dir));
   const root = exportTo(dir, p);
   assert.equal(path.dirname(root), dir);
   fs.writeFileSync(path.join(root, "AGENTS.md"), "Eigen tekst");
