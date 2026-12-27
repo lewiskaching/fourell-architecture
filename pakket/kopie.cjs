@@ -38,12 +38,15 @@ function walk(root, closed = [], history = false) {
       skipped.push({ plek: at, reden: "Niet leesbaar" });
       continue;
     }
+    // De geschiedenis van Git bevat ook oude versies van uitgesloten bestanden, onder welke mapnaam dan ook.
+    if (closed.length && history && (fold(path.posix.basename(at)) === ".git" || ["HEAD", "objects", "refs"].every((n) => rows.some((d) => fold(d.name) === fold(n))))) {
+      skipped.push({ plek: at, reden: "De geschiedenis van Git kan uitgesloten bestanden bevatten. Laat de eigenaar haar zelf veiligstellen" });
+      continue;
+    }
     for (const d of rows) {
       const rel = at ? at + "/" + d.name : d.name,
         low = fold(rel);
       if (closed.some((n) => low === n || low.startsWith(n + "/"))) skipped.push({ plek: rel, reden: "Staat in niet-lezen.txt. Laat de eigenaar dit zelf veiligstellen" });
-      // De geschiedenis bevat ook oude versies van uitgesloten bestanden.
-      else if (closed.length && history && d.name === ".git") skipped.push({ plek: rel, reden: "De geschiedenis van Git kan uitgesloten bestanden bevatten. Laat de eigenaar haar zelf veiligstellen" });
       else if (d.isDirectory()) dirs.push(rel), todo.push(rel);
       else if (d.isFile()) files.push(rel);
       else skipped.push({ plek: rel, reden: "Een doorverwijzing of bijzonder bestand" });
@@ -140,17 +143,23 @@ function program(root) {
 }
 // De instellingen van een vreemde map mogen hier geen programma starten en geen verbinding maken.
 const runner = (exe) => (repo, args) =>
-  spawnSync(exe, ["--no-pager", "-C", repo, "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-c", "log.showSignature=false", "-c", "core.quotePath=false", ...args], {
+  spawnSync(exe, ["--no-pager", "-C", repo, "-c", "safe.bareRepository=explicit", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-c", "log.showSignature=false", "-c", "core.quotePath=false", ...args], {
     cwd: path.dirname(exe),
     encoding: "utf8",
     maxBuffer: 1 << 28,
     windowsHide: true,
     env: { ...process.env, GIT_OPTIONAL_LOCKS: "0", GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "none", GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1" },
   });
-// Een geschiedenis die naar een andere plek wijst, wordt niet gevolgd.
+// Een geschiedenis die naar een andere plek wijst, wordt niet gevolgd. Git zou die plek anders zelf openen.
 const own = (dir) => {
   const at = path.join(dir, ".git");
-  return !fs.existsSync(at) || (fs.lstatSync(at).isDirectory() && !["commondir", "objects/info/alternates"].some((f) => fs.existsSync(path.join(at, f))));
+  if (!fs.existsSync(at)) return true;
+  return (
+    fs.lstatSync(at).isDirectory() &&
+    !["commondir", "objects/info/alternates"].some((f) => fs.existsSync(path.join(at, f))) &&
+    !fs.readdirSync(at, { withFileTypes: true }).some((d) => d.isSymbolicLink()) &&
+    !["config", "config.worktree"].some((f) => fs.existsSync(path.join(at, f)) && /^\s*\[\s*include|^[^#;]*\b(worktree|attributesfile|excludesfile|file)\s*=/im.test(fs.readFileSync(path.join(at, f), "utf8")))
+  );
 };
 function history(dir) {
   const root = target(dir),
@@ -170,14 +179,20 @@ function history(dir) {
       continue;
     }
     // Wat de klant uitsloot, wordt ook in oude versies niet doorzocht. Dat het er staat, moet hij wel weten.
-    const mine = closed.filter((n) => !repo || n.startsWith(fold(repo) + "/")).map((n) => (repo ? n.slice(fold(repo).length + 1) : n)),
-      spell = (n) => [...new Set([n.normalize("NFC"), n.normalize("NFD")])];
-    for (const n of mine)
-      if (git(at, ["rev-list", "--all", "-n1", "--", ...spell(n).map((x) => ":(icase,literal)" + x)]).stdout?.trim())
-        found.set("uitgesloten" + repo + n, { soort: "uitgesloten plek met oude versies, niet onderzocht", plek: (repo ? repo + "/" : "") + n });
-    const skip = mine.flatMap(spell).map((x) => ":(exclude,icase,literal)" + x);
+    // Vergelijk de namen hier, want Git behandelt hoofdletters met een accent anders.
+    const skip = new Set();
+    if (closed.length)
+      for (const n of (git(at, ["log", "--all", "--reflog", "--no-show-signature", "--diff-merges=first-parent", "--no-renames", "--relative", "--name-only", "--format=", "-z", "--", "."]).stdout || "").split("\0")) {
+        const name = n.trim(),
+          full = fold((repo ? repo + "/" : "") + name),
+          hit = name && closed.find((c) => full === c || full.startsWith(c + "/"));
+        if (!hit) continue;
+        const deep = hit.split("/").length - (repo ? repo.split("/").length : 0);
+        skip.add(name.split("/").slice(0, deep).join("/"));
+        found.set("uitgesloten" + hit, { soort: "uitgesloten plek met oude versies, niet onderzocht", plek: hit });
+      }
     for (const [kind, rule, loose] of KEYS) {
-      const r = git(at, ["log", "--all", "--reflog", "--text", "--no-ext-diff", "--no-textconv", "--no-show-signature", "--diff-merges=first-parent", "--no-renames", "--relative", "--name-only", "--format=%x00%h %as", ...(loose ? ["-i"] : []), "-G" + rule, "--", ".", ...skip]);
+      const r = git(at, ["log", "--all", "--reflog", "--text", "--no-ext-diff", "--no-textconv", "--no-show-signature", "--diff-merges=first-parent", "--no-renames", "--relative", "--name-only", "--format=%x00%h %as", ...(loose ? ["-i"] : []), "-G" + rule, "--", ".", ...[...skip].map((n) => ":(exclude,literal)" + n)]);
       if (r.status !== 0) {
         // Een lege geschiedenis is geen fout. Een geweigerde toegang wel.
         const any = git(at, ["rev-list", "--all", "-n1"]);
