@@ -50,6 +50,14 @@ Zet het plan in `_voorstel/plan.json`. Schrijf van ieder nieuw of aangepast best
 - Neem ontbrekende startbestanden uit norm 1 meteen op in het punt over de wegwijzer. Dan hoeft de klant daar niet later apart ja op te zeggen.
 - Neem altijd een punt **“De map blijft kloppen”** op. Dat bevat de blauwdruk, meestal als `kennis/architectuur.md`, en een logboek als dat er niet is. Het hoort bij het punt met de wegwijzer als dat er is, want `AGENTS.md` krijgt een verwijzing naar de blauwdruk, de grens voor AI, de beslissers, wat de AI zelf mag afmaken en deze regel: “Eerstvolgende herziening: DATUM. Is die datum voorbij, meld dat één keer kort. Onderhoud staat in de blauwdruk.”
 - Zet in `AGENTS.md` ook de ingang voor een korte opdracht: “Eén zin is genoeg als opdracht. Vul zelf aan wat ontbreekt, noem je aannames en stel hooguit één vraag, na het concept. Bij geld, recht, veiligheid, publicatie of verzending lever je alleen een concept en vraag je de bevoegde persoon.” Laat elke soort opdracht naar de juiste werkwijze wijzen, en voor een onbekend vak naar het vakrecept. Zet dat recept als `_templates/vakrecept.md` in de map, of op de plek waar de map al sjablonen heeft.
+- Neem deze drie alinea’s letterlijk op in de werkwijze die elke opdracht volgt. Zonder deze regels blijven concepten steken op open haken en losse cijfers.
+
+  > **Vul in wat je kunt, en laat zien wat je invulde.** Trek zelf de conclusie die uit de gegevens volgt. Een gangbare keuze in het vak schrijf je als hele zin of regel, met `[bevestigen]` erachter. Alleen wat niemand uit de opdracht, de map of het vak kan weten, zoals een naam, datum, prijs, meting of oorzaak, krijgt een korte invulplek. Wat hier niet nodig is, laat je weg.
+  >
+  > **Een tekst voor een ander is af.** Een brief, offerte, vacature of bericht zegt wat het voor de ontvanger betekent, wat die moet doen en wanneer er meer komt. Een voorwaarde, geldigheid of voorbehoud uit de afspraken staat in de tekst zelf, nooit alleen in je toelichting. Die toelichting staat er kort onder.
+  >
+  > **Lees als de ontvanger.** Lees de tekst zonder je toelichting. Spreekt zij zichzelf tegen, belooft zij iets wat nog niet vaststaat of mist er een antwoord? Wijs daarna bij elke afspraak en stijlregel die hier geldt de zin aan waarin je haar volgt.
+
 - Levert het werk beeld, ontwerp, video of documenten op, zet dan in de controle: “Bekijk het eindresultaat op ware grootte en op telefoonformaat. Valt als eerste op wat de kop belooft?” Geef goedgekeurde voorbeelden één vaste plek bij die werkwijze, met “wel overnemen”, “niet overnemen”, wie het goedkeurde en wanneer. Alleen de klant keurt een voorbeeld goed.
 - Heeft de klant plekken uitgesloten, neem dan in hetzelfde punt `niet-lezen.txt` in de hoofdmap op, met dezelfde regels. Zet in `AGENTS.md`: “Lees en doorzoek niets wat in niet-lezen.txt staat.” Neem ook `.claude/settings.json` op in dat punt, als “Claude kan de uitgesloten plekken niet openen of doorzoeken”. Schrijf daarvoor geen concept: het hulpmiddel zet de vaste inhoud erin en maakt de rechten alleen strenger. Andere AI's hebben alleen de afspraak, dus aparte rechten blijven nodig.
 - Verwijst `AGENTS.md` ergens niet naar, zoals het logboek of een losse notitie, voeg die verwijzing dan toe of stel archiveren voor. Wat niemand vindt, wordt niet gebruikt.
@@ -72,7 +80,7 @@ Een map beschermt niets. Wie bij de map kan, kan alles lezen, en de AI van die p
 - Noem in het plan welk deel niet voor iedereen is en waarom dat nu een risico is. Zet dit vooraan.
 - Laat de eigenaar dat deel zelf verplaatsen naar een plek met eigen rechten. Doe dat niet voor hem, want jij kunt de rechten niet controleren.
 - Houd het tot die tijd in `niet-lezen.txt` en noem in de blauwdruk alleen dat er een afgeschermd deel is, zonder inhoud.
-- Wil dat team ook met een AI werken, richt dan een tweede map in volgens [de organisatieroute](organisatie.md).
+- Wil dat team ook met een AI werken, richt dan een tweede map in met [een eigen gesprek per team](organisatie.md#een-eigen-gesprek-per-team).
 
 ## Het archief
 

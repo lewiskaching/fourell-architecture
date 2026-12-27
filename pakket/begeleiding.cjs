@@ -23,9 +23,13 @@ const GOOD =
 const COUNT = {
   question:
     "Hoe vaak per week doen jullie dit, hoeveel tijd kost het per keer, en wanneer ben je tevreden? Een schatting is genoeg, dan zien we later wat het oplevert.",
-  after:
-    "Is het doel kwaliteit, stel deze vraag dan niet. Leg als maatstaf het laagste cijfer bij een blinde proef vast, met 8 als streefwaarde.",
 };
+// Kwaliteit als doel heeft een eigen maatstaf. Naar uren vragen past daar niet bij.
+const quality = (p) => /vakgenoot|blinde proef|\bcijfer\b|\been (8|acht)\b/i.test(p.goal);
+const GRADE = "Het doel is kwaliteit. Neem als maatstaf het laagste cijfer bij de blinde proef, met 8 als streefwaarde. ";
+// Bij werk met prijzen moet vaststaan welke lijst geldt. Bij ander werk blijft dit een open punt.
+const prices = (p) =>
+  /prij[sz]|offert|tarie|calcul/i.test(JSON.stringify([p.goal, p.example, p.tasks, p.architecture?.chain])) && unasked(p).find((o) => o.field === "architecture.truth");
 const APART =
   "Niet iedereen mag alles zien. Laat de eigenaar dat deel naar een eigen map met eigen rechten verplaatsen en houd het tot die tijd in niet-lezen.txt. Zie setup/organisatie.md.";
 // Vat eerst het hele gesprek samen. Deze vraag haalt op wat niemand vroeg.
@@ -53,8 +57,9 @@ function company(p) {
   if (!has(p.name) || !has(p.about))
     return self("name", "Haal naam, aanbod en doelgroep uit de map of van de website en vul name, about en eventueel brands in. Vind je het nergens, vraag het dan.", { rows: ["name", "about"] });
   if (o?.question && o.field !== "architecture.continuity") return talk(o.field, o);
+  if (prices(p)) return talk("architecture.truth", prices(p));
   if (!has(p.accept)) return talk("accept", GOOD, { after: "Zet het antwoord in de werkwijze van dat werk, bij de controle." });
-  if (!has(p.baseline)) return talk("baseline", COUNT);
+  if (!has(p.baseline)) return quality(p) ? self("baseline", GRADE + "Zet dat in baseline.") : talk("baseline", COUNT);
   if (o?.question) return talk(o.field, o);
   if (!has(p.closing)) return talk("closing", CLOSE);
   const more = { ...(p.access === "apart" ? { rechten: APART } : {}), open: unasked(p) };
@@ -83,6 +88,7 @@ function guide(dir, given) {
       route: "domeinen",
       question: "Met welk afgeschermd team beginnen we?",
       guide: "setup/organisatie.md",
+      next: "Geef elk team een eigen lege map met een eigen _voorstel/profiel.json. Zet daarin access op samen, want binnen een team mag iedereen alles zien. Voer daarna per team begeleid uit op die map. Neem niets van het ene team over in het profiel van het andere.",
     };
   const report = inspectProfile(p),
     open = missing(p),
@@ -107,6 +113,7 @@ function guide(dir, given) {
     );
   }
   for (const k of ["decisions", "risks"]) if (lack(k)) return talk(lack(k));
+  if (prices(p)) return talk(prices(p));
   const gone = report.gaps.filter((g) => g.task),
     check = gone.filter((g) => ["owner", "accept"].includes(g.field));
   if (check.length)
@@ -127,9 +134,11 @@ function guide(dir, given) {
       task: deep.task,
       missing: report.depth.filter((d) => d.task === deep.task).map(({ field, question }) => ({ field, question })),
     });
-  if (p.baseline !== "overslaan" && !p.tasks.some((t) => p.work?.[t]?.measure)) return ask("measure", COUNT, { task: p.tasks[0] });
-  if (lack("continuity")) return talk(lack("continuity"));
+  if (p.baseline !== "overslaan" && !p.tasks.some((t) => p.work?.[t]?.measure)) return quality(p) ? self("measure", GRADE + "Zet dat bij work in measure en laat before weg.", { task: p.tasks[0] }) : ask("measure", COUNT, { task: p.tasks[0] });
+  const care = lack("continuity");
+  if (care?.question) return talk(care);
   if (!has(p.closing)) return ask("closing", CLOSE);
+  if (care) return self(care.field, "Vul place in vanuit de locatie van de map en noem het in het voorstel.", { rows: care.rows });
   if (lack("choices")) return design(lack("choices"));
   if (report.gaps[0]) return self(report.gaps[0].field, "Zet date op de dag waarop de klant de samenvatting bevestigde.");
   if (loose)

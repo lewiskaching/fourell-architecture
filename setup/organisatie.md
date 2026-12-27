@@ -2,6 +2,18 @@
 
 Gebruik deze route zodra meerdere teams verschillende informatie mogen zien, of wanneer de klant formeel bewijs voor ingebruikname verlangt. De verantwoordelijke voor de installatie bewaakt het gecombineerde profiel. Een team ontvangt uitsluitend zijn eigen uitvoer. Deze hulpmiddelen zijn lokaal en verlenen zelf geen leesrechten. Bij ontbrekende scheiding blijft de proef beperkt tot fictieve gegevens.
 
+## Een eigen gesprek per team
+
+Voor de meeste bedrijven is dit genoeg. Zo komt er nooit een bestand waarin gegevens van twee teams samen staan.
+
+1. Vraag welke teams elkaars gegevens niet mogen zien en hoe hun mappen heten. Maak na akkoord alleen die lege mappen aan. Zet niets in de map erboven, ook geen aantekeningen.
+2. Doorloop [route A](../BEGIN-HIER.md#route-a-nieuw-inrichten) per team, met `_voorstel/` in de eigen map. Zet `access` op `samen`, want binnen het team mag iedereen alles zien. Naam en aanbod neem je over. Gegevens, fouten en beslissers van een ander team nooit.
+3. Vertel de klant bij een antwoord dat alleen voor één team is, waar het wel en niet terechtkomt. Hoort een antwoord bij een ander team, leg het dan alleen daar vast.
+4. Zoek na de uitvoering in elke map naar namen, bedragen en regels van de andere teams. Dat mag niets opleveren.
+5. Meld dat aparte mappen niets afschermen totdat de beheerder de rechten heeft ingesteld. Laat elk team openen vanuit de eigen map, nooit vanuit de map erboven.
+
+De rest van dit document is voor formeel bewijs of één gecombineerd profiel onder een beheerder.
+
 ## 1. Bespreek de grenzen
 
 Vraag wie beslist, wie onafhankelijk controleert, welke gebruikers en bronnen onder de proef vallen, welke modellen op welke locatie mogen verwerken en wie bij twijfel de proef kan stilleggen. Leg aan wie persoonsgegevens, vertrouwelijke stukken of een gevoelige beslissing toebehoren. Bij verschillende leesrechten maak je aparte omgevingen, ook binnen één afdeling.
@@ -16,7 +28,7 @@ Een medewerker kan de voorgestelde lijst downloaden. Gebruik vanuit de startmap 
 
 ## 3. Richt een afgeschermde omgeving in
 
-Neem [het fictieve domeinprofiel](domeinen.json) als veldgids. Een domein is een groep gebruikers met dezelfde toegang. Gebruik voor elk domein een aparte lege locatie met door IT ingestelde rechten. Deel het gecombineerde profiel, de commandologs en de installatiemap van de beheerder nooit met een team. Een domein krijgt de eigen omschrijving, eigenaar, beleid, taakafspraken en toegewezen bronnen. Algemene profielvelden uit het gecombineerde bestand worden weggelaten. Controleer vrije tekst handmatig op informatie over andere teams.
+Neem [het fictieve domeinprofiel](domeinen.json) als veldgids. Een domein is een groep gebruikers met dezelfde toegang. Gebruik voor elk domein een aparte lege locatie met door IT ingestelde rechten. Deel het gecombineerde profiel, de commandologs en de installatiemap van de beheerder nooit met een team. Zet ook `architecture` en `closing` bij het domein zelf. Een domein krijgt de eigen omschrijving, eigenaar, beleid, taakafspraken en toegewezen bronnen. Algemene profielvelden uit het gecombineerde bestand worden weggelaten. Controleer vrije tekst handmatig op informatie over andere teams.
 
 Maak voor iedere taak, bron, begrip, latere kans en uitsluiting de toewijzing expliciet via `domain`. Een les volgt het domein van haar taak. Zet `architecture` bij het domein zelf. Een bedrijfsbrede blauwdruk noemt risico's en mensen van andere teams en wordt daarom geweigerd. Een overdracht of verwijzing tussen twee domeinen stopt de samenstelling. Laat voor een legitieme overdracht eerst een afzonderlijke, beperkte bron door de eigenaar vrijgeven. Gebruik bij gelijknamige taken in verschillende domeinen afzonderlijke profielen.
 

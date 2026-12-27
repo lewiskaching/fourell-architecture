@@ -90,9 +90,12 @@ const NONE = "ontbreekt"; // er was geen tweede agent, met de reden in weak
 const HEARD = ["truth", "decisions", "risks", "free", "expertise", "changes"],
   ALWAYS = ["decisions", "risks"];
 const CARE = {
-  question: "Wie gaan er met deze map werken, wie houdt haar bij, wie neemt dat over bij ziekte of vakantie, en waar staat de reservekopie?",
-  rows: ["users", "place", "owner", "deputy", "backup"],
-  after: "Vul place zelf in vanuit de locatie: één computer, een gedeelde map zoals OneDrive of SharePoint, of een server. Vraag dat alleen als je het niet kunt zien.",
+  users: "Wie gaan er met deze map werken, en met welke AI: Claude, ChatGPT of Gemini?",
+  owner: "Wie houdt haar bij?",
+  deputy: "Wie neemt dat over bij ziekte of vakantie?",
+  backup: "Waar staat de reservekopie?",
+  // Dit ziet de agent zelf aan de locatie.
+  place: "",
 };
 
 function validate(a) {
@@ -110,29 +113,24 @@ function validate(a) {
     if (a[k] === undefined) continue;
     const fields = Object.keys(cols);
     if (!Array.isArray(a[k]) || a[k].length > MOST) wrong(k + " is een lijst van hooguit " + MOST + " regels.");
-    for (const row of a[k])
-      if (
-        !row ||
-        typeof row !== "object" ||
-        need.some((f) => !text(row[f])) ||
-        Object.entries(row).some(([f, v]) => !fields.includes(f) || !text(v) || v.length > LONG)
-      )
+    a[k].forEach((row, i) => {
+      const own = row && typeof row === "object" ? row : {},
+        bad = [...need.filter((f) => !text(own[f])), ...Object.entries(own).filter(([f, v]) => !fields.includes(f) || !text(v) || v.length > LONG).map(([f]) => f)];
+      if (bad.length || own !== row)
         wrong(
-          "Een regel in " + k + " heeft de velden " + fields.join(", ") + ". Verplicht: " + need.join(" en ") +
-            ". Hooguit " + LONG + " tekens per veld.",
+          "Regel " + (i + 1) + " in " + k + (bad.length ? ", veld " + [...new Set(bad)].join(" en ") : "") + ". De velden zijn " + fields.join(", ") + ", met tekst van hooguit " + LONG +
+            " tekens. Verplicht: " + need.join(" en ") + ". Laat een ander onbekend veld weg.",
         );
+    });
   }
   if (Buffer.byteLength(daily({ architecture: a })) > TOTAL)
     wrong("truth, decisions, risks en free gaan bij iedere taak mee en zijn samen te lang. Kort de regels in en houd per onderdeel de belangrijkste over.");
   const c = a.continuity;
   if (c === undefined) return;
-  if (
-    !c ||
-    typeof c !== "object" ||
-    Array.isArray(c) ||
-    Object.entries(c).some(([f, v]) => !KEEP[f] || !text(v) || v.length > LONG)
-  )
-    wrong("continuity heeft als velden " + Object.keys(KEEP).join(", ") + ".");
+  if (!c || typeof c !== "object" || Array.isArray(c)) wrong("continuity is een object.");
+  const bad = Object.entries(c).filter(([f, v]) => !KEEP[f] || !text(v) || v.length > LONG).map(([f]) => f);
+  if (bad.length)
+    wrong("continuity, veld " + bad.join(" en ") + ". De velden zijn " + Object.keys(KEEP).join(", ") + ", met tekst tussen aanhalingstekens van hooguit " + LONG + " tekens, ook bij een cijfer.");
   if (c.grade !== undefined && c.grade !== NONE && !(/^\d+([.,]\d)?$/.test(c.grade) && +c.grade.replace(",", ".") >= 1 && +c.grade.replace(",", ".") <= 10))
     wrong("grade is het laagste cijfer van de blinde proef als tekst, van 1 tot en met 10, of " + NONE + " als er geen tweede agent was.");
   if ((c.grade !== undefined || c.trial !== undefined || c.weak !== undefined) && !(c.grade && c.weak && (c.trial || c.grade === NONE)))
@@ -142,6 +140,13 @@ function validate(a) {
   for (const f of ["restored", "tested", "trial"])
     if (c[f] > today()) wrong(f + " is de datum waarop dit echt is gedaan en ligt niet in de toekomst.");
 }
+// Alleen vragen wat nog ontbreekt. Zonder vraag vult de agent het zelf in.
+const care = (rows) => ({
+  field: "architecture.continuity",
+  question: rows.map((f) => CARE[f]).filter(Boolean).join(" "),
+  rows,
+  after: "Vul place zelf in vanuit de locatie: één computer, een gedeelde map zoals OneDrive of SharePoint, of een server. Zet de AI in tools.",
+});
 // Wat nog niet is besproken, in de volgorde van het gesprek.
 function missing(p) {
   const a = p.architecture || {},
@@ -150,7 +155,7 @@ function missing(p) {
   return ["chain", ...ALWAYS, "continuity", "choices"]
     .filter((k) =>
       k === "continuity"
-        ? !CARE.rows.every((f) => text(c[f]))
+        ? !Object.keys(CARE).every((f) => text(c[f]))
         : // Zonder keten of keuze is er geen ontwerp. Bij de rest mag het antwoord "niets" zijn.
           a[k] === undefined ||
           (["chain", "choices"].includes(k) && !a[k].length) ||
@@ -158,7 +163,7 @@ function missing(p) {
     )
     .map((k) =>
       k === "continuity"
-        ? { field: "architecture.continuity", ...CARE, rows: CARE.rows.filter((f) => !text(c[f])) }
+        ? care(Object.keys(CARE).filter((f) => !text(c[f])))
         : {
             field: "architecture." + k,
             question: PARTS[k].question,

@@ -9,7 +9,7 @@ const { prepare } = require("../pakket/werk.cjs");
 const { specialist } = require("../pakket/skills.cjs");
 const { scan } = require("../pakket/audit.cjs");
 const { check } = require("../pakket/beheer.cjs");
-const { catalog } = require("..");
+const { catalog, inspectProfile } = require("..");
 function temp(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell test "));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -103,10 +103,17 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   next("measure");
   p.baseline = "overslaan";
   next("architecture.continuity");
-  p.architecture.continuity = known.continuity;
+  const { place, ...people } = known.continuity;
+  p.architecture.continuity = people;
   next("closing");
   assert.ok(asked <= 12, asked + " vragen");
   p.closing = "Klopt.";
+  // De plek ziet de agent zelf.
+  own("architecture.continuity");
+  p.architecture.continuity = known.continuity;
+  // Een fout in het profiel noemt de regel en het veld.
+  assert.throws(() => inspectProfile({ ...p, architecture: { ...p.architecture, chain: [known.chain[0], { step: "Vraag", friction: "" }] } }), /Regel 2 in chain, veld .*friction/);
+  assert.throws(() => inspectProfile({ ...p, architecture: { ...p.architecture, continuity: { ...known.continuity, grade: 8 } } }), /veld grade/);
   // Het ontwerp is werk voor de architect, geen vraag aan de klant.
   assert.equal(ask().route, "ontwerp");
   assert.equal(ask().question, undefined);

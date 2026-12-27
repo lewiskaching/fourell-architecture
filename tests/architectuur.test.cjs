@@ -234,8 +234,16 @@ test("Een bestaande inrichting krijgt dezelfde blauwdruk, vragen en keuring", (t
     assert.deepEqual([ask().field, ask().known], ["architecture." + k, known[k]]);
     p.architecture.asked.push(k);
   }
+  // Bij werk met prijzen moet vaststaan welke lijst geldt.
+  next("architecture.truth");
+  p.architecture.truth = known.truth;
   next("accept");
   p.accept = "De planner ziet foto en prijs.";
+  // Is kwaliteit het doel, dan vraagt niemand naar uren.
+  const goal = p.goal;
+  p.goal = "Werk dat een vakgenoot een 8 geeft.";
+  assert.deepEqual([ask().route, ask().field, ask().question], ["zelf", "baseline", undefined]);
+  p.goal = goal;
   next("baseline");
   p.baseline = "Acht per week, 70 minuten per keer.";
   p.glossary = [{ term: "Klaar", meaning: "Het formulier is binnen", owner: "Planner" }];
@@ -243,6 +251,8 @@ test("Een bestaande inrichting krijgt dezelfde blauwdruk, vragen en keuring", (t
   const { users, place, ...rest } = known.continuity;
   p.architecture.continuity = { users, place };
   assert.deepEqual(ask().rows, ["owner", "deputy", "backup"]);
+  // Vraag niet opnieuw wat al bekend is.
+  assert.doesNotMatch(ask().question, /Wie gaan er/);
   p.architecture.continuity = { users, place, ...rest };
   asked++;
   assert.ok(asked <= 10, asked + " vragen");
@@ -254,7 +264,7 @@ test("Een bestaande inrichting krijgt dezelfde blauwdruk, vragen en keuring", (t
   p.architecture.choices = known.choices;
   assert.equal(ask().route, "plan");
   // Wat niet is gevraagd, staat open en verdwijnt niet stil.
-  assert.deepEqual(ask().open.map((o) => o.field), ["truth", "free", "expertise", "changes"].map((k) => "architecture." + k));
+  assert.deepEqual(ask().open.map((o) => o.field), ["free", "expertise", "changes"].map((k) => "architecture." + k));
   const plan = run(["blauwdruk", work]);
   for (const x of ["Loonstroken nooit lezen", "70 minuten", "Klaar: Het formulier"]) assert.ok(plan.includes(x), x);
   put(dir, "kennis/architectuur.md", plan);

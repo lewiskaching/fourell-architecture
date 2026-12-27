@@ -67,6 +67,7 @@ const contains = (parent, child) => {
   );
 };
 function target(dir) {
+  if (dir && !fs.existsSync(dir)) throw Error("Deze map bestaat nog niet. Maak haar na akkoord eerst leeg aan.");
   if (
     !dir ||
     fs.lstatSync(dir).isSymbolicLink() ||

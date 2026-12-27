@@ -249,7 +249,7 @@ function checkNotes(p, tasks) {
       hasText(l.example) !== hasText(l.expected)
     )
       throw Error(
-        "Een les vraagt een unieke code, date, task, owner, een korte situation en rule. Geef example en expected samen.",
+        "Een les vraagt een unieke code, date, task, owner, een situation en rule van elk hooguit 400 tekens. Geef example en expected samen.",
       );
     ids.add(l.id);
   }

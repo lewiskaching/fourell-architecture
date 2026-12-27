@@ -39,7 +39,7 @@ De Claude-app kan [een taak op deze computer plannen](https://code.claude.com/do
 1. Open **Code → Scheduled → New task**. Kies **Local** of **Set up manually** als de app daarnaar vraagt.
 2. Zet **Only on this computer** aan en kies bij **Local folder** de hoofdmap van de klant.
 3. Kies de stand **Manual**. Lezen gaat dan vanzelf. Iedere wijziging blijft wachten tot er iemand ja zegt.
-4. Kies **Weekly** en plak de opdracht die in de map in `beheer/ritme.md` staat.
+4. Kies **Weekly** en plak de opdracht die in de map in `beheer/ritme.md` staat. Heeft de map dat bestand niet, plak dan: “Doe het onderhoud van deze map. Wijzig niets en meld wat aandacht vraagt.”
 5. Klik één keer op **Run now** en lees het antwoord samen.
 
 De app moet open staan en de computer wakker zijn. Een gemiste beurt van de afgelopen zeven dagen haalt de app één keer in. Kies geen taak in de cloud, want die ziet de map op de computer niet.

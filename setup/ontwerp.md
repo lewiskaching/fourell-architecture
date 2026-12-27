@@ -85,7 +85,7 @@ herziening: "2027-03-25"
 ## Zo groeit de map
 ```
 
-`blindeproef`, `cijfer`, `zwakstepunt`, `vakproef`, `beoordelaar` en `hersteltest` komen pas in de kop als het echt is gebeurd. Is een onderdeel niet gevraagd, schrijf er dan `> Nog niet gevraagd.` onder. Dat mag bij de geldige gegevens, de vrije ruimte, de kennis in één hoofd en de veranderingen.
+In een Fourell-werkmap noemt `AGENTS.md` de vroegste herzieningsdatum van de blauwdruk en alle taken. Noem die aan de klant. `blindeproef`, `cijfer`, `zwakstepunt`, `vakproef`, `beoordelaar` en `hersteltest` komen pas in de kop als het echt is gebeurd. Is een onderdeel niet gevraagd, schrijf er dan `> Nog niet gevraagd.` onder. Dat mag bij de geldige gegevens, de vrije ruimte, de kennis in één hoofd en de veranderingen.
 
 ## Outputs
 

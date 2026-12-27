@@ -4,7 +4,7 @@ Voor de agent die een bedrijf leert kennen voordat hij iets ontwerpt. Een vraag 
 
 ## Zo voer je het gesprek
 
-- **Hooguit twaalf vragen bij een nieuwe map, tien bij een bestaande.** Zeg dat vooraf. Eén vraag per beurt. Stoppen en later verdergaan kan altijd.
+- **Hooguit twaalf vragen bij een nieuwe map, tien bij een bestaande.** Zeg dat vooraf. Eén onderwerp per beurt. De vraag naar plekken die je niet mag lezen, komt daar bij een bestaande map nog vóór. Werken er teams met verschillende rechten, dan komen er per volgend team hooguit negen bij. Stoppen en later verdergaan kan altijd.
 - **Eerst zelf zoeken, dan voorstellen, dan pas vragen.** Haal uit de map, de website en eerdere antwoorden wat er te vinden is en maak een concept: “Ik denk dat het zo loopt … Wat klopt hier niet?” Verbeteren kost de klant minder tijd dan bedenken.
 - **Vraag altijd naar grenzen, rechten, beslissers en een vervanger.** Die raad je nooit, ook niet als de map er iets over zegt.
 - **Vraag naar de laatste keer, niet naar hoe het hoort.** “Hoe ging het bij de laatste opdracht?” geeft feiten. “Hoe werken jullie?” geeft wensen.
@@ -28,9 +28,10 @@ Voor de agent die een bedrijf leert kennen voordat hij iets ontwerpt. Een vraag 
 | Eerste werk | Welk werk daaruit wil je als eerste uit handen geven? Vertel hoe de laatste keer verliep. | `example` | De eerste taak, met invoer en uitvoer |
 | Besluiten | Welke beslissingen mag alleen jij of een vaste collega nemen? Noem ook het bedrag of de grens waarboven dat geldt. | `decisions` | Waar iedere taak stopt |
 | Duurste fout | Welke fout heeft jullie tot nu toe het meest gekost, en waaraan had iemand hem eerder kunnen zien? | `risks` | De rem in de werkwijze en het moeilijkste proefgeval |
+| Geldige prijzen | In welke programma's en lijsten staan jullie klanten, prijzen en planning? Zeggen er twee iets anders, welke geldt dan, en wie past die aan? Alleen bij werk met prijzen. | `truth` | Waar de AI elk bedrag vandaan haalt |
 | Controle | Wie controleert het resultaat van dit werk, en waaraan ziet die persoon dat het goed is? Wat doen jullie hierin bewust anders dan anderen? | `owner`, `accept`, `notes` | De eindcontrole en de eigen regels |
 | Meting | Hoe vaak per week doen jullie dit, hoeveel tijd kost het per keer, en wanneer ben je tevreden? | `measure` of `baseline` | Het bewijs dat het iets oplevert |
-| Continuïteit | Wie gaan er met deze map werken, wie houdt haar bij, wie neemt dat over bij ziekte of vakantie, en waar staat de reservekopie? | `continuity` | Eigenaar, vervanger, kopie en herziening |
+| Continuïteit | Wie gaan er met deze map werken, en met welke AI: Claude, ChatGPT of Gemini? Wie houdt haar bij? Wie neemt dat over bij ziekte of vakantie? Waar staat de reservekopie? | `continuity`, `tools` | Eigenaar, vervanger, kopie en herziening |
 | Afsluiting | Wat klopt hier niet, en wat had ik moeten vragen? | `closing` | Wat niemand vroeg |
 
 - **Kwaliteit als doel.** Vraag dan niet naar uren. De maatstaf is het laagste cijfer bij [de blinde proef](acceptatie.md#blinde-proef-vóór-oplevering), met 8 als streefwaarde. Laat `before` weg, want dat cijfer is er nog niet.
@@ -45,7 +46,7 @@ Deze onderwerpen veranderen het ontwerp zelden. Weet je het al uit de map of het
 
 | Onderwerp | Veld | Vraag het zodra |
 | --- | --- | --- |
-| Geldige gegevens | `truth` | Twee bronnen iets anders zeggen. Vraag bij werk met prijzen altijd welke lijst geldt |
+| Geldige gegevens, bij werk zonder prijzen | `truth` | Twee bronnen iets anders zeggen |
 | Vrije ruimte | `free` | De AI vaker stopt dan nodig. Tot die tijd werkt zij alles uit tot en met een concept |
 | Kennis in één hoofd | `expertise` | Werk wacht op één persoon |
 | Verandering | `changes` | De eerste herziening begint. Is een verandering al gepland, vul `when` dan als datum in |

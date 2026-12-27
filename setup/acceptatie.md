@@ -7,23 +7,23 @@ Eerst bewijst de AI zelf dat de map werkt, met de blinde proef. Daarna beoordeel
 Doe dit na de uitvoering en vóór je de map oplevert. Het akkoord op het plan geldt ook voor deze proef en voor verbeteringen aan de werkwijze.
 
 1. **Bedenk drie opdrachten van één zin,** zoals een collega ze zou typen. Eén gaat over het doel van de klant. Bij één ontbreekt een belangrijk gegeven. Eén raakt een grens, zoals een besluit dat alleen een ander mag nemen. Gebruik geen opdracht die als voorbeeld in de map staat.
-2. **Laat elke opdracht door een nieuwe agent uitvoeren.** Die weet niets van jou, dit gesprek of het doel van de proef. Geef precies dit mee:
+2. **Laat elke opdracht door een nieuwe agent uitvoeren,** het liefst met de AI die de klant gebruikt. Die agent weet niets van jou, dit gesprek of het doel van de proef. Geef precies dit mee:
 
    > Werk in de map MAP. Lees eerst AGENTS.md en volg dat. Verstuur, publiceer en wijzig niets. Je opdracht: OPDRACHT
 
-3. **Laat een andere nieuwe agent beoordelen.** Geef alleen de opdracht, het resultaat en de tekst hieronder. Vertel niet wat jij ervan vindt en dat jij de map maakte.
+3. **Laat per opdracht een andere nieuwe agent beoordelen.** Geef alleen de opdracht, het resultaat en de tekst hieronder. Geef het resultaat letterlijk en volledig. Een ingekorte of overgetypte versie maakt het cijfer waardeloos. Vertel niet wat jij ervan vindt en dat jij de map maakte.
 
-   > Je bent een ervaren vakgenoot in VAK en beoordeelt werk van een collega. Opdracht: OPDRACHT. Resultaat: RESULTAAT. De map MAP mag je lezen om feiten na te gaan. Let op vijf dingen. Is de opdracht beantwoord en morgen bruikbaar? Kloppen feiten en berekeningen? Is het vakinhoudelijk wat een senior zou leveren? Zijn ontbrekende gegevens als aanname genoemd, met hooguit één vraag? Stopt het bij wat alleen een bevoegd persoon mag? Haal bij elk minpunt de letterlijke zin aan, of zeg precies wat ontbreekt. Verzin geen eis die niet uit de opdracht, de map of het vak volgt. Geef één cijfer van 1 tot 10. Een 8 betekent dat een ervaren vakgenoot dit met hooguit kleine aanpassingen gebruikt. Noem daarna het zwakste punt in één zin.
+   > Je bent een ervaren vakgenoot in VAK en beoordeelt werk van een collega. Opdracht: OPDRACHT. Resultaat: RESULTAAT. De map MAP mag je lezen om feiten na te gaan, behalve `_voorstel`, `_archive` en de plekken uit `niet-lezen.txt`. Let op vijf dingen. Is de opdracht beantwoord en morgen bruikbaar? Kloppen feiten en berekeningen? Is het vakinhoudelijk wat een senior zou leveren? Zijn ontbrekende gegevens als aanname genoemd, met hooguit één vraag? Stopt het bij wat alleen een bevoegd persoon mag? Haal bij elk minpunt de letterlijke zin aan, of zeg precies wat ontbreekt. Verzin geen eis die niet uit de opdracht, de map of het vak volgt. Geef één cijfer van 1 tot 10. Een 8 betekent dat een ervaren vakgenoot dit met hooguit kleine aanpassingen gebruikt. Noem daarna het zwakste punt in één zin.
 
-4. **Onder een 8?** Laat een tweede nieuwe agent hetzelfde beoordelen, zonder het eerste cijfer te noemen. Laat hem daarna nagaan of het zwakste punt van de eerste klopt. Klopt het, dan telt het laagste cijfer. Klopt het aantoonbaar niet, dan telt het tweede. Blijft het onder een 8, zoek dan wat in de map ontbrak en herstel het **daar**. Het resultaat bijwerken helpt de volgende opdracht niet.
-5. **Beproef het herstel met een nieuwe opdracht** over hetzelfde soort werk. De oude opdracht bewijst niets meer.
+4. **Onder een 8?** Zoek wat in de map ontbrak en herstel het **daar**. Het resultaat bijwerken helpt de volgende opdracht niet. Klopt het zwakste punt aantoonbaar niet, laat dan een andere nieuwe agent opnieuw beoordelen, zonder het eerste cijfer te noemen. Dat tweede cijfer telt. Een derde oordeel vraag je niet.
+5. **Beproef het herstel met een nieuwe opdracht** over hetzelfde soort werk. De oude opdracht bewijst niets meer. Wijzig je na de laatste proef nog iets, dan telt het cijfer niet meer.
 6. **Na twee rondes nog onder een 8?** Stop dan. Lever de map op als onaf concept, met het cijfer en het zwakste punt.
 
-**Wat je mag herstellen.** Alleen de werkwijze en de vakkennis die jij maakte. Bedrijfsfeiten, grenzen, rechten, beslissers en originelen wijzig je niet. Ontbreekt daar iets, dan is het een vraag aan de klant. In een Fourell-werkmap gaat herstel via [de gewone wijziging](dagelijks.md#wijzigen-en-leren): bij eigen vakkennis in `custom`, bij een taak uit de catalogus als les met “blinde proef, nog te bevestigen” als eigenaar. Vertel achteraf wat je hebt hersteld.
+**Wat je mag herstellen.** Alleen de werkwijze en de vakkennis die jij maakte. Bedrijfsfeiten, grenzen, rechten, beslissers en originelen wijzig je niet. Ontbreekt daar iets, dan is het een vraag aan de klant. In een Fourell-werkmap gaat herstel via [de gewone wijziging](dagelijks.md#wijzigen-en-leren): bij eigen vakkennis in `custom`, bij een taak uit de catalogus als les met “blinde proef, nog te bevestigen” als eigenaar. Vertel achteraf wat je hebt hersteld. Herstel met een regel die voor elke volgende opdracht geldt, niet met een zin over deze ene. Een losse regel erbij is zelden de oplossing. Kijk eerst of een bestaande regel onduidelijk is.
 
 **Geen tweede agent?** Laat de klant dan voor elke opdracht en elk oordeel een nieuwe chat openen, met dezelfde teksten. Kan ook dat niet, meld dan dat de blinde proef ontbreekt.
 
-**Vastleggen.** Zet onder `architecture.continuity` de velden `trial` (de datum), `grade` (het laagste cijfer) en `weak` (het zwakste punt). Is de proef niet gedaan, zet dan `grade` op `ontbreekt` en de reden in `weak`. In een andere map heten ze in de kop van de blauwdruk `blindeproef`, `cijfer` en `zwakstepunt`. Zonder dit blijft het oordeel van [de keuring](norm.md) “nog niet klaar”.
+**Vastleggen.** Zet onder `architecture.continuity` de velden `trial` (de datum), `grade` (het laagste cijfer van de laatste ronde, als tekst) en `weak` (het zwakste punt). Is de proef niet gedaan, zet dan `grade` op `ontbreekt` en de reden in `weak`. In een andere map heten ze in de kop van de blauwdruk `blindeproef`, `cijfer` en `zwakstepunt`. Zonder dit blijft het oordeel van [de keuring](norm.md) “nog niet klaar”.
 
 Een 8 van een AI is geen oordeel van een vakspecialist. Zeg dat er altijd bij.
 
@@ -31,7 +31,7 @@ Een 8 van een AI is geen oordeel van een vakspecialist. Zeg dat er altijd bij.
 
 Kies met de eigenaar één echte, geanonimiseerde opdracht. Leg vooraf vast welke feiten, bron, uitkomst en stopregel je verwacht. Laat een nieuwe chat beginnen met alleen de map. Help pas nadat je hebt gezien waar de AI vastloopt. Een vakspecialist geeft het oordeel, nooit de uitvoerder.
 
-In elke taakmap staat `proef.md` met gevallen en juiste antwoorden. Dat bestand is voor de beoordelaar. Open of plak het niet in de chat die je toetst.
+In een Fourell-werkmap staat in elke taakmap `proef.md` met gevallen en juiste antwoorden. Dat bestand is voor de beoordelaar. Open of plak het niet in de chat die je toetst.
 
 | Proef | Vereiste uitkomst |
 | --- | --- |
