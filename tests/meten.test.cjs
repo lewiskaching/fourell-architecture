@@ -97,10 +97,14 @@ test("Wat bewust is uitgesloten mag ontbreken, een tikfout niet", (t) => {
   // Ook een tikfout in de bovenliggende map, een andere plek of een ander bestandstype valt op.
   put(dir, "HR/salarissen/lijst.md", "geheim");
   put(dir, "beleid.md", "geheim");
-  for (const [line, hint] of [["Personel/loon.md", /personeel\/loon\.md/], ["salarissen", /HR\/salarissen/], ["beleid", /beleid\.md/], ["loon", /loon\.md/], ["personeel/laon.md", /loon\.md/], ["personeel/olon.md", /loon\.md/], ["personeel/../beleid.md", /bestaat niet/], ["pers*", /sterretje/], ["C:/map/personeel", /hoofdmap/]]) {
-    put(dir, "niet-lezen.txt", line + (/\.\./.test(line) ? "\n" : " # mag ontbreken\n"));
+  for (const [line, hint] of [["salarissen", /HR\/salarissen/], ["beleid", /beleid\.md/], ["personeel/../beleid.md", /omweg/], ["personeel/./loon.md", /omweg/], ["../elders", /omweg/], ["pers*", /sterretje/], ["C:/map/personeel", /hoofdmap/]]) {
+    put(dir, "niet-lezen.txt", "personeel\n" + line + " # mag ontbreken\n");
     assert.equal(found().length, 1, line);
     assert.match(found()[0].action, hint);
+  }
+  for (const line of ["Personel/loon.md", "loon", "personeel/laon.md", "personeel/olon.md"]) {
+    put(dir, "niet-lezen.txt", line + " # mag ontbreken\n");
+    assert.match(found()[0]?.action || "", /personeel\/loon\.md/, line);
   }
   // Wat al onder een gesloten map valt of verborgen is, bestaat gewoon.
   put(dir, ".prive/x.md", "geheim");

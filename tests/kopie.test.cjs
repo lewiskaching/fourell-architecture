@@ -186,6 +186,9 @@ test("Een geschiedenis op een onverwachte plek of onder een andere naam telt nie
   put(shut, "klant/c.txt", key);
   git(path.join(shut, "klant"), "init", "-q");
   save(path.join(shut, "klant"), "een");
+  // Een tikfout mag er ook hier niet toe leiden dat een uitgesloten plek wordt doorzocht.
+  put(shut, "niet-lezen.txt", "klnat\n");
+  assert.throws(() => look(shut), /niet-lezen\.txt[\s\S]*klant/);
   put(shut, "niet-lezen.txt", "klant\n");
   assert.deepEqual([look(shut).gevonden, look(shut).uitgesloten], [[], ["klant"]]);
   assert.match(look(shut).vervolg, /klant/);

@@ -4,7 +4,7 @@ const { version } = require("../package.json");
 const { generate, inspectProfile } = require("./workspace.cjs");
 const { target, start, scan, hash, WORK, INTAKE } = require("./audit.cjs");
 const { occupied } = require("./beheer.cjs");
-const { place, decode, wipe } = require("./bestand.cjs");
+const { place, decode, drop } = require("./bestand.cjs");
 function profile(file) {
   if (
     !file ||
@@ -201,7 +201,7 @@ function run(args) {
       work = path.join(target(dir), WORK);
     // Het profiel staat nu in beheer/profiel.json. De werkversie is niet meer nodig.
     if (path.resolve(file) === path.join(work, "profiel.json")) {
-      wipe(path.resolve(file));
+      drop(path.resolve(file));
       if (!fs.readdirSync(work).length) fs.rmdirSync(work);
     }
     return done;

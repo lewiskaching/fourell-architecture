@@ -5,7 +5,7 @@ const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
 const { scan, hash, WORK, OWN } = require("./audit.cjs");
 const { hidden, today: now } = require("./scope.cjs");
-const { decode, wipe } = require("./bestand.cjs");
+const { decode, drop } = require("./bestand.cjs");
 const { SETTINGS } = require("./onderdelen.cjs");
 const archive = require("./archief.cjs");
 const { version } = require("../package.json");
@@ -387,7 +387,7 @@ function undo(root, done) {
         prune(root, up(s.to));
       } else if (s.old) fs.copyFileSync(path.join(root, s.old), path.join(root, s.name));
       else {
-        wipe(path.join(root, s.name));
+        drop(path.join(root, s.name));
         prune(root, up(s.name));
       }
     } catch {
@@ -459,7 +459,7 @@ function commit(plan, id) {
       try {
         fs.renameSync(temp, path.join(root, at));
       } catch (e) {
-        wipe(temp);
+        drop(temp);
         throw e;
       }
       done.push({ kind: "write", name: at, old, sha: hash(s.body), ...(s.beeld ? { beeld: true } : {}) });
@@ -481,11 +481,11 @@ function commit(plan, id) {
       "Oude versies staan in `" + base + "`",
     ]);
   } catch (e) {
-    for (const [f, raw] of saved) raw === null ? wipe(f) : fs.writeFileSync(f, raw);
+    for (const [f, raw] of saved) raw === null ? drop(f) : fs.writeFileSync(f, raw);
     const failed = undo(root, done);
     if (!failed.length) {
       for (const name of extra) {
-        wipe(path.join(root, name));
+        drop(path.join(root, name));
         prune(root, up(name));
       }
       try {
@@ -504,10 +504,10 @@ function commit(plan, id) {
   for (const s of plan.steps)
     if (s.body !== undefined) {
       const name = DRAFTS + "/" + (s.to || s.path);
-      wipe(path.join(root, name));
+      drop(path.join(root, name));
       prune(root, up(name));
     }
-  wipe(path.join(root, PLAN));
+  drop(path.join(root, PLAN));
   prune(root, WORK);
   const after = scan(root).summary;
   return {
@@ -542,12 +542,15 @@ function revert(dir, id) {
   const { file, body } = last,
     steps = body.steps.filter((s) => s.kind === "move" || !isLog(s.name)),
     problems = [];
+  // De registratie is een gewoon bestand in de klantmap en kan zijn aangepast.
+  const plain = (n) => typeof n === "string" && !path.isAbsolute(n) && !/^[a-z]:/i.test(n) && n.split(/[\\/]/).every((x) => x && x !== "." && x !== "..");
+  for (const s of body.steps) {
+    const names = s.kind === "write" ? [s.name, ...(s.old ? [s.old] : [])] : s.kind === "move" ? [s.from, s.to] : [null];
+    if (!names.every(plain)) throw Error("Ongeldige registratie in " + file + ".");
+    for (const n of names) look(root, n);
+    if (s.kind === "write" && fs.lstatSync(path.join(root, s.name), { throwIfNoEntry: false })?.isDirectory()) throw Error("Ongeldige registratie in " + file + ".");
+  }
   for (const s of steps) {
-    for (const n of [s.name, s.from, s.to, s.old].filter(Boolean)) {
-      if (path.isAbsolute(n) || /^[a-z]:/i.test(n) || n.split(/[\\/]/).includes(".."))
-        throw Error("Ongeldige registratie in " + file + ".");
-      look(root, n);
-    }
     if (s.kind === "write") {
       const f = path.join(root, s.name);
       if (!fs.existsSync(f)) problems.push(s.name + " staat er niet meer");

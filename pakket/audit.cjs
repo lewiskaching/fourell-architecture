@@ -63,7 +63,7 @@ function astray(root, shutters, names) {
     const n = fold(name),
       p = n.split("/"),
       say = (action) => [{ name, action }];
-    if (/[*?:]/.test(n)) return say("Deze regel uit " + SHUT + " werkt niet. Noem de map of het bestand zelf, vanaf de hoofdmap en zonder sterretje.");
+    if (/[*?:]/.test(n) || p.some((x) => x === "." || x === "..")) return say("Deze regel uit " + SHUT + " werkt niet. Noem de map of het bestand zelf, vanaf de hoofdmap, zonder sterretje en zonder omweg met punten.");
     if (sure || seen.has(n) || under(n) || real(name)) return [];
     // Bijna dezelfde naam op dezelfde plek, of precies deze naam ergens anders.
     const near = list.find(({ low, p: q }) => {

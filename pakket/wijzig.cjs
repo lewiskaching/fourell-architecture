@@ -9,7 +9,7 @@ const {
   pick,
   taskState,
 } = require("./beheer.cjs");
-const { read, peek, put, wipe } = require("./bestand.cjs");
+const { read, peek, put, drop } = require("./bestand.cjs");
 const {
   realDate,
   inspectProfile,
@@ -391,7 +391,7 @@ function commit(plan, id) {
   try {
     result = write(plan);
   } finally {
-    wipe(lock);
+    drop(lock);
   }
   const after = check(plan.root);
   return { ...result, technical: after.technical, problems: after.problems };
@@ -442,11 +442,11 @@ function write(plan) {
         const old = before.get(name) ?? null;
         if (peek(root, name) === old) continue;
         if (old !== null) put(root, name, old);
-        else wipe(path.join(root, name));
+        else drop(path.join(root, name));
       } catch {
         failed.push(name);
       }
-    if (!failed.length) wipe(path.join(root, file));
+    if (!failed.length) drop(path.join(root, file));
     try {
       fs.rmdirSync(path.join(root, VERSIONS));
     } catch {

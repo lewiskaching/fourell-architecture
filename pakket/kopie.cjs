@@ -5,7 +5,7 @@ const fs = require("node:fs"),
   crypto = require("node:crypto"),
   { spawnSync } = require("node:child_process");
 const { target, shut, astray, fold } = require("./audit.cjs");
-const { wipe, copy: clone } = require("./bestand.cjs");
+const { drop, wipe, copy: clone } = require("./bestand.cjs");
 const { today } = require("./scope.cjs");
 const LIMIT = 200000; // ponytail: bestanden. Daarboven hoort een echt back-upprogramma
 const inside = (parent, child) => {
@@ -26,6 +26,11 @@ function digest(file) {
 }
 const SHUT = "Staat in niet-lezen.txt. Laat de eigenaar dit zelf veiligstellen",
   UNREAD = "Niet leesbaar";
+// Klopt een regel niet, dan komt er iets mee of wordt er iets doorzocht wat de eigenaar uitsloot. Stop dan vóór het begin.
+function sure(root, { dirs, files, skipped }) {
+  const doubt = astray(root, shut(root), [...dirs, ...files, ...skipped.map((x) => x.plek)]);
+  if (doubt.length) throw Error("Er is nog niets gedaan. Kijk eerst niet-lezen.txt na, want een plek die de eigenaar uitsloot is niet goed afgeschermd. " + doubt.map((x) => x.name + ": " + x.action).join(" "));
+}
 const sealed = (root) => shut(root).map((n) => fold(n.name));
 function walk(root, closed = [], history = false) {
   const files = [],
@@ -69,7 +74,7 @@ function duplicate(from, to, { files, dirs }) {
       sums.set(f, digest(path.join(from, f)));
     } catch (e) {
       if (e.code === "ENOSPC") throw Error("Er is te weinig ruimte op de plek van de kopie.");
-      wipe(path.join(to, f));
+      drop(path.join(to, f));
       skipped.push({ plek: f, reden: "Niet leesbaar of in gebruik" });
     }
   return { sums, skipped };
@@ -87,9 +92,8 @@ function backup(dir, to, date = today()) {
   const place = fs.realpathSync(to);
   if (inside(root, place)) throw Error("Een kopie in dezelfde map is geen reservekopie. Kies een andere plek.");
   if (inside(path.join(__dirname, ".."), place)) throw Error("Kies een plek buiten het startpakket.");
-  const seen = walk(root, sealed(root), true),
-    doubt = astray(root, shut(root), [...seen.dirs, ...seen.files, ...seen.skipped.map((x) => x.plek)]);
-  if (doubt.length) throw Error("Er is nog niets gekopieerd. Kijk eerst niet-lezen.txt na, anders komt iets mee wat de eigenaar uitsloot. " + doubt.map((x) => x.name + ": " + x.action).join(" "));
+  const seen = walk(root, sealed(root), true);
+  sure(root, seen);
   const base = path.join(place, path.basename(root) + "-reservekopie-" + date);
   let copy = base;
   for (let i = 2; fs.existsSync(copy); i++) copy = base + "-" + i;
@@ -211,6 +215,7 @@ function history(dir) {
     // Een doorverwijzing volgen we niet, en een onleesbare map kan van alles bevatten. Dat is nooit hetzelfde als niets gevonden.
     failed = skipped.filter((x) => x.reden !== SHUT && (x.reden === UNREAD || /(^|\/)\.git$/i.test(x.plek))).map((x) => x.plek.replace(/\/?\.git$/i, "") || "."),
     out = skipped.filter((x) => x.reden === SHUT).map((x) => x.plek);
+  sure(root, { dirs, files, skipped });
   // De map kan ook een onderdeel zijn van een grotere geschiedenis.
   for (let up = root; !closed.includes(".git") && !failed.includes(".") && !repos.some((r) => !r.base); up = path.dirname(up)) {
     if (fs.existsSync(path.join(up, ".git"))) repos.unshift({ at: path.join(up, ".git"), base: "", prefix: path.relative(up, root).replaceAll("\\", "/") });

@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
-const { wipe, copy } = require("../pakket/bestand.cjs");
+const { wipe, copy, drop } = require("../pakket/bestand.cjs");
 const { execFileSync } = require("node:child_process");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const { start, scan } = require("../pakket/audit.cjs");
@@ -252,4 +252,29 @@ test("Sporen van het gereedschap en het startpakket zelf tellen niet als klantin
   assert.equal(scan(root).summary.markdown, 1);
   wipe(path.join(root, "notitie.md"));
   assert.equal(start(root).route, "nieuw");
+});
+
+test("Een aangepaste registratie kan nooit een map of iets anders laten wissen", (t) => {
+  const root = company(t);
+  good(root);
+  run(["optimaliseer", root, "--akkoord", run(["optimaliseer", root]).id]);
+  const day = fs.readdirSync(path.join(root, "_archive")).find((n) => /^\d{4}-/.test(n)),
+    file = "_archive/" + day + "/ronde.json",
+    body = JSON.parse(get(root, file)),
+    before = state(root);
+  for (const step of [
+    { kind: "anders", name: "raw", from: "bestaat-niet", to: "AGENTS.md" },
+    { kind: "anders", name: ".", from: "bestaat-niet", to: "AGENTS.md" },
+    { kind: "write", name: ".", old: null, sha: "x" },
+    { kind: "write", name: "", old: null, sha: "x" },
+    { kind: "write", name: "raw", old: null, sha: "x" },
+    { kind: "move", from: "AGENTS.md" },
+  ]) {
+    put(root, file, JSON.stringify({ ...body, steps: [step] }));
+    assert.throws(() => run(["terug", root, "--akkoord", run(["terug", root]).id]), /Ongeldige registratie/, JSON.stringify(step));
+    assert.deepEqual(state(root), before);
+  }
+  // Ook de wisfunctie zelf weigert een map.
+  assert.throws(() => drop(path.join(root, "raw")));
+  assert.ok(has(root, "raw/gesprek.md"));
 });
