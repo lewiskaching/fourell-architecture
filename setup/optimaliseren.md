@@ -101,7 +101,7 @@ Een plan dat de gebruiker per punt kan aan- of uitzetten. Na akkoord: de aangepa
 
 ## Check
 
-De eigenaar bevestigt dat de veelgebruikte taak in een nieuwe chat het juiste antwoord geeft. De technische controle geeft na afloop geen nieuwe kapotte verwijzing. Elk gearchiveerd bestand staat in `_archive/_index.md`. De gebruiker kan alles in één keer terugdraaien.
+De eigenaar bevestigt dat de veelgebruikte taak in een nieuwe chat het juiste antwoord geeft. De technische controle geeft na afloop geen nieuwe kapotte verwijzing. Elk gearchiveerd bestand staat in `_archive/_index.md`. De gebruiker kan elke ronde terugdraaien, de laatste eerst. Test dat niet op de echte map. Laat zien dat `terug` de laatste ronde kan herstellen.
 
 ## Bereik van de technische controle
 
