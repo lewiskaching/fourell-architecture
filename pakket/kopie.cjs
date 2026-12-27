@@ -144,6 +144,8 @@ function program(root) {
 // Een geschiedenis die naar een andere plek wijst, wordt niet gevolgd. Git zou die plek anders zelf openen.
 function own(at) {
   if (!fs.lstatSync(at).isDirectory() || ["commondir", "reftable", "objects/info/alternates"].some((f) => fs.existsSync(path.join(at, f)))) return false;
+  // Extra werkmappen en onderdelen bewaren eigen versies die hier niet meekomen.
+  if (["worktrees", "modules"].some((f) => fs.existsSync(path.join(at, f)) && fs.readdirSync(path.join(at, f)).length)) return false;
   for (const todo = [at]; todo.length; ) {
     const dir = todo.pop();
     for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -162,7 +164,8 @@ function reader(exe, at) {
     if (!own(at)) throw Error("Deze geschiedenis wijst naar een andere plek");
     for (const f of ["HEAD", "packed-refs", "shallow", "refs", "logs"]) if (fs.existsSync(path.join(at, f))) fs.cpSync(path.join(at, f), path.join(dir, f), { recursive: true });
     fs.mkdirSync(path.join(dir, "refs"), { recursive: true });
-    const long = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).some((d) => d.isFile() && /^[0-9a-f]{64}\b/m.test(fs.readFileSync(path.join(d.parentPath, d.name), "utf8")));
+    const config = path.join(at, "config"),
+      long = fs.existsSync(config) && /^\s*objectformat\s*=\s*"?sha256/im.test(fs.readFileSync(config, "utf8"));
     fs.writeFileSync(path.join(dir, "config"), "[core]\n\tbare = true\n\trepositoryformatversion = 1\n" + (long ? "[extensions]\n\tobjectformat = sha256\n" : ""));
     fs.writeFileSync(path.join(dir, "leeg"), "");
     const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_/i.test(k)));
@@ -174,8 +177,8 @@ function reader(exe, at) {
         windowsHide: true,
         env: { ...clean, GIT_DIR: dir, GIT_OBJECT_DIRECTORY: path.join(at, "objects"), GIT_CONFIG_GLOBAL: path.join(dir, "leeg"), GIT_CONFIG_NOSYSTEM: "1", GIT_ATTR_NOSYSTEM: "1", GIT_OPTIONAL_LOCKS: "0", GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "none", GIT_TERMINAL_PROMPT: "0" },
       });
-      // Een mislukte zoekopdracht is nooit hetzelfde als niets gevonden.
-      if (r.error || r.status !== 0) throw Error("Git kon deze geschiedenis niet volledig lezen");
+      // Een mislukte zoekopdracht is nooit hetzelfde als niets gevonden. Ook een waarschuwing telt, zoals een kapotte verwijzing.
+      if (r.error || r.status !== 0 || r.stderr.trim()) throw Error("Git kon deze geschiedenis niet volledig lezen");
       return r.stdout;
     };
     return { git, done };
@@ -204,8 +207,11 @@ function history(dir) {
     let git, done;
     try {
       ({ git, done } = reader(exe, at));
-      // Zonder oude versies is er niets te zoeken.
-      if (!git(["rev-list", "--all", "--reflog", "-n1"]).trim()) continue;
+      // Zonder oude versies is er niets te zoeken. Losse inhoud zonder versie is wel een gat.
+      if (!git(["rev-list", "--all", "--reflog", "-n1"]).trim()) {
+        if (fs.readdirSync(path.join(at, "objects")).some((n) => n !== "info" && fs.readdirSync(path.join(at, "objects", n)).length)) throw Error("Er is inhoud zonder versie");
+        continue;
+      }
       const place = (name) => (name.startsWith(prefix) ? base + name.slice(prefix.length) : null),
         shutBy = (plek) => closed.find((c) => fold(plek) === c || fold(plek).startsWith(c + "/")),
         spec = [prefix ? ":(literal)" + prefix.slice(0, -1) : "."];
@@ -223,11 +229,13 @@ function history(dir) {
         spec.push(...[...skip].map((n) => ":(exclude,literal)" + n));
       }
       // Eerst alles in één keer. Meestal is er niets en is dat genoeg.
-      const any = git([...LOG, "--format=", "-i", "-G" + KEYS.map((k) => "(" + k[1] + ")").join("|"), "--", ...spec]).trim();
+      const any = git([...LOG, "--format=", "-i", "-G" + KEYS.map((k) => "(" + k[1] + ")").join("|"), "--", ...spec]);
+      // Een naam met een stuurteken kan zich voordoen als een versieregel.
+      if (any.split("\0").some((n) => n && n.charCodeAt(0) < 32)) throw Error("Een bestandsnaam is hier niet betrouwbaar te lezen");
       for (const [kind, rule, loose] of any ? KEYS : []) {
         let versie, datum;
         for (const part of git([...LOG, "--format=%x01%h %as", ...(loose ? ["-i"] : []), "-G" + rule, "--", ...spec]).split("\0")) {
-          const text = part.replace(/^\n+/, "");
+          const text = part.replace(/^\n/, "");
           if (text.startsWith("\x01")) [versie, datum] = text.slice(1).trim().split(" ");
           else if (text) {
             const plek = place(text);

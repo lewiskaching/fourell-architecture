@@ -96,9 +96,12 @@ test("Oude versies van Git worden doorzocht zonder ooit een waarde te tonen", (t
   fs.mkdirSync(path.join(dir, "map met spatie"));
   assert.deepEqual(run(["geschiedenis", path.join(dir, "map met spatie")]).gevonden.map((x) => x.plek), ["notitie.md"]);
   // Een beschadigde of verwijzende geschiedenis is niet hetzelfde als niets gevonden.
-  put(dir, ".git/objects/info/alternates", "//elders.invalid/deel\n");
-  assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, [".", "los"]);
-  fs.rmSync(path.join(dir, ".git/objects/info/alternates"));
+  for (const [f, text] of [["objects/info/alternates", "//elders.invalid/deel"], ["worktrees/a/HEAD", "f".repeat(40)], ["refs/heads/kapot", "f".repeat(40)]]) {
+    put(dir, ".git/" + f, text + "\n");
+    assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, [".", "los"], f);
+    fs.rmSync(path.join(dir, ".git", f.startsWith("worktrees") ? "worktrees" : f), { recursive: true });
+  }
+  assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, ["los"]);
   const pack = path.join(dir, ".git/objects");
   for (const d of fs.readdirSync(pack)) if (/^[0-9a-f]{2}$/.test(d)) fs.rmSync(path.join(pack, d), { recursive: true });
   const broken = run(["geschiedenis", dir]);
