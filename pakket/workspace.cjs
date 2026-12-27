@@ -86,6 +86,9 @@ function generate(p) {
     if (catalog.includes(t) && t.status === "ingetrokken")
       throw Error("Ingetrokken skill: " + t.name);
   if (!tasks.length || !p.name?.trim()) throw Error("Onvolledige intake");
+  // Alleen de naam staat in de hoofdinstructie. Een omschrijving kan van een website komen en blijft in het profiel.
+  if (p.name.trim().length > 80 || /[\r\n]/.test(p.name.trim())) throw Error("De naam van het bedrijf is één regel van hooguit 80 tekens.");
+  const company = line(p.name.trim().replace(/@/g, ""));
   const report = inspectProfile(p),
     extra = pages(p, tasks, report);
   const files = {
@@ -96,9 +99,9 @@ function generate(p) {
       "Read the workspace root AGENTS.md first. Follow only the relevant process contract.",
     ".cursor/rules/fourell.mdc":
       "---\nalwaysApply: true\n---\nRead the workspace root AGENTS.md first. Follow only the relevant process contract.",
-    "AGENTS.md": `# ${line(p.name.trim())}
+    "AGENTS.md": `# ${company}
 
-Je werkt voor ${line(p.name.trim())}.${p.about?.trim() ? " " + line(p.about.trim()) : ""} Alles wat naar buiten gaat, is van dit bedrijf.
+Je werkt voor ${company}. Alles wat naar buiten gaat, is van dit bedrijf.
 
 **Open vóór ieder inhoudelijk antwoord eerst de map van de taak, ook als de vraag compleet lijkt.** Daar staan de regels, valkuilen en grenzen die hier gelden. Een antwoord zonder die bestanden geldt als fout.
 
