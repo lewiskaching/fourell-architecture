@@ -87,7 +87,21 @@ test("Oude versies van Git worden doorzocht zonder ooit een waarde te tonen", (t
   assert.ok(!fs.existsSync(trap));
   // Een geschiedenis die ergens anders vandaan komt, wordt gemeld en niet gevolgd.
   put(dir, "los/.git", "gitdir: //elders.invalid/deel\n");
-  assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, ["los"]);
-  git("config", "include.path", "//elders.invalid/deel/config");
-  assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht.sort(), [".", "los"]);
+  // De eigen instellingen van de map worden nooit gelezen, dus ook een verwijzing daarin niet.
+  // Rechtstreeks in het bestand, want gewone Git zou het adres hier zelf opzoeken.
+  fs.appendFileSync(path.join(dir, ".git/config"), '[core] attributesFile = //elders.invalid/a\n[diff "x"] orderFile = //elders.invalid/b\n[diff]\n\torderFile = //elders.invalid/b\n[include] path = //elders.invalid/c\n');
+  const again = run(["geschiedenis", dir]);
+  assert.deepEqual([again.nietOnderzocht, again.gevonden], [["los"], r.gevonden]);
+  // Een onderdeel van een grotere geschiedenis toont alleen het eigen deel.
+  fs.mkdirSync(path.join(dir, "map met spatie"));
+  assert.deepEqual(run(["geschiedenis", path.join(dir, "map met spatie")]).gevonden.map((x) => x.plek), ["notitie.md"]);
+  // Een beschadigde of verwijzende geschiedenis is niet hetzelfde als niets gevonden.
+  put(dir, ".git/objects/info/alternates", "//elders.invalid/deel\n");
+  assert.deepEqual(run(["geschiedenis", dir]).nietOnderzocht, [".", "los"]);
+  fs.rmSync(path.join(dir, ".git/objects/info/alternates"));
+  const pack = path.join(dir, ".git/objects");
+  for (const d of fs.readdirSync(pack)) if (/^[0-9a-f]{2}$/.test(d)) fs.rmSync(path.join(pack, d), { recursive: true });
+  const broken = run(["geschiedenis", dir]);
+  assert.deepEqual([broken.nietOnderzocht, broken.blocked], [[".", "los"], true]);
+  assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith("fourell-geschiedenis-")), []);
 });

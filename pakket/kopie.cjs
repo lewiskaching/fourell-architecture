@@ -141,73 +141,106 @@ function program(root) {
   }
   return null;
 }
-// De instellingen van een vreemde map mogen hier geen programma starten en geen verbinding maken.
-const runner = (exe) => (repo, args) =>
-  spawnSync(exe, ["--no-pager", "-C", repo, "-c", "safe.bareRepository=explicit", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", "-c", "log.showSignature=false", "-c", "core.quotePath=false", ...args], {
-    cwd: path.dirname(exe),
-    encoding: "utf8",
-    maxBuffer: 1 << 28,
-    windowsHide: true,
-    env: { ...process.env, GIT_OPTIONAL_LOCKS: "0", GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "none", GIT_TERMINAL_PROMPT: "0", GIT_CONFIG_NOSYSTEM: "1" },
-  });
 // Een geschiedenis die naar een andere plek wijst, wordt niet gevolgd. Git zou die plek anders zelf openen.
-const own = (dir) => {
-  const at = path.join(dir, ".git");
-  if (!fs.existsSync(at)) return true;
-  return (
-    fs.lstatSync(at).isDirectory() &&
-    !["commondir", "objects/info/alternates"].some((f) => fs.existsSync(path.join(at, f))) &&
-    !fs.readdirSync(at, { withFileTypes: true }).some((d) => d.isSymbolicLink()) &&
-    !["config", "config.worktree"].some((f) => fs.existsSync(path.join(at, f)) && /^\s*\[\s*include|^[^#;]*\b(worktree|attributesfile|excludesfile|file)\s*=/im.test(fs.readFileSync(path.join(at, f), "utf8")))
-  );
-};
+function own(at) {
+  if (!fs.lstatSync(at).isDirectory() || ["commondir", "reftable", "objects/info/alternates"].some((f) => fs.existsSync(path.join(at, f)))) return false;
+  for (const todo = [at]; todo.length; ) {
+    const dir = todo.pop();
+    for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (d.isSymbolicLink()) return false;
+      if (d.isDirectory()) todo.push(path.join(dir, d.name));
+    }
+  }
+  return true;
+}
+// De instellingen van een vreemde map kunnen een programma starten of een verbinding maken.
+// Git leest ze daarom nooit: het krijgt een eigen lege map, met alleen de verwijzingen en de oude inhoud.
+function reader(exe, at) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fourell-geschiedenis-")),
+    done = () => fs.rmSync(dir, { recursive: true, force: true });
+  try {
+    if (!own(at)) throw Error("Deze geschiedenis wijst naar een andere plek");
+    for (const f of ["HEAD", "packed-refs", "shallow", "refs", "logs"]) if (fs.existsSync(path.join(at, f))) fs.cpSync(path.join(at, f), path.join(dir, f), { recursive: true });
+    fs.mkdirSync(path.join(dir, "refs"), { recursive: true });
+    const long = fs.readdirSync(dir, { recursive: true, withFileTypes: true }).some((d) => d.isFile() && /^[0-9a-f]{64}\b/m.test(fs.readFileSync(path.join(d.parentPath, d.name), "utf8")));
+    fs.writeFileSync(path.join(dir, "config"), "[core]\n\tbare = true\n\trepositoryformatversion = 1\n" + (long ? "[extensions]\n\tobjectformat = sha256\n" : ""));
+    fs.writeFileSync(path.join(dir, "leeg"), "");
+    const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^GIT_/i.test(k)));
+    const git = (args) => {
+      const r = spawnSync(exe, ["--no-pager", ...args], {
+        cwd: dir,
+        encoding: "utf8",
+        maxBuffer: 1 << 28,
+        windowsHide: true,
+        env: { ...clean, GIT_DIR: dir, GIT_OBJECT_DIRECTORY: path.join(at, "objects"), GIT_CONFIG_GLOBAL: path.join(dir, "leeg"), GIT_CONFIG_NOSYSTEM: "1", GIT_ATTR_NOSYSTEM: "1", GIT_OPTIONAL_LOCKS: "0", GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "none", GIT_TERMINAL_PROMPT: "0" },
+      });
+      // Een mislukte zoekopdracht is nooit hetzelfde als niets gevonden.
+      if (r.error || r.status !== 0) throw Error("Git kon deze geschiedenis niet volledig lezen");
+      return r.stdout;
+    };
+    return { git, done };
+  } catch (e) {
+    done();
+    throw e;
+  }
+}
+const LOG = ["log", "--all", "--reflog", "--text", "--no-ext-diff", "--no-textconv", "--diff-merges=first-parent", "--no-renames", "--name-only", "-z"];
 function history(dir) {
   const root = target(dir),
     closed = sealed(root),
     exe = program(root),
-    git = runner(exe),
     { dirs, files } = walk(root, closed),
-    nested = [...dirs, ...files].filter((f) => /(^|\/)\.git$/.test(f)).map((f) => f.slice(0, -5)),
+    repos = [...dirs, ...files].filter((f) => /(^|\/)\.git$/i.test(f)).map((f) => ({ at: path.join(root, f), base: f.slice(0, -4), prefix: "" })),
     found = new Map(),
     failed = [];
-  if (!exe && nested.length) throw Error("Er is geschiedenis van Git, maar Git zelf is hier niet gevonden. Meld dat dit niet is onderzocht.");
-  const repos = [...new Set([...(exe && own(root) && git(root, ["rev-parse", "--is-inside-work-tree"]).stdout?.trim() === "true" ? [""] : []), ...nested])];
-  for (const repo of repos) {
-    const at = path.join(root, repo);
-    if (!own(at)) {
-      failed.push(repo || ".");
-      continue;
-    }
-    // Wat de klant uitsloot, wordt ook in oude versies niet doorzocht. Dat het er staat, moet hij wel weten.
-    // Vergelijk de namen hier, want Git behandelt hoofdletters met een accent anders.
-    const skip = new Set();
-    if (closed.length)
-      for (const n of (git(at, ["log", "--all", "--reflog", "--no-show-signature", "--diff-merges=first-parent", "--no-renames", "--relative", "--name-only", "--format=", "-z", "--", "."]).stdout || "").split("\0")) {
-        const name = n.trim(),
-          full = fold((repo ? repo + "/" : "") + name),
-          hit = name && closed.find((c) => full === c || full.startsWith(c + "/"));
-        if (!hit) continue;
-        const deep = hit.split("/").length - (repo ? repo.split("/").length : 0);
-        skip.add(name.split("/").slice(0, deep).join("/"));
-        found.set("uitgesloten" + hit, { soort: "uitgesloten plek met oude versies, niet onderzocht", plek: hit });
+  // De map kan ook een onderdeel zijn van een grotere geschiedenis.
+  for (let up = root; !repos.some((r) => !r.base); up = path.dirname(up)) {
+    if (fs.existsSync(path.join(up, ".git"))) repos.unshift({ at: path.join(up, ".git"), base: "", prefix: up === root ? "" : path.relative(up, root).replaceAll("\\", "/") + "/" });
+    else if (path.dirname(up) === up) break;
+  }
+  if (!exe && repos.length) throw Error("Er is geschiedenis van Git, maar Git zelf is hier niet gevonden. Meld dat dit niet is onderzocht.");
+  for (const { at, base, prefix } of repos) {
+    const rows = new Map();
+    let git, done;
+    try {
+      ({ git, done } = reader(exe, at));
+      // Zonder oude versies is er niets te zoeken.
+      if (!git(["rev-list", "--all", "--reflog", "-n1"]).trim()) continue;
+      const place = (name) => (name.startsWith(prefix) ? base + name.slice(prefix.length) : null),
+        shutBy = (plek) => closed.find((c) => fold(plek) === c || fold(plek).startsWith(c + "/")),
+        spec = [prefix ? ":(literal)" + prefix.slice(0, -1) : "."];
+      // Wat de klant uitsloot, wordt ook in oude versies niet doorzocht. Dat het er staat, moet hij wel weten.
+      // Vergelijk de namen hier, want Git behandelt hoofdletters met een accent anders.
+      if (closed.length) {
+        const skip = new Set();
+        for (const name of git([...LOG, "--format=", "--", ...spec]).split("\0")) {
+          const plek = name && place(name),
+            hit = plek && shutBy(plek);
+          if (!hit) continue;
+          skip.add(prefix + plek.split("/").slice(0, hit.split("/").length).join("/").slice(base.length));
+          rows.set("uitgesloten" + hit, { soort: "uitgesloten plek met oude versies, niet onderzocht", plek: hit });
+        }
+        spec.push(...[...skip].map((n) => ":(exclude,literal)" + n));
       }
-    for (const [kind, rule, loose] of KEYS) {
-      const r = git(at, ["log", "--all", "--reflog", "--text", "--no-ext-diff", "--no-textconv", "--no-show-signature", "--diff-merges=first-parent", "--no-renames", "--relative", "--name-only", "--format=%x00%h %as", ...(loose ? ["-i"] : []), "-G" + rule, "--", ".", ...[...skip].map((n) => ":(exclude,literal)" + n)]);
-      if (r.status !== 0) {
-        // Een lege geschiedenis is geen fout. Een geweigerde toegang wel.
-        const any = git(at, ["rev-list", "--all", "-n1"]);
-        if (any.status !== 0 || any.stdout.trim()) failed.push(repo || ".");
-        break;
-      }
-      for (const block of r.stdout.split("\0").slice(1)) {
-        const [head, ...names] = block.split("\n").filter(Boolean),
-          [versie, datum] = head.split(" ");
-        for (const n of names) {
-          const plek = (repo ? repo + "/" : "") + n;
-          // Nieuwste eerst, dus de laatste treffer is de oudste versie.
-          found.set(kind + plek, { soort: kind, plek, eerst: versie, datum });
+      // Eerst alles in één keer. Meestal is er niets en is dat genoeg.
+      const any = git([...LOG, "--format=", "-i", "-G" + KEYS.map((k) => "(" + k[1] + ")").join("|"), "--", ...spec]).trim();
+      for (const [kind, rule, loose] of any ? KEYS : []) {
+        let versie, datum;
+        for (const part of git([...LOG, "--format=%x01%h %as", ...(loose ? ["-i"] : []), "-G" + rule, "--", ...spec]).split("\0")) {
+          const text = part.replace(/^\n+/, "");
+          if (text.startsWith("\x01")) [versie, datum] = text.slice(1).trim().split(" ");
+          else if (text) {
+            const plek = place(text);
+            // Nieuwste eerst, dus de laatste treffer is de oudste versie.
+            if (plek && !shutBy(plek)) rows.set(kind + plek, { soort: kind, plek, eerst: versie, datum });
+          }
         }
       }
+      for (const [k, v] of rows) found.set(k, v);
+    } catch {
+      failed.push(base.slice(0, -1) || ".");
+    } finally {
+      done?.();
     }
   }
   const rows = [...found.values()].sort((a, b) => /^mogelijk/.test(a.soort) - /^mogelijk/.test(b.soort));
