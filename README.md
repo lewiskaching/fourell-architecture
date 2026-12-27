@@ -39,7 +39,7 @@ Verwacht €35 (€840 / 24) met vindplaats. De 42 platformconversies zijn geen 
 ## Twee routes
 
 - **Nieuwe map.** Vertel waar je over een jaar wilt staan en loop één echte opdracht door. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft. Staan er al gewone documenten, dan blijven die staan.
-- **Bestaande map.** De agent toetst de map aan [de norm](setup/norm.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Elke ronde is terug te draaien, de laatste eerst. Mappen die je uitsluit leest de agent niet, en in Claude komt er een technisch leesverbod op.
+- **Bestaande map.** De agent toetst de map aan [de norm](setup/norm.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Elke ronde is terug te draaien, de laatste eerst. Mappen die je uitsluit leest de agent niet, en in Claude komt er een leesverbod op voor de eigen bestandsfuncties.
 
 Is de map al ingericht, open dan die map en stel direct je vraag. Typ je de startzin opnieuw, dan kijkt de agent na of alles nog klopt. Bij een onderbroken installatie controleert de agent de laatste bevestigde stap.
 

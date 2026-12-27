@@ -29,7 +29,7 @@ const JUDGE = [
 // Een plek in de kop die nog open staat, is geen antwoord.
 const known = (v) =>
   /[\p{L}\p{N}]/u.test(v || "") &&
-  !/^(open|onbekend|geen|n\.?v\.?t|tbd|nee|niemand|niets|weet ik|weten we|nog (te|niet|niemand|geen|onbekend))(?![\p{L}])|\\?\[invullen|gesprekspartner|nog te b/iu.test(v.trim());
+  !/^(open|onbekend|geen|n\.?v\.?t|tbd|nee|niemand|niets|weet ik|weten we|nog (te|niet|niemand|geen|onbekend|open))(?![\p{L}])|\\?\[invullen|gesprekspartner|nog te b/iu.test(v.trim());
 const year = (d) => new Date(Date.parse(d) + 366 * 86400000).toISOString().slice(0, 10);
 const front = (text) =>
   Object.fromEntries(
@@ -38,6 +38,8 @@ const front = (text) =>
       v.trim().replace(/^"(.*)"$/, "$1").trim(),
     ]),
   );
+// In een tabel mag een echte regel met “geen” beginnen. Alleen een antwoord dat uitblijft telt niet.
+const BLANK = /^\s*(\\?\[invullen|(nog (open|onbekend|te bepalen|niet (bekend|bepaald|gevraagd))|onbekend|weet ik niet|weten we niet|tbd)(?![\p{L}]))/iu;
 // Een kop telt pas als eronder iets staat wat bij dit bedrijf hoort.
 // Dezelfde kop mag op twee plekken staan, met op de ene plek alleen een verwijzing.
 const parts = Object.values(PARTS);
@@ -53,7 +55,7 @@ function filled(text, title) {
       return rows.length
         ? rows.some((r) => {
             const cells = r.split(/(?<!\\)\|/).slice(1);
-            return must.every((i) => cells[i]?.trim() && !/\[invullen/.test(cells[i]));
+            return must.every((i) => cells[i]?.trim() && !/\[invullen/.test(cells[i]) && !BLANK.test(cells[i]));
           })
         : /^> (?!\\?\[invullen)\S/m.test(body);
     });

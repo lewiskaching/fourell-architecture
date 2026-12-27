@@ -23,7 +23,7 @@ Meld dat je de antwoorden in `_voorstel/` bewaart. Na de installatie staat het p
 - `work[taak].measure` bevat `name`, `unit`, `direction` (`lager` of `hoger`), `target`, `source`, `date`, `before` als die bekend is, en later `results` met per meting `date`, `value`, `samples` en `evidence`.
 - `lessons` bevat regels die de expert al gaf, elk met `id`, `date`, `task`, `owner`, `situation`, `rule` en als proefgeval `example` en `expected`.
 - Noemt een taak uit de catalogus een rol die hier niet bestaat, zoals een verkoopleider, zet dan in `notes` wie dat bij dit bedrijf is.
-- `lessons` is voor een fout die nog niet in `risks` staat. Een dubbele regel wordt twee keer gelezen.
+- `lessons` is voor een fout die nog niet in `risks` staat. Een dubbele regel wordt twee keer gelezen. Alleen de duurste fout staat op beide plekken, omdat `lessons` er een proefgeval van maakt.
 - `examples` bevat door de klant goedgekeurde voorbeelden, elk met `task`, `what`, `where` (de vindplaats), `take` (wel overnemen), `leave` (niet overnemen), `owner` en `date`. Alleen de klant keurt een voorbeeld goed.
 - `brands` bevat de merknamen van het bedrijf. Die horen niet in vakkennis.
 - `later` en `excluded` bevatten per regel `task` en `why`. De eerste regel van `later` is de volgende kans. Heeft de AI zulk werk echt geprobeerd en lukte het niet, zet dan de datum in `tried`. Na een kwartaal noemt het onderhoud het opnieuw. `glossary` bevat `term`, `meaning` en `owner`.

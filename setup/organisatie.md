@@ -9,7 +9,7 @@ Voor de meeste bedrijven is dit genoeg. Zo komt er nooit een bestand waarin gege
 1. Vraag welke teams elkaars gegevens niet mogen zien en hoe hun mappen heten. Maak na akkoord alleen die lege mappen aan. Zet niets in de map erboven, ook geen aantekeningen.
 2. Doorloop [route A](../BEGIN-HIER.md#route-a-nieuw-inrichten) per team, met `_voorstel/` in de eigen map. Zet `access` op `samen`, want binnen het team mag iedereen alles zien. Naam en aanbod neem je over. Gegevens, fouten en beslissers van een ander team nooit.
 3. Vertel de klant bij een antwoord dat alleen voor één team is, waar het wel en niet terechtkomt. Hoort een antwoord bij een ander team, leg het dan alleen daar vast.
-4. Zoek na de uitvoering in elke map naar namen, bedragen en regels van de andere teams. Dat mag niets opleveren.
+4. Maak na de uitvoering per team een lijst van alle namen, bedragen, percentages en regels die alleen daar horen. Zoek elk daarvan in de mappen van de andere teams. Dat mag niets opleveren. Zoek ze ook in de eigen map, zodat je zeker weet dat je zoekopdracht werkt.
 5. Meld dat aparte mappen niets afschermen totdat de beheerder de rechten heeft ingesteld. Laat elk team openen vanuit de eigen map, nooit vanuit de map erboven.
 
 De rest van dit document is voor formeel bewijs of één gecombineerd profiel onder een beheerder.

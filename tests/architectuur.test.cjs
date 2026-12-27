@@ -340,6 +340,28 @@ test("Een eerlijk leeg antwoord haalt de keuring, een invulplek niet", (t) => {
   assert.ok(made((a) => (a.choices = [{ choice: open, why: open }])).includes(12));
 });
 
+test("Nog open is geen antwoord, en een leeg bijveld houdt niets tegen", (t) => {
+  const made = (change) => {
+    const dir = temp(t),
+      p = example();
+    change(p.architecture);
+    apply(dir, p, propose(dir, p).id);
+    const r = inspect(dir, today);
+    return { nrs: nrs(r), said: JSON.stringify(r.open), text: fs.readFileSync(path.join(dir, "kennis/architectuur.md"), "utf8") };
+  };
+  assert.doesNotMatch(made(() => {}).said, /waar zij staat/);
+  assert.match(made((a) => (a.continuity.place = "Nog open. De beheerder kiest een plek.")).said, /waar zij staat/);
+  assert.ok(made((a) => (a.truth = [{ what: "Prijzen", where: "Nog open" }])).nrs.includes(10));
+  assert.ok(made((a) => (a.decisions = [{ what: "Korting", who: "Weet ik niet" }])).nrs.includes(10));
+  // Een echte regel die toevallig met geen of open begint, blijft een antwoord.
+  assert.ok(!made((a) => (a.truth = [{ what: "Openstaande facturen", where: "Geen lijst, alleen het boekhoudpakket" }])).nrs.includes(10));
+  const empty = made((a) => {
+    a.chain = [{ step: "Aanvraag", owner: "Verkoop", output: "", friction: "" }];
+    a.continuity.place = "Een gedeelde map.";
+  });
+  assert.doesNotMatch(empty.text, /invullen|\.\. Wie/);
+});
+
 test("Een volle blauwdruk houdt het dagelijkse werk niet tegen", (t) => {
   const p = example(),
     row = (a, b) => Array.from({ length: 8 }, (_, i) => ({ [a]: ("Regel " + i + " ").padEnd(80, "x"), [b]: "y".repeat(80) }));

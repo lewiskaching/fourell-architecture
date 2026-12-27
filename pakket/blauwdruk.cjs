@@ -115,7 +115,7 @@ function validate(a) {
     if (!Array.isArray(a[k]) || a[k].length > MOST) wrong(k + " is een lijst van hooguit " + MOST + " regels.");
     a[k].forEach((row, i) => {
       const own = row && typeof row === "object" ? row : {},
-        bad = [...need.filter((f) => !text(own[f])), ...Object.entries(own).filter(([f, v]) => !fields.includes(f) || !text(v) || v.length > LONG).map(([f]) => f)];
+        bad = [...need.filter((f) => !text(own[f])), ...Object.entries(own).filter(([f, v]) => !fields.includes(f) || (v !== "" && !text(v)) || v.length > LONG).map(([f]) => f)];
       if (bad.length || own !== row)
         wrong(
           "Regel " + (i + 1) + " in " + k + (bad.length ? ", veld " + [...new Set(bad)].join(" en ") : "") + ". De velden zijn " + fields.join(", ") + ", met tekst van hooguit " + LONG +
@@ -189,7 +189,7 @@ function table(k, rows) {
       ? [
           "| " + Object.values(cols).join(" | ") + " |",
           "|" + " --- |".repeat(f.length),
-          ...rows.map((r) => "| " + f.map((x) => line(r[x] || "[invullen]")).join(" | ") + " |"),
+          ...rows.map((r) => "| " + f.map((x) => line(r[x] || (PARTS[k].need.includes(x) ? "[invullen]" : ""))).join(" | ") + " |"),
         ]
       : [rows ? "> Besproken. Hier is niets bekend." : open ? OPEN + open : "Nog niet vastgelegd."]),
     "",
@@ -218,7 +218,7 @@ const note = (title, v) => (text(v) ? ["## " + title, "", "> " + line(v), ""] : 
 function blueprint(p, split = false) {
   const a = p.architecture || {},
     c = a.continuity || {},
-    who = (v, none) => (text(v) ? line(v) : none);
+    who = (v, none) => (text(v) ? line(v.trim().replace(/\.$/, "")) : none);
   return [
     "---",
     "type: architectuur",
