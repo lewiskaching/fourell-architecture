@@ -5,7 +5,7 @@ const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
 const { scan, hash, WORK, OWN } = require("./audit.cjs");
 const { hidden, today: now } = require("./scope.cjs");
-const { decode } = require("./bestand.cjs");
+const { decode, drop } = require("./bestand.cjs");
 const { SETTINGS } = require("./onderdelen.cjs");
 const archive = require("./archief.cjs");
 const { version } = require("../package.json");
@@ -15,7 +15,54 @@ const PLAN = WORK + "/plan.json",
   LOGS = ["kennis/log.md", "log.md", "logboek.md"],
   ACTIONS = ["archiveren", "verplaatsen", "aanpassen", "nieuw"], // ook de volgorde van uitvoeren
   TEXT = /\.(md|txt|json)$/i,
-  MAX = 1024 * 1024;
+  MAX = 1024 * 1024,
+  HEAVY = 10 * MAX; // een beeld voor het web is zelden groter
+// Een beeld telt alleen als de eerste bytes bij de naam horen.
+const IMAGE = {
+  png: (b) => b.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex")),
+  jpg: (b) => b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff,
+  gif: (b) => /^GIF8[79]a/.test(b.toString("latin1", 0, 6)),
+  webp: (b) => b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP",
+  svg: vector,
+};
+const kind = (name) => path.posix.extname(name).slice(1).toLowerCase().replace("jpeg", "jpg");
+// Een svg is tekst die een browser uitvoert. Daarom een lijst van wat mag. Al het andere wordt geweigerd, ook wat onbekend is.
+const names = (s) => new Set(s.split(" "));
+const SHAPES = names("svg g defs symbol use path rect circle ellipse line polyline polygon text tspan title desc linearGradient radialGradient stop clipPath mask pattern image style"),
+  ATTRS = names("xmlns xmlns:xlink xml:space version id class style role lang type href xlink:href d x y x1 y1 x2 y2 cx cy r rx ry fx fy dx dy width height viewBox preserveAspectRatio points transform opacity color display visibility overflow offset fill fill-opacity fill-rule clip-path clip-rule clipPathUnits mask maskUnits maskContentUnits gradientUnits gradientTransform spreadMethod patternUnits patternContentUnits patternTransform stop-color stop-opacity stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset vector-effect shape-rendering text-rendering font-family font-size font-weight font-style letter-spacing text-anchor dominant-baseline enable-background"),
+  CALLS = names("rgb rgba hsl hsla matrix translate scale rotate skewX skewY"),
+  SPACES = { xmlns: "http://www.w3.org/2000/svg", "xmlns:xlink": "http://www.w3.org/1999/xlink" };
+// Geen tekencodes, schuine strepen of at-regels. Zo kan een verwijzing zich niet verstoppen.
+const plainStyle = (s) =>
+  !/[&\\@/<]/.test(s) && [...s.matchAll(/([\w-]*)\s*\(\s*(["']?#)?/g)].every(([, call, own]) => CALLS.has(call) || (call === "url" && own));
+function vector(b) {
+  let s;
+  try {
+    s = new TextDecoder("utf-8", { fatal: true }).decode(b);
+  } catch {
+    return false;
+  }
+  // Een andere tekencode of een stuurteken laat een browser iets anders lezen dan deze controle.
+  const head = s.match(/^\s*<\?xml ([^<>?]*)\?>/);
+  if (/[^\P{Cc}\t\r\n]/u.test(s) || (head && !/^version="1\.[01]"(\s+encoding="utf-8")?(\s+standalone="(yes|no)")?\s*$/i.test(head[1]))) return false;
+  s = s.slice(head?.[0].length || 0).replace(/<!--(?:(?!--)[^<>])*-->/g, "");
+  const tag = /<(\/?)([A-Za-z]+)((?:\s+[A-Za-z][\w:-]*\s*=\s*(?:"[^"<]*"|'[^'<]*'))*)\s*(\/?)>/g,
+    tags = [...s.matchAll(tag)];
+  if (tags[0]?.[2] !== "svg" || s.slice(0, tags[0].index).trim() || /[<>]/.test(s.replace(tag, ""))) return false;
+  return tags.every((m, i) => {
+    const [all, , name, attrs] = m;
+    if (!SHAPES.has(name)) return false;
+    // Een stijlblok loopt tot zijn eigen einde, zonder iets ertussen. Anders blijft een deel ongezien.
+    if (name === "style" && !m[1] && (m[4] || tags[i + 1]?.[0] !== "</style>" || !plainStyle(s.slice(m.index + all.length, tags[i + 1].index)))) return false;
+    return [...attrs.matchAll(/([A-Za-z][\w:-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].every(([, key, x, y]) => {
+      const value = x ?? y;
+      if (SPACES[key]) return value === SPACES[key];
+      if (/^(xlink:)?href$/.test(key)) return /^#[\w.-]+$/.test(value) || (name === "image" && /^data:image\/(png|jpeg|gif|webp);base64,[\w+/=\s]+$/.test(value));
+      if (/^(data-|aria-)[a-z-]+$/.test(key)) return !/[&\\]/.test(value);
+      return ATTRS.has(key) && (key === "type" ? value === "text/css" : plainStyle(value));
+    });
+  });
+}
 const up = path.posix.dirname;
 const same = (n) => n.normalize("NFC").toLowerCase();
 const within = (name, folder) => (same(name) + "/").startsWith(same(folder) + "/");
@@ -79,8 +126,15 @@ const resolve = (file, { to, link }) =>
 function draft(root, name) {
   const st = look(root, DRAFTS + "/" + name);
   if (!st) return null;
-  if (!st.isFile() || st.size > MAX || !TEXT.test(name))
-    throw Error("het concept is geen klein tekstbestand.");
+  const image = Object.hasOwn(IMAGE, kind(name));
+  if (!st.isFile() || (!image && !TEXT.test(name)))
+    throw Error("het concept is geen tekst of beeld. Toegestaan zijn md, txt, json, " + Object.keys(IMAGE).join(", ") + ".");
+  if (st.size > (image ? HEAVY : MAX)) throw Error("het concept is te groot. Tekst mag 1 MB zijn, een beeld 10 MB.");
+  if (image) {
+    const raw = fs.readFileSync(path.join(root, DRAFTS, name));
+    if (!IMAGE[kind(name)](raw)) throw Error("de inhoud is geen " + (kind(name) === "svg" ? "eenvoudige, veilige svg. Alleen vormen en tekst mogen. Exporteer haar opnieuw als gewone svg of neem een png" : kind(name)) + ".");
+    return raw;
+  }
   const text = decode(fs.readFileSync(path.join(root, DRAFTS, name)));
   if (/[\0\uFFFD]/.test(text)) throw Error("het concept is niet als UTF-8 bewaard. Schrijf het opnieuw.");
   return text;
@@ -142,9 +196,8 @@ function step(state, used, nr, c) {
   if (st?.isDirectory()) throw Error("is een map. Noem de bestanden.");
   if (body === null) throw Error("het concept ontbreekt op " + DRAFTS + "/" + at + ".");
   if (action === "aanpassen") {
-    if (!TEXT.test(name)) throw Error("alleen tekstbestanden zijn aan te passen.");
-    const old = clean(fs.readFileSync(path.join(root, name), "utf8"));
-    if (old === body) throw Error("het concept is gelijk aan het huidige bestand.");
+    const old = Buffer.isBuffer(body) ? fs.readFileSync(path.join(root, name)) : clean(fs.readFileSync(path.join(root, name), "utf8"));
+    if (Buffer.isBuffer(body) ? old.equals(body) : old === body) throw Error("het concept is gelijk aan het huidige bestand.");
     if (isLog(name) && !body.startsWith(old.trimEnd()))
       throw Error("een logboek wordt alleen aangevuld. Laat de oude tekst staan.");
   }
@@ -159,7 +212,7 @@ function step(state, used, nr, c) {
     if (at === CLAUDE && !safe(value))
       throw Error("gebruik hiervoor exact de instellingen uit instellingen/claude.md.");
   }
-  return { ...s, body };
+  return Buffer.isBuffer(body) ? { ...s, beeld: { soort: kind(at), bytes: body.length, controlegetal: hash(body) }, body } : { ...s, body };
 }
 // Een uitgesloten plek krijgt voor Claude ook een technisch leesverbod. Dat geldt ook bij zoeken.
 const CLAUDE = ".claude/settings.json";
@@ -281,7 +334,8 @@ function propose(dir) {
   if (wrong.length) throw Error("Pas het plan aan.\n" + wrong.slice(0, 30).join("\n"));
   const stamp = steps.map((s) => {
     const x = look(root, s.path);
-    return [s, x?.size, x?.mtimeMs];
+    // Van een beeld telt het controlegetal, dat al bij de stap staat.
+    return [Buffer.isBuffer(s.body) ? { ...s, body: null } : s, x?.size, x?.mtimeMs];
   });
   return {
     route: "optimaliseren",
@@ -327,13 +381,15 @@ function undo(root, done) {
   const failed = [];
   for (const s of [...done].reverse())
     try {
+      // Opnieuw kijken, want een eerdere stap kan een koppeling hebben teruggezet.
+      for (const n of [s.name, s.from, s.to, s.old]) if (n) look(root, n);
       if (s.kind === "move") {
         folder(root, s.from);
         fs.renameSync(path.join(root, s.to), path.join(root, s.from));
         prune(root, up(s.to));
       } else if (s.old) fs.copyFileSync(path.join(root, s.old), path.join(root, s.name));
       else {
-        fs.rmSync(path.join(root, s.name), { force: true });
+        drop(path.join(root, s.name));
         prune(root, up(s.name));
       }
     } catch {
@@ -405,10 +461,11 @@ function commit(plan, id) {
       try {
         fs.renameSync(temp, path.join(root, at));
       } catch (e) {
-        fs.rmSync(temp, { force: true });
+        drop(temp);
         throw e;
       }
-      done.push({ kind: "write", name: at, old, sha: hash(s.body) });
+      done.push({ kind: "write", name: at, old, sha: hash(s.body), ...(s.beeld ? { beeld: true } : {}) });
+      if (!fs.readFileSync(path.join(root, at)).equals(Buffer.from(s.body))) throw Error("Controle na schrijven mislukt bij " + at + ".");
     }
     file = add(free(root, ledger), (f) =>
       fs.writeFileSync(
@@ -426,11 +483,11 @@ function commit(plan, id) {
       "Oude versies staan in `" + base + "`",
     ]);
   } catch (e) {
-    for (const [f, raw] of saved) raw === null ? fs.rmSync(f, { force: true }) : fs.writeFileSync(f, raw);
+    for (const [f, raw] of saved) raw === null ? drop(f) : fs.writeFileSync(f, raw);
     const failed = undo(root, done);
     if (!failed.length) {
       for (const name of extra) {
-        fs.rmSync(path.join(root, name), { force: true });
+        drop(path.join(root, name));
         prune(root, up(name));
       }
       try {
@@ -449,10 +506,10 @@ function commit(plan, id) {
   for (const s of plan.steps)
     if (s.body !== undefined) {
       const name = DRAFTS + "/" + (s.to || s.path);
-      fs.rmSync(path.join(root, name), { force: true });
+      drop(path.join(root, name));
       prune(root, up(name));
     }
-  fs.rmSync(path.join(root, PLAN), { force: true });
+  drop(path.join(root, PLAN));
   prune(root, WORK);
   const after = scan(root).summary;
   return {
@@ -487,16 +544,19 @@ function revert(dir, id) {
   const { file, body } = last,
     steps = body.steps.filter((s) => s.kind === "move" || !isLog(s.name)),
     problems = [];
+  // De registratie is een gewoon bestand in de klantmap en kan zijn aangepast.
+  const plain = (n) => typeof n === "string" && !path.isAbsolute(n) && !/^[a-z]:/i.test(n) && !n.includes("\\") && n.split("/").every((x) => x && x !== "." && x !== "..");
+  for (const s of body.steps) {
+    const names = s.kind === "write" ? [s.name, ...(s.old ? [s.old] : [])] : s.kind === "move" ? [s.from, s.to] : [null];
+    if (!names.every(plain)) throw Error("Ongeldige registratie in " + file + ".");
+    for (const n of names) look(root, n);
+    if (s.kind === "write" && fs.lstatSync(path.join(root, s.name), { throwIfNoEntry: false })?.isDirectory()) throw Error("Ongeldige registratie in " + file + ".");
+  }
   for (const s of steps) {
-    for (const n of [s.name, s.from, s.to, s.old].filter(Boolean)) {
-      if (path.isAbsolute(n) || /^[a-z]:/i.test(n) || n.split(/[\\/]/).includes(".."))
-        throw Error("Ongeldige registratie in " + file + ".");
-      look(root, n);
-    }
     if (s.kind === "write") {
       const f = path.join(root, s.name);
       if (!fs.existsSync(f)) problems.push(s.name + " staat er niet meer");
-      else if (hash(clean(fs.readFileSync(f, "utf8"))) !== s.sha) problems.push(s.name + " is daarna aangepast");
+      else if (hash(s.beeld ? fs.readFileSync(f) : clean(fs.readFileSync(f, "utf8"))) !== s.sha) problems.push(s.name + " is daarna aangepast");
     } else {
       if (!fs.existsSync(path.join(root, s.to))) problems.push(s.to + " staat er niet meer");
       if (fs.existsSync(path.join(root, s.from)) && !steps.some((x) => x.kind === "write" && !x.old && within(x.name, s.from)))

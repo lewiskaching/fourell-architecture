@@ -9,7 +9,7 @@ const {
   pick,
   taskState,
 } = require("./beheer.cjs");
-const { read, peek, put } = require("./bestand.cjs");
+const { read, peek, put, drop } = require("./bestand.cjs");
 const {
   realDate,
   inspectProfile,
@@ -27,6 +27,7 @@ const keyed = {
   sources: "id",
   claims: "id",
   lessons: "id",
+  examples: "what",
   custom: "name",
   glossary: "term",
   later: "task",
@@ -218,7 +219,7 @@ function change(dir, patch, zone) {
     lost = before
       ? orphans(p).filter(({ list, value }) =>
           Array.isArray(rest[list])
-            ? rest[list].some((r) => (list === "lessons" ? r.task : r.id) === value)
+            ? rest[list].some((r) => (["lessons", "examples"].includes(list) ? r.task : r.id) === value)
             : Object.hasOwn(rest[list] || {}, value),
         )
       : [];
@@ -390,7 +391,7 @@ function commit(plan, id) {
   try {
     result = write(plan);
   } finally {
-    fs.rmSync(lock, { force: true });
+    drop(lock);
   }
   const after = check(plan.root);
   return { ...result, technical: after.technical, problems: after.problems };
@@ -441,11 +442,11 @@ function write(plan) {
         const old = before.get(name) ?? null;
         if (peek(root, name) === old) continue;
         if (old !== null) put(root, name, old);
-        else fs.rmSync(path.join(root, name), { force: true });
+        else drop(path.join(root, name));
       } catch {
         failed.push(name);
       }
-    if (!failed.length) fs.rmSync(path.join(root, file), { force: true });
+    if (!failed.length) drop(path.join(root, file));
     try {
       fs.rmdirSync(path.join(root, VERSIONS));
     } catch {

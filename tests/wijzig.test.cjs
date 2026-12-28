@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path");
+const { wipe } = require("../pakket/bestand.cjs");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const { prepare } = require("../pakket/werk.cjs");
 const { check } = require("../pakket/beheer.cjs");
@@ -11,8 +12,8 @@ const { scan } = require("../pakket/audit.cjs");
 const vraag = "Wat kostte de campagne per bevestigde verkoop in april?";
 const rule = "teams/marketing/advertenties/afspraken.md";
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell wijzig "));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell wijzig "));
+  t.after(() => wipe(dir));
   return dir;
 }
 function example() {

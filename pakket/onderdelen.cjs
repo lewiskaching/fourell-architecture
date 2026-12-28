@@ -28,6 +28,7 @@ function stored(p, tasks) {
     "date",
     "access",
     "website",
+    "brands",
     "about",
     "policy",
     "closing",
@@ -54,6 +55,7 @@ function stored(p, tasks) {
       })),
     glossary: p.glossary || [],
     lessons: (p.lessons || []).filter((l) => names.includes(l.task)),
+    examples: (p.examples || []).filter((e) => names.includes(e.task)),
     later: p.later || [],
     excluded: p.excluded || [],
   };
@@ -88,6 +90,9 @@ function reviews(p, tasks, sources) {
           date: local > t.reviewBy ? local : t.reviewBy,
         };
       }),
+    ...tasks
+      .filter((t) => !catalog.includes(t) && realDate(t.review))
+      .map((t) => ({ id: slug(t.name), what: t.name, date: t.review })),
     ...sources.map((s) => ({ id: s.id, what: "Bron " + s.id, date: s.review })),
     ...planned(p),
   ].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
@@ -100,7 +105,7 @@ function pages(p, tasks, report) {
   files["START.md"] = [
     "# Aan de slag",
     "",
-    "Open deze map in je AI-agent en stel je vraag zoals je die aan een ervaren collega zou stellen. Je hoeft geen prompt te schrijven.",
+    "Open deze map in je AI-agent en stel je vraag zoals je die aan een ervaren collega zou stellen. Eén zin is genoeg. De agent vult de rest aan en zegt wat hij heeft aangenomen.",
     "",
     "Vraagt de agent of je deze map vertrouwt, bevestig dat dan. Twijfel je of hij de afspraken gebruikt, vraag “Welke taken staan in je instructies?” Je hoort dan de lijst hieronder.",
     "",
@@ -121,6 +126,7 @@ function pages(p, tasks, report) {
     "## Zo haal je er het meeste uit",
     "- Noem het besluit dat je moet nemen en voor wie het resultaat is.",
     "- Vraag om tegenspraak. “Wat zie ik over het hoofd?” levert vaak het meeste op.",
+    "- Is iets precies goed, zeg dan “gebruik dit voortaan als voorbeeld” en wat er wel en niet van overgenomen mag worden.",
     "- Klopt iets niet, zeg wat er mis is en waarom. Zeg erbij of het voortaan zo moet. Dan wordt het een vaste afspraak.",
     "",
     "## Wat de agent niet doet",
@@ -178,7 +184,7 @@ function pages(p, tasks, report) {
         " · " +
         line(m.name) +
         ", vooraf " +
-        m.before +
+        (m.before ?? "niet gemeten") +
         ", doel " +
         m.target +
         (last

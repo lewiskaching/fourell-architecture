@@ -8,9 +8,9 @@ Het profiel uit [het interview](questionnaire.md), bij een bestaande map ook wat
 
 ## Process
 
-1. **Begin bij het doel.** Schrijf in één zin welk getal moet veranderen, van hoeveel naar hoeveel. Elke taak die dat getal niet raakt, hoort in `later`.
+1. **Begin bij het doel.** Schrijf in één zin wat er moet veranderen en waaraan je dat ziet. Dat is een getal, van hoeveel naar hoeveel, of kwaliteit met een eigen maatstaf, zoals een 8 of hoger bij een blinde proef. Elke taak die dat niet raakt, hoort in `later`.
 2. **Zoek de knelplek in de keten.** Waar wacht werk het langst, wordt iets overgetypt of hangt alles aan één persoon? Daar begint het. Een snellere stap vóór de knelplek maakt de stapel ervoor alleen hoger.
-3. **Kies de vorm.** Wat herhaalt zich in dit bedrijf: een klant, een project, een vakgebied, een processtap? Neem die eenheid als map. Bij een nieuwe inrichting is dat team en taak. Bij een bestaande map versterk je de vorm die er al is.
+3. **Kies de vorm.** Wat herhaalt zich in dit bedrijf: een klant, een project, een vakgebied, een processtap? Neem die eenheid als map. Bij een nieuwe inrichting is dat team en taak. Bij een bestaande map versterk je de vorm die er al is. Houd in beide gevallen drie lagen uit elkaar: vakkennis die elk bedrijf kan gebruiken, bedrijfskennis (merk, feiten, grenzen) en lopend werk. Bij tegenspraak gaat de opdrachtgever vóór het bedrijf en het bedrijf vóór het vak. Wet, stopregels en bevoegdheden gaan boven alle drie.
 4. **Geef ieder feit één plek.** Loop de rijen van `truth` langs. Blijft het origineel in een ander programma, leg dan alleen vast waar het staat en wie het bijhoudt. Kopieer het niet.
 5. **Zet elke rem op zijn plek.** Iedere rij van `risks` en `decisions` moet terugkomen in de werkwijze waar het misgaat, als stopregel of controle. Een rem die alleen in de blauwdruk staat, werkt niet. Maak van de duurste fout een proefgeval. Bij een nieuwe inrichting is dat een regel in `lessons` bij die taak, met de situatie als `example` en het juiste antwoord als `expected`. Noemt de vakkennis uit het pakket een rol die hier niet bestaat, zet dan in `notes` wie het bij dit bedrijf is.
 6. **Geef de AI ruimte waar het kan.** Een AI die overal om toestemming vraagt, kost de klant tijd. Zet in `free` wat zij zelf afmaakt, en tot waar. Leg iedere rij naast `decisions` en `risks`. Botst zij, dan wint de rem.
@@ -24,7 +24,7 @@ Het profiel uit [het interview](questionnaire.md), bij een bestaande map ook wat
 
 Probeer het onderuit te halen voordat de klant het ziet. Kom je er bij één vraag niet uit, pas het ontwerp dan aan.
 
-- Kan ik van elke taak zeggen welk getal uit het doel zij verandert?
+- Kan ik van elke taak zeggen wat zij aan het doel verandert?
 - Wat gebeurt er als de eigenaar morgen drie maanden weg is?
 - Had deze map de duurste fout tegengehouden? Op welke plek precies?
 - Wat gebeurt er als het aantal opdrachten verdubbelt, of de eerstvolgende verandering ingaat? Hoeveel plekken moet iemand dan aanpassen?
@@ -40,6 +40,7 @@ De keuring leest deze koppen terug. Gebruik ze letterlijk als je de blauwdruk me
 ```markdown
 ---
 type: architectuur
+bedrijf: "naam van het bedrijf"
 gebruikers: "wie ermee werken"
 plek: "één computer, gedeelde map of server"
 eigenaar: "naam of rol"
@@ -84,7 +85,7 @@ herziening: "2027-03-25"
 ## Zo groeit de map
 ```
 
-`vakproef`, `beoordelaar` en `hersteltest` komen pas in de kop als het echt is gebeurd.
+In een Fourell-werkmap noemt `AGENTS.md` de vroegste herzieningsdatum van de blauwdruk en alle taken. Noem die aan de klant. `blindeproef`, `cijfer`, `zwakstepunt`, `vakproef`, `beoordelaar` en `hersteltest` komen pas in de kop als het echt is gebeurd. Is een onderdeel niet gevraagd, schrijf er dan `> Nog niet gevraagd.` onder. Dat mag bij de geldige gegevens, de vrije ruimte, de kennis in één hoofd en de veranderingen.
 
 ## Outputs
 

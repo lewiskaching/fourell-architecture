@@ -4,7 +4,7 @@ const { version } = require("../package.json");
 const { generate, inspectProfile } = require("./workspace.cjs");
 const { target, start, scan, hash, WORK, INTAKE } = require("./audit.cjs");
 const { occupied } = require("./beheer.cjs");
-const { place, decode } = require("./bestand.cjs");
+const { place, decode, drop } = require("./bestand.cjs");
 function profile(file) {
   if (
     !file ||
@@ -100,6 +100,8 @@ function run(args) {
       plan = lib.restore(dir, file);
     return cmd === "herstel" ? lib.commit(plan, id) : lib.visible(plan);
   }
+  if (cmd === "kopie" && args.length === 3) return require("./kopie.cjs").backup(dir, file);
+  if (cmd === "geschiedenis" && args.length === 2) return require("./kopie.cjs").history(dir);
   if (cmd === "keuring" && args.length === 2)
     return require("./keuring.cjs").inspect(dir);
   if (cmd === "blauwdruk" && (args.length === 2 || args.length === 3)) {
@@ -199,13 +201,13 @@ function run(args) {
       work = path.join(target(dir), WORK);
     // Het profiel staat nu in beheer/profiel.json. De werkversie is niet meer nodig.
     if (path.resolve(file) === path.join(work, "profiel.json")) {
-      fs.rmSync(path.resolve(file));
+      drop(path.resolve(file));
       if (!fs.readdirSync(work).length) fs.rmdirSync(work);
     }
     return done;
   }
   throw Error(
-    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, keuring MAP, blauwdruk PROFIEL.json [BESTAND.md], agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP, optimaliseer MAP [--akkoord ID] of terug MAP [--akkoord ID].",
+    "Gebruik begeleid [MAP|- [PROFIEL.json]], wijzigplan MAP WIJZIGING.json [DOMEIN], wijzig MAP WIJZIGING.json [DOMEIN] --akkoord ID, herstelplan MAP [VERSIE], herstel MAP VERSIE --akkoord ID, onderhoud MAP, keuring MAP, kopie MAP PLEK, geschiedenis MAP, blauwdruk PROFIEL.json [BESTAND.md], agenda MAP [BESTAND.ics], afronden MAP, meting METING.json, specialist TAAK [ID], opdracht MAP VRAAG.json, extern [ID [BESTAND]], taken [ZOEKTERM], skills [ZOEKTERM], selectie LIJST.json, vergelijk MAP PROFIEL.json [DOMEIN], controle MAP, proefblad MAP [VORIG.json], toets MAP DOSSIER.json, domeinplan MAP PROFIEL.json DOMEIN, domeininstallatie MAP PROFIEL.json DOMEIN --akkoord ID, start MAP, intake PROFIEL.json, plan MAP PROFIEL.json, installeer MAP PROFIEL.json --akkoord ID, audit MAP, optimaliseer MAP [--akkoord ID] of terug MAP [--akkoord ID].",
   );
 }
 if (require.main === module) {

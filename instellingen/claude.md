@@ -18,7 +18,7 @@ Cowork kan ook in mappen werken, maar draait bij persoonlijke abonnementen [in d
 | Stand van toestemming | **Manual** bij installatie en in de eerste weken. **Plan** bij groot werk | [Manual](https://code.claude.com/docs/en/desktop) laat elke wijziging eerst zien |
 | **Auto** | Pas na geslaagde proeven, voor werk dat onder “Wat de AI zelf mag afmaken” staat | Claude [vraagt minder](https://code.claude.com/docs/en/permission-modes) en een tweede model keurt haar handelingen. Dat is geen garantie. Een afspraak uit het gesprek kan in een lang gesprek wegvallen. Zet een echte grens daarom in de rechten |
 | **Bypass permissions** | Nooit | Haalt alle controles weg |
-| Model | Het sterkste model bij installatie en moeilijk oordeel, Sonnet voor dagelijks werk | Betere afweging waar die telt |
+| Model | Het sterkste model bij installatie, moeilijk oordeel en teksten die naar buiten gaan. Sonnet voor de rest | In onze proef van 27 december 2026 kwam het sterkste model bij 13 van 24 opdrachten op een 8 of hoger. Bij Sonnet waren dat er 8 van 24 |
 | [Effort](https://support.claude.com/en/articles/8664678) | **High** | Volgens Anthropic de beste balans |
 | **Settings → Your Claude → Instructions for Claude** | [De persoonlijke instructie](instructie.md) | Maakt Claude een kritische vakgenoot |
 | **Settings → Capabilities → Code execution and file creation** | Aan | Nodig voor [Word, Excel en PDF](https://support.claude.com/en/articles/12111783) in de chat |
@@ -39,7 +39,7 @@ De Claude-app kan [een taak op deze computer plannen](https://code.claude.com/do
 1. Open **Code → Scheduled → New task**. Kies **Local** of **Set up manually** als de app daarnaar vraagt.
 2. Zet **Only on this computer** aan en kies bij **Local folder** de hoofdmap van de klant.
 3. Kies de stand **Manual**. Lezen gaat dan vanzelf. Iedere wijziging blijft wachten tot er iemand ja zegt.
-4. Kies **Weekly** en plak de opdracht die in de map in `beheer/ritme.md` staat.
+4. Kies **Weekly** en plak de opdracht die in de map in `beheer/ritme.md` staat. Heeft de map dat bestand niet, plak dan: “Doe het onderhoud van deze map. Wijzig niets en meld wat aandacht vraagt.”
 5. Klik één keer op **Run now** en lees het antwoord samen.
 
 De app moet open staan en de computer wakker zijn. Een gemiste beurt van de afgelopen zeven dagen haalt de app één keer in. Kies geen taak in de cloud, want die ziet de map op de computer niet.

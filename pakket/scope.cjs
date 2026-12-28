@@ -1,18 +1,21 @@
 const catalog = require("./catalogus.json");
 // De eerste vraag van ieder gesprek. Zonder richting is geen enkele keuze te beoordelen.
 const FIRST =
-  "Stel, we zijn een jaar verder en dit werkt zoals je hoopt. Wat gaat er dan aantoonbaar beter in je bedrijf, en aan welk getal zie je dat? Noem er gerust twee.";
+  "Stel, we zijn een jaar verder en dit werkt zoals je hoopt. Wat gaat er dan beter in je bedrijf, en waaraan zie je dat? Een getal mag, zoals minder uren. Kwaliteit mag ook, zoals werk dat een vakgenoot een 8 geeft.";
 const kinds = ["valkuil", "ontbrekend", "tegenstrijdig", "ongeoorloofd"];
-// Wat een vakspecialist toevoegt aan algemene modelkennis. Ook de vragenlijst voor maatwerk.
+// De onderdelen van setup/vakrecept.md. De AI onderzoekt ze zelf, een vakspecialist verbetert ze daarna.
 const depth = {
+  researched: "Wanneer is dit vak onderzocht, en wanneer moet dat opnieuw? Vul researched en review in.",
   decision: "Welk besluit neemt iemand met dit resultaat?",
-  judgement:
-    "Waar let jij op dat een beginner mist? Noem minstens drie vuistregels met de reden.",
+  defaults: "Wat kies je zelf als de opdracht het niet zegt? Noem per gegeven de standaardkeuze.",
+  judgement: "Waar let een senior op dat een beginner mist? Minstens drie regels, met grens of maat en reden.",
+  current: "Welke regels en maten gelden nu, volgens een bron die je zelf hebt gelezen?",
   traps: "Wat gaat er vaak mis, en waaraan zie je dat vroeg?",
+  strong: "Hoe ziet zwak werk eruit, en hoe sterk werk? Vul weak en strong in.",
   stop: "Wanneer stop je en haal je er iemand bij?",
   boundary: "Wat mag alleen de bevoegde persoon beslissen of uitvoeren?",
-  cases:
-    "Welk geval zag er goed uit en was het niet? Wat was het juiste antwoord?",
+  checks: "Welke vragen met ja of nee bewijzen dat het af is?",
+  cases: "Welk geval ziet er goed uit en is het niet? Wat is het juiste antwoord?",
 };
 // Mappen die de controle uit veiligheid overslaat. Een taak met zo'n naam zou onzichtbaar worden.
 const skip = new Set([
@@ -71,6 +74,19 @@ const isCases = (value) =>
   value.every(
     (c) => c && kinds.includes(c.kind) && hasText(c.input) && hasText(c.expected),
   );
+// Actuele stand: alleen wat de AI zelf heeft gelezen, met bron en datum.
+const isCurrent = (value) =>
+  Array.isArray(value) &&
+  value.every((c) => hasText(c?.fact) && hasText(c.source) && realDate(c.read) && c.read <= today());
+// Vakkennis is herbruikbaar. Een bedrijfs- of merknaam erin wijst op een regel die ergens anders hoort.
+// Hoofdletters tellen mee, anders is een bedrijf dat Print heet niet te onderscheiden van het werkwoord.
+const names = (p) =>
+  [p.name, ...(p.brands || [])]
+    .filter(hasText)
+    .map((n) => n.replace(/[\s,]+(B\.?V\.?|N\.?V\.?|V\.?O\.?F\.?|C\.?V\.?)$/i, "").trim())
+    .filter((n) => n.length > 2);
+const named = (text, list) =>
+  list.filter((n) => new RegExp("(?<![\\p{L}\\p{N}])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}])", "u").test(text));
 const code = (value) =>
   hasText(value) &&
   /^[a-z][a-z0-9-]{0,47}$/.test(value) &&
@@ -124,9 +140,16 @@ function selected(p) {
     )
       throw Error("Maatwerk vereist team, name, question, process en check");
     // De catalogus heeft een eigen controle, met bronnen per vakregel.
-    for (const k of ["judgement", "traps", "norms", "terms"])
+    for (const k of ["judgement", "traps", "norms", "terms", "defaults", "checks"])
       if (!catalog.includes(item) && item[k] !== undefined && !isList(item[k]))
         throw Error("Gebruik een lijst met teksten voor " + k);
+    if (item.current !== undefined && !isCurrent(item.current))
+      throw Error("Een regel in current vraagt fact, source en read, de datum waarop je de bron zelf las, bij " + item.name);
+    if (
+      (item.researched !== undefined || item.review !== undefined) &&
+      (!realDate(item.researched) || item.researched > today() || !realDate(item.review) || item.review <= item.researched || day(item.review) - day(item.researched) > 366)
+    )
+      throw Error("Vul bij " + item.name + " researched in met de dag van het onderzoek en review met een datum hooguit een jaar later.");
     if (item.cases !== undefined && !isCases(item.cases))
       throw Error("Een proef vereist kind, input en expected bij " + item.name);
     if (item.risk !== undefined && !["intern", "klant", "beperkt"].includes(item.risk))
@@ -178,7 +201,9 @@ function checkMeasure(m, task) {
     !hasText(m?.name) ||
     !hasText(m.unit) ||
     !["lager", "hoger"].includes(m.direction) ||
-    ![m.before, m.target].every(Number.isFinite) ||
+    !Number.isFinite(m.target) ||
+    // Zonder nulmeting mag, zoals bij een cijfer dat pas uit de eerste blinde proef komt.
+    (m.before !== undefined && !Number.isFinite(m.before)) ||
     (m.date !== undefined && (!realDate(m.date) || m.date > today())) ||
     !Array.isArray(m.results ?? []) ||
     (m.results || []).some(
@@ -193,7 +218,7 @@ function checkMeasure(m, task) {
     throw Error(
       "Onvolledige meting bij " +
         task +
-        ". Gebruik name, unit, direction, before, target en results met date, value en samples. Een datum ligt niet in de toekomst.",
+        ". Gebruik name, unit, direction, target, before als die bekend is, en results met date, value en samples. Een datum ligt niet in de toekomst.",
     );
 }
 function checkConfirmed(c, task) {
@@ -224,7 +249,7 @@ function checkNotes(p, tasks) {
       hasText(l.example) !== hasText(l.expected)
     )
       throw Error(
-        "Een les vraagt een unieke code, date, task, owner, een korte situation en rule. Geef example en expected samen.",
+        "Een les vraagt een unieke code, date, task, owner, een situation en rule van elk hooguit 400 tekens. Geef example en expected samen.",
       );
     ids.add(l.id);
   }
@@ -244,8 +269,14 @@ function checkNotes(p, tasks) {
       throw Error("Noem bij uitgesteld en uitgesloten werk task en why.");
   if (listOf(p, "later").some((x) => x.tried !== undefined && (!realDate(x.tried) || x.tried > today())))
     throw Error("tried is de datum waarop de AI dit werk echt heeft geprobeerd en ligt niet in de toekomst.");
-  const names = tasks.map((t) => t.name);
-  return listOf(p, "lessons").filter((l) => names.includes(l.task));
+  // Een goedgekeurd voorbeeld is een besluit van de klant. Zonder naam en datum is het gewoon een bestand.
+  for (const e of listOf(p, "examples"))
+    if (!["task", "what", "where", "take", "leave", "owner"].every((k) => hasText(e?.[k]) && e[k].length <= 400) || !realDate(e.date) || e.date > today())
+      throw Error("Een voorbeeld vraagt task, what, where, take, leave, en owner en date van degene die het goedkeurde. Alleen de klant keurt een voorbeeld goed.");
+  if (new Set(listOf(p, "examples").map((e) => e.what)).size !== listOf(p, "examples").length) throw Error("Geef ieder voorbeeld een eigen omschrijving in what.");
+  if (listOf(p, "brands").some((b) => !hasText(b))) throw Error("brands is een lijst met merknamen.");
+  const chosen = tasks.map((t) => t.name);
+  return listOf(p, "lessons").filter((l) => chosen.includes(l.task));
 }
 function listOf(p, key) {
   if (!Array.isArray(p[key] ?? [])) throw Error("Verwacht een lijst voor " + key);
@@ -266,7 +297,7 @@ function inspectProfile(p) {
     about: "Wie helpen jullie en wat leveren jullie?",
     goal: FIRST,
     policy:
-      "Welke bronnen, modellen en handelingen zijn toegestaan? Wat blijft lokaal?",
+      "Wat mag een AI bij jullie nooit lezen of doen?",
     date: "Klopt deze samenvatting van ons gesprek? Na je ja noteer ik de datum van vandaag.",
   }))
     if (key === "date" ? !realDate(p.date) : !hasText(p[key]))
@@ -306,7 +337,6 @@ function inspectProfile(p) {
       owner: "Wie beoordeelt het resultaat?",
       input: "Welke invoer is nodig en waar komt die vandaan?",
       output: "Wat lever je op en aan wie?",
-      rule: t.question,
       accept: "Hoe herken je een correct resultaat en wanneer moet je stoppen?",
     }))
       if (
@@ -369,6 +399,10 @@ function inspectProfile(p) {
     )
     .map((s) => s.id + " eerst laten bevestigen of herzien");
   warnings.push(...orphans(p).map((o) => o.text));
+  for (const t of tasks)
+    if (!catalog.includes(t))
+      for (const n of named(JSON.stringify(t), names(p)))
+        warnings.push("De vakkennis van " + t.name + " noemt " + n + ". Zet wat alleen voor dit bedrijf geldt in notes");
   if (!Array.isArray(p.claims ?? []))
     throw Error("Inzichten moeten een lijst zijn");
   for (const t of tasks) {
@@ -438,6 +472,7 @@ function inspectProfile(p) {
         })),
       ),
     architecture: plan.missing(p),
+    unasked: plan.unasked(p),
     warnings,
   };
 }
@@ -457,6 +492,9 @@ function orphans(p) {
     ...(p.lessons || [])
       .filter((l) => !known(l.task))
       .map((l) => row("lessons", l.task, "Een les noemt de onbekende taak " + l.task)),
+    ...(p.examples || [])
+      .filter((e) => !known(e.task))
+      .map((e) => row("examples", e.task, "Een voorbeeld noemt de onbekende taak " + e.task)),
     ...["notes", "work"].flatMap((list) =>
       Object.keys(p[list] || {})
         .filter((t) => !known(t))
@@ -467,10 +505,14 @@ function orphans(p) {
 const claimTasks = (c) => c.tasks ?? [c.task];
 const missingDepth = (t) =>
   Object.keys(depth).filter((k) =>
-    ["judgement", "traps", "cases"].includes(k) ? !t[k]?.length : !hasText(t[k]),
+    ["judgement", "traps", "cases", "defaults", "current", "checks"].includes(k)
+      ? !t[k]?.length
+      : !hasText(t[k]) || (k === "strong" && !hasText(t.weak)) || (k === "researched" && !hasText(t.review)),
   );
 module.exports = {
   FIRST,
+  names,
+  named,
   today,
   hidden,
   literal,

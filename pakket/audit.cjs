@@ -15,15 +15,67 @@ const key = (s, k) =>
 const WORK = "_voorstel";
 const INTAKE = WORK + "/profiel.json";
 // Wat de eigenaar niet wil laten lezen, één pad per regel. Tijdens het onderzoek in de werkmap, daarna in de hoofdmap.
-const SHUT = "niet-lezen.txt";
+const SHUT = "niet-lezen.txt",
+  ABSENT = /\s+#\s*mag ontbreken(, nagekeken)?\s*$/i;
+// Geeft per plek het pad en of zij mag ontbreken. Dezelfde plek in beide lijsten telt één keer.
 function shut(root) {
-  return [WORK + "/" + SHUT, SHUT].flatMap((name) => {
+  const out = new Map();
+  for (const name of [WORK + "/" + SHUT, SHUT]) {
     const file = path.join(root, name);
-    if (!fs.existsSync(file)) return [];
-    return decode(fs.readFileSync(file))
-      .split("\n")
-      .map((l) => l.trim().replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/+$/, ""))
-      .filter((l) => l && !l.startsWith("#"));
+    if (!fs.existsSync(file)) continue;
+    for (const raw of decode(fs.readFileSync(file)).split("\n")) {
+      const n = raw.replace(ABSENT, "").trim().replace(/[\\/]+/g, "/").replace(/^(\.?\/)+/, "").replace(/(\/\**)+$/, "");
+      if (!n || n.startsWith("#")) continue;
+      const mark = raw.match(ABSENT),
+        old = out.get(fold(n));
+      out.set(fold(n), { name: n, absent: !!mark || !!old?.absent, sure: !!mark?.[1] || !!old?.sure });
+    }
+  }
+  return [...out.values()];
+}
+// Hoeveel letters verschillen twee namen? Genoeg om een tikfout te herkennen.
+function apart(a, b) {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1]));
+    row = next;
+  }
+  return row[b.length];
+}
+// Twee omgewisselde letters zijn ook één tikfout.
+const close = (a, b) => Math.abs(a.length - b.length) < 3 && (apart(a, b) <= (b.length > 5 ? 2 : 1) || [...a].sort().join() === [...b].sort().join());
+// Een tikfout mag nooit stil betekenen dat iets toch wordt gelezen of gekopieerd. Ook niet als de plek mag ontbreken.
+function astray(root, shutters, names) {
+  const all = shutters.map((s) => fold(s.name)),
+    list = [...names].map((name) => ({ name, low: fold(name), p: fold(name).split("/") })),
+    seen = new Set(list.map((e) => e.low)),
+    // Alleen als de regel letterlijk klopt. Een pad met een omweg sluit niets af.
+    real = (name) => {
+      try {
+        return fold(path.relative(fs.realpathSync.native(root), fs.realpathSync.native(path.join(root, name))).replaceAll("\\", "/")) === fold(name);
+      } catch {
+        return false;
+      }
+    },
+    under = (x, or) => all.some((s) => (or && x === s) || x.startsWith(s + "/"));
+  return shutters.flatMap(({ name, absent, sure }) => {
+    const n = fold(name),
+      p = n.split("/"),
+      say = (action) => [{ name, action }];
+    if (/[*?:]/.test(n) || p.some((x) => x === "." || x === "..")) return say("Deze regel uit " + SHUT + " werkt niet. Noem de map of het bestand zelf, vanaf de hoofdmap, zonder sterretje en zonder omweg met punten.");
+    if (sure || seen.has(n) || under(n) || real(name)) return [];
+    // Bijna dezelfde naam op dezelfde plek, of precies deze naam ergens anders.
+    const near = list.find(({ low, p: q }) => {
+      const tail = q.slice(-p.length).join("/");
+      return (
+        ((q.length === p.length && q.every((x, i) => close(x, p[i]))) ||
+          tail === n || tail.replace(/(?<=[^/])\.[^./]+$/, "") === n) &&
+        !under(low, true)
+      );
+    });
+    if (near) return say("Deze plek uit " + SHUT + " bestaat niet, " + near.name + " wel. Controleer de schrijfwijze. Klopt zij toch, zet dan “ # mag ontbreken, nagekeken” achter de regel.");
+    return absent ? [] : say("Deze plek uit " + SHUT + " bestaat niet. Controleer de schrijfwijze. Klopt zij en is er nu niets, zet dan “ # mag ontbreken” achter de regel.");
   });
 }
 const PACK = fs.realpathSync(path.join(__dirname, ".."));
@@ -50,6 +102,7 @@ const contains = (parent, child) => {
   );
 };
 function target(dir) {
+  if (dir && !fs.existsSync(dir)) throw Error("Deze map bestaat nog niet. Maak haar na akkoord eerst leeg aan.");
   if (
     !dir ||
     fs.lstatSync(dir).isSymbolicLink() ||
@@ -169,7 +222,8 @@ function scan(dir) {
     skipped = [],
     seen = new Set(),
     snapshot = [],
-    off = shut(root),
+    shutters = shut(root),
+    off = shutters.map((x) => x.name),
     closedBy = new Set(off.map(fold)),
     own = OWN(root);
   let bytes = 0,
@@ -268,10 +322,7 @@ function scan(dir) {
     }
   }
   walk("", 0);
-  // Een tikfout mag nooit stil betekenen dat iets toch wordt gelezen.
-  for (const n of off)
-    if (!seen.has(fold(n)))
-      note("actie", "UITGESLOTEN", n, "Deze plek uit " + SHUT + " bestaat niet. Controleer de schrijfwijze.");
+  for (const { name, action } of astray(root, shutters, entries.keys())) note("actie", "UITGESLOTEN", name, action);
   // Een overgeslagen map wordt niet gelezen. Of een verwijzing daarheen klopt, mag wel gezien worden.
   const closed = new Set(skipped.filter((n) => entries.get(n) === "dir"));
   const exists = (n) =>
@@ -527,4 +578,4 @@ function scan(dir) {
     fingerprint: hash(JSON.stringify(snapshot)),
   };
 }
-module.exports = { FIRST, WORK, INTAKE, OWN, target, start, scan, hash };
+module.exports = { FIRST, WORK, INTAKE, OWN, target, start, scan, shut, astray, fold, hash };

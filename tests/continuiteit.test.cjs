@@ -3,16 +3,17 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"),
   path = require("node:path"),
   os = require("node:os");
+const { wipe } = require("../pakket/bestand.cjs");
 const { execFileSync } = require("node:child_process");
 const { run, propose, apply } = require("../pakket/cli.cjs");
 const { prepare } = require("../pakket/werk.cjs");
 const { specialist } = require("../pakket/skills.cjs");
 const { scan } = require("../pakket/audit.cjs");
 const { check } = require("../pakket/beheer.cjs");
-const { catalog } = require("..");
+const { catalog, inspectProfile } = require("..");
 function temp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "Fourell test "));
-  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "é Fourell test "));
+  t.after(() => wipe(dir));
   return dir;
 }
 function example() {
@@ -59,25 +60,30 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
     /domein/,
   );
   p.access = "samen";
-  assert.equal(ask().field, "policy");
+  // Hooguit twaalf vragen. Alles met route zelf doet de agent, zonder vraag.
+  let asked = 1;
+  const next = (field) => (asked++, assert.equal(ask().field, field), assert.ok(ask().question, field)),
+    own = (field) => assert.deepEqual([ask().route, ask().field, ask().question], ["zelf", field, undefined]);
+  next("access");
   p.policy = "Lokaal en uitsluitend testmateriaal";
-  assert.equal(ask().field, "documents");
+  next("documents");
   p.documents = "overslaan";
   const known = example().architecture;
-  assert.equal(ask().field, "name");
   Object.assign(p, { name: "Voorbeeldbureau", about: "Campagnes voor winkels" });
-  assert.equal(ask().field, "architecture.chain");
+  next("architecture.chain");
   assert.deepEqual(ask().rows, ["step", "owner", "output", "friction"]);
-  p.architecture = { chain: known.chain, asked: ["truth", "decisions", "risks", "free", "expertise"] };
-  assert.equal(ask().field, "example");
+  p.architecture = { chain: known.chain, asked: ["decisions", "risks"] };
+  next("example");
   p.example = "Wat kost onze campagne?";
-  assert.equal(ask().field, "tasks");
+  own("tasks");
+  assert.ok(ask().suggestions.includes("Advertenties"));
   p.tasks = ["Advertenties"];
-  for (const k of ["truth", "decisions", "risks", "free", "expertise", "changes"]) {
-    assert.equal(ask().field, "architecture." + k);
-    p.architecture[k] = k === "changes" ? [] : known[k];
+  for (const k of ["decisions", "risks"]) {
+    next("architecture." + k);
+    p.architecture[k] = known[k];
   }
-  assert.equal(ask().field, "owner");
+  next("work");
+  assert.deepEqual(ask().rows, ["owner", "accept", "notes"]);
   const plan0 = p.architecture;
   Object.assign(p, example(), { claims: [], sources: [], architecture: plan0 });
   delete p.glossary;
@@ -86,21 +92,29 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   delete p.work.Advertenties.measure;
   for (const k of ["later", "excluded"]) delete p[k];
   delete p.custom[0].decision;
-  delete p.notes.Advertenties;
-  assert.equal(ask().task, "Advertenties");
-  p.notes.Advertenties = "Budget blijft gelijk.";
-  assert.deepEqual([ask().task, ask().field], ["Drukproef", "decision"]);
+  delete p.work.Advertenties.input;
+  own("work");
+  assert.deepEqual([ask().tasks, ask().rows], [["Advertenties"], ["input"]]);
+  p.work.Advertenties.input = example().work.Advertenties.input;
+  // Een ontbrekend vak onderzoekt de agent zelf.
+  own("vakkennis");
+  assert.equal(ask().task, "Drukproef");
+  assert.ok(ask().missing.some((m) => m.field === "decision"));
   p.depth = "later";
-  assert.equal(ask().field, "measure");
+  next("measure");
   p.baseline = "overslaan";
-  assert.equal(ask().field, "glossary");
-  p.glossary = [];
-  assert.equal(ask().field, "architecture.continuity");
-  p.architecture.continuity = known.continuity;
-  assert.equal(ask().field, "later");
-  p.later = [];
-  assert.equal(ask().field, "closing");
+  next("architecture.continuity");
+  const { place, ...people } = known.continuity;
+  p.architecture.continuity = people;
+  next("closing");
+  assert.ok(asked <= 12, asked + " vragen");
   p.closing = "Klopt.";
+  // De plek ziet de agent zelf.
+  own("architecture.continuity");
+  p.architecture.continuity = known.continuity;
+  // Een fout in het profiel noemt de regel en het veld.
+  assert.throws(() => inspectProfile({ ...p, architecture: { ...p.architecture, chain: [known.chain[0], { step: "Vraag", friction: "" }] } }), /Regel 2 in chain, veld .*friction/);
+  assert.throws(() => inspectProfile({ ...p, architecture: { ...p.architecture, continuity: { ...known.continuity, grade: 8 } } }), /veld grade/);
   // Het ontwerp is werk voor de architect, geen vraag aan de klant.
   assert.equal(ask().route, "ontwerp");
   assert.equal(ask().question, undefined);
@@ -110,6 +124,7 @@ test("Van eerste vraag tot hervatte intake zonder verplichte documenten", (t) =>
   p.date = "2026-12-21";
   assert.equal(run(["begeleid", "-", save(home, p)]).route, "map");
   assert.equal(ask().route, "voorstel");
+  assert.ok(ask().open.some((o) => o.field === "architecture.changes"));
   const profile = save(home, p);
   const plan = run(["plan", dir, profile]);
   run(["installeer", dir, profile, "--akkoord", plan.id]);
@@ -358,8 +373,11 @@ test("Een akkoord vervalt als iemand intussen iets in de werkmap verandert", (t)
 
 test("De routenaam is geen vrijbrief om de verkeerde invoer toe te passen", (t) => {
   const dir = setup(t);
-  const ambiguous = prepare(dir, { vraag: "Maak mijn campagne beter" });
-  assert.equal(ambiguous.phase, "verduidelijken");
+  // Eén zin is genoeg. De agent vult aan en noemt zijn aannames. Alleen een lege vraag gaat terug.
+  const short = prepare(dir, { vraag: "Maak mijn campagne beter" });
+  assert.equal(short.phase, "concept");
+  assert.match(short.instructie, /noem je aannames en stel hooguit één vraag/);
+  assert.equal(prepare(dir, { vraag: "Doe dit beter", taak: "advertenties" }).phase, "verduidelijken");
   const wrong = prepare(dir, {
     vraag: "Controleer de factuur.",
     taak: "advertenties",

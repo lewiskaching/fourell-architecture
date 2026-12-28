@@ -15,12 +15,14 @@ De agent vraagt voor welke map van je bedrijf het is en kijkt wat daar staat. Ee
 Een werkmap van gewone tekstbestanden waarin iedere gekozen taak op vakniveau is uitgewerkt en met je bedrijf meegroeit.
 
 - **Een blauwdruk van je bedrijf.** Doel, keten, geldige gegevens, beslissers, duurste fouten, kennis die in één hoofd zit en wat er verandert. Met de ontwerpkeuzes en de reden erbij.
-- **Een vakgenoot per taak.** Elke taak bevat het besluit waar het om draait, wat een senior controleert, veelgemaakte fouten, de grens van de bevoegdheid en moeilijke proefgevallen. Jullie eigen regels gaan voor.
+- **Eén zin is genoeg.** Een korte opdracht komt vanzelf bij het juiste vak. De AI vult aan, noemt haar aannames en stelt hooguit één vraag.
+- **Een vakgenoot per taak.** Elke taak bevat het besluit waar het om draait, wat een senior controleert, veelgemaakte fouten, de grens van de bevoegdheid en moeilijke proefgevallen. Jullie eigen regels gaan voor. Ontbreekt een vak, dan onderzoekt de AI het met [één vast recept](setup/vakrecept.md).
 - **Werk dat zichzelf natrekt.** De AI rekent na, leest het gemaakte bestand terug en zoekt tegenbewijs voordat zij oplevert. Zij zegt erbij wat niet is gecontroleerd.
 - **Ruimte én grenzen.** Jullie leggen vast wat de AI zonder vragen mag afmaken. Stopregels, beslissers en versturen vallen daar nooit onder.
 - **Correcties blijven bewaard.** Zegt een expert “voortaan zo”, dan wordt dat een regel én een proefgeval. Niemand hoeft het een tweede keer uit te leggen.
 - **Eén veilige weg om te veranderen.** Eerst een voorstel, dan akkoord, met de vorige stand als herstelpunt. Eigen aanpassingen worden nooit stil overschreven.
-- **Een keuring vóór oplevering.** [Zestien punten](setup/norm.md) voor orde, kwaliteit en continuïteit. Tot die zijn aangetoond, heet de installatie niet klaar.
+- **Een keuring vóór oplevering.** [Zestien punten](setup/norm.md) voor orde, kwaliteit en continuïteit. Daarbij hoort een blinde proef: een nieuwe AI doet drie opdrachten en een andere geeft een cijfer. Tot alles is aangetoond, heet de installatie niet klaar.
+- **Een geteste reservekopie.** Het hulpmiddel kopieert, zet terug en vergelijkt elk bestand. Het zoekt ook in oude versies naar gelekte sleutels, zonder ze te tonen.
 - **Een vast ritme.** Een eigenaar, een vervanger en een maandelijkse eerste handeling. Verlopen kennis draagt geen conclusies. In de Claude-app kan de controle [vanzelf starten](instellingen/claude.md#onderhoud-dat-vanzelf-start). Zij wijzigt niets.
 - **Zichtbare waarde.** Per taak een nulmeting en een vergelijking, en daarna de volgende kans.
 
@@ -37,7 +39,7 @@ Verwacht €35 (€840 / 24) met vindplaats. De 42 platformconversies zijn geen 
 ## Twee routes
 
 - **Nieuwe map.** Vertel waar je over een jaar wilt staan en loop één echte opdracht door. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft. Staan er al gewone documenten, dan blijven die staan.
-- **Bestaande map.** De agent toetst de map aan [de norm](setup/norm.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Alles is in één keer terug te draaien. Mappen die je uitsluit leest de agent niet, en in Claude komt er een technisch leesverbod op.
+- **Bestaande map.** De agent toetst de map aan [de norm](setup/norm.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Elke ronde is terug te draaien, de laatste eerst. Mappen die je uitsluit leest de agent niet, en in Claude komt er een leesverbod op voor de eigen bestandsfuncties.
 
 Is de map al ingericht, open dan die map en stel direct je vraag. Typ je de startzin opnieuw, dan kijkt de agent na of alles nog klopt. Bij een onderbroken installatie controleert de agent de laatste bevestigde stap.
 
@@ -49,7 +51,7 @@ De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alle
 
 Bij verschillende leesrechten gebruik je [afzonderlijke domeinen](setup/domeinen.json). De [beheerhandleiding](setup/organisatie.md) beschrijft de installatie per domein, wijzigingen, de proefregistratie en de meting van bedrijfswaarde. Het pakket verleent zelf geen toegangsrechten. Scheid omgevingen fysiek wanneer teams elkaars gegevens niet mogen zien.
 
-Het pakket ondersteunt een begeleide pilot. Er is nog geen onafhankelijke praktijktest in een organisatie uitgevoerd en geen vakspecialist heeft de 35 taken formeel beoordeeld. De ingebouwde skills hebben daarom proefstatus. Rol, gevoeligheid en herzieningsdatum zijn voorstellen van de pakketbeheerder. Bevestig ze lokaal.
+Het pakket ondersteunt een begeleide pilot. Er is nog geen onafhankelijke praktijktest in een organisatie uitgevoerd. De proeven zijn gedaan met verzonnen organisaties en beoordeeld door AI. Geen vakspecialist heeft de 35 taken formeel beoordeeld. De ingebouwde skills hebben daarom proefstatus. Rol, gevoeligheid en herzieningsdatum zijn voorstellen van de pakketbeheerder. Bevestig ze lokaal.
 
 ## Ontwikkeling
 
@@ -71,12 +73,13 @@ node pakket/cli.cjs meting setup/meting.json
 | Selectie en profielregels | [Controles](pakket/scope.cjs) en [profielvelden](pakket/profile.json) |
 | Klantmap | [Generator](pakket/workspace.cjs) en [startpagina, ritme, kansen en waarborgen](pakket/onderdelen.cjs) |
 | Blauwdruk en keuring | [Vragen en tekst van de blauwdruk](pakket/blauwdruk.cjs), [keuring](pakket/keuring.cjs) en [norm](setup/norm.md) |
-| Vakinhoud | [Catalogus](pakket/catalogus.json) en [opmaak van skill en proef](pakket/skills.cjs) |
+| Vakinhoud | [Catalogus](pakket/catalogus.json), [recept voor een ontbrekend vak](setup/vakrecept.md) en [opmaak van skill en proef](pakket/skills.cjs) |
 | Dagelijkse opdracht | [Route, controles en context](pakket/werk.cjs) |
 | Wijzigen, leren en herstellen | [Eén wijzigroute](pakket/wijzig.cjs) en [veilige bestandstoegang](pakket/bestand.cjs) |
 | Onderhoud, agenda en afronden | [Ritme](pakket/ritme.cjs) |
 | Controle en proefdossier | [Beheer](pakket/beheer.cjs) |
 | Bestaande mappen | [Route en inventaris](pakket/audit.cjs) en [plan, archief en terugdraaien](pakket/optimaliseer.cjs) |
+| Reservekopie en geschiedenis | [Kopiëren, terugzetten, vergelijken en zoeken](pakket/kopie.cjs) |
 | Instellingen per AI | [Bladen met bron en datum](instellingen/README.md) |
 | Opdrachten | [Lokale opdrachten](pakket/cli.cjs) |
 
@@ -92,7 +95,7 @@ De bladen in `instellingen` verouderen het snelst. Loop bij iedere uitgave de br
 
 In de broncode staat ook de map `toetsing`. Daarmee controleer je met `npm run bronnen` of de vakregels nog kloppen en met `npm run examen` of een wijziging beter is dan de vorige versie. `npm run weglaatproef` laat bij een nieuw AI-model zien of een werkinstructie nog iets toevoegt. Deze map zit niet in het archief voor klanten.
 
-Verhoog bij een uitgave de pakketversie en maak met `npm pack` een lokaal archief. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
+Verhoog bij een uitgave de pakketversie en maak met `npm run uitgave` een lokaal archief in `release/`. Haal een ouder archief daar weg. Een test meldt een archief dat bij een andere versie hoort. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
 
 ## Werkwijze en herkomst
 

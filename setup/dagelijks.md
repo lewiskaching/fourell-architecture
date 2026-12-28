@@ -2,7 +2,7 @@
 
 ## Voor de medewerker
 
-Open je **eigen werkmap** in de agent. Typ je vraag zoals je die aan een ervaren collega zou stellen. In `START.md` staat waar je hulp bij krijgt. Bij meerdere mogelijke uitkomsten vraagt de agent wat je bedoelt. Bij een duidelijke vraag krijg je het resultaat direct als concept.
+Open je **eigen werkmap** in de agent. Typ je vraag zoals je die aan een ervaren collega zou stellen. Eén zin is genoeg. In `START.md` staat waar je hulp bij krijgt. Je krijgt meteen een concept, met de aannames erbij en hooguit één vraag. Alleen als niet te zien is wat je wilt hebben, vraagt de agent dat eerst.
 
 > Hoe deed die campagne het eigenlijk?
 
@@ -74,6 +74,9 @@ Er is één route voor iedere blijvende verandering. Die geldt voor lessen, feit
 | De blauwdruk | `architecture` met alleen het onderdeel dat verandert. Een lijst geef je volledig op |
 | Een aangekondigde verandering is ingevoerd | `architecture.changes` zonder die regel. Pas eerst de map aan. Zolang de regel blijft staan, noemt het onderhoud haar als eerste |
 | Een geslaagde proef of teruggezette kopie | `architecture.continuity` met `tested` en `reviewer`, of met `restored` |
+| Een voorbeeld dat de klant goedkeurde | `examples` met `task`, `what`, `where`, `take`, `leave`, `owner` en `date` |
+| Een vak dat nog ontbreekt | `custom` volgens [het vakrecept](vakrecept.md), plus `tasks`, `work` en `notes` |
+| De blinde proef | `architecture.continuity` met `trial`, `grade` en `weak` |
 | Een nieuwe meting | `work[taak].measure.results` met alleen de nieuwe regel |
 | Werk dat de AI nog niet kan | `later` met `task`, `why` en `tried`. Geef de hele lijst op |
 | Een taak vervalt | `revision.retire` met de naam |

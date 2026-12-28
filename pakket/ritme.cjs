@@ -3,6 +3,7 @@ const { check, registration, intact } = require("./beheer.cjs");
 const { peek } = require("./bestand.cjs");
 const { selected, inspectProfile, today: now } = require("./scope.cjs");
 const { reviews, again } = require("./onderdelen.cjs");
+const { unasked } = require("./blauwdruk.cjs");
 const { version } = require("../package.json");
 const MANY = 7; // ponytail: vaste grens, per taak instelbaar maken als dat in de praktijk knelt
 const shift = (day, n) =>
@@ -40,6 +41,7 @@ function rhythm(dir, today = now()) {
     // Wat onlangs niet lukte, wacht tot het weer een poging waard is. Daarna gaat het voor.
     next = p.later.find((l) => l.tried && again(l) <= today) || p.later.find((l) => !l.tried) || null,
     care = p.architecture?.continuity,
+    open = p.architecture ? unasked(p)[0] : null,
     unsafe =
       care && !(care.restored >= shift(today, -365))
         ? care.restored
@@ -97,6 +99,8 @@ function rhythm(dir, today = now()) {
                       ? "Meet opnieuw en leg het resultaat naast de nulmeting."
                       : "Leg een nulmeting vast van tijd, fouten of doorlooptijd.",
                   )
+                : open
+                ? step("vragen", open.title, "Stel de eigenaar deze ene vraag en leg het antwoord vast in de blauwdruk: " + open.question)
                 : next
                   ? step(
                       "uitbreiden",
@@ -131,7 +135,7 @@ function measured(task, m) {
     since: m.date,
     goal: m.target,
     last,
-    change: last ? +(last.value - m.before).toFixed(4) : null,
+    change: last && m.before !== undefined ? +(last.value - m.before).toFixed(4) : null,
     target: !last
       ? "nog niet gemeten"
       : (m.direction === "lager" ? last.value <= m.target : last.value >= m.target)
@@ -218,6 +222,7 @@ function finish(dir) {
     start: "Open deze map in de agent en stel de eerste vraag in eigen woorden.",
     open: [
       ...report.warnings,
+      ...report.unasked.map((o) => "Nog niet gevraagd: " + o.title),
       ...report.depth.map((d) => d.task + " · " + d.question),
       "Vakproeven door een andere persoon dan de uitvoerder",
     ],

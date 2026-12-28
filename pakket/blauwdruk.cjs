@@ -1,12 +1,13 @@
 // De blauwdruk legt vast hoe het bedrijf werkt, waarom de map zo is opgezet en hoe zij blijft kloppen.
 // Eén vorm voor een nieuwe en een bestaande map. De keuring leest dezelfde koppen en velden terug.
-const { realDate, today } = require("./scope.cjs");
+const { realDate, today, names } = require("./scope.cjs");
 const { line } = require("./onderdelen.cjs");
 const text = (v) => typeof v === "string" && !!v.trim();
 const MOST = 12, // ponytail: meer regels leest niemand. Splits dan de map.
   LONG = 300,
   TOTAL = 6000; // bytes. Iedere taak leest dit mee, dus lang is duur.
 // need: zonder deze velden zegt een regel niets. Een lege lijst betekent: gevraagd, niets bekend.
+// open: verandert het ontwerp zelden. Blijft zichtbaar open tot een opdracht het nodig heeft.
 const PARTS = {
   chain: {
     title: "Van eerste vraag tot resultaat",
@@ -19,6 +20,7 @@ const PARTS = {
     title: "Welke gegevens gelden",
     cols: { what: "Gegeven", where: "Geldige plek", owner: "Wie past het aan" },
     need: ["what", "where"],
+    open: "Zeggen twee bronnen iets anders, vraag dan welke geldt voordat je een van beide gebruikt.",
     question:
       "In welke programma's en lijsten staan jullie klanten, prijzen en planning? Zeggen er twee iets anders, welke geldt dan, en wie past die aan?",
   },
@@ -40,6 +42,7 @@ const PARTS = {
     title: "Wat de AI zelf mag afmaken",
     cols: { what: "Werk", limit: "Tot waar" },
     need: ["what"],
+    open: "Werk tot die tijd alles uit tot en met een concept.",
     question:
       "Wat mag de AI gewoon afmaken zonder eerst te vragen, en waarover hoeft zij zich bij jullie geen zorgen te maken?",
   },
@@ -47,6 +50,7 @@ const PARTS = {
     title: "Kennis die nu in één hoofd zit",
     cols: { who: "Wie", what: "Wat", plan: "Hoe het wordt vastgelegd" },
     need: ["who", "what"],
+    open: "Loopt werk vast op iemand die er niet is, leg diens kennis dan vast als regel.",
     question:
       "Als één collega morgen drie maanden wegvalt, bij wie heb je dan het grootste probleem? Wat weet die persoon dat nergens staat?",
   },
@@ -54,6 +58,7 @@ const PARTS = {
     title: "Wat er verandert",
     cols: { when: "Wanneer", what: "Wat", effect: "Gevolg voor deze map" },
     need: ["what"],
+    open: "Vraag dit bij de eerstvolgende herziening.",
     question:
       "Wat verandert er de komende twee jaar in het bedrijf? Denk aan mensen, vestigingen, aanbod en programma's.",
   },
@@ -75,16 +80,22 @@ const KEEP = {
   tested: "vakproef",
   reviewer: "beoordelaar",
   review: "herziening",
+  // De blinde proef door twee andere AI's, vóór de oplevering. Zie setup/acceptatie.md.
+  trial: "blindeproef",
+  grade: "cijfer",
+  weak: "zwakstepunt",
 };
+const NONE = "ontbreekt"; // er was geen tweede agent, met de reden in weak
 // Deze onderwerpen komen vaak terloops langs. Een losse opmerking is nog geen antwoord op de vraag.
-const HEARD = ["truth", "decisions", "risks", "free", "expertise", "changes"];
-const WHERE =
-  "Wie gaan er met deze map werken, en waar komt zij te staan: op één computer, in een gedeelde map zoals OneDrive of SharePoint, of op een server?";
-const CARE =
-  "Wie houdt deze map straks bij, wie neemt dat over bij ziekte of vakantie, en waar staat de reservekopie?";
-const CARES = {
-  place: { question: WHERE, rows: ["users", "place"] },
-  continuity: { question: CARE, rows: ["owner", "deputy", "backup"] },
+const HEARD = ["truth", "decisions", "risks", "free", "expertise", "changes"],
+  ALWAYS = ["decisions", "risks"];
+const CARE = {
+  users: "Wie gaan er met deze map werken, en met welke AI: Claude, ChatGPT of Gemini?",
+  owner: "Wie houdt haar bij?",
+  deputy: "Wie neemt dat over bij ziekte of vakantie?",
+  backup: "Waar staat de reservekopie?",
+  // Dit ziet de agent zelf aan de locatie.
+  place: "",
 };
 
 function validate(a) {
@@ -102,67 +113,74 @@ function validate(a) {
     if (a[k] === undefined) continue;
     const fields = Object.keys(cols);
     if (!Array.isArray(a[k]) || a[k].length > MOST) wrong(k + " is een lijst van hooguit " + MOST + " regels.");
-    for (const row of a[k])
-      if (
-        !row ||
-        typeof row !== "object" ||
-        need.some((f) => !text(row[f])) ||
-        Object.entries(row).some(([f, v]) => !fields.includes(f) || !text(v) || v.length > LONG)
-      )
+    a[k].forEach((row, i) => {
+      const own = row && typeof row === "object" ? row : {},
+        bad = [...need.filter((f) => !text(own[f])), ...Object.entries(own).filter(([f, v]) => !fields.includes(f) || (v !== "" && !text(v)) || v.length > LONG).map(([f]) => f)];
+      if (bad.length || own !== row)
         wrong(
-          "Een regel in " + k + " heeft de velden " + fields.join(", ") + ". Verplicht: " + need.join(" en ") +
-            ". Hooguit " + LONG + " tekens per veld.",
+          "Regel " + (i + 1) + " in " + k + (bad.length ? ", veld " + [...new Set(bad)].join(" en ") : "") + ". De velden zijn " + fields.join(", ") + ", met tekst van hooguit " + LONG +
+            " tekens. Verplicht: " + need.join(" en ") + ". Laat een ander onbekend veld weg.",
         );
+    });
   }
   if (Buffer.byteLength(daily({ architecture: a })) > TOTAL)
     wrong("truth, decisions, risks en free gaan bij iedere taak mee en zijn samen te lang. Kort de regels in en houd per onderdeel de belangrijkste over.");
   const c = a.continuity;
   if (c === undefined) return;
-  if (
-    !c ||
-    typeof c !== "object" ||
-    Array.isArray(c) ||
-    Object.entries(c).some(([f, v]) => !KEEP[f] || !text(v) || v.length > LONG)
-  )
-    wrong("continuity heeft als velden " + Object.keys(KEEP).join(", ") + ".");
-  for (const f of ["restored", "tested", "review"])
+  if (!c || typeof c !== "object" || Array.isArray(c)) wrong("continuity is een object.");
+  const bad = Object.entries(c).filter(([f, v]) => !KEEP[f] || !text(v) || v.length > LONG).map(([f]) => f);
+  if (bad.length)
+    wrong("continuity, veld " + bad.join(" en ") + ". De velden zijn " + Object.keys(KEEP).join(", ") + ", met tekst tussen aanhalingstekens van hooguit " + LONG + " tekens, ook bij een cijfer.");
+  if (c.grade !== undefined && c.grade !== NONE && !(/^\d+([.,]\d)?$/.test(c.grade) && +c.grade.replace(",", ".") >= 1 && +c.grade.replace(",", ".") <= 10))
+    wrong("grade is het laagste cijfer van de blinde proef als tekst, van 1 tot en met 10, of " + NONE + " als er geen tweede agent was.");
+  if ((c.grade !== undefined || c.trial !== undefined || c.weak !== undefined) && !(c.grade && c.weak && (c.trial || c.grade === NONE)))
+    wrong("Een blinde proef vraagt trial (de datum), grade (het laagste cijfer) en weak (het zwakste punt). Was er geen tweede agent, zet dan grade op " + NONE + " en de reden in weak.");
+  for (const f of ["restored", "tested", "review", "trial"])
     if (c[f] !== undefined && !realDate(c[f])) wrong(f + " is een datum als 2027-03-31.");
-  for (const f of ["restored", "tested"])
+  for (const f of ["restored", "tested", "trial"])
     if (c[f] > today()) wrong(f + " is de datum waarop dit echt is gedaan en ligt niet in de toekomst.");
 }
+// Alleen vragen wat nog ontbreekt. Zonder vraag vult de agent het zelf in.
+const care = (rows) => ({
+  field: "architecture.continuity",
+  question: rows.map((f) => CARE[f]).filter(Boolean).join(" "),
+  rows,
+  after: "Vul place zelf in vanuit de locatie: één computer, een gedeelde map zoals OneDrive of SharePoint, of een server. Zet de AI in tools.",
+});
 // Wat nog niet is besproken, in de volgorde van het gesprek.
 function missing(p) {
   const a = p.architecture || {},
     c = a.continuity || {};
-  return [
-    ...Object.keys(PARTS).filter((k) => k !== "choices"),
-    "place",
-    "continuity",
-    // De keuzes komen als laatste. Ze volgen uit alle antwoorden.
-    "choices",
-  ]
+  // De keuzes komen als laatste. Ze volgen uit alle antwoorden.
+  return ["chain", ...ALWAYS, "continuity", "choices"]
     .filter((k) =>
-      CARES[k]
-        ? !CARES[k].rows.every((f) => text(c[f]))
+      k === "continuity"
+        ? !Object.keys(CARE).every((f) => text(c[f]))
         : // Zonder keten of keuze is er geen ontwerp. Bij de rest mag het antwoord "niets" zijn.
           a[k] === undefined ||
           (["chain", "choices"].includes(k) && !a[k].length) ||
-          (HEARD.includes(k) && a[k].length > 0 && !a.asked?.includes(k)),
+          (ALWAYS.includes(k) && a[k].length > 0 && !a.asked?.includes(k)),
     )
     .map((k) =>
-      CARES[k]
-        ? { field: "architecture.continuity", ...CARES[k] }
+      k === "continuity"
+        ? care(Object.keys(CARE).filter((f) => !text(c[f])))
         : {
             field: "architecture." + k,
             question: PARTS[k].question,
             rows: Object.keys(PARTS[k].cols),
             // Al iets gehoord of gelezen? Leg dat voor en vraag wat er nog bij hoort.
-            ...(a[k]?.length && HEARD.includes(k) ? { known: a[k], after: "Zet " + k + " in architecture.asked" } : {}),
+            ...(a[k]?.length && ALWAYS.includes(k) ? { known: a[k], after: "Zet " + k + " in architecture.asked" } : {}),
           },
     );
 }
+// Wat bewust niet is gevraagd. Staat zichtbaar open in de map en komt in het onderhoud één voor één terug.
+const unasked = (p) =>
+  Object.entries(PARTS)
+    .filter(([k, x]) => x.open && p.architecture?.[k] === undefined)
+    .map(([k, x]) => ({ field: "architecture." + k, title: x.title, question: x.question }));
+const OPEN = "> Nog niet gevraagd. ";
 function table(k, rows) {
-  const { title, cols } = PARTS[k],
+  const { title, cols, open } = PARTS[k],
     f = Object.keys(cols);
   return [
     "## " + title,
@@ -171,9 +189,9 @@ function table(k, rows) {
       ? [
           "| " + Object.values(cols).join(" | ") + " |",
           "|" + " --- |".repeat(f.length),
-          ...rows.map((r) => "| " + f.map((x) => line(r[x] || "[invullen]")).join(" | ") + " |"),
+          ...rows.map((r) => "| " + f.map((x) => line(r[x] || (PARTS[k].need.includes(x) ? "[invullen]" : ""))).join(" | ") + " |"),
         ]
-      : [rows ? "> Besproken. Hier is niets bekend." : "Nog niet vastgelegd."]),
+      : [rows ? "> Besproken. Hier is niets bekend." : open ? OPEN + open : "Nog niet vastgelegd."]),
     "",
   ];
 }
@@ -183,12 +201,12 @@ const FREE =
   "Werk dit helemaal af zonder tussentijds om toestemming te vragen en meld wat je deed. Het blijft een concept. Een stopregel, een bevoegdheid en de tabel met beslissers gaan altijd voor. Versturen, betalen, boeken, publiceren en verwijderen doet een mens.";
 const daily = (p) =>
   DAILY.flatMap((k) =>
-    p.architecture?.[k]
+    p.architecture?.[k] || (p.architecture && PARTS[k].open)
       ? [
           ...table(k, p.architecture[k]),
           ...(k === "decisions" && p.architecture[k].length ? ["Noemt een werkwijze een andere rol, dan geldt deze tabel.", ""] : []),
           ...(k === "risks" && p.architecture[k].length ? ["Raakt een opdracht zo'n fout, pas dan eerst de rem toe en noem haar in je antwoord.", ""] : []),
-          ...(k === "free" && p.architecture[k].length ? [FREE, ""] : []),
+          ...(k === "free" && p.architecture[k]?.length ? [FREE, ""] : []),
         ]
       : [],
   )
@@ -200,11 +218,13 @@ const note = (title, v) => (text(v) ? ["## " + title, "", "> " + line(v), ""] : 
 function blueprint(p, split = false) {
   const a = p.architecture || {},
     c = a.continuity || {},
-    who = (v, none) => (text(v) ? line(v) : none);
+    who = (v, none) => (text(v) ? line(v.trim().replace(/\.$/, "")) : none);
   return [
     "---",
     "type: architectuur",
     ...Object.entries(KEEP).filter(([f]) => text(c[f])).map(([f, nl]) => nl + ": " + JSON.stringify(c[f].replace(/\s+/g, " ").trim())),
+    ...(text(p.name) ? ["bedrijf: " + JSON.stringify(names({ name: p.name })[0] || line(p.name))] : []),
+    ...(p.brands?.length ? ["merken: " + JSON.stringify(p.brands.map((b) => b.replace(/[\s,]+/g, " ").trim()).join(", "))] : []),
     "---",
     "# Blauwdruk" + (text(p.name) ? " van " + line(p.name) : ""),
     "",
@@ -230,6 +250,16 @@ function blueprint(p, split = false) {
     "- **Gebruik.** " + who(c.users, "[invullen]") + ". De map staat hier: " + who(c.place, "[invullen]") + ". Wie bij die plek kan, kan alles lezen. Pas een bestand nooit met twee mensen tegelijk aan.",
     "- **Bijhouden.** " + who(c.owner, "[invullen]") + " houdt deze map bij. Bij afwezigheid neemt " + who(c.deputy, "[invullen]") + " het over.",
     "- **Reservekopie.** " + who(c.backup, "[invullen]") + ". Zet ieder jaar één keer een kopie terug op een andere plek en open haar. Een kopie die nooit is teruggezet, is geen zekerheid.",
+    ...(c.grade
+      ? [
+          "- **Blinde proef.** " +
+            (c.grade === NONE
+              ? "Niet gedaan. "
+              : "Op " + c.trial + " deed een nieuwe AI drie opdrachten van één zin en beoordeelde een andere AI die. Laagste cijfer: " + line(c.grade) + ". Zwakste punt: ") +
+            line(c.weak).replace(/\.?$/, ".") +
+            " Dit is geen oordeel van een vakspecialist.",
+        ]
+      : []),
     "- **Andere AI.** De map is gewone tekst. Claude, ChatGPT en Gemini lezen haar allemaal vanuit AGENTS.md. Stap je over, dan verhuist zij mee.",
     "- **Iedere maand.** Vraag de AI: “Doe het onderhoud van deze map.” Rond de ene handeling af die zij noemt. Loopt dit als geplande taak zonder toezicht, dan leest zij alleen en doet zij één voorstel.",
     "- **Bij een verandering hierboven.** Pas eerst deze blauwdruk aan en daarna de map.",
@@ -245,15 +275,18 @@ function blueprint(p, split = false) {
           "4. Zijn er correcties van de expert die nog niet in een werkwijze staan? Verwerk ze met zijn of haar akkoord.",
           "5. Werkt elke verwijzing, en staat ieder feit nog op één plek?",
           "6. Heeft een vakspecialist het afgelopen jaar een echte uitkomst beoordeeld?",
-          "7. Is er een nieuw AI-model? Probeer opnieuw wat eerder niet lukte. Schrap een werkinstructie als het resultaat zonder haar even goed is. Stopregels en bevoegdheden blijven staan.",
+          "7. Staat er in deze map nog “Nog niet gevraagd”? Stel daarvan één vraag en leg het antwoord vast.",
+          "8. Is er een nieuw AI-model? Probeer opnieuw wat eerder niet lukte. Schrap een werkinstructie als het resultaat zonder haar even goed is. Stopregels en bevoegdheden blijven staan.",
         ]),
     "",
     "## Zo groeit de map",
     "",
     "- Nieuw werk krijgt pas een plek als het terugkomt, een eigenaar heeft en iemand het resultaat controleert.",
+    "- Drie lagen blijven gescheiden. Vakkennis is herbruikbaar en noemt dit bedrijf niet. Bedrijfskennis is het merk, de feiten en de grenzen. Lopend werk staat los van beide.",
+    "- Bij tegenspraak gaat de opdrachtgever vóór het bedrijf en het bedrijf vóór het vak. Wet, stopregels en bevoegdheden gaan boven alle drie.",
     "- Eén map doet één ding. Een feit staat op één plek en andere plekken verwijzen ernaar.",
     "- Vervallen werk gaat uit het zicht en blijft terug te vinden. Originelen worden nooit herschreven.",
     "- Wijzigt een ontwerpkeuze, zet dan de nieuwe keuze met de reden in de tabel. Zo hoeft niemand haar opnieuw uit te vinden.",
   ].join("\n");
 }
-module.exports = { PARTS, KEEP, HEARD, validate, missing, daily, blueprint };
+module.exports = { PARTS, KEEP, NONE, validate, missing, unasked, daily, blueprint };
