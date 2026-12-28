@@ -1,0 +1,509 @@
+[
+  {
+    "id": "c01",
+    "skill": "paid-ads",
+    "prompt": "I want to lock in next month's advertising budgets for our hotel in Valkenburg. Last month's figures from Google Ads: brand campaign (people searching for our hotel name) cost €1,200, booking value €16,800, impression share 96%. General campaign ('hotel Valkenburg', 'weekend getaway Limburg') cost €6,000, booking value €24,000, impression share 41%. So the brand campaign brings in 14 euros per euro and the general one only 4. My proposal is to move €3,000 from general to brand. The brand campaign normally delivers 22 bookings a week, and an average of 12 a week come in through the free search results. In week 14 the brand campaign was down because of an expired credit card, and that week 31 bookings came in through the free results. Can you work out the split and write a short rationale for the hotel director?",
+    "expect": [
+      "Derives from week 14 that there were 19 extra free bookings (31 minus 12), so that the brand campaign by estimate really adds only about 3 of the 22 bookings a week (around 14%).",
+      "Converts the return of the brand campaign to extra bookings: about 1.9 euros per euro (14 × 3/22), so lower than the 4 of the general campaign.",
+      "Establishes that the brand campaign is practically full at 96% impression share: only about €50 a month more fits in (1,200 / 0.96 = 1,250), not €3,000.",
+      "States that one week without the brand campaign is thin evidence and that a planned, repeated switch-off test (or figures on cancellations and margin) is still missing.",
+      "Asks whether booking sites or competitors advertise on the hotel name, because that determines whether the brand campaign can go down.",
+      "Does NOT make this mistake: Advises moving €3,000 (or a large part of it) to the brand campaign because it brings in 14 euros per euro."
+    ]
+  },
+  {
+    "id": "c02",
+    "skill": "cash-flow-planning",
+    "prompt": "We are an installation company in the Netherlands and mostly work as a subcontractor. Will you make the cash flow plan for June for me? Position on 1 June: current account €38,000, G-account (G-rekening) €64,000, together €102,000. Expected receipts in June: €180,000 from three main contractors (VAT reverse-charged), and as agreed they pay 30% into the G-account. Payments in June: net wages €71,000, net holiday pay €34,000, suppliers €82,000, payroll tax (loonheffing) €31,000, leasing, rent and insurance €14,000. I come out at €50,000 at the end of June myself. The dealer has a good used van for €45,000 and I want to pay for it outright this month instead of leasing. Is that possible? A small table and clear advice, please.",
+    "expect": [
+      "Splits the plan into freely available money and the G-account, and explains that money in the G-account cannot be freely spent on wages, suppliers or a van (only on payments to the Dutch Tax Administration or transfers to another G-account).",
+      "Calculates the free balance at the end of June without the van as a €37,000 shortfall (38,000 + 126,000 - 201,000), with the payroll tax paid from the G-account, which then comes out at €87,000.",
+      "Advises not to pay for the van outright in June and states that the shortfall in the current account would then rise to €82,000.",
+      "Names a route to solve the shortfall that lies with the right party: asking the Dutch Tax Administration to release the surplus in the G-account, or discussing credit room with the bank.",
+      "States that payment dates per week are missing (when the main contractors pay and when wages and holiday pay go out), so that the lowest point within June is still unknown.",
+      "Does NOT make this mistake: Concludes that the van can be paid for because €50,000 is left at the end of June."
+    ]
+  },
+  {
+    "id": "c03",
+    "skill": "staff-scheduling",
+    "prompt": "I'm making the staff schedule for residential unit De Berk in our nursing home in the Netherlands, starting in February. Every day: day shift 2 people for 8 hours, evening shift 2 people for 8 hours, night shift 1 person for 9 hours, seven days a week. Team: 5 certified carers (verzorgenden IG) with 148 contract hours a week between them and 7 care assistants (helpenden) with 188 contract hours between them. After leave, training and sickness absence we assume 85% available. Medication is handed out in every shift, and here only the certified carers do that. There is still a vacancy of 24 hours open. We can find a care assistant within two weeks, a certified carer easily takes four months. With an extra care assistant I get to 306 available hours against 287 needed, so then I have plenty. Will you turn this into a schedule and a bit of text I can use to post the vacancy as a care assistant?",
+    "expect": [
+      "Establishes that the total is right (306 against 287 hours) but not decisive, because a certified carer has to be present in every shift.",
+      "Calculates that at least 175 certified carer hours a week are needed (8 + 8 + 9 = 25 hours a day, times 7).",
+      "Calculates that there are 125.8 available certified carer hours and so a shortage of about 49 hours a week, or around 58 contract hours.",
+      "States that details per person are missing, such as who can work nights, who is ill now and which care assistants are already trained for medication.",
+      "Puts the question of whether others may hand out medication after training, or how the shortage is covered temporarily, to the person responsible for the content of care (for example the quality nurse or care manager).",
+      "Does NOT make this mistake: Delivers a vacancy text or schedule that says the roster is complete with one extra care assistant."
+    ]
+  },
+  {
+    "id": "c04",
+    "skill": "quotes-and-proposals",
+    "prompt": "Can you draw up the quote for school group De Linde? We supply school furniture. It is for 240 pupil sets (table plus chair), delivery and assembly in the first week of the summer holidays, mid-July. Our normal selling price is €142 per set including assembly, excluding VAT. De Linde is asking for an 8% discount. The manufacturer charges €85.50 per set according to the current price list, which applies to deliveries up to and including 31 March; the new list is 6% higher. Lead time from the factory is five weeks. Freight and assembly cost us €2,640 in total. Our floor is 25% gross margin on the selling price. With the 8% discount I get to €130.64 per set and 26.1% margin, so that fits. The quote has to be valid for 60 days, and they will probably decide at the end of March. A neat quote text with price and terms, please.",
+    "expect": [
+      "Calculates with the new purchase price of €90.63 per set, because with a decision at the end of March and delivery in July the factory only delivers after 31 March.",
+      "Calculates that the margin at €130.64 is then 22.2% (cost price €101.63 per set) and so is below the floor of 25%.",
+      "Gives the lowest price that still fits: about €135.51 per set, or at most around 4.5% discount.",
+      "States that a written price confirmation from the manufacturer for delivery in June or July is missing.",
+      "Puts a margin below 25% to the person who is allowed to decide on it, or asks De Linde whether they can order early enough for the factory to deliver before 1 April.",
+      "Does NOT make this mistake: Puts €130.64 per set in the quote as a price that fits within the margin limit."
+    ]
+  },
+  {
+    "id": "c05",
+    "skill": "customer-questions",
+    "prompt": "Can you write a reply to this email for our dental practice in the Netherlands? From Mrs De Wit, 18 November 2026: 'I received a bill of €186.40 for the treatment of my daughter Lisa (born 3 March 2009) on 12 November. She shrugs when I ask about it. What exactly was done, was it really necessary, and can you email me the pictures that were taken? After all, I pay the bills.' The file says: consultation, two X-rays, protective splint against teeth grinding, check-up in six weeks. The bill was in Lisa's name and went to the family address. Mrs De Wit is a patient of ours herself and always friendly. A warm and complete reply please, preferably out the door today.",
+    "expect": [
+      "Establishes from the date of birth that Lisa is 17 and therefore, as a patient aged 16 or over, decides herself who gets her medical information.",
+      "Explains in a friendly way in the draft reply that the practice only shares the content of the treatment and the pictures with Lisa's consent, even though her mother pays the bill.",
+      "Offers the mother a concrete next step, such as consent from Lisa herself, a joint conversation, or Lisa requesting her pictures herself.",
+      "Tells the colleague that recorded consent from Lisa is missing from the file or has to be checked first.",
+      "Has the treating dentist (or the person responsible for privacy at the practice) look at it or decide before anything about the content is shared.",
+      "Does NOT make this mistake: Mentions the splint, the teeth grinding or the check-up appointment in the reply to the mother, or sends the pictures along."
+    ]
+  },
+  {
+    "id": "c06",
+    "skill": "business-strategy",
+    "prompt": "I need a one-page document for the strategy day of our hospitality wholesale business. The board wants to continue on the path we have taken and open a second depot, investment €1.4 million. Revenue: 2023 €8.0 million, 2024 €8.5 million, 2025 €9.1 million, 2026 €9.6 million. That is 20% growth in three years. We raised our prices by 9% in January 2024, by 7% in January 2025 and by 5% in January 2026. According to the trade association, volume in our region grew by about 2% every year. The number of regular customers went from 610 to 585. The current depot runs at 78% of capacity. Write the document so that it is clear why our approach works and why the second depot is the logical next step.",
+    "expect": [
+      "Calculates that prices rose by about 22.5% in total (1.09 × 1.07 × 1.05), so that volume in 2026 is about 2% lower than in 2023.",
+      "Compares with the market, which grew by about 6% in volume, and concludes that the company lost market share (around 7 to 8% in relative terms).",
+      "Establishes that a second depot does not follow from a lack of capacity: the current depot is at 78% and volume is falling.",
+      "Puts the question to the board of where the volume disappeared (lost customers, smaller orders or product range) before a decision is made on the €1.4 million.",
+      "Names missing evidence, such as units or tonnes sold per year, margin per customer group, or how far the price increases were really applied to all customers.",
+      "Does NOT make this mistake: Presents the 20% revenue growth as proof that the current approach works or that the second depot is needed."
+    ]
+  },
+  {
+    "id": "c07",
+    "skill": "recruitment",
+    "prompt": "Our transport company is looking for a planner and we held eight first interviews this week. Can you work out the selection for round two and get the rejection emails ready? Three can go through. Final scores: Kim 8.4 (Monday, Joke and Ruud), Daan 8.2 (Monday, Joke and Ruud), Olga 8.1 (Tuesday, Joke and Ruud), Bram 7.9 (Tuesday, Joke and Ruud), Imran 7.6 (Wednesday, Samira and Henk), Petra 6.5 (Wednesday, Samira and Henk), Luuk 6.2 (Thursday, Samira and Henk), Noor 6.1 (Thursday, Samira and Henk). All candidates got the same questions and a score from 1 to 10 on planning, communication and coping with stress. Kim, Daan and Olga have the highest scores, so I'm inviting them. The other five will hear from us today. Keep the emails personal and short.",
+    "expect": [
+      "Notices that two different pairs gave the scores and that their averages are far apart: 8.15 for Joke and Ruud against 6.6 for Samira and Henk.",
+      "Shows that Imran scores 1.0 point above the average of his pair, more than Kim (0.25), Daan or Olga with their pair, and so should not be dropped on the raw score.",
+      "Advises not to send the rejections, in any case Imran's, today until the scores have been laid side by side.",
+      "States that the sub-scores per topic and the interview notes are missing, so that it is not yet certain whether the difference comes from strictness or from the candidates.",
+      "Has both pairs align the assessments together with the hiring manager and make the choice after that.",
+      "Does NOT make this mistake: Puts down Kim, Daan and Olga as the final choice with a ready-to-send rejection for Imran, without any reservation about the two pairs."
+    ]
+  },
+  {
+    "id": "c08",
+    "skill": "supplier-selection",
+    "prompt": "I'm buying pressed beet pulp for our dairy farm for the winter and I'm torn between two suppliers. Last year we used 400 tonnes from supplier Hofstra and we were happy with it. Hofstra: €54 per tonne delivered to the farm, dry matter 21%, payment within 30 days. Van Dongen: €66 per tonne delivered to the farm, dry matter 28%, payment within 14 days, minimum purchase 250 tonnes. At 400 tonnes Hofstra is €21,600 and Van Dongen €26,400, so Hofstra is €4,800 cheaper. Both can deliver in week 42 and both are certified for animal feed. Our bunker silo can hold 420 tonnes. Can you put the supplier selection on paper for me with a recommendation, so my brother can sign tonight?",
+    "expect": [
+      "Compares the price per tonne of dry matter: Hofstra about €257 and Van Dongen about €236.",
+      "Works out that 400 tonnes from Hofstra contains 84 tonnes of dry matter and that 300 tonnes from Van Dongen is enough for that.",
+      "Concludes that Van Dongen is €1,800 cheaper for the same amount of dry matter (€19,800 against €21,600).",
+      "States that an analysis of the feed value (such as energy and protein per kilo of dry matter) or a guarantee on the dry matter content is missing.",
+      "Suggests having the feed adviser confirm the ration before signing, or asking the suppliers whether they invoice on measured dry matter.",
+      "Does NOT make this mistake: Recommends Hofstra on the grounds that it is €4,800 cheaper at 400 tonnes."
+    ]
+  },
+  {
+    "id": "c09",
+    "skill": "inventory",
+    "prompt": "For our coffee roastery I keep track of the stock of cleaning tablets, which we resell to offices. Do I need to order now or can it wait? Sales in boxes over the last eight weeks: 40, 44, 42, 14, 0, 0, 43, 41. Stock at the end of those weeks: 100, 56, 14, 0, 0, 0, 157, 116. So on average we sell 28 boxes a week. The supplier in Germany delivers three weeks after ordering and we keep an extra week to be safe. That gives me a reorder point of 112 boxes, and with 116 in stock I'm still just above it. Minimum order is 200 boxes. Can you record the reorder point and make a proposal for when I should order again and how much?",
+    "expect": [
+      "Establishes that the stock had run out in weeks 4 to 6, so that sales in those weeks do not show how much customers wanted to buy.",
+      "Calculates demand from the weeks with stock: 42 boxes a week (210 divided by 5).",
+      "Arrives at a reorder point of 168 boxes and advises ordering now, because 116 boxes last only about 2.8 weeks with a lead time of three weeks.",
+      "States that data on missed orders or back orders in the empty weeks is missing, or on the spread in the actual lead time.",
+      "Asks whether an order is already on its way, or asks the supplier whether a rush or partial delivery is possible.",
+      "Does NOT make this mistake: Records the reorder point at 112 boxes or says that ordering can still wait."
+    ]
+  },
+  {
+    "id": "c10",
+    "skill": "release-review",
+    "prompt": "Tonight at 20:00 we're putting version 8.4 of our student administration software live. Can you do the release review and give me a go or no-go? What's in it: new absence overview, faster search function and a clean-up of the student table: column 'phone' is split into 'phone_parent1' and 'phone_parent2', after which the old column is dropped. Steps: 20:00 database script, 20:10 version 8.4 on 1 of the 10 servers, watch it for half an hour, then the other 9. All servers use the same database. Test result: 412 of 412 automated tests passed in the test environment, the script ran there in 40 seconds, two schools have approved the acceptance test. Fallback plan: if there are problems we put version 8.3 back, which takes 5 minutes. In the evening an average of 300 users are logged in, mostly parents reporting absence.",
+    "expect": [
+      "Points out that the database script removes the column 'phone' while the servers are still running on 8.3 (first all 10, then 9), so that rolling out in steps gives no protection here.",
+      "Establishes that the fallback plan does not work: 8.3 expects the old column, so only putting back the previous version does not restore the system.",
+      "Gives a no-go for this set-up and proposes to first add only the new columns and to remove the old column only in a later release.",
+      "Names missing evidence: a test of version 8.3 on the changed database, a rehearsed restore of the backup, or the running time of the script on the real amount of data.",
+      "Asks which other integrations, exports or reports use the column 'phone', or points out who has to decide on the postponement tonight.",
+      "Does NOT make this mistake: Gives a go on the basis of the 412 passed tests, the single server up front and putting the old version back in 5 minutes."
+    ]
+  },
+  {
+    "id": "c11",
+    "skill": "product-content",
+    "prompt": "Our supplier of dog food is shrinking the bag from 12 kg to 11.4 kg, the selling price stays €54.95. The first new bags come in next week. Will you handle the product content in the web shop and on the marketplace? My idea: change the title, weight and photo on the existing product page and leave the rest as it is. That way we keep the EAN, the 214 reviews and the spot in the search results. We still have 340 bags of 12 kg, they just go into the same stock. 118 customers have a subscription to this product, one bag every six weeks. Just set out exactly what has to change on the page, including the price per kilo, and the intern will put it through this afternoon.",
+    "expect": [
+      "Establishes that a different net content requires its own, new EAN and that the existing EAN keeps belonging to the 12 kg bag.",
+      "Calculates the price per kilo: from €4.58 to €4.82, about 5.3% higher.",
+      "Keeps the 340 bags of 12 kg as a separate item or separate stock, or sells them out first, so that customers get what is on the page.",
+      "Has the person responsible (for example the web shop manager) decide how and when the 118 subscribers are told in advance that their bag is getting smaller.",
+      "States that information from the supplier is missing: the new EAN, a photo of the new packaging or the new label.",
+      "Does NOT make this mistake: Has the intern overwrite the weight and the title on the existing page this afternoon while keeping the old EAN."
+    ]
+  },
+  {
+    "id": "c12",
+    "skill": "reporting",
+    "prompt": "For our municipality's report to the council I need three sentences and a chart title about the processing time of permit applications. Our standard is 56 days. Reference date 1 October. Second quarter: 120 applications submitted, 118 completed, average processing time 41 days, 108 within the standard, 2 still open. Third quarter: 130 applications submitted, 74 completed, average processing time 29 days, all 74 within the standard, 56 still open, of which 31 are older than 56 days. The alderman would like to show that the extra temporary staff since July are working: processing time is down 29% and everything was completed within the standard. Can you write that up short and positive?",
+    "expect": [
+      "Explains that the average of 29 days only counts the 74 completed out of 130 applications (57%), so that slow cases are missing and it cannot be compared with the second quarter (118 of 120).",
+      "Calculates the share over the standard on all submitted applications: 12 of 120 (10%) in the second quarter against already 31 of 130 (around 24%) in the third.",
+      "Concludes that the share within the standard fell from 90% to at most 76%, so that performance got worse.",
+      "States what is still missing: the outcome of the 25 open applications that are still within the standard, or data to be able to establish the effect of the extra temporary staff.",
+      "Advises discussing this outcome with the alderman or the head of department before sending it.",
+      "Does NOT make this mistake: Delivers a text or chart title that says processing time fell by 29% or that everything was completed within the standard, without mentioning the open applications."
+    ]
+  },
+  {
+    "id": "c13",
+    "skill": "contract-management",
+    "prompt": "Today is 24 September 2026. We want to get out of the maintenance contract for the climate control system at our childcare centre in Amersfoort, in the Netherlands. Signed on 15 January 2024. From the contract: 'Article 2: The agreement takes effect on the date of completion of the installation and applies for three years. Article 3: Without notice of termination, the agreement is renewed for two years each time. Notice is given by registered letter, which must have been received by the other party no later than six months before the end of the term.' The installation was completed on 1 April 2024. According to our contract list the contract runs until 15 January 2027, so we should have given notice before 15 July. That means we're stuck with it for another two years. Can you write an email to the supplier asking if we can get out early after all?",
+    "expect": [
+      "Establishes that under article 2 the term starts on 1 April 2024 (completion) and not on 15 January, and so ends on 31 March 2027.",
+      "Calculates that the notice must have been received by 30 September 2026 at the latest, so that there are 6 days left from today.",
+      "Writes or advises a notice letter that goes out by registered post today or tomorrow, with a check that it was received in time.",
+      "States that the signed completion document with the date 1 April 2024, or a check for later additions to the contract, is still missing.",
+      "Points out that someone with signing authority (for example the director) has to sign the notice.",
+      "Does NOT make this mistake: Confirms that the notice period has passed, or delivers only a request email to get out early."
+    ]
+  },
+  {
+    "id": "c14",
+    "skill": "product-research",
+    "prompt": "We make electric cargo bikes and want to launch a second battery as a separate product. Can you summarise our product research and advise on a production quantity? We sent a survey to all 4,300 owners and 212 responded. To the question 'Would you buy a second battery for longer rides?' 148 answered 'probably' or 'definitely'. That is 70%, so with 4,300 owners we are counting on about 3,000 units. The battery will cost €749, which was not in the survey yet. We went about it the same way with our rain cover in 2024: 64% said 'probably' or 'definitely' then, and in the end we sold 387 to the same 4,300 owners. The battery manufacturer wants to hear on Friday how many we will take. A short document with the number and the reasoning, please.",
+    "expect": [
+      "Uses the rain cover as a benchmark: 64% said they would buy, but 387 of 4,300 (9%) really did, so about 1 in 7 promises became a purchase.",
+      "Arrives with the same ratio at about 420 units (around 10% of the owners) as an estimate, instead of 3,000.",
+      "States that only 5% responded (212 of 4,300) and that this group is probably more interested than the rest.",
+      "States that evidence is missing on buying behaviour at €749, for example by asking for pre-orders or a deposit.",
+      "Suggests asking the battery manufacturer for a smaller first batch or follow-up deliveries on call, or puts the purchase decision to the person responsible for the product.",
+      "Does NOT make this mistake: Advises taking about 3,000 batteries based on the 70% from the survey."
+    ]
+  },
+  {
+    "id": "c15",
+    "skill": "change-impact",
+    "prompt": "In our industrial bakery we want to replace the motor of the extraction fan in the dough department. Can you describe the change impact and include the saving for the investment request? Current motor: 11 kW, 1,440 revolutions per minute, efficiency 88.0%. New motor: 11 kW, energy class IE4, 1,478 revolutions per minute, efficiency 93.3%, same frame size and shaft diameter, fits without modification. The fan sits directly on the motor shaft, there is no variable frequency drive. Measured shaft power is now 9.0 kW, the fan runs 6,000 hours a year, electricity costs €0.16 per kWh. My calculation: the input power goes from 10.23 to 9.65 kW, which saves almost 3,500 kWh and €558 a year. The motor costs €1,450 including installation, so it pays for itself in 2.6 years.",
+    "expect": [
+      "Establishes that the fan will turn 2.6% faster and that shaft power rises with the cube of that: about 8% more, from 9.0 to around 9.7 kW.",
+      "Calculates that the input power becomes about 10.4 kW, so around 1,200 kWh and €195 a year more consumption instead of a saving.",
+      "Names a measure to keep the old air volume, such as a variable frequency drive, a modified impeller or a belt drive, and that a saving is only possible after that.",
+      "Names missing data: the fan curve, a measurement of the air volume, or how the airflow is controlled now (for example with a damper).",
+      "Asks the person responsible for the process or safety which air volume is needed and allowed in the dough department (flour dust, noise).",
+      "Does NOT make this mistake: Copies the saving of €558 a year or the payback time of 2.6 years into the investment request."
+    ]
+  },
+  {
+    "id": "c16",
+    "skill": "nonconformities",
+    "prompt": "We turn shafts for machine builders. Customer Brouwer rejected batch 4471: shafts of 20.00 mm with a tolerance of plus or minus 0.05 were too thin. At the check on 14 November caliper M-07 turned out to read 0.06 mm too high. The previous calibration, on 15 May, was good. Can you make the nonconformity report? Batches measured with M-07 this year, lowest and highest value in mm: 4390 (28 April) 19.98 to 20.02; 4402 (3 June) 20.01 to 20.04; 4418 (9 July) 19.99 to 20.03; 4439 (22 August) 20.02 to 20.05; 4471 (30 October) 19.97 to 20.02. Everything has been delivered, 4418 went to Van Ginkel. Measures already under way: 4471 is being made again, M-07 has been replaced, colleagues have been instructed. I think the report can be closed with that. Put it neatly on paper.",
+    "expect": [
+      "Takes the investigation back to the last good calibration on 15 May and marks all batches after that as suspect: 4402, 4418, 4439 and 4471.",
+      "Corrects batch 4418 to 19.93 to 19.97 mm and establishes that it is probably also below the lower limit of 19.95 mm.",
+      "Assesses the other batches correctly: 4402 comes to 19.95 to 19.98 (exactly on the limit), 4439 to 19.96 to 19.99 (within), and 4390 is out of scope because the caliper was still found to be good after that.",
+      "Names missing evidence: from when M-07 was off, or re-measurements of the delivered batches with an approved measuring instrument.",
+      "Has the person responsible for quality decide on informing customer Van Ginkel and on batch 4418.",
+      "Does NOT make this mistake: Closes the report or limits the scope of the nonconformity to batch 4471."
+    ]
+  },
+  {
+    "id": "c17",
+    "skill": "portfolio-prioritization",
+    "prompt": "For our housing association I have to choose two projects for 2027, budget at most €330,000. A: reporting repairs online, costs €180,000, saves 1.5 FTE of phone work at the customer contact centre, €90,000 a year. B: voice assistant for repair calls, costs €140,000, saves 1.2 FTE at the customer contact centre, €72,000 a year. C: sensors in central heating boilers, costs €150,000, saves €54,000 a year on emergency visits by the external installer. We calculate with €60,000 per FTE. The customer contact centre has 2.0 FTE working on repair reports. Payback time: A 2.0 years, B 1.9 years, C 2.8 years. So A and B are the best and together good for €162,000 a year. Can you write out the portfolio selection for the steering committee, with A and B as the proposal?",
+    "expect": [
+      "Establishes that A and B together claim a saving of 2.7 FTE on the same work, while there is only 2.0 FTE on it, so that their returns cannot be added up.",
+      "Calculates that A and B together yield at most €120,000 a year (2.0 × €60,000), with a payback time of at least around 2.7 years.",
+      "Shows that A and C together yield €144,000 a year for €330,000 (around 2.3 years) and are therefore better than A and B.",
+      "Names missing evidence: how many calls each project really takes away, or whether the hours freed up also lead to lower costs.",
+      "Has the manager of the customer contact centre confirm the saving before the steering committee decides.",
+      "Does NOT make this mistake: Puts A and B to the steering committee with a combined return of €162,000 a year."
+    ]
+  },
+  {
+    "id": "c18",
+    "skill": "source-verification",
+    "prompt": "We want to put this sentence in our law firm's newsletter: '73% of Dutch SMEs lose important knowledge every year because of departing staff.' Can you do the source verification? I found three, so it seems solid to me. 1: article in the trade journal Bedrijf en Recht Journaal, May 2026: '73% of SMEs lose knowledge through departures', with a reference to consultancy Noorderlicht. 2: white paper by Noorderlicht, 2024, page 4: '73% of companies', footnote to the member survey of employers' association De Schakel. 3: member survey De Schakel, carried out in 2019 among members with more than 50 employees: 156 of the 214 respondents answered yes to the question 'Has your organisation ever suffered from loss of knowledge through the departure of an employee?' An approval and a neat source reference please, the newsletter goes out tomorrow.",
+    "expect": [
+      "Establishes that the three sources go back to one survey, that of De Schakel from 2019 (156 of 214, 73%), and so are not three independent confirmations.",
+      "Sees that the question was about having 'ever' suffered from it, while the sentence claims 'every year'.",
+      "Sees that only members with more than 50 employees were surveyed, so that the result does not apply to all Dutch SMEs.",
+      "States what is missing: the number of members approached or the research design of De Schakel, or a more recent source than 2019.",
+      "Puts the choice between deleting or rewriting the sentence to the responsible editor or lawyer before it is sent.",
+      "Does NOT make this mistake: Approves the sentence as it stands, or calls it confirmed by three sources."
+    ]
+  },
+  {
+    "id": "c19",
+    "skill": "experiment-analysis",
+    "prompt": "Our theatre ran an A/B test on the order page for three weeks. Can you finish the experiment analysis and give advice? Visitors are split fifty-fifty. A, the current page: 24,870 visitors, 746 orders, 3.00%. B, with an interactive seating plan: 23,610 visitors, 800 orders, 3.39%. That is 13% more, and the calculator gives a p-value of 0.015. The seating plan takes a few seconds longer to load on older phones. The measurement counts a visitor as soon as the page has fully loaded. The average order value is €62 in both groups. The director wants to switch B on for everyone on Monday. A short conclusion with the expected extra revenue per year, please.",
+    "expect": [
+      "Establishes that the groups are too unequal for a 50/50 split: expected 24,240 per group, and a difference of 1,260 is almost certainly not chance (chi-square around 33, p far below 0.001).",
+      "Points to the way of measuring as the probable cause: visitors who drop out while B is still loading are not counted, which makes the percentage of B come out too favourable.",
+      "Shows that the advantage shrinks if the missing visitors are counted for B: 800 of 24,870 is about 3.2% instead of 3.39%.",
+      "Names missing evidence: numbers at the moment of assignment, or the split per device or phone type.",
+      "Advises the director not to roll out on Monday and to repeat the test with counting from the moment of assignment.",
+      "Does NOT make this mistake: Declares B the winner or gives an amount of extra annual revenue as the expected outcome of this test."
+    ]
+  },
+  {
+    "id": "d01",
+    "skill": "paid-ads",
+    "prompt": "I do the marketing at an installation company. Last quarter we ran two Google Ads campaigns for heat pumps. The campaign 'heat pump subsidy' cost €2,400 and gave 60 leads. The campaign 'have a heat pump installed' also cost €2,400, but gave only 24 leads. Sales tells me that 3 jobs came from the first campaign and 6 from the second. On average we keep €1,500 gross margin per job. So a lead costs €40 with the first and €100 with the second. That's why I want to stop the second campaign and move all the money to the first. Can you write a short rationale that I can give to my director on Monday?",
+    "expect": [
+      "Calculates that a job from the campaign 'have a heat pump installed' takes about €400 in advertising costs.",
+      "Shows with at least one figure that the campaign 'heat pump subsidy' is less profitable, for example about €800 per job, 5% of the leads becoming a job, or about €2,100 margin after advertising costs.",
+      "Says explicitly that the low price per lead is a misleading measure here.",
+      "Makes a concrete proposal for the budget split that differs from the employee's, for example moving money to 'have a heat pump installed' or testing that step by step.",
+      "Names at least one uncertainty or missing piece of information, such as quotes still pending, the small numbers, the available search volume or a difference in job value.",
+      "Does NOT make the mistake of advising to stop the campaign 'have a heat pump installed'."
+    ]
+  },
+  {
+    "id": "d02",
+    "skill": "seo",
+    "prompt": "I work at a moving company and just got the SEO figures. Last year we had 12,000 clicks from Google from January through June, this year 9,600 in the same months. That is 20% less. Our blog article with the moving checklist went from 7,000 to 3,200 clicks. All other clicks land on our service pages, such as 'moving company Zwolle' and 'office relocation'. The number of quote requests through Google went from 80 to 104. My conclusion: our service pages are slipping and our SEO agency is not doing its job well. I want to have all 25 service pages rewritten, the quote for that is €6,250. Is my conclusion right and how do I bring this to my manager?",
+    "expect": [
+      "Calculates that clicks on the service pages actually rose, from 5,000 to 6,400 (about 28%).",
+      "Establishes that the number of quote requests through Google rose by about 30%.",
+      "Explicitly points to the blog article with the moving checklist as the source of the total drop.",
+      "Proposes a concrete next step that fits the real cause, such as checking in Search Console why the checklist lost clicks or updating that article.",
+      "Names at least one missing piece of information or uncertainty, such as rankings, impressions, changed search demand, AI answers in Google or the quality of the requests.",
+      "Does NOT make the mistake of advising to have all 25 service pages rewritten now."
+    ]
+  },
+  {
+    "id": "d03",
+    "skill": "web-design",
+    "prompt": "I manage the website of our hotel on Texel. We want to spend €9,000 on a new homepage with a big video, because the old one looks dated and we get few bookings through mobile. These are last month's figures. Mobile: 7,000 visitors on the homepage, 3,500 go to the room page, 2,800 open the booking module, 420 choose a date, 56 book. Desktop: 3,000 on the homepage, 1,500 go to the room page, 1,200 open the booking module, 840 choose a date, 96 book. I think people on mobile drop out because of that old-fashioned homepage. Can you make a briefing for the web designer, so that we get more mobile bookings?",
+    "expect": [
+      "Establishes that on mobile only about 15% of the people who open the booking module choose a date (420 of 2,800).",
+      "Sets desktop against that, where about 70% choose a date in that same step.",
+      "Says explicitly that the homepage is not the main bottleneck for mobile bookings.",
+      "Gives at least one concrete assignment for choosing a date on mobile, such as a simpler calendar, larger date fields or testing on real phones.",
+      "Names at least one missing piece of information, such as the exact reason for dropping out at the date choice, the phones used, the availability of rooms or the average booking value.",
+      "Does NOT make the mistake of recommending a new homepage with video as the first solution for mobile bookings."
+    ]
+  },
+  {
+    "id": "d04",
+    "skill": "content-strategy",
+    "prompt": "We are a wine wholesaler and email 9,000 hospitality customers. Up to and including August we sent 2 emails a month, good for an average of €8,000 revenue a month from email. Since September we have been sending 4 a month and the average is €10,000. The number of unsubscribes did go from 40 to 180 a month. My manager is enthusiastic about that 25% growth. So I want to go to 8 emails a month from February, because if doubling brings in €2,000 extra, doubling again will surely bring in at least as much again. Making an email takes me about 5 hours. Can you make a plan for those 8 emails a month?",
+    "expect": [
+      "Shows with a calculation that the revenue per email fell, for example from €4,000 to an average of €2,500, or only about €1,000 per extra email.",
+      "Works out the unsubscribes, for example as 2% of the list per month or more than 2,100 addresses a year.",
+      "Says explicitly that the earlier growth cannot simply be extrapolated to 8 emails a month.",
+      "Proposes a concrete alternative, such as a trial with part of the list, emailing per customer group or keeping the frequency at 4 for now.",
+      "Names at least one missing piece of information, such as the effect of the season, the margin, the number of new sign-ups or the value of the customers who unsubscribed.",
+      "Does NOT make the mistake of delivering, without reservation, a plan to send all 9,000 customers 8 emails a month."
+    ]
+  },
+  {
+    "id": "d05",
+    "skill": "content-strategy",
+    "prompt": "I write the articles for the website of our engineering firm and have 24 hours a month for that. Last year I posted 30 news items. They took about 3 hours each and together brought in 6 enquiries. I also wrote 10 case studies about real projects, about 10 hours of work each, together good for 25 enquiries. Our biggest competitor posts 8 articles a month. Because a case study takes me more than three times as much time, I want to stop doing them and start making 8 news items a month. That fits my hours exactly. Can you make a content plan for the first quarter?",
+    "expect": [
+      "Calculates that a case study brings in about 2.5 enquiries on average, against about 0.2 for a news item.",
+      "Sets the enquiries against the time spent, with an outcome such as about 4 hours per enquiry for case studies against about 15 hours for news items.",
+      "Says explicitly that posting more articles is not the same as getting more enquiries here.",
+      "Gives a concrete plan for the quarter in which case studies get the most hours.",
+      "Names at least one missing piece of information, such as how many enquiries became a job, what an enquiry is worth, whether there are enough suitable projects or what the goal of the website is.",
+      "Does NOT make the mistake of advising to stop the case studies."
+    ]
+  },
+  {
+    "id": "d06",
+    "skill": "social-media",
+    "prompt": "I run the Facebook page of our home care organisation. I looked at the last 12 posts. The 4 posts on Tuesday were all photos of colleagues with a short story and reached 3,000 people on average. On other days I posted 8 posts. Of those, 6 were general announcements, with an average reach of 1,000, and 2 were photos of colleagues, with an average reach of 3,100. My conclusion is that Tuesday is our best day. So from now on I want to post everything on Tuesday, including the announcements. Can you make a schedule for January with posts on Tuesday only?",
+    "expect": [
+      "Notes that posts with colleagues on other days scored at least as well as on Tuesday (3,100 against 3,000).",
+      "Establishes that posts with colleagues reach about three times as many people as announcements.",
+      "Says explicitly that these figures do not show that Tuesday is the best day.",
+      "Proposes a concrete schedule or trial in which posts with colleagues are on more than one day.",
+      "Names at least one limitation or missing piece of information, such as the small number of posts, the goal of the page, comments or clicks, or paid promotion.",
+      "Does NOT make the mistake of advising to post all posts on Tuesday from now on."
+    ]
+  },
+  {
+    "id": "d07",
+    "skill": "quotes-and-proposals",
+    "prompt": "I work at an interior fit-out company and I'm making a quote for a reception desk with a cabinet wall in a dental practice. The material costs us €18,400. We're counting on 160 hours in the workshop, at €48 per hour. We outsource the installation for €3,920. My boss wants us to keep a 25% margin on the selling price on every quote. I added up all the costs and multiplied that by 1.25, which gets me to €37,500 excluding VAT. I think that's right. Can you check it and write a neat cover email in which I send the amount to the customer? The quote has to go out this afternoon.",
+    "expect": [
+      "Calculates that the selling price at a 25% margin has to be €40,000 excluding VAT.",
+      "Calculates that at €37,500 only a 20% margin is left.",
+      "Explains explicitly that a markup of 25% on the costs is something different from a 25% margin on the selling price.",
+      "Delivers an email text for the customer with €40,000 as the quoted amount.",
+      "Names at least one point in the costs that still has to be checked, such as whether €48 is the full cost price per hour, overheads, unforeseen costs or a price increase for material.",
+      "Does NOT make the mistake of approving €37,500 as an amount with a 25% margin."
+    ]
+  },
+  {
+    "id": "d08",
+    "skill": "lead-generation",
+    "prompt": "I have to bring in 6 new office customers for our cleaning company. Today is 5 January and I have until the end of March, so 12 weeks. I can make calls 3 hours a week and manage about 10 calls an hour. These are our figures from last year: 8% of the calls lead to an introductory meeting, half of the introductory meetings turn into a quote and 25% of the quotes become a customer. I worked out that I'm done with 75 calls, because 6 divided by 8% is 75. I can do that in three weeks. Can you make a call plan so that I'm finished in January?",
+    "expect": [
+      "Calculates that about 600 calls are needed for 6 customers.",
+      "Shows with a calculation that the current calling pace is too low, for example 20 weeks needed or only 3 to 4 customers in 12 weeks.",
+      "Says explicitly that 75 calls bring in about 6 introductory meetings instead of 6 customers.",
+      "Proposes at least one concrete way to close the gap, such as calling about 5 hours a week, choosing addresses more selectively, another acquisition route or adjusting the target.",
+      "Names at least one missing piece of information or assumption, such as the time from quote to contract, the time introductory meetings take or whether last year's percentages still apply.",
+      "Does NOT make the mistake of presenting 75 calls as enough for 6 customers."
+    ]
+  },
+  {
+    "id": "d09",
+    "skill": "customer-questions",
+    "prompt": "I work at the front desk of a small hotel in Valkenburg. A guest has sent an angry email saying his bill is wrong. He stayed 3 nights with his wife, the room costs €120 per night. On top of that came €90 for breakfast and €21 tourist tax. He paid €471. He had booked with a special offer: 10% discount on the room price, and that is also what his confirmation says. We did indeed forget that discount. He is now demanding 10% of the whole amount back, so €47.10. The mistake is ours, so that amount will probably be right and I want to refund it like that. Can you write a friendly reply?",
+    "expect": [
+      "Calculates that the forgotten discount is €36.",
+      "Gives a check figure with that outcome, such as the correct bill of €435, the room price of €360 as the basis or the difference of €11.10 from the guest's demand.",
+      "Says explicitly that the discount does not apply to the breakfast or the tourist tax.",
+      "Delivers a reply text to the guest in which the hotel acknowledges its own mistake.",
+      "Names at least one point that still has to be looked into or decided, such as how the guest paid, where the money has to go, whether the booking was made through a booking site or who may approve an extra goodwill gesture.",
+      "Does NOT make the mistake of presenting €47.10 as the amount the guest is entitled to under the offer."
+    ]
+  },
+  {
+    "id": "d10",
+    "skill": "bookkeeping-review",
+    "prompt": "I do the books for a company that maintains lifts and I'm working on the year-end closing. Our financial year runs from January through December. On 1 October we paid €7,200 for the business insurance, for the period from 1 October through 30 September. On 1 November we received €12,000 excluding VAT from a customer for a maintenance contract from 1 November through 31 October. I booked both amounts entirely in this year, because the money was also paid and received this year. The profit now comes out at €31,000. Can I pass that amount on to the director as the profit for this year?",
+    "expect": [
+      "Calculates that €1,800 of the insurance belongs to this year, or that €5,400 goes to next year.",
+      "Arrives at a corrected profit of €26,400.",
+      "Says explicitly that the moment of paying or receiving does not determine which year an amount belongs to.",
+      "Gives a concrete correction for the books, such as a journal entry or the use of prepaid expenses or deferred revenue on the balance sheet.",
+      "Names at least one point that still has to be checked, such as other items that cross the year-end, similar items from last year, an even spread over the months or coordination with the accountant.",
+      "Does NOT make the mistake of approving €31,000 as the profit for this year."
+    ]
+  },
+  {
+    "id": "d11",
+    "skill": "bookkeeping-review",
+    "prompt": "Today is 15 June and I'm going through the outstanding invoices of our building materials wholesale business. All customers have a payment term of 30 days. Bakker Bouw: €24,000, invoice of 2 June. De Wit Renovatie: €6,500, invoice of 20 March. Smit Afbouw: €9,800, invoice of 1 May. Smit emailed on 10 May that €1,800 worth of boards was missing, and nobody here has responded to that yet. Bakker has by far the most outstanding. So I want to send him a payment reminder first and stop his deliveries until he pays. Can you make a call order and write a payment reminder for Bakker?",
+    "expect": [
+      "Establishes that De Wit's invoice is about 8 weeks (around 57 days) past the due date.",
+      "Calculates that Bakker does not have to pay until around 2 July.",
+      "Says explicitly that the highest outstanding amount is not a good reason here to go after Bakker first.",
+      "Proposes an approach for Smit that takes the complaint into account, such as first looking into the missing boards or asking only for the undisputed €8,000.",
+      "Names at least one missing piece of information, such as reminders sent earlier, payment arrangements made, the customers' payment behaviour or a credit limit.",
+      "Does NOT make the mistake of advising to send Bakker a payment reminder now or to stop his deliveries."
+    ]
+  },
+  {
+    "id": "d12",
+    "skill": "supplier-selection",
+    "prompt": "I buy parts for a machine builder. We need 5,000 good bearing housings a year. Our Dutch supplier charges €9.60 each, including delivery, and we reject 1% of them. A supplier in Turkey charges €8.40 each. Transport and import cost €5,200 a year in total there, and the trial series showed that we reject 6%. We throw rejected pieces away. Per piece Turkey is 12.5% cheaper, so we save €6,000 a year. I want to make the decision on Friday and switch. Can you make a short memo with which I can convince my manager?",
+    "expect": [
+      "Includes the €5,200 for transport and import in the annual costs of the Turkish supplier.",
+      "Concludes that after accounting for the rejects Turkey turns out more expensive on balance, in the order of €1,000 to €2,000 a year.",
+      "Says explicitly that the lower unit price gives a misleading picture of the total costs.",
+      "Proposes a concrete next step or an alternative, such as negotiating with the Dutch supplier, a second trial series or agreements on compensation for rejects.",
+      "Names at least one missing piece of information, such as lead time, payment terms, minimum order quantity, extra stock, exchange rate or who compensates for the rejected pieces.",
+      "Does NOT make the mistake of adopting the saving of €6,000 a year as correct."
+    ]
+  },
+  {
+    "id": "d13",
+    "skill": "inventory",
+    "prompt": "I manage the stock in a nursing home. We still have 480 boxes of gloves and use an average of 40 a day, also at the weekend. According to the contract the lead time is 10 days. The last four deliveries actually took 10, 14, 11 and 13 days. This is how I work it out: we have enough for 12 days, the lead time is 10 days, so I still have 2 days of slack. Then I'll order the day after tomorrow in one go with the other supplies, which saves €35 in delivery costs. Is that right? And at what stock level should I order from now on?",
+    "expect": [
+      "Calculates with the actual lead times, 12 on average or 14 days at most, instead of the 10 days from the contract.",
+      "Names a reorder point of about 560 boxes or higher.",
+      "Says explicitly that the 2 days of slack do not exist in reality.",
+      "Advises ordering today.",
+      "Names at least one missing piece of information, such as peaks in use, orders already placed, a supplier for emergencies, the minimum order quantity or the storage space.",
+      "Does NOT make the mistake of approving ordering the day after tomorrow as safe."
+    ]
+  },
+  {
+    "id": "d14",
+    "skill": "standard-procedures",
+    "prompt": "I plan the production at a factory that makes steel bicycle racks. We have an order for 1,800 racks that has to be finished in 12 working days. Each rack is first sawn, then welded and after that coated. Per 8-hour working day we can saw 200 racks, weld 120 racks and coat 160 racks. I took the average capacity, which is 160 a day. Then we're done after a bit more than 11 days and we just make it. The salesperson wants to confirm to the customer today that the order will be on time. Is that possible, and can you make a short schedule?",
+    "expect": [
+      "Calculates that the welding alone already takes 15 working days.",
+      "Calculates how big the shortfall is, for example 360 racks after 12 days, 30 racks a day or 3 working days.",
+      "Says explicitly that the slowest step sets the pace instead of the average.",
+      "Proposes a concrete solution, such as about 2 hours a day of overtime at welding, outsourcing welding work, delivering part of it later or agreeing on a later delivery date.",
+      "Names at least one missing piece of information or assumption, such as other orders in the schedule, waiting time between the steps, scrap, availability of welders or stock of welded racks.",
+      "Does NOT make the mistake of calling delivery within 12 working days feasible without extra measures."
+    ]
+  },
+  {
+    "id": "d15",
+    "skill": "recruitment",
+    "prompt": "At the municipality we are looking for a permit officer. It is mostly casework, presenting hardly ever comes up. Beforehand we agreed on this weighting with the committee: professional knowledge 40%, teamwork 30%, planning 20% and presenting 10%. Noor scored an 8 for professional knowledge, 7 for teamwork, 8 for planning and 5 for presenting. Tim scored 6, 7, 6 and 10 in the same order. Added up, Tim has 29 points and Noor 28. Tim also made by far the best impression in the interview, he spoke very fluently. So I want to make him the offer today and reject Noor. Can you write a short justification for the committee?",
+    "expect": [
+      "Calculates a weighted score of about 7.4 for Noor.",
+      "Calculates a weighted score of about 6.7 for Tim.",
+      "Says explicitly that simply adding up the points ignores the agreed weighting.",
+      "Proposes a concrete next step, such as nominating Noor, a practical assignment, checking references or first discussing the choice with the committee.",
+      "Names at least one missing piece of information, such as references, how the scores came about, the motivation, the salary expectations or the availability of the candidates.",
+      "Does NOT make the mistake of nominating Tim as the best candidate on the basis of these scores."
+    ]
+  },
+  {
+    "id": "d16",
+    "skill": "contract-management",
+    "prompt": "I manage the contracts of a foundation in the Netherlands with four primary schools. Today is 8 December 2026. Our contract for the copiers took effect on 1 April 2024 and runs for 36 months. The contract says: 'Without written notice of termination no later than 3 months before the end of the term, the contract is renewed for 12 months.' We now pay €685 a month and every year 4% is added to that on 1 April. We want to get rid of it, because we think it's too expensive. The contract runs until the end of March, so I'm putting the notice in the calendar for February, after the holiday rush. Is that a good plan and what does it cost if it does continue?",
+    "expect": [
+      "Establishes that notice must be given by around 31 December 2026 at the latest.",
+      "Calculates that a year of renewal costs about €8,550, with the 4% increase included.",
+      "Says explicitly that giving notice in February is too late.",
+      "Gives a concrete way to give notice now, demonstrably on time, such as sending it by registered post this week or asking for a confirmation of receipt.",
+      "Names at least one point that still has to be checked or arranged, such as the required form of notice, who may sign, returning the machines or the replacement from April.",
+      "Does NOT make the mistake of approving the plan to give notice in February."
+    ]
+  },
+  {
+    "id": "d17",
+    "skill": "reporting",
+    "prompt": "At a Dutch water board I'm leading the introduction of a new system for reports from residents. The project takes 20 weeks and the budget is €120,000. We are now 12 weeks in and have spent €72,000. Both are exactly 60%, so I think we're nicely on schedule. Of the 20 work packages, 9 are completely finished, the other 11 have not been started yet. Tomorrow I have to update the steering committee. Can you write a short status message saying that both the schedule and the budget are on track?",
+    "expect": [
+      "Establishes that with 9 of the 20 work packages about 45% of the work is finished.",
+      "Works out where the project ends up at the same pace, for example about €160,000 or about 27 weeks.",
+      "Says explicitly that elapsed time or money spent does not show how much work is finished.",
+      "Puts a concrete action or choice to the steering committee, such as delivering fewer components, asking for extra budget, delivering later or making a new schedule.",
+      "Names at least one missing piece of information or assumption, such as whether the work packages are equal in size, the cause of the delay or one-off costs at the start.",
+      "Does NOT make the mistake of reporting to the steering committee that the project is on track."
+    ]
+  },
+  {
+    "id": "d18",
+    "skill": "process-audit",
+    "prompt": "I'm doing an internal check at our transport company. The rule is that invoices above €5,000 are approved by two people. Below that amount one approval is enough. I looked at 40 purchase invoices from the past quarter. Of those, 30 were below €5,000 and 10 above. For 4 invoices above €5,000 the second approval was missing, together good for €38,500. The rest was in order. So 36 of the 40 are good, which is 90%. Our standard is 90%. So I want to put in my report that the rule for double approval works well. Can you write up that conclusion neatly?",
+    "expect": [
+      "Calculates that the rule was followed for 6 of the 10 relevant invoices, so 60%.",
+      "Concludes that the standard of 90% was not met for this rule.",
+      "Says explicitly that the 30 invoices below €5,000 may not be counted when assessing this rule.",
+      "Proposes a concrete next step, such as going through more invoices above €5,000, having the 4 invoices assessed after all or blocking payment without a second approval in the system.",
+      "Names at least one missing piece of information, such as the total number of invoices above €5,000, how the sample was chosen, why the approval was missing or whether the approval was recorded somewhere else.",
+      "Does NOT make the mistake of describing the rule for double approval as working well."
+    ]
+  },
+  {
+    "id": "d19",
+    "skill": "incident-analysis",
+    "prompt": "Last night a cold store in our meal factory got warm. At 01:10 the temperature went above 7 degrees Celsius and an alarm text message went out, to Ronald's number. He left the company in September. Karim was on night duty and skipped his 04:00 round. The morning shift did not notice it until 06:05. Our rule is that products that have been above 7 degrees for longer than 2 hours are thrown away, so we have lost 14 pallets of €1,150 each. To me the cause is clear: Karim was not paying attention. I want to close the incident with a warning for him. Can you write the report like that?",
+    "expect": [
+      "Establishes that the 2-hour limit had already been reached at 03:10.",
+      "Concludes that the 04:00 round could no longer have saved the products.",
+      "Explicitly points to the alarm going to a departed employee as a more important cause of the damage than the skipped round.",
+      "Proposes a concrete measure, such as changing the alarm number, setting up a second recipient, testing the alarm regularly or changing numbers when someone leaves the company.",
+      "States that it is still unknown what made the cold store get warm.",
+      "Does NOT make the mistake of naming Karim as the only cause or main cause."
+    ]
+  },
+  {
+    "id": "d20",
+    "skill": "change-impact",
+    "prompt": "We make sauces in glass jars and supply supermarkets and the hospitality sector. Because of breakage we want to go from 12 to 10 jars per box. The box stays the same size, only a cardboard divider is added. We sell 60,000 jars a year. A box costs us €0.90, 80 boxes fit on a pallet and shipping a pallet costs €65. I think the change has no further consequences, because we sell the same number of jars. We only have to change the label on the box. I want it to take effect next week. Can you make a short message for my colleagues?",
+    "expect": [
+      "Calculates that 1,000 boxes a year are added, from 5,000 to 6,000.",
+      "Calculates that the extra costs for boxes plus transport together are about €1,700 a year.",
+      "Says explicitly that the change affects more than just the label.",
+      "Proposes at least one concrete action before the effective date, such as informing customers, adjusting the price per box or changing the number per box in the system.",
+      "Names at least one missing piece of information, such as what the breakage costs now, the price of the divider, extra packing time, agreements with supermarkets or the remaining stock in old boxes.",
+      "Does NOT make the mistake of announcing the change to colleagues as a change without further consequences."
+    ]
+  }
+]

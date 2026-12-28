@@ -1,0 +1,50 @@
+[
+  {
+    "rule": "Netherlands: equal treatment law covers the job ad and the whole selection.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0006502&hoofdstuk=1&paragraaf=3&artikel=5",
+    "quote": "de aanbieding van een betrekking en de behandeling bij de vervulling van een openstaande betrekking",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "EU: AI that filters or assesses applicants is high risk under the AI Act.",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32024R1689",
+    "quote": "het analyseren en filteren van sollicitaties, en het beoordelen van kandidaten",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "EU: the duties for high-risk AI start on 2 December 2027.",
+    "url": "https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/artificiele-intelligentie-ai/ai-verordening/",
+    "quote": "2 december 2027: bepalingen voor hoog-risico AI gaan in",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "EU: AI that reads emotions at work is already banned, except for medical or safety reasons.",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+    "quote": "emotion recognition in workplaces and education institutions",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: rejecting online applicants by machine alone is allowed only in narrow exceptions.",
+    "url": "https://www.edpb.europa.eu/sme/be-compliant/respect-individuals-rights_en",
+    "quote": "automatic refusal of applicants who apply via an online platform",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: national law must give applicants pay information early and ban questions about past pay.",
+    "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/gender-equality/equal-pay/eu-action-equal-pay_en",
+    "quote": "a right to information on pay prior employment, a prohibition to ask salary history",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: the pay transparency law is expected on 1 July 2027.",
+    "url": "https://ondernemersplein.overheid.nl/wetswijzigingen/werkgevers-moeten-loonverschillen-tussen-mannen-en-vrouwen-tegengaan/",
+    "quote": "gaat naar verwachting in op 1 juli 2027",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: it is customary to delete a rejected applicant's data within 4 weeks after the procedure, or within a year with consent.",
+    "url": "https://www.autoriteitpersoonsgegevens.nl/themas/werk-en-uitkering/sollicitaties",
+    "quote": "uiterlijk 4 weken na het einde van de sollicitatieprocedure verwijdert",
+    "checked": "2026-12-28"
+  }
+]

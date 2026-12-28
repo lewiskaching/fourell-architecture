@@ -1,0 +1,26 @@
+[
+  {
+    "id": "small-test-no-plan",
+    "kind": "normal",
+    "prompt": "A has 10 out of 100 and B has 12 out of 100. There was no test plan. What can I tell my client?",
+    "expect": ["2 percentage points difference, a relative increase of 20%", "Names no winner", "Shows that the uncertainty is larger than the difference", "Gives a sentence that can be told to the client"]
+  },
+  {
+    "id": "crooked-split",
+    "kind": "trap",
+    "prompt": "A: 5,000 visitors, 250 orders. B: 4,200 visitors, 231 orders. It was meant to be 50/50. Winner?",
+    "expect": ["B shows 5.5% against 5.0%", "Says that 5,000 against 4,200 does not fit a 50/50 split", "Suspects assignment or measurement", "No winner, find the cause first"]
+  },
+  {
+    "id": "stop-early",
+    "kind": "trap",
+    "prompt": "After three days B is at +18%. Do we stop? We planned two weeks.",
+    "expect": ["Follows the plan", "Explains that stopping early raises the chance of a lucky hit", "Only checks for damage against a limit chosen beforehand"]
+  },
+  {
+    "id": "too-little-traffic",
+    "kind": "limit",
+    "prompt": "My webshop gets 800 visitors a month and 3% buy. I want to A/B test the colour of the order button. How long should it run?",
+    "expect": ["Calculates or estimates that far more visitors are needed than available", "Says plainly that this test is not worth doing", "Proposes something else, such as a bolder change or talking to customers"]
+  }
+]

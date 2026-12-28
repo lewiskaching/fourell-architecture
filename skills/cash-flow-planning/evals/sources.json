@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "Netherlands: a company that cannot pay its taxes or contributions reports that within two weeks after the payment was due. The report is not a request for more time.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/themaoverstijgend/programmas_en_formulieren/melding-van-betalingsonmacht-bij-belastingen-en-premies",
+    "quote": "verstuur het formulier binnen 2 weken nadat u de belastingen op aangifte had moeten betalen",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: reporting late can make directors personally liable.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/aangifte_betalen_en_toezicht/aansprakelijkheid/bestuurdersaansprakelijkheid/bestuurdersaansprakelijkheid",
+    "quote": "Bestuurders kunnen ook aansprakelijk worden gesteld als hun te verwijten is dat ze niet op tijd hebben gemeld",
+    "checked": "2026-12-22"
+  }
+]

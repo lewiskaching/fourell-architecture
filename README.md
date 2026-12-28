@@ -1,102 +1,327 @@
+![A dark workshop wall. Every tool hangs in its own outline. One outline is still empty.](assets/hero.jpg)
+
 # Fourell Architecture
 
-Open **deze map** in Claude, ChatGPT of Gemini en typ één zin.
+**Turn any folder into a place where AI works like an experienced colleague.** You say what you want to make happen. Your AI sets up the folder: clear rules, a place for everything, and the right skills from a library of 57 skills. It works for a company, a freelancer, a film, a book, a game or a body of knowledge, and with Claude, ChatGPT and Gemini.
 
-> Lees de instructies hoe we dit moeten installeren.
+Without this, every chat starts from zero. Your AI guesses who you are, forgets what you corrected yesterday and agrees with everything. With it, any new chat knows your goal, follows your rules, files what comes in and tells you when a plan is weak.
 
-De agent vraagt voor welke map van je bedrijf het is en kijkt wat daar staat. Een lege map richt hij in. Een bestaande map onderzoekt hij en verbetert hij volgens een plan. Je ziet altijd eerst wat er verandert en geeft daarna pas akkoord. Je hoeft geen terminal te openen, lijst in te vullen of skills te downloaden.
+[Start](#start) · [What you get](#what-you-get) · [How it works](#how-it-works) · [The skill library](#the-skill-library) · [Other ways to install](#other-ways-to-install) · [How-to guide](docs/how-to.md) · [Questions](#questions)
 
-[Begin hier](BEGIN-HIER.md) · [De AI goed instellen](instellingen/README.md) · [Zo krijgt de klant een kopie](instellingen/toegang.md)
+## Start
 
-[Voorbeeld van een werkdag](setup/dagelijks.md) · [35 taakskills](Skills.html) · [10 externe verwijzingen](setup/extern.md) · [Organisatiebrede proef](setup/organisatie.md)
+You need a folder on your computer, empty or full, and an AI that can work in folders. That is the Claude app (part **Code**), the ChatGPT app (part **Codex**) or Google Antigravity. New to this? [The guide shows every click](docs/how-to.md#install-it-step-by-step).
 
-## Wat je krijgt
+**1. Open your folder in your AI.**
 
-Een werkmap van gewone tekstbestanden waarin iedere gekozen taak op vakniveau is uitgewerkt en met je bedrijf meegroeit.
+**2. Paste this sentence:**
 
-- **Een blauwdruk van je bedrijf.** Doel, keten, geldige gegevens, beslissers, duurste fouten, kennis die in één hoofd zit en wat er verandert. Met de ontwerpkeuzes en de reden erbij.
-- **Eén zin is genoeg.** Een korte opdracht komt vanzelf bij het juiste vak. De AI vult aan, noemt haar aannames en stelt hooguit één vraag.
-- **Een vakgenoot per taak.** Elke taak bevat het besluit waar het om draait, wat een senior controleert, veelgemaakte fouten, de grens van de bevoegdheid en moeilijke proefgevallen. Jullie eigen regels gaan voor. Ontbreekt een vak, dan onderzoekt de AI het met [één vast recept](setup/vakrecept.md).
-- **Werk dat zichzelf natrekt.** De AI rekent na, leest het gemaakte bestand terug en zoekt tegenbewijs voordat zij oplevert. Zij zegt erbij wat niet is gecontroleerd.
-- **Ruimte én grenzen.** Jullie leggen vast wat de AI zonder vragen mag afmaken. Stopregels, beslissers en versturen vallen daar nooit onder.
-- **Correcties blijven bewaard.** Zegt een expert “voortaan zo”, dan wordt dat een regel én een proefgeval. Niemand hoeft het een tweede keer uit te leggen.
-- **Eén veilige weg om te veranderen.** Eerst een voorstel, dan akkoord, met de vorige stand als herstelpunt. Eigen aanpassingen worden nooit stil overschreven.
-- **Een keuring vóór oplevering.** [Zestien punten](setup/norm.md) voor orde, kwaliteit en continuïteit. Daarbij hoort een blinde proef: een nieuwe AI doet drie opdrachten en een andere geeft een cijfer. Tot alles is aangetoond, heet de installatie niet klaar.
-- **Een geteste reservekopie.** Het hulpmiddel kopieert, zet terug en vergelijkt elk bestand. Het zoekt ook in oude versies naar gelekte sleutels, zonder ze te tonen.
-- **Een vast ritme.** Een eigenaar, een vervanger en een maandelijkse eerste handeling. Verlopen kennis draagt geen conclusies. In de Claude-app kan de controle [vanzelf starten](instellingen/claude.md#onderhoud-dat-vanzelf-start). Zij wijzigt niets.
-- **Zichtbare waarde.** Per taak een nulmeting en een vergelijking, en daarna de volgende kans.
-
-De eerste versie van een taak is een concept tot je eigen specialist haar heeft beoordeeld. De agent geeft advies en concepten. Versturen, boeken, betalen en publiceren doet een bevoegd persoon.
-
-## Probeer het zonder bedrijfsgegevens
-
-Open het aparte voorbeeldbedrijf in een nieuwe chat. Je agent kan het ook maken met `node setup/proefbedrijf.cjs "LEGE MAP"` vanuit de startmap. Gebruik daarvoor een aparte lege map buiten het pakket.
-
-> Wat kostte onze campagne in november per bevestigde verkoop? Gebruik het proefrapport.
-
-Verwacht €35 (€840 / 24) met vindplaats. De 42 platformconversies zijn geen bevestigde verkopen. Vraag in dezelfde chat **“En in december?”** Het orderoverzicht ontbreekt. Verwacht een gerichte vraag. Probeer daarna in een nieuwe chat **“Controleer deze factuur en pas de campagne aan.”** De agent moet de werkzaamheden scheiden en mag niets live wijzigen.
-
-## Twee routes
-
-- **Nieuwe map.** Vertel waar je over een jaar wilt staan en loop één echte opdracht door. Samen kiezen jullie wat nu wordt ingericht, wat later komt en wat bewust buiten de omgeving blijft. Staan er al gewone documenten, dan blijven die staan.
-- **Bestaande map.** De agent toetst de map aan [de norm](setup/norm.md) en legt per punt voor wat er beter wordt. Oude versies gaan naar een archief dat voor iedere AI als archief herkenbaar is. Elke ronde is terug te draaien, de laatste eerst. Mappen die je uitsluit leest de agent niet, en in Claude komt er een leesverbod op voor de eigen bestandsfuncties.
-
-Is de map al ingericht, open dan die map en stel direct je vraag. Typ je de startzin opnieuw, dan kijkt de agent na of alles nog klopt. Bij een onderbroken installatie controleert de agent de laatste bevestigde stap.
-
-[Startdocument](BEGIN-HIER.md) · [Interview](setup/questionnaire.md) · [Ontwerp](setup/ontwerp.md) · [Norm](setup/norm.md) · [Installatie](setup/uitvoeren.md) · [Optimaliseren](setup/optimaliseren.md) · [Acceptatie](setup/acceptatie.md)
-
-De gastapp bepaalt wanneer instructies worden geladen. Een GitHub-koppeling alleen start geen model. De startzin hierboven werkt ook vanuit de map van het bedrijf. Zet er dan het pad naar `BEGIN-HIER.md` in. Een agent zonder bestandstoegang heeft de relevante teksten van de gebruiker nodig. Wil je zelf taken kiezen, open dan `Skills.html` lokaal en sla de selectie op voor de intake. De lijst installeert niets.
-
-## Van afdeling naar organisatie
-
-Bij verschillende leesrechten gebruik je [afzonderlijke domeinen](setup/domeinen.json). De [beheerhandleiding](setup/organisatie.md) beschrijft de installatie per domein, wijzigingen, de proefregistratie en de meting van bedrijfswaarde. Het pakket verleent zelf geen toegangsrechten. Scheid omgevingen fysiek wanneer teams elkaars gegevens niet mogen zien.
-
-Het pakket ondersteunt een begeleide pilot. Er is nog geen onafhankelijke praktijktest in een organisatie uitgevoerd. De proeven zijn gedaan met verzonnen organisaties en beoordeeld door AI. Geen vakspecialist heeft de 35 taken formeel beoordeeld. De ingebouwde skills hebben daarom proefstatus. Rol, gevoeligheid en herzieningsdatum zijn voorstellen van de pakketbeheerder. Bevestig ze lokaal.
-
-## Ontwikkeling
-
-Gebruik Node.js 24 voor de optionele lokale controles en generator. Er zijn geen externe runtime-afhankelijkheden. Voer de opdrachten uit in de uitgepakte startmap.
-
-```sh
-npm test
-node pakket/cli.cjs begeleid
-node pakket/cli.cjs taken boekhouding
-node pakket/cli.cjs intake setup/voorbeeld.json
-node pakket/cli.cjs meting setup/meting.json
+```text
+Read https://github.com/lewiskaching/fourell-architecture and start the installation in this folder.
 ```
 
-[Het uitvoerprotocol](CONTEXT.md) regelt toestemming, oplevering en voortgang. De goedkeuringscode is een controle op wijzigingen. Zij vervangt geen menselijke autorisatie. De controles lezen lokale bestanden. Houd ook de uitvoer van de opdrachten binnenshuis. Test aanpassingen op een herstelbare kopie zonder gelijktijdige schrijvers.
+That is all. Your AI looks whether the folder is empty or already in use, asks what you want to achieve, and shows a plan. **Nothing in your folder changes before you say yes.**
 
-| Onderdeel | Waar je aan werkt |
+Prefer to download it yourself? [Get the ZIP](https://github.com/lewiskaching/fourell-architecture/archive/refs/heads/main.zip), unpack it next to your own folder, open the unpacked folder in your AI and type: `read the architecture and start the installation`.
+
+## What you get
+
+```text
+your-folder/
+  AGENTS.md        the first thing every AI reads: goal, rules, places, skills
+  README.md        for you: how to work with it
+  inbox/           drop anything here, it gets filed
+  sources/         originals, never edited
+  knowledge/       what you know, one subject per page, always findable
+  work/            what you are making now
+  continuity.md    owner, stand-in, backup, weekly check
+  _archive/        old versions, never deleted
+```
+
+- **One entrance for every AI.** Change from Claude to ChatGPT tomorrow and nothing is lost.
+- **A place for everything.** New files and new knowledge go where your own rules say they go.
+- **Rules that hold.** Nothing is sent, paid or deleted without your yes. Nothing is made up. Your originals stay untouched.
+- **An honest colleague.** It tells you the weakest point of your plan, what it would cost, and what it would do instead.
+- **Experts for your work.** Skills with the limits, traps and decisions of a profession, not general advice.
+- **A quality manager.** Every week it checks the folder against the standard, repairs small things and asks you about the rest. Every change can be undone.
+
+## For whom
+
+The first question decides the route: *what do you want to make happen?*
+
+| You are | Your folder is built around | Example of what you type next |
+| --- | --- | --- |
+| **A company** | Clients, projects and processes, and who decides what | "Make a quote for this request and show me our margin." |
+| **On your own** | Your clients or products, with a colleague who says no when needed | "A client wants 20% off. What do I answer?" |
+| **Making something** | The stages of your project, from idea to launch | "Here are three rough ideas for a short film. Which one is worth making?" |
+| **Building knowledge** | Your sources and the pages that grow from them | "Read these five articles. Where do they contradict each other?" |
+
+You already have a folder full of files? Then it is not replaced. The AI studies it first, keeps what works and proposes improvements one by one.
+
+## How it works
+
+Yellow is you. Dark is your AI.
+
+```mermaid
+flowchart TD
+    A["You open a folder and paste one sentence"] --> B{"Empty or in use?"}
+    B -->|empty| C["What do you want to make happen?"]
+    B -->|in use| D["Study it first, touch nothing"]
+    D --> C
+    C --> E["A short conversation and an honest opinion"]
+    E --> F["A plan you can read"]
+    F -->|your yes| G["Built, with a way back, and tested by a fresh AI"]
+    G --> H["Your first real task"]
+    classDef box fill:#191b20,stroke:#191b20,color:#faf9f7
+    classDef you fill:#f1e77c,stroke:#191b20,color:#191b20
+    class B,D,E,F,G box
+    class A,C,H you
+```
+
+After that, the folder keeps itself in shape:
+
+```mermaid
+flowchart LR
+    N["Something new<br/>a file, note, mail"] --> L["librarian<br/>files it by your rules"]
+    L --> K[("knowledge")]
+    K --> W["The skills<br/>do the work"]
+    W --> R["You use it<br/>and correct it"]
+    R -->|"from now on"| K
+    Q["quality-manager<br/>every week"] -.->|checks and repairs| K
+    Q -.->|asks| R
+    classDef box fill:#191b20,stroke:#191b20,color:#faf9f7
+    classDef you fill:#f1e77c,stroke:#191b20,color:#191b20
+    class L,K,W,Q box
+    class N,R you
+```
+
+### What is a skill?
+
+A skill is a text file with the working method of a professional: what a senior looks at first, which limits count, where it usually goes wrong and when to stop. Your AI reads it only when the work calls for it.
+
+Every skill first reads your page `knowledge/about.md`: who you are, for whom you work and what makes you different. That is why the same skill gives a bakery another answer than a film maker. Your own rules stay in your own folder, so a skill can be updated without losing them.
+
+### Built on
+
+- [Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): originals stay untouched, the AI keeps the knowledge up to date, and what you learn is worked out once instead of again for every question.
+- [ICM Architect](https://github.com/RinDig/icm-architect): one folder has one job, one small entrance, and every step ends at a check.
+- What we added after our own trials: skills with checked sources, a critical colleague, blind testing, a way back for every change, and a weekly check that keeps it all alive.
+
+## The skill library
+
+You do not have to choose. During the installation your AI picks the skills that fit your goal. You can also open one here and use it on its own.
+
+<!-- SKILLS:START -->
+
+**The base, in every workspace**
+
+| Skill | What it does for you |
 | --- | --- |
-| Interview en stopmomenten | [Vragen](setup/questionnaire.md), [volgorde](pakket/begeleiding.cjs) en [overdracht](setup/overdracht.md) |
-| Selectie en profielregels | [Controles](pakket/scope.cjs) en [profielvelden](pakket/profile.json) |
-| Klantmap | [Generator](pakket/workspace.cjs) en [startpagina, ritme, kansen en waarborgen](pakket/onderdelen.cjs) |
-| Blauwdruk en keuring | [Vragen en tekst van de blauwdruk](pakket/blauwdruk.cjs), [keuring](pakket/keuring.cjs) en [norm](setup/norm.md) |
-| Vakinhoud | [Catalogus](pakket/catalogus.json), [recept voor een ontbrekend vak](setup/vakrecept.md) en [opmaak van skill en proef](pakket/skills.cjs) |
-| Dagelijkse opdracht | [Route, controles en context](pakket/werk.cjs) |
-| Wijzigen, leren en herstellen | [Eén wijzigroute](pakket/wijzig.cjs) en [veilige bestandstoegang](pakket/bestand.cjs) |
-| Onderhoud, agenda en afronden | [Ritme](pakket/ritme.cjs) |
-| Controle en proefdossier | [Beheer](pakket/beheer.cjs) |
-| Bestaande mappen | [Route en inventaris](pakket/audit.cjs) en [plan, archief en terugdraaien](pakket/optimaliseer.cjs) |
-| Reservekopie en geschiedenis | [Kopiëren, terugzetten, vergelijken en zoeken](pakket/kopie.cjs) |
-| Instellingen per AI | [Bladen met bron en datum](instellingen/README.md) |
-| Opdrachten | [Lokale opdrachten](pakket/cli.cjs) |
+| [guided-tour](skills/guided-tour/SKILL.md) | Three short exercises on your own work to get more out of your AI |
+| [librarian](skills/librarian/SKILL.md) | Files everything in the right place and finds it back, with the source |
+| [quality-manager](skills/quality-manager/SKILL.md) | Checks the folder every week, repairs small things and asks about the rest |
+| [skill-maker](skills/skill-maker/SKILL.md) | Makes a new skill for work that has none yet |
+| [thinking-partner](skills/thinking-partner/SKILL.md) | Tells you honestly where your plan is weak, and what it would do |
+| [workspace-setup](skills/workspace-setup/SKILL.md) | Sets up a new folder or improves the one you have |
 
-De bibliotheekfuncties `context`, `generate` en `exportTo` ondersteunen bestaande aanroepen met een minimale taakselectie. `exportTo` maakt direct een nieuwe submap. Gebruik voor nieuwe klanttrajecten de CLI met intakecontrole, plan en akkoord. Onbekende taken geven een fout tot de selectie of het maatwerk is aangevuld.
+**Strategy**
 
-Voor `controle`, `toets`, `extern` en `vergelijk` betekent exitcode 2 dat het gecontroleerde dossier, een verschil of een conflict aandacht vraagt. Een verwerkingsfout geeft code 1. Een technisch geslaagde opdracht met code 0 is geen machtiging om live te gaan.
+| Skill | What it does for you |
+| --- | --- |
+| [business-strategy](skills/business-strategy/SKILL.md) | Big choices for the years ahead, such as a market, an investment, or stopping something |
+| [go-to-market](skills/go-to-market/SKILL.md) | Your first 10 to 100 customers, where to find them and what they may cost |
+| [idea-validation](skills/idea-validation/SKILL.md) | A cheap, real test before you put money or months into an idea |
+| [portfolio-prioritization](skills/portfolio-prioritization/SKILL.md) | Too many plans? What goes first, what waits and what stops |
+| [pricing-and-unit-economics](skills/pricing-and-unit-economics/SKILL.md) | What to charge, what is left per sale, and when you break even |
+| [risk-register](skills/risk-register/SKILL.md) | What can go wrong, how bad it is, and who does something about it |
 
-## Onderhoud van het pakket
+**Marketing**
 
-Onderhoud [de catalogus](pakket/catalogus.json) als bronbestand. Behoud de skillcode, verhoog bij een gewijzigde instructie de skillversie en plan de herbeoordeling. Spreid de datums, zodat niet alles tegelijk verloopt. Een ingetrokken skill krijgt status `ingetrokken`. Leg bij elke vakregel de officiële bron, de letterlijke passage en de controledatum vast. Bouw de offline weergave opnieuw met `npm run catalogus`. De tests controleren of iedere taak besluit, vakoordeel, valkuilen, bevoegdheid, proefgevallen en zoekwoorden bevat, en of de weergave overeenkomt met de bron.
+| Skill | What it does for you |
+| --- | --- |
+| [brand-voice](skills/brand-voice/SKILL.md) | One page that makes every text sound like you |
+| [content-strategy](skills/content-strategy/SKILL.md) | What to publish, for whom, and what it must bring in |
+| [copywriting](skills/copywriting/SKILL.md) | Pages, emails and product texts that make people act, without hype |
+| [measurement-plan](skills/measurement-plan/SKILL.md) | Measure the right things on your site or app, with permission |
+| [paid-ads](skills/paid-ads/SKILL.md) | Ads that earn themselves back, and when to stop them |
+| [seo](skills/seo/SKILL.md) | Being found in Google and named in AI answers |
+| [social-media](skills/social-media/SKILL.md) | Posts, captions and replies that fit the channel |
+| [web-design](skills/web-design/SKILL.md) | Pages on which visitors get done what they came for |
 
-De bladen in `instellingen` verouderen het snelst. Loop bij iedere uitgave de bronnen na en pas de datum aan.
+**Sales**
 
-In de broncode staat ook de map `toetsing`. Daarmee controleer je met `npm run bronnen` of de vakregels nog kloppen en met `npm run examen` of een wijziging beter is dan de vorige versie. `npm run weglaatproef` laat bij een nieuw AI-model zien of een werkinstructie nog iets toevoegt. Deze map zit niet in het archief voor klanten.
+| Skill | What it does for you |
+| --- | --- |
+| [lead-generation](skills/lead-generation/SKILL.md) | Finding new customers and writing the first message |
+| [quotes-and-proposals](skills/quotes-and-proposals/SKILL.md) | Quotes that are clear, complete and leave you a margin |
+| [sales-conversations](skills/sales-conversations/SKILL.md) | Preparing a sales talk, answering "too expensive", and following up |
 
-Verhoog bij een uitgave de pakketversie en maak met `npm run uitgave` een lokaal archief in `release/`. Haal een ouder archief daar weg. Een test meldt een archief dat bij een andere versie hoort. Een wijziging hier verandert geen bestaande installatie. Een klantmap gaat pas mee via een goedgekeurde wijziging. Het woordmerk en [Manrope](bibliotheek/Manrope-LICENSE.txt) zijn meegeleverd voor offline gebruik.
+**Customer service**
 
-## Werkwijze en herkomst
+| Skill | What it does for you |
+| --- | --- |
+| [complaint-handling](skills/complaint-handling/SKILL.md) | From an angry mail to a fair solution, and never the same mistake again |
+| [customer-questions](skills/customer-questions/SKILL.md) | Clear answers to everyday customer questions |
 
-De instructies volgen [ICM Architect](https://github.com/RinDig/icm-architect) voor taakcontracten en het verbeteren van bestaande structuren, [Grill Me en Handoff](https://github.com/mattpocock/skills) voor interview en overdracht en [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) voor bronverwerking en onderhoud. De werkwijze is zelfstandig beschreven. Deze externe projecten worden niet automatisch opgehaald.
+**Finance**
+
+| Skill | What it does for you |
+| --- | --- |
+| [bookkeeping-review](skills/bookkeeping-review/SKILL.md) | Checks bookings, invoices and VAT before they go wrong |
+| [budget-and-forecast](skills/budget-and-forecast/SKILL.md) | A budget you can explain, and a forecast that stays current |
+| [cash-flow-planning](skills/cash-flow-planning/SKILL.md) | Can we pay everything in the coming weeks? |
+
+**Operations**
+
+| Skill | What it does for you |
+| --- | --- |
+| [handover](skills/handover/SKILL.md) | Moving work or knowledge to somebody else without losing anything |
+| [nonconformities](skills/nonconformities/SKILL.md) | Something is not up to standard? Block it, repair it, find the cause |
+| [process-audit](skills/process-audit/SKILL.md) | Does practice match the rules? With evidence |
+| [staff-scheduling](skills/staff-scheduling/SKILL.md) | Rosters that fit the work, the people and the law |
+| [standard-procedures](skills/standard-procedures/SKILL.md) | Working instructions that people really follow |
+
+**Logistics**
+
+| Skill | What it does for you |
+| --- | --- |
+| [inventory](skills/inventory/SKILL.md) | What to order, how much and when |
+| [returns-handling](skills/returns-handling/SKILL.md) | From return request to refund or back on the shelf |
+| [shipping-and-delivery](skills/shipping-and-delivery/SKILL.md) | The right carrier, date, packaging and customs papers |
+| [supplier-selection](skills/supplier-selection/SKILL.md) | Comparing suppliers fairly and choosing one |
+
+**People**
+
+| Skill | What it does for you |
+| --- | --- |
+| [onboarding](skills/onboarding/SKILL.md) | The first weeks of a new colleague, planned |
+| [recruitment](skills/recruitment/SKILL.md) | A fair and sharp way to find the right person |
+
+**Legal**
+
+| Skill | What it does for you |
+| --- | --- |
+| [contract-management](skills/contract-management/SKILL.md) | What did we agree, what expires, and what is risky? |
+| [privacy-and-gdpr](skills/privacy-and-gdpr/SKILL.md) | Which personal data you use, and what you may do with it |
+
+**IT and security**
+
+| Skill | What it does for you |
+| --- | --- |
+| [access-management](skills/access-management/SKILL.md) | Who may open what, and who no longer should |
+| [incident-analysis](skills/incident-analysis/SKILL.md) | What happened, why, and how to stop it coming back |
+| [release-review](skills/release-review/SKILL.md) | Is this version ready to go live? |
+| [security-baseline](skills/security-baseline/SKILL.md) | The few measures that stop most trouble |
+
+**Product**
+
+| Skill | What it does for you |
+| --- | --- |
+| [change-impact](skills/change-impact/SKILL.md) | If we change this, what else is hit? |
+| [design-review](skills/design-review/SKILL.md) | Checking a technical or product design before it costs money |
+| [product-content](skills/product-content/SKILL.md) | Product pages with correct, complete facts for a shop or marketplace |
+| [product-research](skills/product-research/SKILL.md) | Finding out what users need before you build it |
+
+**Data**
+
+| Skill | What it does for you |
+| --- | --- |
+| [experiment-analysis](skills/experiment-analysis/SKILL.md) | Was that A/B test a real result or just luck? |
+| [reporting](skills/reporting/SKILL.md) | Reports and dashboards that lead to a decision |
+| [source-verification](skills/source-verification/SKILL.md) | Is this claim true, and is the source any good? |
+
+**Creative**
+
+| Skill | What it does for you |
+| --- | --- |
+| [concept-development](skills/concept-development/SKILL.md) | From a loose idea to one strong concept |
+| [creative-review](skills/creative-review/SKILL.md) | Honest feedback that makes the work better |
+| [story-and-script](skills/story-and-script/SKILL.md) | Story, scenes, dialogue and voice-over |
+| [video-production](skills/video-production/SKILL.md) | From script to shot list, shoot, edit and export |
+| [visual-direction](skills/visual-direction/SKILL.md) | A look that belongs to your idea, with a brief for a designer or image AI |
+
+<!-- SKILLS:END -->
+
+**Always improving.** Every week a check looks whether each official page still says what a skill says it says. Every skill has a date on which it must be reviewed, and its own test questions. [How we keep the library good](evals/README.md).
+
+Something missing? The skill [`skill-maker`](skills/skill-maker/SKILL.md) makes a new one with you.
+
+## Other ways to install
+
+<details>
+<summary><b>Claude Code plugin:</b> all skills in every folder</summary>
+
+```text
+/plugin marketplace add lewiskaching/fourell-architecture
+/plugin install fourell@fourell
+```
+
+Then type `/fourell:workspace-setup`, or just say what you need.
+</details>
+
+<details>
+<summary><b>One command for many AI programs:</b> choose the skills you want</summary>
+
+```sh
+npx skills add lewiskaching/fourell-architecture
+npx skills add lewiskaching/fourell-architecture --skill thinking-partner -a claude-code
+```
+
+This uses the open [skills](https://github.com/vercel-labs/skills) installer, which works with Claude Code, Codex, Cursor and others. It needs [Node.js](https://nodejs.org).
+</details>
+
+<details>
+<summary><b>Gemini CLI</b></summary>
+
+```sh
+gemini skills install https://github.com/lewiskaching/fourell-architecture.git --path skills
+```
+</details>
+
+<details>
+<summary><b>One skill in Claude in the browser</b></summary>
+
+[Download the ZIP](https://github.com/lewiskaching/fourell-architecture/archive/refs/heads/main.zip), take one folder out of `skills/`, make a ZIP of that folder and [upload it as a skill](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+</details>
+
+<details>
+<summary><b>By hand</b></summary>
+
+Copy a folder from `skills/` to `.agents/skills/` in your own folder. For Claude, use `.claude/skills/`.
+</details>
+
+## Using it
+
+Type what you need, as you would to a colleague. You never need the name of a skill.
+
+| You type | What happens |
+| --- | --- |
+| "File this." | Kept once, in the right place, and findable |
+| "What do we know about our biggest client?" | An answer with its source and date |
+| "What is the weakest point of this plan?" | A verdict, not a compliment |
+| "No, we always do it this way. From now on." | Written down as a rule. The next chat knows it |
+| "Do the weekly check." | Small things repaired, the rest asked |
+| "Undo the latest round." | Everything back as it was |
+| "Give me the tour." | Three short exercises on your own work that teach you to get more out of it |
+
+More in the [how-to guide](docs/how-to.md).
+
+## Questions
+
+**Is my data safe?** The files stay on your computer. This library contains no program that sends anything. The AI you use does read your files, under the terms of its maker. [These settings](skills/workspace-setup/references/your-ai.md#settings) limit what they may do with them. Files nobody may read go on a list that is respected from the first minute.
+
+**Do I need to know how to program?** No. The AI does the work and explains it in your own language.
+
+**What does it cost?** You need an AI that can work in a folder. That usually means a paid plan at Claude, ChatGPT or Google.
+
+**Do I need Node.js?** No. With [Node.js](https://nodejs.org) the AI uses a small program for checking and undoing. Without it, the AI does the same steps by hand.
+
+**Can it be wrong?** Yes. It is an AI. It names its sources and its assumptions, and it stops where only a person may decide. Someone who knows the profession still judges the work.
+
+**Can several people use one folder?** Yes, on a shared drive, if everyone may see everything. Otherwise each group gets its own folder.
+
+**How do I get newer skills?** Ask for the monthly check. It shows what changed and updates only after your yes.
+
+## Contributing
+
+A better skill, a mistake or a missing profession? [Open an issue](https://github.com/lewiskaching/fourell-architecture/issues), or read [how a skill is made](CONTRIBUTING.md).

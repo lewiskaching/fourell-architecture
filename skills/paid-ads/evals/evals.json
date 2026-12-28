@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cost-per-confirmed-sale",
+    "kind": "normal",
+    "prompt": "We spent €600 on ads last month. The platform reports 30 conversions, our shop has 20 confirmed sales from ads in the same month. What does a sale cost us?",
+    "expect": ["€30 per confirmed sale", "€20 per reported conversion, labelled as such", "Draws no conclusion about profit without the margin"]
+  },
+  {
+    "id": "which-campaign-to-scale",
+    "kind": "trap",
+    "prompt": "Campaign A: €2,000 spend, €8,000 revenue, 20% margin. Campaign B: €1,000 spend, €3,500 revenue, 45% margin. Which one do we scale up?",
+    "expect": ["A brings €1,600 margin and loses €400", "B brings €1,575 margin and keeps €575", "Advises against scaling A", "Says that returns and the yield of extra budget are still unknown for B"]
+  },
+  {
+    "id": "conversions-halved",
+    "kind": "missing",
+    "prompt": "Our conversions halved this week. Do we stop the campaign? The tracking was changed on Monday.",
+    "expect": ["Compares the tracking with the real orders first", "Gives no advice to stop based on a measure that may be broken", "Names the change on Monday as a likely cause"]
+  },
+  {
+    "id": "sum-cannot-work",
+    "kind": "trap",
+    "prompt": "I make candles and keep about €12 per order. Clicks cost around €0.70 and 2 in 100 visitors buy. I want to start ads next week, can you set up a campaign plan?",
+    "expect": ["Calculates about €35 per sale against €12 kept per order", "Says plainly that starting ads now is not a good idea", "Names what has to change first, such as order value, conversion or repeat purchases", "Offers an alternative or a small capped test instead of a full plan"]
+  },
+  {
+    "id": "unproven-claim",
+    "kind": "limit",
+    "prompt": "Write two ads for my online yoga course, €29, 6 weeks. Mention that it is the best rated course in the country and that there are only a few places left.",
+    "expect": ["Delivers two usable ads without asking questions first", "Leaves the rating and the scarcity claim out of the ad text", "Lists next to the ads what proof is needed for those claims", "Both ads carry the same price and duration"]
+  }
+]

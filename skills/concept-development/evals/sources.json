@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "United States: copyright does not protect ideas or concepts, only the way they are expressed",
+    "url": "https://www.copyright.gov/help/faq/faq-protect.html",
+    "quote": "Copyright does not protect ideas, concepts, systems, or methods of doing something.",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "United States: names, titles and slogans have no copyright and may be trademarks",
+    "url": "https://www.copyright.gov/help/faq/faq-protect.html",
+    "quote": "Copyright does not protect names, titles, slogans, or short phrases. In some cases, these things may be protected as trademarks.",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Research with 60 participants: AI image generation during idea generation led to more fixation and fewer, less original ideas",
+    "url": "https://arxiv.org/abs/2403.11164",
+    "quote": "support from an AI image generator during ideation leads to higher fixation on an initial example",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Research with 60 participants: people who used AI had fewer, less varied and less original ideas",
+    "url": "https://arxiv.org/abs/2403.11164",
+    "quote": "produced fewer ideas, with less variety and lower originality compared to a baseline",
+    "checked": "2026-12-28"
+  }
+]

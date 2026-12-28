@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "EU: workers get at least 11 consecutive hours of rest in every 24 hours, and at least 24 hours without interruption per seven days.",
+    "url": "https://europa.eu/youreurope/business/hiring-managing-staff/general-employment-terms-conditions/working-hours/index_en.htm",
+    "quote": "You must give employees at least 11 consecutive hours of daily rest in any 24-hour period",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: the Working Hours Act and the collective agreement limit shifts, rest and night work. The main rule is 11 consecutive hours of rest per 24 hours, under conditions to be shortened to 8 hours once every seven days. Check your own collective agreement.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0007671&hoofdstuk=5&paragraaf=5.2&artikel=5:3",
+    "quote": "een onafgebroken rusttijd heeft van ten minste 11 uren in elke aaneengesloten periode van 24 uren",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: unless the collective agreement says otherwise, the employer announces the rota 28 days ahead. If the work does not allow that, at least the rest days, and the working hours four days ahead.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0007671&hoofdstuk=4&paragraaf=4.1&artikel=4:2",
+    "quote": "deelt de werkgever het arbeids- en rusttijdenpatroon ten minste 28 dagen van te voren aan de werknemer mee",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: an on-call worker does not have to come when called less than four days ahead.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=10&afdeling=2&artikel=628a",
+    "quote": "niet ten minste vier dagen van tevoren schriftelijk of elektronisch aan de werknemer bekendmaakt",
+    "checked": "2026-12-22"
+  }
+]

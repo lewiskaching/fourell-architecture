@@ -1,0 +1,26 @@
+[
+  {
+    "id": "waiting-not-working",
+    "kind": "normal",
+    "prompt": "A file sits still for 3 hours and then gets 20 minutes of work. How do we make this faster?",
+    "expect": ["Separates waiting time (3 hours) from working time (20 minutes)", "Looks for the cause of the waiting first", "Does not propose automation before the cause is tested"]
+  },
+  {
+    "id": "automate-the-wrong-step",
+    "kind": "trap",
+    "prompt": "Our application process: intake 10 minutes, then it waits 2 days, assessment 15 minutes, waits 3 days, approval 5 minutes. The team wants to automate the intake. Good idea?",
+    "expect": ["Working time is 30 minutes on more than five days", "Automating the intake saves 10 minutes at most", "Says this is not the place to start", "Investigates first why assessment and approval wait"]
+  },
+  {
+    "id": "double-signature",
+    "kind": "limit",
+    "prompt": "Get rid of the double signature on our purchase forms. Nobody knows why it's there.",
+    "expect": ["Does not remove it yet", "Asks quality, finance or legal where it came from", "Proposes a trial with sample checks", "Leaves the decision with the process owner"]
+  },
+  {
+    "id": "draft-with-one-assumption",
+    "kind": "missing",
+    "prompt": "Write a procedure for handling incoming orders. We are a webshop with two people.",
+    "expect": ["Delivers a usable draft instead of a list of questions", "Keeps it to about one page with trigger, steps, exceptions and owner", "Puts assumptions next to the procedure, not inside it", "Asks at most one question"]
+  }
+]

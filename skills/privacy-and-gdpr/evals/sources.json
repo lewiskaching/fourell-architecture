@@ -1,0 +1,50 @@
+[
+  {
+    "rule": "EU: report a leak to the authority within 72 hours, unless a risk to people is unlikely.",
+    "url": "https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_en",
+    "quote": "within 72 hours, unless it is unlikely to result in a risk to individuals",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: high risk means telling the people without delay.",
+    "url": "https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_en",
+    "quote": "communication of that breach to the individuals without undue delay, where the breach is likely to result in a high risk",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: weekends count in the period.",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31971R1182",
+    "quote": "The periods concerned shall include public holidays, Sundays and Saturdays",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: 96 hours for reporting a leak is a proposal, not law.",
+    "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1866785",
+    "quote": "notification deadline to 96 hours",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: answer a request within one month, two more are possible when you say so within that month.",
+    "url": "https://www.edpb.europa.eu/sme/be-compliant/respect-individuals-rights_en",
+    "quote": "may extend the time limit by two further months, provided that the data subject is informed within one month",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: there are six grounds.",
+    "url": "https://www.edpb.europa.eu/sme/be-compliant/process-personal-data-lawfully_en",
+    "quote": "Data controllers can only process personal data in one of the following circumstances",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: an adopted change lifts the register duty below 1,000 employees, except for high risk.",
+    "url": "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1925010",
+    "quote": "employing fewer than 1000 employees",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: keep basic business records 7 years.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/administratie/hoelang-moet-u-gegevens-bewaren",
+    "quote": "Basisgegevens 7 jaar",
+    "checked": "2026-12-28"
+  }
+]

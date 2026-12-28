@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "Netherlands: the employer must instruct workers effectively about the work and its risks.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0010346&hoofdstuk=2&artikel=8",
+    "quote": "De werkgever zorgt ervoor dat de werknemers doeltreffend worden ingelicht over de te verrichten werkzaamheden en de daaraan verbonden risico's",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: probation lasts at most one month in a contract longer than six months and shorter than two years.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=10&afdeling=5&artikel=652",
+    "quote": "een maand, indien de overeenkomst is aangegaan voor langer dan zes maanden maar korter dan twee jaren",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: with a contract of six months or less, no probation is allowed.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=10&afdeling=5&artikel=652",
+    "quote": "Er kan geen proeftijd worden overeengekomen indien de arbeidsovereenkomst: a. is aangegaan voor ten hoogste zes maanden",
+    "checked": "2026-12-22"
+  }
+]

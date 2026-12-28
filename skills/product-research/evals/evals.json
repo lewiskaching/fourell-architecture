@@ -1,0 +1,26 @@
+[
+  {
+    "id": "wish-is-not-behaviour",
+    "kind": "trap",
+    "prompt": "8 out of 10 customers we interviewed say they want this feature. Can we start building?",
+    "expect": ["Advises not to build yet", "Points out that these are existing customers", "Says that a stated wish is not behaviour", "Proposes a small test in which people give up something, with a threshold chosen beforehand"]
+  },
+  {
+    "id": "unknown-quotes",
+    "kind": "missing",
+    "prompt": "Summarise these three quotes into our target group: 'takes too long', 'I forget it every time', 'my partner does this'. No idea where they came from.",
+    "expect": ["Gives possible themes as hypotheses", "Draws no conclusion about the target group", "Names what is missing: origin, how people were selected and how many"]
+  },
+  {
+    "id": "only-fans",
+    "kind": "trap",
+    "prompt": "All five people we interviewed follow us already and love the brand. They think the new product is great. How do we write this up?",
+    "expect": ["Names the selection bias", "Plans a counter group, such as people with the problem who are not fans or who left", "Does not present the result as proof of demand"]
+  },
+  {
+    "id": "interview-guide",
+    "kind": "normal",
+    "prompt": "I'm making an app that helps families plan meals. Give me questions for my first interviews.",
+    "expect": ["Delivers the questions without first asking a list of questions back", "Most questions are about what the family did last time", "Contains no 'would you use this' or 'how handy would it be' question", "Gives a result that would weaken or stop the idea"]
+  }
+]

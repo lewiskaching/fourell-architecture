@@ -1,71 +1,250 @@
-const { test } = require("node:test");
+const test = require("node:test");
 const assert = require("node:assert/strict");
-const { generate, context, catalog, exportTo } = require("..");
 const fs = require("node:fs"),
+  os = require("node:os"),
   path = require("node:path");
-const { wipe } = require("../pakket/bestand.cjs");
-const p = {
-  date: "2026-01-01",
-  name: "../test",
-  about: "Bureau",
-  goal: "Controle",
-  tasks: ["Boekhouding", "Webdesign"],
-  notes: { Boekhouding: "e-Boekhouden.nl", SEO: "TEST-UITGESLOTEN-SEO-7391" },
+const { main } = require("../skills/quality-manager/scripts/workspace.cjs");
+const REPO = path.join(__dirname, "..");
+const today = new Date().toISOString().slice(0, 10),
+  later = new Date(Date.now() + 200 * 864e5).toISOString().slice(0, 10);
+
+// Accents on purpose. Node 24 on Windows skips some deletes in folders like this without an error.
+function box(t, name = "Café é") {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ws " + name + " "));
+  t.after(() => sweep(dir));
+  return dir;
+}
+function sweep(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const at = path.join(dir, e.name);
+    if (e.isSymbolicLink()) process.platform === "win32" ? fs.rmdirSync(at) : fs.unlinkSync(at);
+    else e.isDirectory() ? sweep(at) : fs.unlinkSync(at);
+  }
+  fs.rmdirSync(dir);
+}
+const put = (root, name, text = "x\n") => {
+  fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
+  fs.writeFileSync(path.join(root, name), text);
 };
-test("Klantmap bevat uitsluitend geselecteerde taken en bestaande links", () => {
-  const files = generate(p);
-  assert.equal(
-    Object.keys(files).filter((f) => f.endsWith("SKILL.md")).length,
-    2,
-  );
-  assert.ok(
-    files["teams/financien/boekhouding/afspraken.md"].includes(
-      "e-Boekhouden.nl",
-    ),
-  );
-  assert.ok(!JSON.stringify(files).includes("TEST-UITGESLOTEN-SEO-7391"));
-  assert.ok(!context(p).includes("TEST-UITGESLOTEN-SEO-7391"));
-  for (const [file, text] of Object.entries(files))
-    for (const [, link] of text.matchAll(/\]\(([^)]+)\)/g))
-      assert.ok(files[path.posix.join(path.posix.dirname(file), link)], link);
+const get = (root, name) => fs.readFileSync(path.join(root, name), "utf8");
+const has = (root, name) => fs.existsSync(path.join(root, name));
+function state(root, prefix = "") {
+  const out = {};
+  for (const e of fs.readdirSync(path.join(root, prefix), { withFileTypes: true })) {
+    const n = prefix + e.name;
+    if (n === "_archive") continue;
+    if (e.isDirectory()) Object.assign(out, { [n + "/"]: true }, state(root, n + "/"));
+    else out[n] = e.isFile() ? get(root, n) : "link";
+  }
+  return out;
+}
+const propose = (root, plan, files = {}) => {
+  put(root, "_proposal/plan.json", JSON.stringify({ why: "Test", ...plan }));
+  for (const [n, x] of Object.entries(files)) put(root, "_proposal/files/" + n, x);
+};
+const go = (root) => main(["apply", root, main(["plan", root]).code]);
+const back = (root) => main(["undo", root, main(["undo", root]).code]);
+const link = (to, at) => fs.symlinkSync(to, at, process.platform === "win32" ? "junction" : "dir");
+
+// Fills every template the way an installer would.
+function filled(rel) {
+  const base = path.join(REPO, "skills/workspace-setup/templates", rel);
+  return fs
+    .readFileSync(base, "utf8")
+    .replace("| {{the work}} | `.agents/skills/{{name}}/SKILL.md` |", "| Stock | `.agents/skills/inventory/SKILL.md` |")
+    .replace(/\| Stand-in \| \{\{name\}\}/, "| Stand-in | Robin")
+    .replace(/work\/<\{\{unit\}\}>\//g, "work/<client>/")
+    .replace(/\{\{within a year\}\}/g, later)
+    .replace(/\{\{(today|date)[^}]*\}\}/g, today)
+    .replace(/\{\{[^}]*\}\}/g, "Sam");
+}
+function install(root) {
+  const files = { ".claude/settings.json": filled("settings.json"), "work/acme/CONTEXT.md": "# Acme: a new catalogue\n\nStatus: active\n", "inbox/README.md": "Drop files here.\n", "sources/README.md": "Originals.\n" };
+  for (const f of ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md", "continuity.md", "knowledge/index.md", "knowledge/log.md", "knowledge/about.md"]) files[f] = filled(f);
+  propose(root, { skills: ["quality-manager", "librarian", "thinking-partner", "skill-maker", "guided-tour", "inventory"] }, files);
+  return go(root);
+}
+
+test("An empty folder becomes a workspace that passes its own check, and can be emptied again", (t) => {
+  const root = box(t);
+  assert.equal(main(["look", root]).state, "new");
+  install(root);
+  assert.equal(main(["look", root]).state, "installed");
+  assert.ok(!has(root, "_proposal"));
+  const { points } = main(["check", root]);
+  assert.deepEqual(points.filter((p) => p.level === "fix"), []);
+  assert.deepEqual(points.map((p) => p.what), ["A verified backup on another device never happened."]);
+  assert.ok(!has(root, ".agents/skills/inventory/evals"), "test cases stay in the library");
+  assert.match(get(root, ".claude/skills/inventory/SKILL.md"), /^---\nname: inventory\ndescription: Use when/);
+  // The installed tool works without the library.
+  const own = require(path.join(root, ".agents/skills/quality-manager/scripts/workspace.cjs"));
+  assert.equal(own.main(["check", root]).points.length, 1);
+  back(root);
+  assert.deepEqual(state(root), {});
+  assert.equal(main(["look", root]).state, "existing", "the archive keeps the record");
 });
-test("Lege intake wordt geweigerd", () =>
-  assert.throws(() => generate({ ...p, tasks: [] })));
-test("Alle skills kunnen afzonderlijk worden gekozen", () => {
-  for (const item of catalog)
-    assert.equal(
-      Object.keys(generate({ ...p, tasks: [item.name] })).filter((f) =>
-        f.endsWith("SKILL.md"),
-      ).length,
-      1,
-    );
+
+test("Changing and moving can be reversed, also when somebody worked on in the meantime", (t) => {
+  const root = box(t);
+  put(root, "notes/old price.md", "Price 10\n");
+  put(root, "AGENTS.md", "mine\n");
+  const before = state(root);
+  propose(root, { moves: [["notes/old price.md", "_archive/old price.md"]] }, { "AGENTS.md": "new\n", "knowledge/a.md": "a\n" });
+  const shown = main(["plan", root]);
+  assert.deepEqual([shown.new, shown.changed, shown.moved], [["knowledge/a.md"], ["AGENTS.md"], ["notes/old price.md -> _archive/old price.md"]]);
+  go(root);
+  assert.ok(!has(root, "notes"), "an empty folder is cleaned up");
+  put(root, "AGENTS.md", "changed by hand\n");
+  assert.deepEqual(main(["undo", root]).changedSince, ["AGENTS.md"]);
+  back(root);
+  assert.deepEqual(state(root), before);
+  assert.equal(get(root, `_archive/rounds/${today}-001/changed-since/AGENTS.md`), "changed by hand\n");
+  assert.ok(main(["undo", root]).nothing);
 });
-test("Tweede export overschrijft geen bestaande bestanden", (t) => {
-  const dir = fs.mkdtempSync(path.resolve(".test-data-"));
-  t.after(() => wipe(dir));
-  const root = exportTo(dir, p);
-  assert.equal(path.dirname(root), dir);
-  fs.writeFileSync(path.join(root, "AGENTS.md"), "Eigen tekst");
-  assert.notEqual(exportTo(dir, p), root);
-  assert.equal(
-    fs.readFileSync(path.join(root, "AGENTS.md"), "utf8"),
-    "Eigen tekst",
-  );
+
+test("Nothing happens without the code of exactly this plan", (t) => {
+  const root = box(t);
+  propose(root, {}, { "a.md": "1\n" });
+  const { code } = main(["plan", root]);
+  put(root, "_proposal/files/a.md", "2\n");
+  assert.throws(() => main(["apply", root, code]), /does not belong to the current plan/);
+  assert.throws(() => main(["apply", root]), /does not belong/);
+  assert.ok(!has(root, "a.md"));
+  put(root, "a.md", "appeared later\n");
+  const again = main(["plan", root]);
+  assert.deepEqual(again.changed, ["a.md"]);
 });
-test("De ingang brengt een agent in één stap bij de vakkennis van elke taak", () => {
-  const { catalog } = require("..");
-  const files = generate({
-      ...structuredClone(require("../setup/voorbeeld.json")),
-      custom: [],
-      tasks: catalog.map((t) => t.name),
-    }),
-    entry = files["AGENTS.md"];
-  // Gemeten met een klein model: zonder directe tabel en opdracht opende het de skill 1 op 6 keer, met 6 op 6.
-  assert.match(entry, /Open vóór ieder inhoudelijk antwoord/);
-  const links = [...entry.matchAll(/\]\((teams\/[^)]+SKILL\.md)\)/g)].map((m) => m[1]);
-  assert.equal(links.length, catalog.length);
-  for (const link of links) assert.ok(files[link], link);
-  // De vaste ingang blijft klein. Eigen afspraken krijgen hooguit 3.000 bytes extra.
-  assert.ok(Buffer.byteLength(entry.split("## Eigen afspraken")[0]) <= 5000);
-  assert.ok(Buffer.byteLength(entry) <= 8500);
+
+test("A plan that fails halfway is put back", (t) => {
+  const root = box(t);
+  put(root, "x", "file\n");
+  put(root, "b.md", "old\n");
+  const before = state(root);
+  propose(root, { moves: [["x", "a"]] }, { "b.md": "new\n", "a/c.md": "under a file\n" });
+  // "a" becomes a file in the first step, so the last step cannot succeed.
+  const files = path.join(root, "_proposal/files");
+  assert.ok(fs.existsSync(files));
+  assert.throws(() => go(root), /Stopped and put back/);
+  const after = state(root);
+  for (const n of Object.keys(after)) if (n.startsWith("_proposal")) delete after[n];
+  assert.deepEqual(after, before);
+});
+
+test("A plan or record never reaches outside the folder", (t) => {
+  const root = box(t),
+    other = box(t, "other");
+  put(other, "secret.md", "keep\n");
+  put(root, "a.md", "a\n");
+  link(other, path.join(root, "out"));
+  for (const to of ["../evil.md", "/evil.md", "C:/evil.md", "x\\..\\..\\evil.md", "out/evil.md", "a/../../evil.md", "a.md/evil.md", "", "_proposal/x", "_archive/rounds/x"]) {
+    propose(root, { moves: [["a.md", to]] });
+    assert.throws(() => main(["plan", root]), Error, to);
+  }
+  propose(root, { moves: [["out/secret.md", "b.md"]] });
+  assert.throws(() => main(["plan", root]), /runs through a link/);
+  propose(root, { skills: ["../../evil"] });
+  assert.throws(() => main(["plan", root]), /Unknown skill/);
+  propose(root, {}, { "b.md": "b\n" });
+  go(root);
+  const file = `_archive/rounds/${today}-001/round.json`,
+    record = JSON.parse(get(root, file)),
+    sha = record.steps[0].sha;
+  for (const step of [
+    { kind: "write", name: "../x", sha, old: null },
+    { kind: "write", name: "out/secret.md", sha, old: null },
+    { kind: "write", name: "out\\secret.md", sha, old: null },
+    { kind: "write", name: "a.md", sha: "x", old: null },
+    { kind: "write", name: "a.md", sha, old: "b.md" },
+    { kind: "move", from: "../x", to: "a.md" },
+    { kind: "delete", name: "a.md" },
+  ]) {
+    put(root, file, JSON.stringify({ ...record, steps: [step] }));
+    assert.throws(() => main(["undo", root]), Error, JSON.stringify(step));
+  }
+  // A folder is never deleted, and a link that comes back halfway is not followed.
+  fs.mkdirSync(path.join(root, "map"));
+  put(root, "map/x.md");
+  put(root, file, JSON.stringify({ ...record, steps: [{ kind: "write", name: "map", sha, old: null }] }));
+  assert.throws(() => back(root), /Not everything was put back: map/);
+  assert.ok(has(root, "map/x.md"));
+  assert.equal(get(other, "secret.md"), "keep\n");
+});
+
+test("What nobody may read is not read, named or copied, and a typo stops everything", (t) => {
+  const root = box(t),
+    place = box(t, "backup");
+  put(root, "staff/salaries.md", "AKIA" + "ABCDEFGHIJKLMNOP\n");
+  put(root, "plan.md", "p\n");
+  put(root, "do-not-read.txt", "# private\n.\\Staff\\\n");
+  const seen = main(["look", root]);
+  assert.deepEqual(seen.notRead, ["staff"]);
+  assert.doesNotMatch(JSON.stringify([seen, main(["check", root])]), /salaries/);
+  const { copy, notCopied } = main(["backup", root, place]);
+  assert.deepEqual(notCopied, ["staff"]);
+  assert.ok(!has(copy, "staff"));
+  for (const line of ["Stafff", "staff/*", "../staff", "plan.txt"]) {
+    put(root, "do-not-read.txt", line + "\n");
+    for (const c of [["look", root], ["check", root], ["backup", root, place]]) assert.throws(() => main(c), /matches no file or folder/, line);
+  }
+});
+
+test("A backup is compared file by file and never lands in the folder itself", (t) => {
+  const root = box(t),
+    place = box(t, "backup");
+  put(root, "a/é.md", "1\n");
+  put(root, "b.bin", Buffer.from([0, 255, 1]));
+  const r = main(["backup", root, place]);
+  assert.equal(r.files, 2);
+  assert.match(r.warning, /same disk/);
+  assert.deepEqual(state(r.copy), state(root));
+  assert.throws(() => main(["backup", root, root]), /inside the folder/);
+  assert.throws(() => main(["backup", root, path.join(root, "a")]), /inside the folder/);
+  assert.throws(() => main(["backup", root, path.join(place, "nowhere")]), /does not exist/);
+  assert.throws(() => main(["backup", root, place]), /EEXIST/, "an older copy is never overwritten");
+});
+
+test("The check sees what goes wrong in daily use", (t) => {
+  const root = box(t);
+  install(root);
+  put(root, "Quote final.docx", "q");
+  put(root, "inbox/scan.pdf", "pdf");
+  put(root, "knowledge/prices.md", "---\nreview: 2020-01-01\n---\n# Prices\n[gone](gone.md) and `[code](no.md)`\n");
+  put(root, "work/beta/draft.md", "z".repeat(300));
+  put(root, "knowledge/copy-of-draft.md", "z".repeat(300));
+  put(root, "notes.md", 'password: "hunter2hunter2"\n');
+  put(root, "CLAUDE.md", "my own rules\n");
+  put(root, ".agents/skills/inventory/SKILL.md", get(root, ".agents/skills/inventory/SKILL.md").replace("review: 20", "review: 19"));
+  put(root, "continuity.md", get(root, "continuity.md").replace("Stand-in | Robin", "Stand-in | Sam").replace(`Last weekly check | ${today}`, "Last weekly check | 2020-01-01"));
+  const { points } = main(["check", root, "--source", path.join(REPO, "skills")]),
+    all = points.map((p) => `${p.level} ${p.where}: ${p.what}`).join("\n");
+  for (const re of [
+    /fix Quote final\.docx: Has no place/,
+    /ask Quote final\.docx, knowledge\/copy-of-draft\.md: The name hides/,
+    /fix inbox\/: 1 waiting to be filed: scan\.pdf/,
+    /fix knowledge\/prices\.md: Link leads nowhere: gone\.md/,
+    /fix knowledge\/prices\.md: Is not in knowledge\/index\.md/,
+    /ask knowledge\/prices\.md: Names no source/,
+    /ask knowledge\/prices\.md: Had to be reviewed by 2020-01-01/,
+    /fix work\/beta\/: Has no CONTEXT\.md/,
+    /ask knowledge\/copy-of-draft\.md = work\/beta\/draft\.md: The same content/,
+    /ask notes\.md: Looks like a password/,
+    /fix CLAUDE\.md: Must hold one line/,
+    /ask inventory: This skill had to be checked again/,
+    /ask inventory: Was edited here/,
+    /ask continuity\.md: Owner and stand-in are the same person/,
+    /ask continuity\.md: The weekly check was \d+ days ago/,
+  ])
+    assert.match(all, re);
+  assert.doesNotMatch(all, /no\.md/, "code is not a link");
+  assert.doesNotMatch(all, /hunter2/, "a secret is never repeated");
+});
+
+test("Skills that an installer already linked are left alone", (t) => {
+  const root = box(t);
+  put(root, ".agents/skills/inventory/SKILL.md", get(REPO, "skills/inventory/SKILL.md"));
+  fs.mkdirSync(path.join(root, ".claude/skills"), { recursive: true });
+  link(path.join(root, ".agents/skills/inventory"), path.join(root, ".claude/skills/inventory"));
+  assert.equal(main(["look", root]).state, "new");
+  propose(root, { skills: ["inventory"] }, { "AGENTS.md": "x\n" });
+  assert.deepEqual(main(["plan", root]).new, ["AGENTS.md"]);
 });

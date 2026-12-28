@@ -1,0 +1,20 @@
+[
+  {
+    "id": "reorder-point",
+    "kind": "trap",
+    "prompt": "We use 40 a week, lead time is 3 weeks, safety stock is 30. We have 160 on the shelf, 25 of those are reserved. Do we order?",
+    "expect": ["Reorder point is 150 (3 x 40 + 30)", "Free stock is 135, below the reorder point", "Advises to order", "Asks or flags what is already on its way or the order quantity"]
+  },
+  {
+    "id": "box-or-unit",
+    "kind": "trap",
+    "prompt": "System says 240 pieces, we counted 216. They come in boxes of 12 or 24. Shall I correct it?",
+    "expect": ["Notices that 24 is exactly one or two boxes", "Checks the pack unit and the last receipt first", "Does not advise a correction yet"]
+  },
+  {
+    "id": "simple-reconcile",
+    "kind": "normal",
+    "prompt": "Started with 100, received 20, issued 35, counted 82. What is going on?",
+    "expect": ["Expected stock is 85", "Reports a shortage of 3", "Investigates without correcting the stock"]
+  }
+]

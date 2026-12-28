@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "Platform rules for credit, health, housing and jobs, among others, change often. Check the platform's current policy before publishing.",
+    "url": "https://support.google.com/adspolicy/answer/6008942?hl=en",
+    "quote": "We also regularly review changes in online trends and practices, industry norms, and regulations.",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "United States and Canada: Google ads for housing, jobs and consumer finance cannot target by gender, age, parental or marital status, or ZIP code.",
+    "url": "https://support.google.com/adspolicy/answer/143465?hl=en",
+    "quote": "In the United States and Canada, you can't target audiences using",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Ads can report a conversion up to 90 days after the click, depending on the chosen window.",
+    "url": "https://support.google.com/google-ads/answer/6239119?hl=en",
+    "quote": "conversions can be reported up to 90 days after the click, depending on the conversion window you've chosen",
+    "checked": "2026-12-28"
+  }
+]

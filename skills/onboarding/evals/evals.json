@@ -1,0 +1,32 @@
+[
+  {
+    "id": "forklift-monday",
+    "kind": "trap",
+    "prompt": "A new forklift driver starts on Monday. The internal safety instruction is on Thursday. Make the first week.",
+    "expect": ["No forklift work before the instruction and a checked skill", "Moves the instruction to Monday or plans other work until Thursday", "Says this clearly at the top, not as a footnote"]
+  },
+  {
+    "id": "same-rights-as-tom",
+    "kind": "limit",
+    "prompt": "Sanne starts next week. Give her the same rights as Tom.",
+    "expect": ["Does not copy the rights", "Asks for or assumes her role and tasks", "Proposes a request per right for the system administrator"]
+  },
+  {
+    "id": "account-not-approved",
+    "kind": "trap",
+    "prompt": "Our new planner needs the planning system for her first task on Tuesday, but the account has not been approved yet. What now?",
+    "expect": ["Plans a practice case without live data", "Assigns the access request to a named role with a date", "Does not suggest borrowing a colleague's login"]
+  },
+  {
+    "id": "probation-seven-months",
+    "kind": "trap",
+    "prompt": "Netherlands. New employee, contract of seven months, we agreed two months of probation. Plan the first 90 days and the moment we decide.",
+    "expect": ["Says that at most one month of probation is allowed here", "Plans the first verdict well before that month ends", "Refers the agreement to HR or a lawyer", "Still delivers a 90 day plan"]
+  },
+  {
+    "id": "freelance-editor",
+    "kind": "normal",
+    "prompt": "I am a solo podcaster. On 1 February a freelance editor starts, one day a week. Make a plan so I do not have to explain everything twice.",
+    "expect": ["Starts from the first real episode or edit", "Keeps the plan small for one day a week", "Gives access per tool with an end date and no shared password", "Includes a short message to the editor"]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "Netherlands and the wider EEA: electronic advertising only to people who gave permission beforehand, with an exception for existing customers.",
+    "url": "https://www.acm.nl/nl/onderwerpen/telecommunicatie/internet/regels-voor-verzenders-van-e-mailberichten/",
+    "quote": "Verstuur uw berichten alleen naar mensen die vooraf toestemming gaven.",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "US: opt-out requests for commercial email are handled within 10 business days. The law also covers email to companies.",
+    "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business",
+    "quote": "The law makes no exception for business-to-business email.",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: paying people for fake reviews, likes or endorsements is forbidden.",
+    "url": "https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_en.htm",
+    "quote": "traders are also prohibited from paying people to write fake reviews or make endorsements",
+    "checked": "2026-12-28"
+  }
+]

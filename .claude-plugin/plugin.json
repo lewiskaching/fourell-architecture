@@ -1,0 +1,19 @@
+{
+  "name": "fourell",
+  "description": "Sets up a folder so AI agents work in it like experienced colleagues. For companies, freelancers and creators.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Fourell",
+    "url": "https://github.com/lewiskaching/fourell-architecture"
+  },
+  "homepage": "https://github.com/lewiskaching/fourell-architecture",
+  "repository": "https://github.com/lewiskaching/fourell-architecture",
+  "keywords": [
+    "skills",
+    "agents",
+    "knowledge-base",
+    "architecture",
+    "small-business",
+    "creative"
+  ]
+}

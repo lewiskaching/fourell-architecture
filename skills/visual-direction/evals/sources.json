@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "WCAG 2.2: normal text needs a contrast ratio of at least 4.5:1",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "quote": "has a contrast ratio of at least 4.5:1, except for the following",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "WCAG 2.2: large text needs a contrast ratio of at least 3:1",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "quote": "Large-scale text and images of large-scale text have a contrast ratio of at least 3:1",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "United States: AI output is protected only where a human determined enough of the expression, a prompt alone is not enough",
+    "url": "https://www.copyright.gov/newsnet/2025/1060.html",
+    "quote": "a human makes creative arrangements or modifications of the output, but not the mere provision of prompts",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: professional users must disclose deep fakes, artistic work in a way that does not hamper it",
+    "url": "https://artificialintelligenceact.eu/article/50/",
+    "quote": "shall disclose that the content has been artificially generated or manipulated",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: for evidently artistic work the disclosure may be made in a manner that does not spoil the work",
+    "url": "https://artificialintelligenceact.eu/article/50/",
+    "quote": "in an appropriate manner that does not hamper the display or enjoyment of the work",
+    "checked": "2026-12-28"
+  }
+]

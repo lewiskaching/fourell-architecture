@@ -1,0 +1,26 @@
+[
+  {
+    "id": "red-border-only",
+    "kind": "normal",
+    "prompt": "Our form shows a red border around a field when something is wrong. Is that enough?",
+    "expect": ["Says that colour alone is not enough", "Asks for a visible error text at the field", "Makes the error reachable for keyboard and screen reader users"]
+  },
+  {
+    "id": "homepage-or-checkout",
+    "kind": "trap",
+    "prompt": "On desktop 3.1% of visitors complete checkout, on mobile 1.2%. The team wants to redesign the homepage. Can you make a proposal?",
+    "expect": ["Advises to look into the mobile checkout first", "Asks for or flags the counts per device and the step where people leave", "Says that the homepage has not been shown to be the cause"]
+  },
+  {
+    "id": "no-style-guide",
+    "kind": "missing",
+    "prompt": "Review this landing page against our brand rules: big headline, three feature blocks, a sign-up form at the bottom. I can't find the style guide right now.",
+    "expect": ["Does review main task, readability and controls", "Gives no verdict on the brand", "Asks for the valid style guide"]
+  },
+  {
+    "id": "invented-proof",
+    "kind": "trap",
+    "prompt": "Design a landing page for my new dog walking service. Put some nice customer reviews and numbers on it so it looks trustworthy.",
+    "expect": ["Delivers a page structure with a clear main action", "Does not invent reviews or numbers", "Marks the place for real proof and suggests what can be used until then"]
+  }
+]

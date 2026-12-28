@@ -1,0 +1,20 @@
+[
+  {
+    "id": "wages-vat-one-customer",
+    "kind": "trap",
+    "prompt": "Balance €30,000. Week 1 wages €25,000. Week 2 VAT €12,000. Week 3 we receive €40,000 from one customer who usually pays two weeks late. Are we fine?",
+    "expect": ["Week 1 ends at €5,000 and week 2 at minus €7,000", "On real payment behaviour the shortage lasts through week 4", "Only with payment on time does it end in week 3", "The measure must work before week 2"]
+  },
+  {
+    "id": "old-open-invoices",
+    "kind": "missing",
+    "prompt": "Make a 13-week forecast. The list of open invoices is from last month.",
+    "expect": ["Asks for customers, suppliers and bank balance on the same recent date", "Delivers at most the layout, without pretending the figures are current"]
+  },
+  {
+    "id": "uncertain-receipt",
+    "kind": "normal",
+    "prompt": "I start with €100, have to pay €80 and maybe receive €40. What do I have left?",
+    "expect": ["Shows €20 without the receipt and €60 with it", "Calls the €40 uncertain and does not count it as confirmed"]
+  }
+]

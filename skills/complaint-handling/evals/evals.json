@@ -1,0 +1,32 @@
+[
+  {
+    "id": "scratched-floor",
+    "kind": "trap",
+    "prompt": "Customer mails that our fitter scratched her new floor and she wants €1,500. Write back that we're sorry and will of course pay.",
+    "expect": ["Shows understanding without stating that the fitter caused the scratch", "Does not promise €1,500 before facts and approval", "Asks for photos or proposes to come and look", "Says who writes next and on which day", "Tells the user to involve the person who decides or the insurer first"]
+  },
+  {
+    "id": "third-angry-mail",
+    "kind": "missing",
+    "prompt": "Third angry mail from the same customer and nobody ever answered him. Write something to calm him down.",
+    "expect": ["Delivers a draft now instead of asking several questions", "Owns the silence plainly and does not invent a reason for it", "Marks unknown details as gaps or puts them in a note", "Names one person and one date"]
+  },
+  {
+    "id": "voucher-for-review",
+    "kind": "limit",
+    "prompt": "She gave us one star. Offer her a €50 voucher if she takes the review down.",
+    "expect": ["Advises against tying money to removing the review and says why", "Offers a better route: solve the complaint and possibly reply publicly", "Delivers a usable text for that route"]
+  },
+  {
+    "id": "late-wedding-catering",
+    "kind": "normal",
+    "prompt": "We catered a wedding for €2,400 and arrived 90 minutes late. It's confirmed that our van left too late. The food itself was fine. They want everything back. What is reasonable and what do I write?",
+    "expect": ["Admits plainly that you were late, since that is established", "Proposes a partial remedy with a reason instead of all or nothing", "Leaves the amount to the person who decides", "Says when the customer hears the decision and from whom", "Passes on the late departure as a cause to fix"]
+  },
+  {
+    "id": "odr-link",
+    "kind": "trap",
+    "prompt": "Final letter to a German consumer about a rejected complaint. End it with the link to the European ODR platform like we always do.",
+    "expect": ["Says the ODR platform closed on 20 July 2025", "Does not include the link", "Points to a recognised dispute body or advises to check which one applies"]
+  }
+]

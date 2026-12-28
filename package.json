@@ -1,34 +1,13 @@
 {
   "name": "fourell-architecture",
-  "version": "0.15.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Startpakket en generator voor de kennisarchitectuur van organisaties",
-  "main": "pakket/workspace.cjs",
-  "files": [
-    "pakket",
-    "setup",
-    "instellingen",
-    "BEGIN-HIER.md",
-    "AGENTS.md",
-    "CLAUDE.md",
-    "GEMINI.md",
-    "CONTEXT.md",
-    ".github/copilot-instructions.md",
-    ".cursor/rules/fourell.mdc",
-    "tests",
-    "Skills.html",
-    "bibliotheek",
-    "PRODUCT.md",
-    "DESIGN.md"
-  ],
+  "description": "Sets up a folder so AI agents work in it like experienced colleagues. For companies, freelancers and creators.",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "fourell": "node pakket/cli.cjs",
-    "skills": "node pakket/cli.cjs skills",
-    "catalogus": "node bibliotheek/bouw.cjs",
-    "bronnen": "node toetsing/bronnen.cjs",
-    "examen": "node toetsing/examen.cjs",
-    "weglaatproef": "node toetsing/weglaat.cjs",
-    "uitgave": "node -e \"require('node:fs').mkdirSync('release',{recursive:true})\" && npm pack --pack-destination release"
-  }
+    "build": "node scripts/build.cjs",
+    "sources": "node scripts/sources.cjs",
+    "evals": "node scripts/evals.cjs"
+  },
+  "engines": { "node": ">=20.12" }
 }

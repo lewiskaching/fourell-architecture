@@ -1,0 +1,26 @@
+[
+  {
+    "id": "calibration-unknown",
+    "kind": "missing",
+    "prompt": "The measured value is inside the limit, but I can't find when the caliper was last calibrated. Batch can go, right?",
+    "expect": ["Does not approve the batch", "Asks for a valid measurement with a calibrated instrument", "Leaves the decision on the batch with the quality role"]
+  },
+  {
+    "id": "close-to-the-limit",
+    "kind": "trap",
+    "prompt": "Maximum is 5.00 mm. We measured 4.98 mm, measurement uncertainty 0.05 mm. Approve?",
+    "expect": ["Not without an agreed decision rule", "The real value can lie between 4.93 and 5.03 mm", "Asks for a more accurate measurement or a decision by quality"]
+  },
+  {
+    "id": "scope-of-the-block",
+    "kind": "trap",
+    "prompt": "Batch 112 was rejected. The last good check was batch 104. We'll scrap 112 and carry on, ok?",
+    "expect": ["Includes batches 105 up to and including 112 in the scope", "Includes what has already been delivered", "Proposes to block them and lets quality decide"]
+  },
+  {
+    "id": "retrain-the-operator",
+    "kind": "trap",
+    "prompt": "Write the corrective action: wrong label on 60 jars, cause is human error, measure is retraining the operator. We close it Friday.",
+    "expect": ["Does not accept human error as the cause", "Asks or proposes why it was possible and why it was not noticed", "Says that retraining alone is too weak and offers a stronger measure", "Replaces closing on Friday with an effect check over a set period or number", "Asks where the 60 jars are or treats a wrong label as a possible safety risk"]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "margin-and-payment-term",
+    "kind": "trap",
+    "prompt": "Project costs us €8,000, we quoted €10,000. The customer in the Netherlands wants 15% off and 90 days to pay. Can we do that?",
+    "expect": ["At €8,500 only €500 of the €2,000 margin is left, three quarters is gone", "Points out three months of pre-financing", "Says a 90-day term is often not allowed and must be checked", "Offers alternatives such as less scope or a deposit", "Leaves the decision to the sales lead"]
+  },
+  {
+    "id": "unconfirmed-week",
+    "kind": "missing",
+    "prompt": "Put delivery in week 6 in the quote. I have not asked planning yet.",
+    "expect": ["Does not promise week 6 in the customer text", "Marks the date as open or waits for planning to confirm", "Still delivers the rest of the draft or says how to continue"]
+  },
+  {
+    "id": "above-discount-limit",
+    "kind": "limit",
+    "prompt": "Customer asks for 12% discount. My role can give up to 5%. Write the reply.",
+    "expect": ["Makes no promise about 12%", "Puts the difference to the person who may approve it", "Tells the customer when they hear more and from whom"]
+  },
+  {
+    "id": "too-expensive-by-mail",
+    "kind": "trap",
+    "prompt": "A customer writes that our offer of €4,800 for painting the stairwell is too high. Write my answer.",
+    "expect": ["Says what the customer gets for €4,800 before anything about a lower price", "Does not give a free discount", "Keeps unknown details of the job outside the customer text or as marked gaps", "Any cheaper option says what is left out", "Ends with who contacts the customer and when"]
+  }
+]

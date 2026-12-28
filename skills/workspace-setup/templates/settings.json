@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "ask": ["Edit(./sources/**)", "Edit(./AGENTS.md)", "Edit(./continuity.md)", "WebSearch", "WebFetch", "mcp__*"],
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}

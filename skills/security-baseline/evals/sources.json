@@ -1,0 +1,38 @@
+[
+  {
+    "rule": "US standard: do not force people to change passwords on a schedule, only after a sign of misuse.",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+    "quote": "SHALL NOT require subscribers to change passwords periodically",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "UK advice: switch on passkeys for staff email where the provider supports them.",
+    "url": "https://www.ncsc.gov.uk/collection/small-organisations-guide-to-cyber-security/secure-your-email",
+    "quote": "Where your email provider supports passkeys, you should enable them for staff accounts as a priority",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "UK advice: hidden instructions in what an AI reads remain a risk that no product fully removes.",
+    "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+    "quote": "prompt injection attacks will remain a residual risk, and cannot be fully mitigated with a product or appliance",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "US advice: test partial and full restores regularly.",
+    "url": "https://www.cisa.gov/cyber-guidance-small-businesses",
+    "quote": "critical to regularly test partial and full restores",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Windows 10 gets no normal updates since 14 October 2025.",
+    "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+    "quote": "Windows 10 has reached the end of support on October 14, 2025",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "The Windows 10 extension for consumers ends on 12 October 2027.",
+    "url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+    "quote": "program can protect your Windows 10 device till October 12, 2027",
+    "checked": "2026-12-28"
+  }
+]

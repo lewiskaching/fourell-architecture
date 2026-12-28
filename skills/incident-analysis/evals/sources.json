@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "EU: a personal data breach that must be reported goes to the authority within 72 hours after discovery, where feasible.",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679",
+    "quote": "uiterlijk 72 uur nadat hij er kennis van heeft genomen",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: an early warning of a significant incident within 24 hours under the Cybersecurity Act.",
+    "url": "https://www.ncsc.nl/cyberbeveiligingswet-nis2/meldplicht",
+    "quote": "Vroegtijdige waarschuwing binnen 24 uur",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: a final report within one month after the report.",
+    "url": "https://www.ncsc.nl/cyberbeveiligingswet-nis2/meldplicht",
+    "quote": "Eindverslag binnen 1 maand na je melding",
+    "checked": "2026-12-22"
+  }
+]

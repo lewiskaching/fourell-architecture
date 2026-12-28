@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "Netherlands: keep basic records for seven years, and records on real estate for ten.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/ondernemen/administratie/hoelang-moet-u-gegevens-bewaren",
+    "quote": "Basisgegevens 7 jaar Gegevens onroerende zaken 10 jaar",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: check the VAT rate and scheme on the date of performance.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/",
+    "quote": "Controleer hier welk tarief u moet hanteren",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: with prepayment around a rate change, look up the transition rule. Overnight stays from 2026 are taxed at 21%, also when paid in 2025.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw/logies/logies",
+    "quote": "Heeft een klant al in 2025 een betaling gedaan voor logies dat plaatsvindt in 2026 of later? Dan geldt het tarief van 21% btw",
+    "checked": "2026-12-22"
+  }
+]

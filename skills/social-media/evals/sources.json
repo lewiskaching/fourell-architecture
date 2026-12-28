@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "Netherlands: a person who gets an advantage from the advertiser states that relation explicitly in the post itself.",
+    "url": "https://www.reclamecode.nl/nederlandse-reclame-code/bijzondere-reclamecodes/",
+    "quote": "Indien een Verspreider een Relevante Relatie heeft met de Adverteerder, dient dat uitdrukkelijk in de uiting te worden vermeld",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "EU: realistic image, sound or video made or edited with AI must be visibly or audibly marked as such.",
+    "url": "https://www.autoriteitpersoonsgegevens.nl/actueel/transparantie-eisen-ai-gelden-vanaf-2-augustus-ap-adviseert-praktijkcode-te-ondertekenen",
+    "quote": "moeten zichtbaar of hoorbaar vermelden dat de inhoud is gemaakt of gemanipuleerd door een AI-systeem",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "EU: the transparency obligations for AI apply since 2 August 2026.",
+    "url": "https://www.digitaleoverheid.nl/overzicht-van-alle-onderwerpen/artificiele-intelligentie-ai/ai-verordening/",
+    "quote": "2 augustus 2026: transparantieverplichtingen van kracht",
+    "checked": "2026-12-22"
+  }
+]

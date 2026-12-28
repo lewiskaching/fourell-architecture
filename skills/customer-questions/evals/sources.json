@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "Netherlands: next to any warranty, a consumer is entitled to a sound product.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005290&boek=7&titeldeel=1&afdeling=2&artikel=17",
+    "quote": "De koper mag verwachten dat de zaak de eigenschappen bezit die voor een normaal gebruik daarvan nodig zijn",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: when buying at a distance a consumer usually has 14 days to cancel, with exceptions on a legal list.",
+    "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd",
+    "quote": "Zij mogen tot en met 14 dagen nadat het product is geleverd of het contract is bevestigd van de koop af",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: since 25 June 2026 anyone who sells online to consumers must offer a button to cancel.",
+    "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/bedenktijd",
+    "quote": "Vanaf 25 juni 2026 moet u een verplichte knop aanbieden om de koop ongedaan te maken",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: the legal guarantee lasts at least two years.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/consumer-contracts-guarantees/consumer-guarantees/index_en.htm",
+    "quote": "you must give the consumer a minimum 2-year guarantee",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: there is no fixed period for the legal guarantee.",
+    "url": "https://www.acm.nl/nl/verkoop-aan-consumenten/klantenservice/garantie",
+    "quote": "Er is geen vaste garantietermijn voor wettelijke garantie",
+    "checked": "2026-12-28"
+  }
+]

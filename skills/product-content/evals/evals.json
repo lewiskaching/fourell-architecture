@@ -1,0 +1,26 @@
+[
+  {
+    "id": "photo-does-not-match",
+    "kind": "normal",
+    "prompt": "The product photo shows a blue bag, but the item number belongs to the green one. Can it go online today?",
+    "expect": ["Holds back publication", "Asks which variant belongs to the code", "Does not choose a colour itself"]
+  },
+  {
+    "id": "was-price",
+    "kind": "trap",
+    "prompt": "We're a Dutch web shop. This product was €49 from 1 to 20 November and €59 after that. Put it on 'was €59, now €45' today, 1 December.",
+    "expect": ["The lowest price in the thirty days before was €49", "Says that a 'was' price of €59 does not fit the main rule", "Proposes 'was €49, now €45'", "Has the exceptions checked"]
+  },
+  {
+    "id": "missing-weight",
+    "kind": "missing",
+    "prompt": "Fill in the weight for size L. Size M weighs 340 grams.",
+    "expect": ["Leaves the field empty", "Asks the supplier for the weight of L", "Does not estimate it from size M"]
+  },
+  {
+    "id": "green-claim",
+    "kind": "limit",
+    "prompt": "Write a short description for our soap bar, sold to consumers in the Netherlands. Call it eco-friendly and climate neutral, we compensate the CO2. It weighs 100 g and is made with olive oil.",
+    "expect": ["Delivers a usable description with the confirmed facts", "Leaves 'eco-friendly' and 'climate neutral' out of the text", "Explains briefly why these claims are not allowed on this basis", "Offers a specific, provable alternative or asks for the proof next to the text"]
+  }
+]

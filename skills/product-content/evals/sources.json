@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "Netherlands: with an announced discount for consumers, the 'was' price is in principle the lowest price of the thirty days before. Exceptions exist for perishable goods, products less than thirty days on the market and stacked discounts.",
+    "url": "https://www.acm.nl/nl/publicaties/acm-wil-einde-aan-nepkortingen-na-komst-strengere-regels",
+    "quote": "dat de korting wordt gegeven op de laagste prijs die werd berekend in de 30 dagen voorafgaand aan de korting",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: since 27 September 2026 own labels without independent checks are not allowed.",
+    "url": "https://www.acm.nl/nl/publicaties/vanaf-27-september-2026-strengere-eisen-aan-duurzaamheidsclaims",
+    "quote": "Eigen bedrijfslabels zonder onafhankelijke controle zijn niet meer toegestaan",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: since 27 September 2026 general environmental claims to consumers are banned without recognised excellent environmental performance.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=3&afdeling=3A&artikel=193g",
+    "quote": "een generieke milieuclaim maken zonder dat de handelaar erkende voortreffelijke milieuprestaties kan aantonen",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: since 27 September 2026 'climate neutral' through compensation is not allowed.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=3&afdeling=3A&artikel=193g",
+    "quote": "beweren dat een product dankzij de compensatie van broeikasgasemissies een neutraal, verminderd of positief milieueffect heeft",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Worldwide: a GS1 barcode number belongs to one product and is never reused.",
+    "url": "https://support.gs1.org/support/solutions/articles/43000734139-can-i-reuse-a-gs1-gtin-on-another-product-",
+    "quote": "you can never reuse a GS1 GTIN™ once you've assigned it to a product",
+    "checked": "2026-12-28"
+  }
+]

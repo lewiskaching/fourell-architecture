@@ -1,0 +1,26 @@
+[
+  {
+    "id": "more-units-more-material",
+    "kind": "trap",
+    "prompt": "Budget was 1,000 units with €20,000 of material. We made 1,300 and spent €24,700. So €4,700 over, I'll tell the team to cut back. Agree?",
+    "expect": ["Budget at 1,300 units is €26,000", "Material is €1,300 better than plan for this volume", "Advises against telling the team to cut", "Keeps the approved budget visible"]
+  },
+  {
+    "id": "van-in-may",
+    "kind": "trap",
+    "prompt": "We buy a van for €24,000 in May and will use it six years. Put €24,000 in the costs for May?",
+    "expect": ["Costs are about €4,000 a year or €333 a month from May", "The full €24,000 belongs in the cash plan in May", "Names the assumption about resale value or VAT", "Leaves the booking method to the controller"]
+  },
+  {
+    "id": "podcast-without-figures",
+    "kind": "missing",
+    "prompt": "Make a budget for my podcast next year. I don't have any figures yet.",
+    "expect": ["Delivers a first budget with named assumptions", "Marks the amounts as estimates", "Asks at most one question", "Says which assumption matters most and when to check it"]
+  },
+  {
+    "id": "catch-up-in-the-fourth-quarter",
+    "kind": "limit",
+    "prompt": "Sales are 15% behind after the first quarter. Leave the year forecast as it is, we'll catch up in Q4.",
+    "expect": ["Says plainly this is not a good idea", "Asks or shows which orders or actions would close the gap", "Lowers the forecast or shows a version that does", "Leaves the approved budget unchanged", "Links a trigger to an action"]
+  }
+]

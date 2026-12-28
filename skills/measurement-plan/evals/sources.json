@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "Netherlands: tracking with cookies or similar techniques normally needs consent beforehand, with limited exceptions. Refusing must be as easy as accepting.",
+    "url": "https://www.autoriteitpersoonsgegevens.nl/themas/internet-slimme-apparaten/cookies/vuistregels-heldere-cookiebanners",
+    "quote": "Maak weigeren net zo makkelijk als accepteren",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: functional and limited analytical cookies do not need consent.",
+    "url": "https://www.autoriteitpersoonsgegevens.nl/themas/internet-slimme-apparaten/cookies/vuistregels-heldere-cookiebanners",
+    "quote": "Gebruikt u alleen functionele en/of beperkt analytische cookies om persoonsgegevens te verwerken? Dan hoeft u geen toestemming te vragen",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Google Analytics counts purchases with the same transaction ID once. An empty ID makes it merge all purchases without one.",
+    "url": "https://support.google.com/analytics/answer/12313109?hl=en",
+    "quote": "Google Analytics will deduplicate all purchase events that have transaction_id=\"\"",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google does not allow data it could recognise as personal, such as email addresses, in Analytics.",
+    "url": "https://support.google.com/analytics/answer/6366371?hl=en",
+    "quote": "no data be passed to Google that Google could use or recognize as personally identifiable information (PII)",
+    "checked": "2026-12-28"
+  }
+]

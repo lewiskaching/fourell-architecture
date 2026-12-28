@@ -1,14 +1,10 @@
-.test-data-*/
 node_modules/
 *.tgz
 *.zip
-release/
 .env
 .env.*
 *.pem
 *.key
-Fourell-*/
-.impeccable/review/
-Fourell-selectie*.json
-PROEFDOSSIER*.json
-debug.log
+_proposal/
+.DS_Store
+Thumbs.db

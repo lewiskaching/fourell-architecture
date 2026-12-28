@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "EU: show consumers the full price, including taxes and charges, before they pay.",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm",
+    "quote": "Traders must tell you the full price (including taxes and charges) before you pay",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: the 'was' price of an offer is the lowest price the seller charged in the past 30 days.",
+    "url": "https://www.acm.nl/nl/publicaties/acm-ziet-nog-veel-misleidende-kortingen-en-adviseert-eerst-checken-dan-bestellen",
+    "quote": "prijs de laagste prijs is die de verkoper in de afgelopen 30 dagen heeft gerekend",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: up to €20,000 turnover per calendar year a business can use the small business scheme.",
+    "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/kleineondernemersregeling",
+    "quote": "is uw omzet niet meer dan € 20.000 per kalenderjaar",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: with an hourly rate under €39 it becomes easier for a freelancer to prove employee status.",
+    "url": "https://www.kvk.nl/en/rules-and-laws/are-you-a-zzper-if-your-hourly-rate-is-less-than-38-euros/",
+    "quote": "is your hourly rate less than €39? If so, it will be easier to prove that you are an employee",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: the rule on low hourly rates takes effect on 31 December 2026.",
+    "url": "https://www.kvk.nl/en/rules-and-laws/are-you-a-zzper-if-your-hourly-rate-is-less-than-38-euros/",
+    "quote": "The measure will take effect on 31 December 2026",
+    "checked": "2026-12-28"
+  }
+]
