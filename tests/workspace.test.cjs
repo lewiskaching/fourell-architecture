@@ -263,12 +263,12 @@ test("Closed places, Git and the tool's own record cannot be changed, moved or u
     ["staff", "open"], ["Staff/salaries.md", "open.md"], ["a.md", "staff/a.md"], ["team", "open"], ["team/hr/notes.md", "n.md"],
     ["a.md", ".git/hooks/pre-commit"], ["a.md", "sub/.GIT/config"], [".git/config", "c.md"],
     [round, "r"], ["_archive", "old"], ["_archive/rounds", "old"], ["_proposal/files", "x"], ["_proposal", "x"],
-    ["staff./salaries.md", "o.md"], ["a.md", "x /y.md"],
+    ["do-not-read.txt", "old.txt"], ["a.md", "Do-Not-Read.txt"], ["staff./salaries.md", "o.md"], ["a.md", "x /y.md"],
   ]) {
     propose(root, { moves: [[from, to]] });
     assert.throws(() => main(["plan", root]), Error, from + " -> " + to);
   }
-  for (const name of ["staff/new.md", ".git/config"]) {
+  for (const name of ["staff/new.md", ".git/config", "do-not-read.txt"]) {
     propose(root, { moves: [] }, { [name]: "x\n" });
     // Git is not even seen in a proposal, so there is nothing to change.
     assert.throws(() => main(["plan", root]), Error, name);
@@ -280,6 +280,7 @@ test("Closed places, Git and the tool's own record cannot be changed, moved or u
   for (const step of [
     { kind: "write", name: "staff/salaries.md", sha, old: null },
     { kind: "write", name: ".git/config", sha, old: null },
+    { kind: "write", name: "do-not-read.txt", sha, old: null },
     { kind: "move", from: "open", to: "team" },
     { kind: "move", from: ".git/hooks/x", to: "a.md" },
     { kind: "move", from: "old", to: "_archive" },

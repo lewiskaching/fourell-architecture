@@ -40,12 +40,20 @@ function safe(root, name) {
   return here;
 }
 const fold = (s) => s.normalize("NFC").toLowerCase();
-// Where a step may read or write. Not in Git, not in the tool's own record, not in or around a closed place.
+// The name as the disk itself writes it. A Mac opens "staff" under more spellings than lower case covers.
+function spelled(root, name) {
+  let here = safe(root, name);
+  const rest = [];
+  for (; !stat(here); here = path.dirname(here)) rest.unshift(path.basename(here));
+  return fold([...path.relative(fs.realpathSync.native(root), fs.realpathSync.native(here)).split(path.sep).filter(Boolean), ...rest].join("/"));
+}
+// Where a step may read or write. Not in Git, not in the tool's own record, not in or around a closed place,
+// and not the list of closed places itself: only a person changes that.
 function open(root, name, shut) {
   const at = safe(root, name),
-    n = fold(name);
+    n = spelled(root, name);
   if (n.split("/").includes(".git")) throw Error("Git's own files are not touched: " + name);
-  for (const p of [PROPOSAL, ARCHIVE + "/rounds", ...shut])
+  for (const p of [PROPOSAL, ARCHIVE + "/rounds", "do-not-read.txt", ...shut])
     if (n === p || n.startsWith(p + "/") || p.startsWith(n + "/")) throw Error("This place is closed: " + name);
   return at;
 }
@@ -65,7 +73,7 @@ function closed(root) {
         ok = !/[*?]/.test(l) && !!stat(safe(root, l));
       } catch {}
       if (!ok) throw Error('Nothing was done. do-not-read.txt has a line that matches no file or folder: "' + l + '". Correct or remove it first.');
-      return fold(l);
+      return spelled(root, l);
     });
 }
 // All files with their name relative to the folder. Links are named, never followed.
