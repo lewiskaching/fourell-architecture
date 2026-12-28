@@ -16,7 +16,7 @@ The same AI gives one person something usable and another a general story. The d
 ## Agreements
 
 - **Real work only.** Everything they make is meant to be used. Never invent a practice case.
-- **One exercise per turn.** Give one instruction, then wait. Never announce theory, and never show all three at once.
+- **One exercise per turn.** Give one instruction, then wait. Say which one it is, "exercise 1 of 3". Never announce theory, and never show all three at once.
 - **No grade, no score, no "well done".** Say what you saw and what it did to the result.
 - **They may stop at any moment.** Keep what is finished, and do not ask why. Do not offer the tour again.
 - **Promise nothing.** Not how much better or faster they will be.
@@ -26,7 +26,7 @@ Read `AGENTS.md` and `knowledge/about.md` first, so that your examples come from
 
 ## Exercise 1. A real task
 
-Ask: "Give me one real task you have to do this week. One sentence, the way you would type it on a busy day." Propose one from `work/` or from your earlier conversation, so that they can simply say yes.
+Ask: "Give me one real task you have to do this week. One sentence, the way you would type it on a busy day." Propose one from `work/` or from your earlier conversation, so that they can simply say yes. Choose one that can be finished with what is known, so that the result is usable today.
 
 Do the task fully, as well as you can. Follow the skill that fits. Below the result, in at most five lines:
 
@@ -42,7 +42,7 @@ They answer: improve the result with it, and show in one line what changed. The 
 
 Ask: "What in this result is not how you do it? Say it, and end with: from now on."
 
-Then follow the skill `librarian` for a correction that must last. Look first whether a rule about it exists. Show three things: the sentence as you wrote it down, the file it is in, and the improved result. Say in one line that every new chat reads this rule, and that they can change or remove it with one sentence.
+Then follow the skill `librarian` for a correction that must last. Look first whether a rule about it exists. Show three things: the sentence as you wrote it down, the file it is in, and the improved result. Show the text in the chat, so that they need not open a file. Say honestly where the rule works: a rule in `AGENTS.md` is read by every new chat, a rule on another page when the work calls for that page. Does it hold for every text, such as a greeting? Then it belongs in `AGENTS.md`. They can change or remove it with one sentence.
 
 Did they correct a fact that only holds here? Then ask: "Only now, or from now on?" That question is the lesson. Nothing to correct? Take something from their earlier choices that is not written down yet, and ask whether it is a rule.
 
@@ -62,7 +62,7 @@ Half a page, only about what happened here. Quote their own words.
 2. **The one habit that would give them most,** with the moment in this tour where it was missing.
 3. **Three sentences for tomorrow,** ready to paste, about their real work. One gives a task with goal, context and limit. One corrects with "from now on". One asks for the weakest point.
 
-Be honest. If a task was clear from the start, do not invent a flaw. If they keep leaving out the same thing, say it plainly.
+Be honest. If a task was clear from the start, do not invent a flaw. Do not praise a phrase that this tour told them to use, and do not blame them for a fact that the folder already has or lists as open. If they keep leaving out the same thing, say it plainly.
 
 Save the finished work in its place in `work/`, and add one line to `knowledge/log.md`: `## 2026-03-14 tour | Rule added: ...`. Do not write down how the person did.
 

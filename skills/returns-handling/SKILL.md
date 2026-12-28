@@ -35,6 +35,7 @@ Ask at most one question, usually: "Is something wrong with it, or did the custo
 
 ## Judgement
 
+- **Opened is not new.** First check that it is complete and safe. Then compare selling as opened with writing off, and do not put it back as new.
 | Grade | What you see | Goes to |
 | --- | --- | --- |
 | A | Unused, complete, sellable packing | Back to stock the same day |

@@ -35,6 +35,7 @@ Ask at most one question: "Who or what does everybody always wait for?"
 
 ## Judgement
 
+- **Asked for a schedule for everything? Do not spread the hours.** Choose one thing, at most two, and say what waits and until when. Capacity unknown? Ask for it, and give a provisional order on goal and cost of delay in the same answer.
 - **Select on the shortage that pinches.** That is often one specialist and rarely only money.
 - **Compare value per unit of the bottleneck.** The highest total can be the worst use of scarce days.
 - **Calculate what delay costs.** Some projects lose value every month, others lose nothing. Short work that loses value fast goes first.

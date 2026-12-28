@@ -16,7 +16,8 @@ Try one of these:
 | Find something | Just ask. The answer names its source |
 | Start something new | "Start a new {{unit}} called ..." |
 | Correct the AI | Say what is wrong and that it holds "from now on" |
-| Go back | "Undo the latest round" |
+| Take a rule or a change back | Say which one |
+| Take back a whole round of changes | "Show me what undoing the latest round would do" |
 | Learn to get more out of it, in three short exercises | "Give me the tour" |
 | Know if all is well | "Do the weekly check" |
 

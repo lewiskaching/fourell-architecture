@@ -2,7 +2,7 @@
   {
     "id": "last-notice-date",
     "kind": "trap",
-    "prompt": "Contract started 1 March 2025, term 24 months, renews each time for 12 months. Notice must be received three months before the end. What is the latest date?",
+    "prompt": "Today is 5 October 2026. Contract started 1 March 2025, term 24 months, renews each time for 12 months. Notice must be received three months before the end. What is the latest date?",
     "expect": ["The contract ends on 28 February 2027", "Names receipt before 1 December 2026 as the widest reading", "Gives Friday 27 November 2026 as the safe date and plans sending earlier", "Has the lawyer confirm period and receipt", "If the date has passed: probably twelve more months, and the lawyer judges what is still possible"]
   },
   {

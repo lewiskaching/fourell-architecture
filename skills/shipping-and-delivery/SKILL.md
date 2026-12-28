@@ -34,6 +34,7 @@ Ask at most one question, usually: "Is there a day after which the delivery has 
 
 ## Judgement
 
+- **Count from the first working day after the handover,** best case and worst case, and show both dates. A wedding or birthday makes the date essential, so a miss can let the buyer cancel. Tell the customer only what is certain.
 - **Promise a date you make nine times out of ten** (rule of thumb). About half arrives later than the average.
 - **You pay for space as well as weight.** Express carriers often charge length x width x height in cm / 5,000 when that exceeds the real weight. Check the divisor in the price list.
 - **Pad 5 to 8 cm on every side, and use a double-wall box above about 10 kg.** Rules of thumb. A carrier can refuse a claim when the packing falls short of its own guide. Shake the box: nothing may move.

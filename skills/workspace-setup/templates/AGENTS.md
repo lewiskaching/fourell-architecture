@@ -44,6 +44,8 @@ A new file always lands in one of these places. No row fits? Put it in `inbox/` 
 
 ## Skills
 
+A skill may name another skill that is not here. Say that it is in the library, and offer to add it.
+
 | When it is about | Read |
 | --- | --- |
 | New files, notes or a question about what we know | `.agents/skills/librarian/SKILL.md` |

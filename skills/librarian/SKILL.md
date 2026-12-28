@@ -41,7 +41,7 @@ A correction that must last gets one home:
 
 | What it is | Where |
 | --- | --- |
-| Holds for all work | "Rules that always hold" in `AGENTS.md` |
+| Holds for all work, or for every text, such as a greeting | "Rules that always hold" in `AGENTS.md` |
 | Holds for one kind of work | A page `knowledge/how-we-<work>.md`, linked in the skills table of `AGENTS.md` next to that skill |
 | A fact | The page of that subject |
 | A choice in one project | "Choices" in the `CONTEXT.md` of that project |

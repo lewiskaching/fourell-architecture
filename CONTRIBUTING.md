@@ -13,7 +13,7 @@ Write only what a capable AI misses by itself: limits, sizes, order of work, ear
 
 ## The file
 
-`skills/<name>/SKILL.md`, at most 1,000 words below the frontmatter. Lowercase name with hyphens, the same as the folder.
+`skills/<name>/SKILL.md`, at most 1,100 words below the frontmatter. Lowercase name with hyphens, the same as the folder.
 
 | Part | What it holds |
 | --- | --- |

@@ -35,6 +35,7 @@ Ask at most one question. Usually that is: "What will you do if this number is w
 
 ## Judgement
 
+- **Asked for dozens of measures? Do not build them.** Say why, and answer with the three to seven that change a decision, each with a definition, a limit and the action that follows.
 - **A percentage always comes with its counts.** From 2 to 4 is a doubling and says next to nothing. Below about 30 cases, report counts and leave the percentage out (rule of thumb).
 - **Compare equal periods:** as many working days, the same season, complete months. With unequal days, calculate per working day.
 - **Split the change so that it adds up.** Volume effect: change in units × old price. Price effect: change in price × new units. Together they equal the change in revenue. If they do not, there is a fault in the data.

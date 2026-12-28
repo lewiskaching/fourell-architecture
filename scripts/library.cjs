@@ -4,7 +4,7 @@ const fs = require("node:fs"),
 const ROOT = path.join(__dirname, "..", "skills");
 const DISCIPLINES = [
   "Core", "Strategy", "Marketing", "Sales", "Customer service", "Finance", "Operations", "Logistics",
-  "People", "Legal", "IT and security", "Product", "Data", "Creative",
+  "People", "Legal", "IT and security", "Product", "Apps", "Data", "Creative",
 ];
 function read(name) {
   const text = fs.readFileSync(path.join(ROOT, name, "SKILL.md"), "utf8").replaceAll("\r\n", "\n"),

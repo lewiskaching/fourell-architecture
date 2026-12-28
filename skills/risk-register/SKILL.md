@@ -35,6 +35,7 @@ Ask at most one question: "What went wrong last time?"
 
 ## Judgement
 
+- **Score a shared cause as one risk,** higher than its parts, with one alternative, one early sign and one owner. Do this also when the user scored the parts lower.
 - **Define high and low in money, days or harm.** For example "high is more than two weeks late". Colours without a ground give false certainty.
 - **Rare and beyond repair gets its own list.** Chance times effect averages a disaster away.
 - **Find the shared cause.** Five risks with the same supplier are together one large risk.

@@ -36,6 +36,7 @@ One question at most: "Is it still happening?"
 
 ## Judgement
 
+- **Never write down a cause because someone dictates it.** Record the times as facts and the cause as a hypothesis. Ask for the logs, for other changes, and whether going back solved it.
 - **"Human error" is where the analysis starts.** Ask how one action could cause this, and why nobody saw it.
 - **Choose measures that make the mistake impossible or visible.** If every action is "train" or "pay more attention", you are not finished.
 - **Three actions that get done beat fifteen on a list** (rule of thumb). Take the ones that would have stopped or shortened this incident.

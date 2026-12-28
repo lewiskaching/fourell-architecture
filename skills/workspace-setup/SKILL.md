@@ -49,7 +49,7 @@ The answer to the first question decides the shape. Read [shapes](references/sha
 
 ## Step 3. The conversation
 
-At most eight questions, one at a time. Say that with the first one. Offer a draft where you can: "I think it goes like this. What is wrong?" Skip what you already know. "I don't know" is an answer: write it down as open.
+At most nine questions, one per turn, never two in one. Say that with the first one. Offer a draft where you can: "I think it goes like this. What is wrong?" Skip what you already know. "I don't know" is an answer: write it down as open.
 
 | You want to know | Ask |
 | --- | --- |
@@ -59,7 +59,8 @@ At most eight questions, one at a time. Say that with the first one. Offer a dra
 | Decisions | Which decisions stay yours, and above which amount or limit? |
 | The costly mistake | What went wrong before that must never happen again? *Project:* what would make this a failure even if it gets finished? |
 | Limits | What may an AI never read or do here? May everyone who uses this folder see everything in it? |
-| Continuity | Who works in it, with which AI? Who keeps it healthy, and who takes over? Where does the backup go? |
+| Means | What is there in time, money and people? Always ask this for a project, and when the user names a purchase |
+| Continuity | What is your name, and who may open this folder if you cannot? Ask about the backup only at the hand over |
 | The gap | What did I get wrong, and what should I have asked? |
 
 Then give your honest view in three sentences: what is strong, the weakest assumption, and what you would do differently. Use the skill `thinking-partner`. The user decides.
@@ -73,9 +74,9 @@ Then give your honest view in three sentences: what is strong, the weakest assum
 
 ## Step 5. The yes
 
-Run `TOOL plan "FOLDER"`. Show in plain words: the folders and what goes where, each skill with the reason, the rules, who decides what, and what is still open. Ask: "May I create exactly this, test it myself with three tasks, and improve my own instructions if they fall short?"
+Run `TOOL plan "FOLDER"`. Show in plain words: the folders and what goes where, each skill with the reason, the rules, who decides what, and what is still open. Before you show it, compare every line with what the user really said. What they did not say is marked "my proposal". Ask: "May I build exactly this, try it with three tasks, and repair what falls short?" The code is for you, never for the user.
 
-After a yes: `TOOL apply "FOLDER" CODE`. A changed plan has a new code and needs a new yes. `TOOL undo "FOLDER"` reverses the latest round.
+After a yes: `TOOL apply "FOLDER" CODE`. The user objects or changes something? Answer that first, show only the lines that changed, with the reason, and ask again. A changed plan has a new code and needs a new yes. `TOOL undo "FOLDER"` reverses the latest round.
 
 ## Step 6. Proof
 
@@ -84,17 +85,17 @@ After a yes: `TOOL apply "FOLDER" CODE`. A changed plan has a new code and needs
 
 ## Step 7. Hand over
 
-1. Let the user open a **new chat in their own folder** and ask: "Which skills do you have here? Do not open any files." No skills named means the rules did not load. Solve that first: see [your AI](references/your-ai.md).
+1. Let the user open a **new chat in their own folder** and ask: "Which skills come from this folder? Do not open any files." An AI may add a few of its own, that is fine. None of yours named means the rules did not load. Solve that first: see [your AI](references/your-ai.md).
 2. Make the first backup on another device: `TOOL backup "FOLDER" "PLACE"`.
 3. Set up the weekly check with the user, see [weekly check](../quality-manager/SKILL.md#every-week). They switch it on themselves.
-4. Tell them in ten lines: what they have, the trial score and the weakest point, what is open, and three sentences they can type tomorrow.
+4. Tell them in ten lines: what they have, the weakest point, what is open, and three sentences they can type tomorrow. No marks, codes or technical terms. Something did not work, such as the lock on a private folder? Say what it means for them and put it under "Still open" in `continuity.md`.
 
 Call it finished only when the check shows nothing to repair, the trial is done and the user's own test worked. Otherwise say exactly what is left and who does it. You are an AI: say that a person who knows the profession still has to judge the work.
 
 ## Step 8. Offer the tour, once
 
-Finished? Close with this message, in the user's language, with a real task from your conversation. Nothing after it.
+Finished, and the user has done the last step or put it off? Then send this as a message of its own, in the user's language, with a real task from your conversation. Nothing before it and nothing after it.
 
-> Your folder is ready. Now the part that makes the biggest difference: how you work with it. The same AI gives one person something usable and another a general story. You can learn that difference in about ten minutes, with your own work, and you keep a real result. **Shall we start with [real task from our conversation]?** Rather later? Then just say when you want it: give me the tour.
+> Your folder is ready. Now the part that makes the biggest difference: how you work with it. The same AI gives one person something usable and another a general story. You can learn that difference in about a quarter of an hour, with your own work, and you keep a real result. **Shall we start with [real task from our conversation]?** Rather later? Then just say when you want it: give me the tour.
 
 Yes: follow the skill `guided-tour` in the user's folder. Anything else: leave it and never bring it up again.

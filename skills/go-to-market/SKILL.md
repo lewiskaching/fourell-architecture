@@ -42,6 +42,7 @@ Ask at most one question: "Who already bought, and how did they find you?" Other
 
 ## Judgement
 
+- **Do not divide a budget over a list of channels.** Choose one first group and one or two channels, say that it is your choice, and name what waits. Fit the goal to what the user can deliver: three projects a month asks for a few clients, not a hundred.
 - **A group is small enough when you can list names or three places where they meet.** "Small businesses" is not a group.
 - **The first ten you win by hand.** The maker sells it. Hire a seller only when you can explain why people buy.
 - **Check the sum against reality.** If 1 in 10 messages gives a conversation and 1 in 5 conversations a customer, ten customers take 500 messages. With 80 names the plan fails on paper. These rates are examples. Use your own after 30 to 50 contacts.

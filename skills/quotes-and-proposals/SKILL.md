@@ -57,7 +57,8 @@ In another country, look up the local rule before you advise.
 
 ## Stop
 
-- No approval, no special price. Put the difference to the person who may decide and promise nothing meanwhile.
+- No approval, no special price. Put the difference to the person who may decide. The customer only hears who will answer and on which day.
+- Asked to write a date nobody confirmed? Leave it open in the customer text. A warning beside a promise does not undo the promise.
 - The sales lead decides on discount, the delivering team on the date, a lawyer on unusual terms.
 - A person sends the quote. You never do.
 

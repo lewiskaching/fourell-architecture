@@ -37,6 +37,7 @@ Ask at most one question, and deliver a first plan with it. Usually that is: "Wh
 
 ## Judgement
 
+- **More channels than hours? Do not make that schedule.** Choose one channel, give the reason, and fill the first month with questions people already ask about the work.
 - **Start with the questions sales and service get every week.** That demand is already proven. A topic from a brainstorm is not.
 - **Improve what already brings traffic or conversations first.** That often works sooner than something new, because readers already find it.
 - **Fewer topics, with your own proof.** Own figures, experience or a customer example. Without one of these you repeat what others already say.

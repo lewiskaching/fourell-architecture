@@ -36,6 +36,7 @@ Deliver a first version with named assumptions. Ask at most one question: "Which
 
 ## Judgement
 
+- **"We will catch up later" is hope until it has an order behind it.** Say so first. Leave the approved budget as it is, and put a lower forecast at today's pace next to it.
 - **A budget is an agreement, a forecast is what you expect.** Once people are judged on the forecast, they report what is wanted.
 - **Adjust for volume before you judge.** Budget: 1,000 units at €10 is €10,000. Actual: 1,200 units for €11,500. That is €500 better, not €1,500 worse.
 - **Separate a wrong assumption from poor execution.** A market price that rose for everyone changes the plan. Paying more than the market price is for the buyer to explain.

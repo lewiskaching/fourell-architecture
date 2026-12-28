@@ -22,7 +22,7 @@ The shape only decides what a **unit** in `work/` is. Look for the thing that re
 | --- | --- | --- |
 | **Company** | Several people or roles, work that keeps coming back | A client, project or process. More than about ten units? Then `work/<team>/<unit>/` |
 | **Solo** | One person does everything for several clients or products | A client or an assignment |
-| **Project** | Something with an end: a film, a book, a game, an event, a product, a brand | A stage, numbered in order |
+| **Project** | Something with an end: a film, a book, an app, a game, an event, a product, a brand | A stage, numbered in order |
 | **Knowledge** | The knowledge itself is the result: research, a study, a personal wiki | A question you are working on. Most of the life is in `knowledge/` |
 
 Mixing is fine. A freelancer with one big film uses **solo**, and gives that film numbered stages inside its unit. Name the mix in `AGENTS.md`.

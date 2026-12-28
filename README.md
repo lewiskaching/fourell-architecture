@@ -2,7 +2,7 @@
 
 # Fourell Architecture
 
-**Turn any folder into a place where AI works like an experienced colleague.** You say what you want to make happen. Your AI sets up the folder: clear rules, a place for everything, and the right skills from a library of 57 skills. It works for a company, a freelancer, a film, a book, a game or a body of knowledge, and with Claude, ChatGPT and Gemini.
+**Turn any folder into a place where AI works like an experienced colleague.** You say what you want to make happen. Your AI sets up the folder: clear rules, a place for everything, and the right skills from a library of 60 skills. It works for a company, a freelancer, a film, a book, an app or a body of knowledge, and with Claude, ChatGPT and Gemini.
 
 Without this, every chat starts from zero. Your AI guesses who you are, forgets what you corrected yesterday and agrees with everything. With it, any new chat knows your goal, follows your rules, files what comes in and tells you when a plan is weak.
 
@@ -221,6 +221,14 @@ You do not have to choose. During the installation your AI picks the skills that
 | [design-review](skills/design-review/SKILL.md) | Checking a technical or product design before it costs money |
 | [product-content](skills/product-content/SKILL.md) | Product pages with correct, complete facts for a shop or marketplace |
 | [product-research](skills/product-research/SKILL.md) | Finding out what users need before you build it |
+
+**Apps**
+
+| Skill | What it does for you |
+| --- | --- |
+| [app-design](skills/app-design/SKILL.md) | A phone app people understand at once and come back to, on Android and iPhone |
+| [app-development](skills/app-development/SKILL.md) | Building an app that is fast, safe and stable on real phones |
+| [app-release](skills/app-release/SKILL.md) | Getting your app into the App Store and Google Play without a rejection |
 
 **Data**
 

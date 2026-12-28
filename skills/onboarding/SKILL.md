@@ -45,7 +45,7 @@ One question at most: "What is the first real task this person will do?" Then de
 ## Traps
 
 - **Access takes longer than planned.** You see it when a request has no date. Prepare a practice case that needs no live data.
-- **Copying the rights of a colleague.** That brings along old and too wide access.
+- **"The same rights as Tom."** Do not pass that on. It brings along old and too wide access. Make one line per right, with the task that needs it, for the system administrator.
 - **The safety instruction at the bottom of the pile.** It comes before the first risky work, whatever the calendar says.
 - **A freelancer treated as an employee.** Give them what the assignment needs, and agree the end date of their access on day one.
 

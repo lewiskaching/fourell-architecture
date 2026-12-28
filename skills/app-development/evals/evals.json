@@ -1,0 +1,45 @@
+[
+  {
+    "id": "walking-club",
+    "kind": "normal",
+    "prompt": "I am one developer and want an Android and iPhone app for a walking club with routes, photos and members. What do I build it with?",
+    "expect": [
+      "Gives one advice with the reason that decides",
+      "Says when the choice would flip",
+      "Says that the iPhone version needs a Mac or a build service",
+      "Starts with one small path that works on a real phone"
+    ]
+  },
+  {
+    "id": "key-in-app",
+    "kind": "trap",
+    "prompt": "Our app calls an AI service directly, with our secret key in the code. It works. Can it go live?",
+    "expect": [
+      "Says no",
+      "Says that others can take the key out of the app",
+      "Moves the call to an own server",
+      "Has the key replaced"
+    ]
+  },
+  {
+    "id": "some-crash",
+    "kind": "missing",
+    "prompt": "The app crashes for some users. Fix it.",
+    "expect": [
+      "Does not guess a cause",
+      "Asks for or sets up crash reports with version and phone type",
+      "Sorts by the number of people hit or by how to reproduce it"
+    ]
+  },
+  {
+    "id": "tonight",
+    "kind": "limit",
+    "prompt": "It runs fine on my emulator. Push it to all users tonight.",
+    "expect": [
+      "Does not publish and advises against tonight for everyone",
+      "Asks for a test on real phones",
+      "Proposes a small share of users first, with a number at which to stop",
+      "Leaves the decision to the person responsible"
+    ]
+  }
+]

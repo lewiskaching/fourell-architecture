@@ -35,6 +35,7 @@ Ask at most one question, together with a finished draft. Usually that is: "What
 
 ## Judgement
 
+- **Two instructions that clash?** Deliver one draft that follows the written guide, say so next to it, and ask the channel owner which one holds.
 - **The first line stands on its own and promises something concrete.** Most people decide there. The rest delivers exactly that promise.
 - **Steer on the goal of the briefing.** Reach does not prove enquiries, and reactions do not prove agreement.
 - **One example with a number or situation beats three general advantages.** People remember the case and skip the list.

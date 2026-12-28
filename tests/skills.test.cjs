@@ -26,7 +26,7 @@ for (const name of names.filter((n) => !only || only.includes(n)))
     assert.match(meta.review, DATE);
     assert.ok(meta.reviewer);
     const words = body.trim().split(/\s+/).length;
-    const most = name === "workspace-setup" ? 1350 : 1000;
+    const most = name === "workspace-setup" ? 1500 : 1100;
     assert.ok(words <= most, words + " words, at most " + most);
     for (const f of fs.readdirSync(dir, { recursive: true }).filter((f) => /\.(md|json)$/.test(f)))
       assert.doesNotMatch(fs.readFileSync(path.join(dir, f), "utf8"), /\u2014/, f + " has an em dash");

@@ -35,6 +35,7 @@ Ask at most one question. Usually that is: "What will you do differently when th
 
 ## Judgement
 
+- **Repair a double count at the key:** one count per order number. Prove it with one test order and a reload.
 - **Measure as close as possible to the real event.** A confirmed order in the shop's own system beats a visit to the thank-you page.
 - **Give every event a unique key.** Browser and server send the same key, so one action counts once.
 - **Few events, each with an owner.** What nobody uses pollutes and goes out of date.

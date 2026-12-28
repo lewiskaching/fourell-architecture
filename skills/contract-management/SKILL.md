@@ -36,6 +36,7 @@ One question at most: "Is this the signed version, with all annexes?"
 
 ## Judgement
 
+- **Passages that contradict each other stand side by side in your answer,** each with its clause number. You choose neither. The contract owner decides, after the clause on which document goes first.
 - **Work with a safe date.** Take the strictest reading of the period, move back to a working day, and plan the sending earlier. A day too early costs little, a day late can cost a full term.
 - **A cap on liability is only a cap when the indemnity and the penalty fall under it.** Check this before you call the risk limited.
 - **Say "do not sign yet"** when an annex is missing, when liability has no limit, or when the price can rise without a limit and you cannot leave. Name the one change to ask for and give the sentence.

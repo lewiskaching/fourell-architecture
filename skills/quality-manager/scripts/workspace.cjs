@@ -441,6 +441,8 @@ function check(root, source) {
   if (!real(care["next review"])) add("ask", "continuity.md", "There is no next review date.");
   else if (care["next review"] <= today()) add("ask", "continuity.md", "The yearly review was planned for " + care["next review"] + ".");
   // Safety
+  const locks = fold(text(CLAUDE.split("/")[0] + "/settings.json") || "");
+  for (const p of closed(root)) if (!locks.includes("read(./" + p)) add("ask", p, "Is on the list of closed places, but Claude has no lock on it in .claude/settings.json.");
   for (const f of files.filter((f) => TEXT.test(f) && !f.startsWith(SKILLS)))
     for (const [kind, re] of SECRETS) if (re.test(text(f) || "")) add("ask", f, `Looks like a ${kind}. Do not repeat it. Remove it here and have it replaced where it was issued.`);
   const n = (level) => out.filter((p) => p.level === level).length;
