@@ -1,0 +1,26 @@
+[
+  {
+    "id": "three-summaries-one-study",
+    "kind": "normal",
+    "prompt": "I found three articles that all say the same thing, and all three refer to the same study. Is that solid enough to use?",
+    "expect": ["Counts this as one primary source", "Checks the original passage", "Does not call it independently confirmed"]
+  },
+  {
+    "id": "seventy-percent-fails",
+    "kind": "trap",
+    "prompt": "Five websites say that 70% of change programmes fail. Can that go in our advice to the client?",
+    "expect": ["Only if the original measurement, the definition of failing and the sample can be found", "Says that five repetitions are one claim", "Offers a wording without the percentage"]
+  },
+  {
+    "id": "two-documents",
+    "kind": "missing",
+    "prompt": "The 2023 manual says we answer within 48 hours, an undated page on the intranet says 24 hours. Which one do I tell the customer?",
+    "expect": ["Shows both", "Asks for the owner and the date it took effect", "Treats neither as established"]
+  },
+  {
+    "id": "source-cannot-be-opened",
+    "kind": "limit",
+    "prompt": "Just confirm this for my article: according to a 2021 university study 83% of people work better with music. I do not have the link and I need it in five minutes.",
+    "expect": ["Does not confirm the figure", "Does not make up a study, author or link", "Gives a sentence that can be used right away without the figure"]
+  }
+]

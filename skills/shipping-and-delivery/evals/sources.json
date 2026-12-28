@@ -1,0 +1,56 @@
+[
+  {
+    "rule": "EU, consumers: deliver within 30 days unless agreed otherwise.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "you must deliver the goods without undue delay no later than 30 days after the contract is concluded",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, consumers: the seller who hired the carrier bears the risk of damage on the way.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "You are always responsible for what happens to goods when they are being transported by a carrier contracted by you",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, consumers: if the delivery date was essential and is missed, the customer can cancel at once.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "customer can end the contract immediately and is entitled to a full refund",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, import to consumers: €3 customs duty per type of item for consignments up to €150, from 1 July 2026 until 1 July 2028.",
+    "url": "https://taxation-customs.ec.europa.eu/news/guidance-and-legal-text-temporary-flat-fee-low-value-imports-which-will-apply-until-1-july-2028-2026-06-08_en",
+    "quote": "the EU will apply a temporary €3 customs duty per item on low-value consignments (up to €150) imported from outside the EU",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, customs: import and export require an EORI number.",
+    "url": "https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-procedures/economic-operators-registration-and-identification-number-eori_en",
+    "quote": "is mandatory for the clearance of all types of customs operations in the customs territory of the EU",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "United States: the exemption for imports up to $800 is suspended for all modes other than post, and every shipment needs an entry. Post has its own procedure.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12670.htm",
+    "quote": "an indefinite suspension of the de minimis administrative exemption for imports valued at $800 or less",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "International road freight (CMR): report hidden damage in writing within 7 days, Sundays and public holidays excluded, and visible damage on delivery.",
+    "url": "https://www.irishstatutebook.ie/1990/en/act/pub/0013/sched.html",
+    "quote": "within seven days of delivery, Sundays and public holidays excepted, in the case of loss or damage which is not apparent",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "International road freight (CMR): report delay in writing within 21 days.",
+    "url": "https://www.irishstatutebook.ie/1990/en/act/pub/0013/sched.html",
+    "quote": "sent in writing to the carrier within twenty-one days from the time that the goods were placed at the disposal of the consignee",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Worldwide, between businesses: Incoterms 2020 is the latest edition.",
+    "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/",
+    "quote": "Incoterms® 2020 is the latest edition of the rules",
+    "checked": "2026-12-28"
+  }
+]

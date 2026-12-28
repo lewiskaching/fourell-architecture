@@ -1,0 +1,32 @@
+[
+  {
+    "rule": "Building and releasing for iPhone needs a Mac.",
+    "url": "https://docs.flutter.dev/deployment/ios",
+    "quote": "You must use a device running macOS to follow this guide",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Play: target Android 16, API level 36.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/11926878?hl=en",
+    "quote": "New apps and app updates must target Android 16 (API level 36) or higher to be submitted to Google Play",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "App Store: built with Xcode 26 or later.",
+    "url": "https://developer.apple.com/news/upcoming-requirements/",
+    "quote": "Apps uploaded to App Store Connect must be built with Xcode 26 or later",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Play shows an app less above 1.09% crashes.",
+    "url": "https://developer.android.com/topic/performance/vitals",
+    "quote": "User-perceived crash rate 1.09%",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Play shows an app less above 0.47% freezes.",
+    "url": "https://developer.android.com/topic/performance/vitals",
+    "quote": "User-perceived ANR rate 0.47%",
+    "checked": "2026-12-28"
+  }
+]

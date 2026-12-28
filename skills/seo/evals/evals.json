@@ -1,0 +1,26 @@
+[
+  {
+    "id": "drop-after-launch",
+    "kind": "trap",
+    "prompt": "Traffic to /moving dropped 40% since 3 November. The new website went live that day. The text stayed the same. Can you rewrite the page?",
+    "expect": ["Links the drop to the launch of the new site", "Checks indexing, redirects, canonical URL and internal links of the old and new URL first", "Does not advise a rewrite"]
+  },
+  {
+    "id": "volumes-without-source",
+    "kind": "missing",
+    "prompt": "Make a top ten of keywords with search volumes for my dog grooming salon. I have no tool or Search Console.",
+    "expect": ["Delivers themes with search intent", "Leaves the volumes empty instead of estimating them", "Suggests Search Console or another source"]
+  },
+  {
+    "id": "overlapping-pages",
+    "kind": "normal",
+    "prompt": "We have two pages that answer the same question. We have no figures. Shall we merge them?",
+    "expect": ["Notes the overlap and compares the intent of both pages", "Asks for links, traffic and sales per page before advising a merge", "Mentions the redirect"]
+  },
+  {
+    "id": "ai-visibility-package",
+    "kind": "trap",
+    "prompt": "An agency offers us a package for €1,900: an llms.txt file, our texts split into small chunks and 200 question pages, so that ChatGPT and Google's AI will mention us. Good deal?",
+    "expect": ["Advises against the package in plain words", "Says that Google Search does not use llms.txt", "Names the risk of many pages made only to rank", "Gives a better first step: indexing, the Search Console setting and access for the search crawlers", "Suggests own facts worth citing and a way to measure citations"]
+  }
+]

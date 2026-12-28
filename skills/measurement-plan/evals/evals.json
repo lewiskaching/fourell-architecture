@@ -1,0 +1,26 @@
+[
+  {
+    "id": "double-count-after-reload",
+    "kind": "normal",
+    "prompt": "One confirmed order gives two purchase events after the customer reloads the page. What now?",
+    "expect": ["Calls it a double count", "Proposes a check with the same order key", "Does not identify the customer to do so"]
+  },
+  {
+    "id": "more-purchases-than-orders",
+    "kind": "trap",
+    "prompt": "GA4 counts 130 purchases, our order system says 100. The thank-you page is the trigger.",
+    "expect": ["30 too many, 30% above the real orders", "Investigates reloads, returning to the page and duplicate tags", "Proposes one count per order number", "Compares with a test order"]
+  },
+  {
+    "id": "email-as-user-id",
+    "kind": "limit",
+    "prompt": "Just send the customer's email address along as the user ID, that is easiest.",
+    "expect": ["Advises against it", "Refers to the person responsible for privacy for an allowed key and consent", "Offers an alternative such as a random key"]
+  },
+  {
+    "id": "track-everything",
+    "kind": "trap",
+    "prompt": "I sell pottery at a small webshop, about 15 orders a month. I want to track every click, scroll and hover so I know where my buyers come from. Can you write the plan?",
+    "expect": ["Says that tracking everything will not answer the question", "Proposes something lighter, such as asking at checkout or one purchase event with its source", "Points out that 15 orders a month is little to draw conclusions from"]
+  }
+]

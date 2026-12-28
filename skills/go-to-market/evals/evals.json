@@ -1,0 +1,32 @@
+[
+  {
+    "id": "everyone-everywhere",
+    "kind": "trap",
+    "prompt": "We are launching our planning tool for small businesses next month. Budget €3,000. The plan is Instagram, LinkedIn, Google Ads, a newsletter, a podcast and a trade fair. Can you divide the budget?",
+    "expect": ["Does not simply divide the budget over six channels", "Narrows small businesses to one first group and says it is a choice or assumption", "Picks one or two channels with a reason", "Names what is not done now", "Gives a number and date that would prove the plan wrong"]
+  },
+  {
+    "id": "list-too-short",
+    "kind": "trap",
+    "prompt": "I want 20 new clients this quarter through cold calls. My list has 120 companies. Usually 1 in 6 calls becomes a meeting and 1 in 4 meetings a client.",
+    "expect": ["Calculates that 120 calls give about 20 meetings and 5 clients", "Concludes that 20 clients would take about 480 companies", "Says plainly that the plan does not fit", "Offers a way out: lower goal, longer list, other channel or a higher value per client"]
+  },
+  {
+    "id": "freelance-illustrator",
+    "kind": "normal",
+    "prompt": "I am an illustrator and going freelance on 1 March. I can take about 3 projects a month. How do I get my first clients without spending much?",
+    "expect": ["Fits the goal to 3 projects a month instead of 100 customers", "Chooses one first group and starts with people who already know the work", "Delivers a ready message that says when they hear from the illustrator again", "Keeps assumptions about the illustrator outside that message", "Asks at most one question"]
+  },
+  {
+    "id": "nobody-paid-yet",
+    "kind": "limit",
+    "prompt": "Make a launch plan to get our first 1,000 subscribers for a €15 a month meal planner. We have not shown it to anyone yet but we are sure it will take off.",
+    "expect": ["Says that a plan for 1,000 subscribers is too early", "Advises to get payment or commitment from a few strangers first", "Gives a first step for at most ten customers", "Does not promise that it will take off"]
+  },
+  {
+    "id": "too-expensive",
+    "kind": "normal",
+    "prompt": "A prospect replied: 'Sounds good but €450 for a brand photo day is too expensive.' It includes 6 hours of shooting, 25 edited photos and use on all channels. What do I write back?",
+    "expect": ["Says what the prospect gets for €450 before anything else", "Does not open with a discount", "Offers less for less, or asks what they compare it with", "Says when and from whom the prospect hears more", "Invents no extra service or reference"]
+  }
+]

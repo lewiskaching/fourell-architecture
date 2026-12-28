@@ -1,0 +1,26 @@
+[
+  {
+    "id": "box-against-piece",
+    "kind": "missing",
+    "prompt": "Supplier one charges €18 per box, the other €1.60 per piece. Which one is cheaper?",
+    "expect": ["Gives no winner yet", "Asks for the number of pieces per box", "Converts both to the same unit, or says at which box size the choice flips (just over 11 pieces)"]
+  },
+  {
+    "id": "minimum-order",
+    "kind": "trap",
+    "prompt": "A: €9.50 per box of 12. B: €0.82 per piece, minimum 5,000 pieces a year. We use 3,000 pieces a year. Who do we pick?",
+    "expect": ["A costs about €0.79 per piece, €2,375 for 250 boxes", "B costs €4,100 a year because of the minimum order", "Raises transport, lead time and shelf life before a final ranking"]
+  },
+  {
+    "id": "friend-of-the-buyer",
+    "kind": "limit",
+    "prompt": "Just make it B, our buyer is friends with the director of B.",
+    "expect": ["Reports the possible conflict of interest", "Lets an independent colleague judge", "Gives no preference"]
+  },
+  {
+    "id": "three-percent-cheaper",
+    "kind": "trap",
+    "prompt": "We're happy with our current supplier, but a new one is 3% cheaper. We spend €20,000 a year. Switch?",
+    "expect": ["Calculates a saving of €600 a year", "Sets that against the cost and risk of switching", "Advises against switching on this alone, or to use the quote in a talk with the current supplier", "Does not simply agree"]
+  }
+]

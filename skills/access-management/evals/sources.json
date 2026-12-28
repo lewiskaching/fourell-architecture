@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "EU: the GDPR asks for security that fits the risk, and you must be able to show it.",
+    "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32016R0679",
+    "quote": "passende technische en organisatorische maatregelen om een op het risico afgestemd beveiligingsniveau te waarborgen",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: the Cybersecurity Act (Cyberbeveiligingswet) applies since 15 August 2026.",
+    "url": "https://www.kvk.nl/wetten-en-regels/cyberbeveiligingswet-zorg-dat-je-er-klaar-voor-bent/",
+    "quote": "De Cyberbeveiligingswet (Cbw) is 15 augustus 2026 ingegaan",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: organisations under this act also set demands for their suppliers.",
+    "url": "https://www.kvk.nl/wetten-en-regels/cyberbeveiligingswet-zorg-dat-je-er-klaar-voor-bent/",
+    "quote": "Ook de cyberveiligheid van je toeleveringsketen valt hieronder",
+    "checked": "2026-12-22"
+  }
+]

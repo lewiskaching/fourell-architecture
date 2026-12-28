@@ -1,1 +1,1 @@
-Read the repository root AGENTS.md first. For onboarding, ask its first unresolved question and wait. Follow its maintenance route for development tasks.
+Read AGENTS.md in the top folder first and follow it.

@@ -1,0 +1,62 @@
+[
+  {
+    "rule": "Google Search Essentials decide what is allowed and change regularly.",
+    "url": "https://developers.google.com/search/docs/essentials",
+    "quote": "The Google Search Essentials make up the core parts of what makes your web-based content",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "For Google's AI features a page must be indexed and eligible to be shown with a snippet.",
+    "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "quote": "a page must be indexed and eligible to be shown in Google Search with a snippet",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Search ignores llms.txt and similar files.",
+    "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "quote": "Doing so will neither harm nor help your site's visibility or rankings in Google Search, as Google Search ignores them",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Search Console has a setting to exclude a site from Google's generative AI features in Search.",
+    "url": "https://support.google.com/webmasters/answer/16908024?hl=en",
+    "quote": "Exclude my site's links and content from Search generative AI features",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Many pages made mainly to rank, without helping people, are spam.",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "quote": "many pages are generated for the primary purpose of manipulating search rankings and not helping users",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Keep redirects at least a year after a move.",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+    "quote": "Keep the redirects for as long as possible, generally at least 1 year",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "OAI-SearchBot decides whether a site is shown in ChatGPT search answers. GPTBot is a separate setting for training.",
+    "url": "https://developers.openai.com/api/docs/bots",
+    "quote": "Sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Blocking Claude-SearchBot can reduce visibility in Claude's search results.",
+    "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "quote": "which may reduce your site's visibility and accuracy in user search results",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "PerplexityBot is for search results and not for training.",
+    "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+    "quote": "It is not used to crawl content for AI foundation models",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Bing Webmaster Tools shows how often and which pages are cited in AI answers.",
+    "url": "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/",
+    "quote": "you can understand how often your content is cited in generative answers",
+    "checked": "2026-12-28"
+  }
+]

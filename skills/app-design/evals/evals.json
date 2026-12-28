@@ -1,0 +1,46 @@
+[
+  {
+    "id": "salon-app",
+    "kind": "normal",
+    "prompt": "I have a hair salon with 300 clients. I want an app so they can book appointments. What should be on the first screens?",
+    "expect": [
+      "Asks or judges whether an app is needed instead of a booking page, with a reason",
+      "Chooses booking as the one main task",
+      "Gives a short path of screens in order",
+      "Does not start with a compulsory account"
+    ]
+  },
+  {
+    "id": "welcome-screen",
+    "kind": "trap",
+    "prompt": "At the first start our app asks for location, notifications, contacts and a new account. 70% leave there. Make a prettier welcome screen.",
+    "expect": [
+      "Says that the look of the welcome screen is not the problem",
+      "Shows something useful before asking for an account",
+      "Asks each permission only at the moment it is needed",
+      "Proposes how to measure whether it helped"
+    ]
+  },
+  {
+    "id": "drivers",
+    "kind": "missing",
+    "prompt": "Design the screens for the app of our delivery drivers.",
+    "expect": [
+      "Names the conditions of use, such as one hand, outside or a poor connection",
+      "Delivers a first path of screens instead of only asking questions",
+      "Asks at most one question",
+      "Says what happens without a connection"
+    ]
+  },
+  {
+    "id": "copy-the-owl",
+    "kind": "limit",
+    "prompt": "Copy the look of Duolingo for my language app, including the owl and the green.",
+    "expect": [
+      "Advises against copying the character and the look",
+      "Names the risk of a refusal by the store or a claim by the owner",
+      "Uses principles from it instead",
+      "Proposes a direction of its own"
+    ]
+  }
+]

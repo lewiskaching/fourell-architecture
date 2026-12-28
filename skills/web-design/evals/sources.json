@@ -1,0 +1,38 @@
+[
+  {
+    "rule": "WCAG 2.2 level AA: contrast is 4.5 to 1 for normal text and 3 to 1 for large text and controls.",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "quote": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "WCAG 2.2 level AA: touch targets are at least 24 by 24 CSS pixels, with exceptions.",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "quote": "The size of the target for pointer inputs is at least 24 by 24 CSS pixels",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "EU: accessibility rules have applied since 28 June 2025 to online shops, among others. Service providers with fewer than 10 people and at most €2 million turnover are exempt.",
+    "url": "https://www.acm.nl/nl/publicaties/acm-roept-bedrijven-op-zich-voor-te-bereiden-op-regels-toegankelijkheid-websites-en-apps",
+    "quote": "De verplichtingen gelden voor bedrijven die 10 of meer mensen in dienst hebben en/of een jaaromzet van meer dan 2 miljoen euro hebben",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "EU: service providers with fewer than 10 people and at most €2 million turnover are exempt from the accessibility rules.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm",
+    "quote": "service-based business with fewer than 10 employees and under €2 million in turnover",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: since June 2026 web shops must offer consumers a clearly visible function to withdraw from a purchase.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=5&afdeling=2b&paragraaf=3&artikel=230oa",
+    "quote": "door middel van een duidelijk zichtbaar op de online-interface weergegeven en gemakkelijk toegankelijke functie",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: since 27 September 2026 the European notice on the legal guarantee must be visible before purchase.",
+    "url": "https://www.acm.nl/nl/publicaties/acm-informatiepagina-over-nieuwe-europese-regels-informatievoorziening-garantie",
+    "quote": "Het gebruik van de kennisgeving over de wettelijke garantie is verplicht",
+    "checked": "2026-12-22"
+  }
+]

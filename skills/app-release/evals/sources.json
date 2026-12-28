@@ -1,0 +1,44 @@
+[
+  {
+    "rule": "Google Play: closed test with 12 testers for 14 days for newer personal accounts.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/14151465?hl=en",
+    "quote": "a minimum of 12 testers who have been opted in continuously for at least 14 days",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Apple: account deletion inside the app.",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "If your app supports account creation, you must also offer account deletion within the app",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Play: deletion also through a web link.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/13327111?hl=en",
+    "quote": "provide a web link resource where users can request app account deletion",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Play: data safety form.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en",
+    "quote": "All developers must declare how they collect and handle user data for the apps they publish on Google Play",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Apple: permission before sharing personal data with an outside AI.",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "including with third-party AI, and obtain explicit permission before doing so",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Apple Developer Program: 99 US dollars a year.",
+    "url": "https://developer.apple.com/programs/whats-included/",
+    "quote": "The Apple Developer Program is 99 USD per membership year",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Google Play: 25 US dollars once.",
+    "url": "https://support.google.com/googleplay/android-developer/answer/6112435?hl=en",
+    "quote": "There is a US$25 one-time registration fee",
+    "checked": "2026-12-28"
+  }
+]

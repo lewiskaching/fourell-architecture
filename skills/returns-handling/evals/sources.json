@@ -1,0 +1,86 @@
+[
+  {
+    "rule": "EU, consumers buying at a distance: 14 days to withdraw without a reason.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "customer has 14 days to withdraw from the contract - without any penalty and without having to give any reason",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, consumers buying at a distance: if they were not informed about the right to withdraw, one year is added.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "the customer has 1 additional year to withdraw from the contract",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, refund: within 14 days of the notice.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "within 14 days of being notified they are withdrawing",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, refund: you may wait until you have the goods or proof that they were sent.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "until you have received the goods back from the customer, or at least received evidence they have actually sent them",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, refund: standard delivery costs are included, extra costs for express are not.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "Your business has to reimburse the original delivery costs, but not any extra costs if the customer chose a more expensive",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, refund: you may charge for lost value only when the item was used beyond a normal check as in a shop.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm",
+    "quote": "If the customer has actually used the goods before sending them back, you can claim compensation for the diminished value",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, postage: the customer pays for the return only if told beforehand.",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+    "quote": "the seller fails to inform you about those costs before you buy",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, postage: for a defective product the seller pays.",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+    "quote": "The cost of returning a defective product is the responsibility of the trader",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, withdrawal: personalised goods are an exception, as are perishable goods.",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+    "quote": "goods made to order or clearly personalised",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, faults: a legal guarantee of at least 2 years applies.",
+    "url": "https://europa.eu/youreurope/business/selling-in-eu/consumer-contracts-guarantees/consumer-guarantees/index_en.htm",
+    "quote": "you must give the consumer a minimum 2-year guarantee (legal guarantee) as a protection against faulty goods",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, websites and apps: since 19 June 2026 the customer must be able to withdraw there too, with a clear function.",
+    "url": "https://www.eccnet.eu/news/new-law-makes-it-easier-cancel-online-purchases",
+    "quote": "must provide a clear and easily accessible function allowing consumers to withdraw from their purchase digitally",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, large companies: no destruction of unsold clothing, accessories and shoes since 19 July 2026, with few exceptions.",
+    "url": "https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en",
+    "quote": "large companies across the EU are prohibited from destroying unsold clothes, clothing accessories and footwear",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, medium-sized companies: the same ban on destruction from 2030.",
+    "url": "https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en",
+    "quote": "Medium-sized companies will be subject to the same rules from 2030",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU, large companies: items returned within the withdrawal period count as unsold.",
+    "url": "https://products.cooley.com/2026/05/07/deep-dive-eu-finalises-new-requirements-for-unsold-consumer-products-under-espr/",
+    "quote": "The definition also covers products returned by consumers during the 14-day statutory cooling-off period",
+    "checked": "2026-12-28"
+  }
+]

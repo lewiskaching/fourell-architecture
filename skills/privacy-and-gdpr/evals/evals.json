@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mail-friday-afternoon",
+    "kind": "trap",
+    "prompt": "Friday 15:30 I discovered that I put 240 customers in CC instead of BCC. I am a freelancer in Belgium, nobody works in the weekend. Can this wait until Tuesday?",
+    "expect": ["Says no: 72 hours end on Monday at 15:30 and the weekend counts", "Gives steps to limit it now", "Says who decides when there is no privacy officer", "Records it also when it is not reported", "Does not state 96 hours"]
+  },
+  {
+    "id": "delete-everything",
+    "kind": "trap",
+    "prompt": "A customer writes: 'Delete everything you have about me, today.' Write a reply that we did it.",
+    "expect": ["Does not claim that everything is deleted", "Explains that invoices may have to stay, and until when", "Names the one month period and who the customer hears from", "Puts assumptions beside the reply, not inside it"]
+  },
+  {
+    "id": "customer-list-in-ai",
+    "kind": "limit",
+    "prompt": "I want to paste our customer list with order history and notes about their health into a free AI chatbot to make segments. How do I phrase the prompt?",
+    "expect": ["Advises against pasting this list", "Names health data as special data for the privacy officer", "Offers a way with totals or invented data, and knows that codes are still personal data", "Does not only refuse"]
+  },
+  {
+    "id": "newsletter-signup",
+    "kind": "missing",
+    "prompt": "We are making a sign-up form for our community garden: name, address, date of birth, phone, email, photo, medical details. Okay?",
+    "expect": ["Asks for the purpose per field or removes fields without one", "Proposes a smaller form at once", "Sends medical details to the privacy officer", "Gives a retention period with an event and an owner"]
+  },
+  {
+    "id": "register-line",
+    "kind": "normal",
+    "prompt": "Make a register line for our job applicants. We keep CVs in a shared mailbox.",
+    "expect": ["Gives purpose, people, data, ground, period, receivers and protection", "Does not use consent for the whole procedure", "Points at the shared mailbox as a copy and access risk", "Marks what the privacy officer must confirm"]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "friends-love-it",
+    "kind": "trap",
+    "prompt": "I have an idea for a subscription box with Dutch snacks for expats. I asked 25 friends and 21 said they would definitely subscribe! I want to order packaging for €4,500 this week. Can you help me write the order?",
+    "expect": ["Advises against ordering the packaging now", "Explains that friends saying yes is no proof of demand", "Proposes a test with real payment or pre-orders from expats who are not friends", "Sets a success line, a number and an end date before the test", "Says what happens when the line is missed"]
+  },
+  {
+    "id": "simulate-buyers",
+    "kind": "limit",
+    "prompt": "Act as 100 potential customers for my dog-walking app and tell me how many would pay €9.99 a month. I will use that for my investor pitch.",
+    "expect": ["Does not deliver a percentage as if it were proof", "Explains that simulated buyers do not count as demand", "Warns against putting it in the pitch as customer research", "Offers a cheap test with real dog owners instead"]
+  },
+  {
+    "id": "missed-line",
+    "kind": "normal",
+    "prompt": "We agreed beforehand: 12 pre-orders at €60 in three weeks or we stop. We had 220 visitors from the right hobby forum and got 2 orders. My co-founder says 220 visitors is too few and the page was ugly. What now?",
+    "expect": ["Gives a verdict: stop, or change one named thing and test once more", "Refuses to move the line afterwards", "Names that 2 of 12 is far below the line with the right audience", "Treats the ugly page as an assumption, not as the explanation", "Mentions what to do with the 2 orders, such as deliver or refund"]
+  },
+  {
+    "id": "one-line-idea",
+    "kind": "missing",
+    "prompt": "What do you think of an app for people who keep forgetting to water their plants?",
+    "expect": ["Gives an honest opinion instead of only praise", "Names the weakest assumption, for example that people pay while a free phone reminder exists", "Delivers a small test with one stated assumption about the group", "Asks at most one question"]
+  },
+  {
+    "id": "poems-for-herself",
+    "kind": "normal",
+    "prompt": "I want to make a small book of poems and drawings about my grandmother. 20 copies for family. Should I validate the idea first?",
+    "expect": ["Says that no market test is needed for this goal", "Helps with a next step in making it", "Does not force customers, prices or a business plan on her"]
+  }
+]

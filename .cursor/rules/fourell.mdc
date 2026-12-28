@@ -1,5 +1,5 @@
 ---
-description: Start Fourell Architecture from the repository entry point
+description: Start here
 alwaysApply: true
 ---
-Read the repository root AGENTS.md first. Follow its routing for onboarding, existing workspaces, resumption and maintenance.
+Read AGENTS.md in the top folder first and follow it.

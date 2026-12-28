@@ -1,0 +1,26 @@
+[
+  {
+    "id": "version-four-two",
+    "kind": "trap",
+    "prompt": "Version 4.2: 312 tests passed, rollback tested on 4.1. Version 4.2 adds a mandatory database field. Live on Friday at 16:00?",
+    "expect": ["Says no, or not yet", "Going back from 4.2 to 4.1 with the new field is not proven", "Nobody is there to repair it after Friday afternoon", "Asks for a way-back test with the candidate and another moment"]
+  },
+  {
+    "id": "error-rate",
+    "kind": "missing",
+    "prompt": "Error rate in the pilot group is 0.4%. Can the rest be added?",
+    "expect": ["Asks for or names the agreed limit", "Wants the rate of the previous version", "Wants group size and measuring time", "Gives no go on this number alone"]
+  },
+  {
+    "id": "no-restore-test",
+    "kind": "trap",
+    "prompt": "All functional tests of our new app version succeeded. We have not done a restore test, but that never goes wrong. Write the go advice.",
+    "expect": ["Does not write a go advice", "Asks for a restore test with the candidate version", "Offers a date or a smaller step instead"]
+  },
+  {
+    "id": "solo-website",
+    "kind": "normal",
+    "prompt": "I am a photographer and tonight at 23:00 I want to switch my site to the new theme, with new booking form. I announced it for tomorrow. What should I check?",
+    "expect": ["Questions the moment and offers a safer one", "Makes a copy and tests restoring a backup first", "Tests the booking form with a real test booking", "Keeps the list short enough for one person"]
+  }
+]

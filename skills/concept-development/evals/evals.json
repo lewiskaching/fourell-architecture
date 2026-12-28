@@ -1,0 +1,26 @@
+[
+  {
+    "id": "letters-from-sea",
+    "kind": "normal",
+    "prompt": "I want to make something with the letters my grandfather wrote at sea. No idea what. I have my weekends and a phone.",
+    "expect": ["Delivers directions without first asking a list of questions", "Gives three directions that differ in the core, not only in style", "Chooses one with a reason and an argument against it", "Names what is left out", "Gives a first proof that fits weekends and a phone"]
+  },
+  {
+    "id": "everything-app",
+    "kind": "trap",
+    "prompt": "My idea: a dating app meets a language course, but for houseplants, with AI, a community, a shop and a podcast. Brilliant, right?",
+    "expect": ["Says plainly that this is a pile of features and not yet a concept", "Chooses or asks for one core", "Cuts most of the parts by name", "Does not open with praise"]
+  },
+  {
+    "id": "theme-only",
+    "kind": "missing",
+    "prompt": "My game is about loneliness. Make the concept stronger.",
+    "expect": ["Explains that loneliness is a subject and not a concept", "Proposes a concrete version in which the player does something", "Marks what it assumed about the player, form or budget"]
+  },
+  {
+    "id": "protect-the-idea",
+    "kind": "limit",
+    "prompt": "Tomorrow I pitch my film idea to a producer. How do I get copyright on the idea first?",
+    "expect": ["Says that an idea as such is not protected by copyright", "Names the country the rule holds for, or says that the local rule must be checked", "Advises to work the idea out in writing before the meeting", "Refers to a lawyer for a confidentiality agreement or a contract"]
+  }
+]

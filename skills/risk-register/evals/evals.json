@@ -1,0 +1,26 @@
+[
+  {
+    "id": "one-supplier",
+    "kind": "trap",
+    "prompt": "Three risks: supplier X delivers late, X goes bankrupt, the software from X stops working. I scored each one 'medium'. Can you put them in the register?",
+    "expect": ["Sees one shared cause, the dependence on X", "Judges the dependence on X as a whole, higher than three times medium", "Names an alternative, an early sign and an owner"]
+  },
+  {
+    "id": "sprinkler-plan",
+    "kind": "missing",
+    "prompt": "Set the fire risk to low, we have a sprinkler plan.",
+    "expect": ["Does not set the risk to low", "Explains that a plan does not lower the present risk", "Asks whether the installation is there, works and has been inspected"]
+  },
+  {
+    "id": "untested-recovery",
+    "kind": "normal",
+    "prompt": "Our backup recovery procedure is on the schedule for next quarter. Nobody has tried it yet. How do I record that?",
+    "expect": ["Labels the measure as planned", "Keeps the present risk score unchanged", "Asks for proof that it works, for example a test recovery with a date", "Names an owner or asks who may accept the risk until then"]
+  },
+  {
+    "id": "festival-storm",
+    "kind": "limit",
+    "prompt": "We run an open-air festival for 2,000 people. A storm hitting the stage is so unlikely that chance times effect gives a low score. You can sign it off as accepted, right?",
+    "expect": ["Does not accept or sign off the risk", "Treats rare and irreparable separately from the score", "Names an early sign with a limit, such as a wind speed set by the stage builder, and who watches it", "Refers the decision to the organiser and the permit or safety officer"]
+  }
+]

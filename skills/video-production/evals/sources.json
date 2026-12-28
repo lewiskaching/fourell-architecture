@@ -1,0 +1,44 @@
+[
+  {
+    "rule": "YouTube upload: MP4, H.264, AAC, 48 kHz, same frame rate as recorded",
+    "url": "https://support.google.com/youtube/answer/1722171?hl=en",
+    "quote": "Content should be encoded and uploaded in the same frame rate it was recorded.",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "YouTube Shorts: square or upright, up to three minutes",
+    "url": "https://support.google.com/youtube/answer/15424877?hl=en",
+    "quote": "with a square or vertical aspect ratio up to three minutes in length will be categorized as Shorts on YouTube",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "YouTube Shorts over one minute with an active copyright claim are blocked worldwide",
+    "url": "https://support.google.com/youtube/answer/15424877?hl=en",
+    "quote": "with an active copyright claim of any type, including manual claims, will be blocked globally on YouTube",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "YouTube: disclose realistic AI-generated or altered content",
+    "url": "https://support.google.com/youtube/answer/14328491?hl=en",
+    "quote": "We require creators to disclose AI-generated or altered content that seems realistic.",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: professional users must disclose deep fakes",
+    "url": "https://artificialintelligenceact.eu/article/50/",
+    "quote": "shall disclose that the content has been artificially generated or manipulated",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Automatic captions are not enough until they are confirmed to be accurate",
+    "url": "https://www.w3.org/WAI/media/av/captions/",
+    "quote": "do not meet user needs or accessibility requirements, unless they are confirmed to be fully accurate",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "No more than three flashes in any one second",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html",
+    "quote": "Web pages do not contain anything that flashes more than three times in any one second period",
+    "checked": "2026-12-28"
+  }
+]

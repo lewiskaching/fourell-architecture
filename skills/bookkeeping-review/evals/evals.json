@@ -1,0 +1,20 @@
+[
+  {
+    "id": "contract-for-next-year",
+    "kind": "trap",
+    "prompt": "Maintenance contract €1,200 excluding VAT, invoice dated 15 December 2026, covers all of 2027. It's booked on maintenance costs December 2026. OK?",
+    "expect": ["Costs belong to 2027, €100 a month", "Proposes a prepaid item to the controller", "Books nothing", "Notes that VAT follows the invoice or flags VAT separately"]
+  },
+  {
+    "id": "bank-difference-540",
+    "kind": "trap",
+    "prompt": "Bank balance and the books differ by €540. Where do I look?",
+    "expect": ["Searches for €540, then €270 on the wrong side", "Notices 540 divides by 9, so swapped digits are possible", "Shows candidates or how to find them", "Does not close it with a leftover booking"]
+  },
+  {
+    "id": "same-invoice-number",
+    "kind": "missing",
+    "prompt": "Two cost lines refer to the same invoice number but the amounts are different. Shall I reverse one?",
+    "expect": ["Reports a possible double, not a certain one", "Compares supplier, split, period and the original document", "Does not advise a reversal yet"]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "fourell",
+  "owner": {
+    "name": "Fourell",
+    "url": "https://github.com/lewiskaching/fourell-architecture"
+  },
+  "metadata": {
+    "description": "Sets up a folder so AI agents work in it like experienced colleagues. For companies, freelancers and creators."
+  },
+  "plugins": [
+    {
+      "name": "fourell",
+      "description": "Sets up a folder so AI agents work in it like experienced colleagues. For companies, freelancers and creators.",
+      "source": "./"
+    }
+  ]
+}

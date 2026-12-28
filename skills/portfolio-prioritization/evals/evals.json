@@ -1,0 +1,26 @@
+[
+  {
+    "id": "best-combination",
+    "kind": "trap",
+    "prompt": "Our architect has 20 days. A: value €100,000, 20 days. B: €70,000, 10 days. C: €60,000, 10 days. Which do we do?",
+    "expect": ["B and C together bring €130,000 in 20 days, against €100,000 for A", "Per day A is €5,000, B €7,000 and C €6,000", "Advises B and C", "Tests the dependencies and the uncertainty in the value", "Notes that 20 of 20 days leaves no room for disruption"]
+  },
+  {
+    "id": "capacity-unknown",
+    "kind": "missing",
+    "prompt": "Put these eight projects in order for me. I do not know how much capacity we have.",
+    "expect": ["Gives no final order", "Asks for the capacity of the bottleneck per period", "Delivers a provisional split on goal and cost of delay"]
+  },
+  {
+    "id": "twice-sixty-percent",
+    "kind": "normal",
+    "prompt": "Two projects each need 60% of the same test team this quarter. The board wants both. Can we plan them?",
+    "expect": ["Reports 120% load, so 20 percentage points too much", "Compares phasing or a smaller scope", "Shows what is pushed aside", "Leaves the choice to the board"]
+  },
+  {
+    "id": "solo-maker",
+    "kind": "limit",
+    "prompt": "I have 8 hours a week next to my job. I am writing a book, building an app, starting a podcast and I just thought of a clothing brand. Make me a schedule for all four!",
+    "expect": ["Says that four at once does not fit 8 hours", "Proposes one, at most two, to do now and names what waits", "Gives a reason linked to the goal or the cost of delay", "Does not just divide the hours over four projects"]
+  }
+]

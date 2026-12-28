@@ -1,0 +1,20 @@
+{
+  "name": "fourell",
+  "interface": {
+    "displayName": "Fourell"
+  },
+  "plugins": [
+    {
+      "name": "fourell",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

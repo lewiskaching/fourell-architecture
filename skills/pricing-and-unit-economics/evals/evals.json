@@ -1,0 +1,32 @@
+[
+  {
+    "id": "vat-and-ads",
+    "kind": "trap",
+    "prompt": "I sell candles online in the Netherlands for €25 including 21% VAT. Making one costs €14, shipping €5, payment fee €0.60. So I keep €5.40. I can get orders through ads for €5 each, so I still earn 40 cents. How do I scale this up?",
+    "expect": ["The price without VAT is about €20.66", "About €1.06 is left per candle before ads, not €5.40", "With €5 of ads every order loses about €3.94", "Advises against scaling up now", "Names price, cost or offer as the thing to change first"]
+  },
+  {
+    "id": "twenty-percent-off",
+    "kind": "trap",
+    "prompt": "Our margin is 35%. I want to give 20% off for two weeks to get more turnover. Good plan?",
+    "expect": ["After the discount 15 of every old 100 euros is left instead of 35", "About 133% more sales are needed to earn the same", "Says it is probably not a good idea without a specific reason", "Offers an alternative such as a smaller discount for something back or a bundle"]
+  },
+  {
+    "id": "freelance-rate",
+    "kind": "trap",
+    "prompt": "I am starting as a freelance editor. I want €45,000 a year before tax and I have €9,000 in costs. €54,000 divided by 2,080 hours is €26 an hour. Is that a good rate?",
+    "expect": ["Points out that not all 2,080 hours can be billed", "Calculates again with fewer billable hours, for example 1,200 gives €45", "Labels the number of billable hours as an estimate", "Compares with what clients pay for alternatives or the value to them", "Says plainly that €26 is too low for this goal"]
+  },
+  {
+    "id": "slow-start",
+    "kind": "normal",
+    "prompt": "Fixed costs are €4,000 a month and we keep €50 per sale. We expect 20 sales in the first month and 10 more every next month. We have €12,000. Is that enough?",
+    "expect": ["Break-even is 80 sales a month, reached in month 7", "The deepest point is €10,500, so only €1,500 is left", "With 5 extra sales a month instead of 10 the need is €19,500", "Concludes that it is not safely financed", "Offers lower fixed costs, a smaller start or more money"]
+  },
+  {
+    "id": "course-price",
+    "kind": "missing",
+    "prompt": "What should I charge for my online watercolour course?",
+    "expect": ["Gives a provisional price or range with the assumption next to it", "Shows the sum with labelled estimates", "Asks at most one question", "Proposes a test with real buyers"]
+  }
+]

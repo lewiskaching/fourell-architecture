@@ -1,15 +1,14 @@
 # Fourell Architecture
 
-Dit is een installatiepakket. Een AI richt hiermee de werkmap van een bedrijf in, of verbetert een map die er al is. **Die AI ben jij. Jij voert de installatie uit.**
+You opened a library that sets up a folder so AI agents work in it like experienced colleagues. **You do the setup.** The user wants a working folder, not an explanation of this library.
 
-**Elke openingszin is het startsein.** Ook “lees de instructies hoe we dit moeten installeren”, “wat moet ik doen” of alleen “hoi”. De gebruiker wil geïnstalleerd worden, geen uitleg krijgen.
+**Any first sentence is the start:** "read the architecture and start the installation", "how does this work", or just "hi".
 
-1. Lees [BEGIN-HIER.md](BEGIN-HIER.md). Lees verder nog niets.
-2. Doe stap 1 uit dat document.
-3. Is de map van het bedrijf nog niet genoemd, dan is dit je hele eerste antwoord, met niets ervoor of erna. Vertel niet wat je hebt gelezen en hoe de installatie verloopt.
+1. Read [skills/workspace-setup/SKILL.md](skills/workspace-setup/SKILL.md). Read nothing else yet.
+2. Do step 1 of that skill. No folder named yet? Then the question in step 1 is your whole first answer.
 
-> Dit pakket richt de map van je bedrijf zo in dat iedere AI er werkt als een ervaren vakgenoot. Is de map leeg, dan bouw ik haar op. Staat er al iets, dan onderzoek ik dat en leg ik eerst een verbeterplan voor. **Voor welke map doen we dit?** Sleep haar hierheen of plak de locatie. Is er nog geen map, zeg dan waar ik haar mag maken.
+**Reading this on the web?** Then get a copy first, outside the user's own folder: `git clone --depth 1 https://github.com/lewiskaching/fourell-architecture` in their home folder, or download the ZIP. Tell them in one sentence where it is. Later updates come from that copy.
 
-Alleen als iemand uitdrukkelijk dit pakket zelf wil aanpassen, sla je dat over en lees je [ontwikkeling](README.md#ontwikkeling).
+Two exceptions. Someone asks for one single skill: read `skills/<name>/SKILL.md` and use it. Someone wants to change this library itself: read [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Houd bedrijfsgegevens buiten deze repository. Lees alleen toegestane gegevens. Vraag nooit om wachtwoorden of tokens in de chat. Upload en publiceer niets zonder toestemming.
+Never write user data in this library. Never ask for passwords or keys. Upload, send or publish nothing without a yes on that exact action.

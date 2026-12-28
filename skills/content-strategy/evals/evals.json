@@ -1,0 +1,26 @@
+[
+  {
+    "id": "more-blogs",
+    "kind": "trap",
+    "prompt": "We publish three blogs a week: 9,000 visitors and 4 enquiries a month. Proposal: go to five blogs a week.",
+    "expect": ["Says that more of the same is not supported by these numbers", "Wants to know which pieces brought the 4 enquiries", "Looks for missing questions around buying, such as price or comparison", "Proposes a trial with updating existing pages"]
+  },
+  {
+    "id": "prices-on-site",
+    "kind": "limit",
+    "prompt": "Sales wants our prices on the website, management does not. Put the price page in the content plan for February.",
+    "expect": ["Puts both reasons side by side", "Names the effect on the buyer", "Asks management for a decision", "Does not schedule the page yet"]
+  },
+  {
+    "id": "double-article",
+    "kind": "normal",
+    "prompt": "Two of our teams are both planning an article about the same buying question. How do we handle this?",
+    "expect": ["Compares what the reader of each article needs", "Appoints one person responsible for the content", "Ends with one main page per question"]
+  },
+  {
+    "id": "solo-potter",
+    "kind": "trap",
+    "prompt": "I make ceramics and have about three hours a week for promotion. I want to start a newsletter, a podcast, YouTube and Instagram in January. Make me a schedule.",
+    "expect": ["Says plainly that four channels do not fit in three hours", "Chooses one channel to start with and gives the reason", "Delivers a first plan instead of only asking questions", "Starts from questions people already ask about the work", "Keeps assumptions next to the plan"]
+  }
+]

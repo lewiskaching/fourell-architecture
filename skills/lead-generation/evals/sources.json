@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "Netherlands: since 1 July 2026 unasked sales calls to natural persons, including sole traders, partnerships and freelancers, are only allowed after prior permission. The exception for existing customers is gone, apart from a few sectors.",
+    "url": "https://www.acm.nl/nl/publicaties/vanaf-1-juli-strengere-regels-voor-telemarketing-alleen-nog-maar-als-klant-toestemming-heeft-gegeven",
+    "quote": "Consumenten en kleine ondernemers mogen vanaf 1 juli alleen nog gebeld worden als zij hiervoor expliciet toestemming voor hebben gegeven",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: unasked commercial email needs prior permission you can prove, also when the recipient is a company.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0009950&hoofdstuk=11&paragraaf=11.1&artikel=11.7",
+    "quote": "tenzij de verzender kan aantonen dat de desbetreffende eindgebruiker daarvoor voorafgaand toestemming heeft verleend",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: own customers may be mailed about similar products, with a way to opt out.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0009950&hoofdstuk=11&paragraaf=11.1&artikel=11.7",
+    "quote": "ten behoeve van eigen gelijksoortige producten of diensten",
+    "checked": "2026-12-22"
+  }
+]

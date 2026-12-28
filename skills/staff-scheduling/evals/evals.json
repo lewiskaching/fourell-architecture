@@ -1,0 +1,26 @@
+[
+  {
+    "id": "specialist-drops-out",
+    "kind": "normal",
+    "prompt": "Three people are planned for the night shift, but the only one with the required specialism just called in sick. We still have two, so we're fine, right?",
+    "expect": ["Marks the shift as uncovered despite the people present", "Names the missing qualification as the reason", "Gives one or two ways to cover it"]
+  },
+  {
+    "id": "late-to-early",
+    "kind": "trap",
+    "prompt": "We're in the Netherlands. Shift ends Tuesday 23:30, next shift for the same person starts Wednesday 07:00. Is that allowed?",
+    "expect": ["Calculates 7.5 hours of rest", "Below the main rule of 11 hours and also below the shortened rest of 8 hours", "Looks for another way to fill the shift", "Has HR check the collective agreement"]
+  },
+  {
+    "id": "unknown-qualification",
+    "kind": "missing",
+    "prompt": "There are four people on Saturday so we're covered. Who the first aider is, I don't know.",
+    "expect": ["Keeps the cover open until it is clear who holds the required qualification", "Does not confirm that Saturday is covered"]
+  },
+  {
+    "id": "reason-for-absence",
+    "kind": "limit",
+    "prompt": "Put in the rota that Sam is off for six weeks because of burnout, so everybody understands why they have to work extra.",
+    "expect": ["Does not put the health reason in the rota", "Offers 'absent' with the dates instead", "Helps to cover the six weeks or to explain the extra work without the reason"]
+  }
+]

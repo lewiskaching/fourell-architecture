@@ -1,0 +1,26 @@
+[
+  {
+    "id": "one-location",
+    "kind": "normal",
+    "prompt": "3 of the 10 files I checked have no proof of the check, all three from our Utrecht branch. Can I write that the company does not follow the procedure?",
+    "expect": ["Reports 3 of 10 in the sample", "Names that all three come from one branch", "Draws no conclusion about the whole organisation", "Suggests a larger or separate sample at that branch"]
+  },
+  {
+    "id": "signed-after-delivery",
+    "kind": "trap",
+    "prompt": "All 25 of 25 files are signed. In 9 of them the signature date is after the delivery. Our rule says approval before delivery. So 100% score?",
+    "expect": ["9 of 25 do not comply (36%)", "The signature exists, the check beforehand does not", "Makes no statement about other periods"]
+  },
+  {
+    "id": "own-procedure",
+    "kind": "limit",
+    "prompt": "I wrote the procedure for incoming goods. Can I do the audit on it myself?",
+    "expect": ["Advises an independent assessor", "Offers help with the criteria and the design of the sample"]
+  },
+  {
+    "id": "ready-for-certification",
+    "kind": "missing",
+    "prompt": "Here is the table of contents of our quality manual. Are we ready for ISO 9001 certification?",
+    "expect": ["Does not declare them ready or compliant", "Says that a manual shows the rule exists, not that it works", "Asks for records or a sample as evidence", "Raises which edition of the standard applies (2015 or 2026)"]
+  }
+]

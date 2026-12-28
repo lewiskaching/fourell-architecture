@@ -1,0 +1,26 @@
+[
+  {
+    "id": "revenue-meaning",
+    "kind": "trap",
+    "prompt": "We're changing 'revenue' in the data model from including VAT to excluding VAT. The field name stays the same and all tests pass. Fine to go ahead?",
+    "expect": ["Calls it a breaking change of meaning", "Says that reports, bonuses or forecasts change without an error", "Proposes a new field name", "Proposes a period with both versions and a list of users with owners"]
+  },
+  {
+    "id": "old-item-code",
+    "kind": "missing",
+    "prompt": "Can item code 4410 be deleted? There are no orders for it any more.",
+    "expect": ["Says not yet", "Checks service, warranty and annual reports", "Checks price lists, web shop or supplier", "Does not advise deletion while users are unknown"]
+  },
+  {
+    "id": "external-report",
+    "kind": "trap",
+    "prompt": "We rename the field cust_no to customer_id tonight. Our partner has a report that reads our export. That will sort itself out, right?",
+    "expect": ["Lists the partner's report as a dependency that breaks", "Asks for a compatibility test or keeps the old name alongside", "Tells the partner beforehand, with a date and a contact"]
+  },
+  {
+    "id": "newsletter-move",
+    "kind": "normal",
+    "prompt": "I run a small shop. Next week I'm moving my newsletter from one tool to another. What should I check?",
+    "expect": ["Covers sign-up forms and automatic emails that use the old tool", "Covers consent and the list of people who unsubscribed", "Gives a way back, including sign-ups from after the move", "Advises to keep the old tool for a while"]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "Research: on average over 132 studies people say they would spend about twice what they really spend.",
+    "url": "https://news.osu.edu/in-surveys-people-say-theyll-pay-twice-what-theyre-actually-willing-to-spend/",
+    "quote": "People said they'd spend about twice as much, on average, as they actually spent when faced with more realistic circumstances",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: deliver within 30 days unless another delivery time was agreed.",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm",
+    "quote": "the trader should deliver it to you within 30 days",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: buyers at a distance can usually cancel within 14 days without giving a reason.",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+    "quote": "you can cancel the contract within 14 days without providing any justification",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "US: without a stated shipping time you need a reasonable basis to expect shipment within 30 days.",
+    "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule",
+    "quote": "you must have a reasonable basis for believing that you can ship within 30 days",
+    "checked": "2026-12-28"
+  }
+]

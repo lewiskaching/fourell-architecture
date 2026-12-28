@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "Netherlands: a payment term between businesses of more than 60 days is only allowed if expressly agreed and not clearly unfair.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=1&afdeling=11&artikel=119a",
+    "quote": "Partijen kunnen een uiterste dag van betaling overeenkomen van ten hoogste 60 dagen, tenzij zij uitdrukkelijk een langere termijn van betaling in de overeenkomst",
+    "checked": "2026-12-22"
+  },
+  {
+    "rule": "Netherlands: when a large company pays a small or medium-sized supplier, a term of more than 30 days is void.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=1&afdeling=11&artikel=119a",
+    "quote": "In afwijking van lid 5 kunnen partijen geen uiterste dag van betaling overeenkomen van meer dan 30 dagen indien de schuldenaar een rechtspersoon is",
+    "checked": "2026-12-22"
+  }
+]

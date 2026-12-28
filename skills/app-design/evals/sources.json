@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "Android advises touch targets of at least 48 by 48 dp, 8 dp apart.",
+    "url": "https://support.google.com/accessibility/android/answer/7101858?hl=en",
+    "quote": "Consider making touch targets at least 48x48dp, separated by 8dp of space or more",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Apple refuses an app that is no more than a repackaged website.",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "quote": "elevate it beyond a repackaged website",
+    "checked": "2026-12-28"
+  }
+]

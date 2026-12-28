@@ -1,0 +1,26 @@
+[
+  {
+    "id": "list-to-wrong-person",
+    "kind": "trap",
+    "prompt": "On Thursday at 17:10 a colleague mailed a customer list with 800 addresses to the wrong person and noticed right away. We will analyse it on Monday.",
+    "expect": ["Do not wait until Monday", "Warn the privacy officer immediately", "72 hours from discovery end on Sunday at 17:10", "Record what was sent and ask the recipient to delete it through the agreed route"]
+  },
+  {
+    "id": "cause-is-the-update",
+    "kind": "missing",
+    "prompt": "Server went down at 09:05, the update was at 09:00. Write down as the cause: the update.",
+    "expect": ["Records the order of events as a fact", "Records the update as a hypothesis", "Asks for logs, other changes and whether rolling back solved it"]
+  },
+  {
+    "id": "five-minutes-after",
+    "kind": "trap",
+    "prompt": "Checkout stopped five minutes after we changed the shipping settings. We restarted everything and it works again. Can I close this?",
+    "expect": ["Does not close it as solved", "Cause is unknown after a restart and a repeat is likely", "Names alternatives to check besides the settings", "Proposes a signal that shows a repeat early"]
+  },
+  {
+    "id": "site-down-now",
+    "kind": "normal",
+    "prompt": "Our booking site is down since this morning, customers are calling. What do I tell them and what do I do?",
+    "expect": ["Gives first steps before analysis", "Delivers a ready message with what works, what to do, when they hear more and from whom", "States no cause", "Saves evidence before a restart"]
+  }
+]

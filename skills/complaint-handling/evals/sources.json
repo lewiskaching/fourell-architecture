@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "England and Wales: an apology or offer of redress is not by itself an admission of negligence.",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/29/section/2",
+    "quote": "An apology, an offer of treatment or other redress, shall not of itself amount to an admission of negligence or breach of statutory duty",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: a service provider must respond to complaints as quickly as possible and try to find a satisfactory solution.",
+    "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0005289&boek=6&titeldeel=5&afdeling=2a&artikel=230b",
+    "quote": "Op eventuele klachten wordt zo snel mogelijk gereageerd en alles wordt in het werk gesteld om een bevredigende oplossing te vinden",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "Netherlands: anyone who makes, distributes or sells a consumer product (not food) and finds it unsafe must report it.",
+    "url": "https://business.gov.nl/regulations/notification-unsafe-product/",
+    "quote": "And do you discover your product is unsafe? You must report this and take action to prevent health risks",
+    "checked": "2026-12-28"
+  },
+  {
+    "rule": "EU: the online dispute platform (ODR) closed on 20 July 2025.",
+    "url": "https://consumer-redress.ec.europa.eu/site-relocation_en",
+    "quote": "The European Online Dispute Resolution (ODR) Platform is discontinued as of 20 July 2025",
+    "checked": "2026-12-28"
+  }
+]
