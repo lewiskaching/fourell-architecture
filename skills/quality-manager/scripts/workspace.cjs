@@ -30,7 +30,8 @@ function safe(root, name) {
   let here = root;
   const parts = name.split("/");
   parts.forEach((part, i) => {
-    if (!part || part === "." || part === "..") throw Error("Not a path inside the folder: " + name);
+    // Windows also opens "staff" as "staff.", "STAFF~1" or "staff::$DATA". Those spellings would get past every other rule.
+    if (!part || /[. ]$/.test(part) || (process.platform === "win32" && /:|~\d/.test(part))) throw Error("Not a path inside the folder: " + name);
     here = path.join(here, part);
     const st = stat(here);
     if (st?.isSymbolicLink()) throw Error("This path runs through a link: " + name);
@@ -39,11 +40,22 @@ function safe(root, name) {
   return here;
 }
 const fold = (s) => s.normalize("NFC").toLowerCase();
+// Where a step may read or write. Not in Git, not in the tool's own record, not in or around a closed place.
+function open(root, name, shut) {
+  const at = safe(root, name),
+    n = fold(name);
+  if (n.split("/").includes(".git")) throw Error("Git's own files are not touched: " + name);
+  for (const p of [PROPOSAL, ARCHIVE + "/rounds", ...shut])
+    if (n === p || n.startsWith(p + "/") || p.startsWith(n + "/")) throw Error("This place is closed: " + name);
+  return at;
+}
 
 // Places nobody may read. A line that matches nothing stops everything: a typo must never open a closed door.
 function closed(root) {
   const at = path.join(root, "do-not-read.txt"),
-    lines = stat(at)?.isFile() ? fs.readFileSync(at, "utf8").split(/\r?\n/) : [];
+    st = stat(at);
+  if (st && !st.isFile()) throw Error("Nothing was done. do-not-read.txt is not a normal file.");
+  const lines = st ? fs.readFileSync(at, "utf8").split(/\r?\n/) : [];
   return lines
     .map((l) => l.trim().replaceAll("\\", "/").replace(/^\.?\//, "").replace(/\/+$/, ""))
     .filter((l) => l && !l.startsWith("#"))
@@ -142,7 +154,7 @@ function plan(root) {
     steps = [];
   for (const k of Object.keys(p)) if (!["why", "skills", "moves"].includes(k)) throw Error("Unknown part in plan.json: " + k);
   if (!String(p.why || "").trim()) throw Error('plan.json needs "why": one sentence the user understands.');
-  closed(root);
+  const shut = closed(root);
   for (const pair of p.moves || []) {
     if (!Array.isArray(pair) || pair.length !== 2) throw Error('A move is ["from", "to"].');
     steps.push({ kind: "move", from: pair[0], to: pair[1] });
@@ -161,12 +173,11 @@ function plan(root) {
     kept = [];
   for (const s of steps) {
     const target = s.to ?? s.name,
-      to = safe(root, target);
-    if ([PROPOSAL, ARCHIVE + "/rounds"].some((x) => fold(target) === x || fold(target).startsWith(x + "/"))) throw Error("This place belongs to the tool: " + target);
+      to = open(root, target, shut);
     if (made.has(fold(target))) throw Error("Two steps want the same place: " + target);
     made.add(fold(target));
     if (s.kind === "move") {
-      if (!stat(safe(root, s.from))) throw Error("Nothing to move at " + s.from);
+      if (!stat(open(root, s.from, shut))) throw Error("Nothing to move at " + s.from);
       if (stat(to)) throw Error("Something is already at " + target);
     } else {
       const st = stat(to);
@@ -293,10 +304,12 @@ function undo(root, code) {
     text = fs.readFileSync(safe(root, round + "/round.json"), "utf8"),
     body = JSON.parse(text);
   // The record is a file anyone can edit, so it is checked like any other input.
+  const shut = closed(root);
   for (const s of body.steps) {
     const ok = s.kind === "move" ? s.from && s.to : s.kind === "write" && /^[0-9a-f]{64}$/.test(s.sha) && (s.old === null || s.old === `${round}/before/${s.name}`);
     if (!ok) throw Error("The record of this round is damaged. Nothing was done.");
-    for (const n of [s.from, s.to, s.name, s.old]) if (n) safe(root, n);
+    for (const n of [s.from, s.to, s.name]) if (n) open(root, n, shut);
+    if (s.old) safe(root, s.old);
   }
   const now = (n) => (stat(path.join(root, n))?.isFile() ? hash(fs.readFileSync(path.join(root, n))) : null),
     changed = body.steps.filter((s) => s.kind === "write" && ![s.sha, null].includes(now(s.name))).map((s) => s.name),
@@ -407,9 +420,9 @@ function check(root, source) {
   for (const [, s] of table.matchAll(/\.agents\/skills\/([a-z0-9-]+)/g)) if (!skills.includes(s)) add("fix", "AGENTS.md", `Mentions the skill ${s}, but it is not installed.`);
   // Continuity
   const care = Object.fromEntries([...(text("continuity.md") || "").matchAll(/^\| *([^|]+?) *\| *([^|]*?) *\|/gm)].map((m) => [m[1].toLowerCase(), m[2]])),
-    open = (v) => !v || /^(-|open|none|unknown|\?|to be .*|not yet.*|nobody.*)$/i.test(v);
-  if (open(care.owner)) add("ask", "continuity.md", "Nobody is named as owner.");
-  if (open(care["stand-in"])) add("ask", "continuity.md", "Nobody is named as stand-in. For one person: who may open this if you cannot?");
+    blank = (v) => !v || /^(-|open|none|unknown|\?|to be .*|not yet.*|nobody.*)$/i.test(v);
+  if (blank(care.owner)) add("ask", "continuity.md", "Nobody is named as owner.");
+  if (blank(care["stand-in"])) add("ask", "continuity.md", "Nobody is named as stand-in. For one person: who may open this if you cannot?");
   else if (fold(care["stand-in"]) === fold(care.owner || "")) add("ask", "continuity.md", "Owner and stand-in are the same person.");
   const due = (key, limit, what) => {
     if (!real(care[key])) add("ask", "continuity.md", what + " never happened.");

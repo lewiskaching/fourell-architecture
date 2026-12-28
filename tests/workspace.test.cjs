@@ -248,3 +248,57 @@ test("Skills that an installer already linked are left alone", (t) => {
   propose(root, { skills: ["inventory"] }, { "AGENTS.md": "x\n" });
   assert.deepEqual(main(["plan", root]).new, ["AGENTS.md"]);
 });
+
+test("Closed places, Git and the tool's own record cannot be changed, moved or used as a way round", (t) => {
+  const root = box(t);
+  put(root, "staff/salaries.md", "private\n");
+  put(root, "team/hr/notes.md", "private\n");
+  put(root, "a.md", "a\n");
+  put(root, ".git/config", "x\n");
+  put(root, "do-not-read.txt", "staff\nteam/hr\n");
+  propose(root, {}, { "b.md": "b\n" });
+  go(root);
+  const round = `_archive/rounds/${today}-001`;
+  for (const [from, to] of [
+    ["staff", "open"], ["Staff/salaries.md", "open.md"], ["a.md", "staff/a.md"], ["team", "open"], ["team/hr/notes.md", "n.md"],
+    ["a.md", ".git/hooks/pre-commit"], ["a.md", "sub/.GIT/config"], [".git/config", "c.md"],
+    [round, "r"], ["_archive", "old"], ["_archive/rounds", "old"], ["_proposal/files", "x"], ["_proposal", "x"],
+    ["staff./salaries.md", "o.md"], ["a.md", "x /y.md"],
+  ]) {
+    propose(root, { moves: [[from, to]] });
+    assert.throws(() => main(["plan", root]), Error, from + " -> " + to);
+  }
+  for (const name of ["staff/new.md", ".git/config"]) {
+    propose(root, { moves: [] }, { [name]: "x\n" });
+    // Git is not even seen in a proposal, so there is nothing to change.
+    assert.throws(() => main(["plan", root]), Error, name);
+    sweep(path.join(root, "_proposal"));
+  }
+  const file = round + "/round.json",
+    record = JSON.parse(get(root, file)),
+    sha = record.steps[0].sha;
+  for (const step of [
+    { kind: "write", name: "staff/salaries.md", sha, old: null },
+    { kind: "write", name: ".git/config", sha, old: null },
+    { kind: "move", from: "open", to: "team" },
+    { kind: "move", from: ".git/hooks/x", to: "a.md" },
+    { kind: "move", from: "old", to: "_archive" },
+  ]) {
+    put(root, file, JSON.stringify({ ...record, steps: [step] }));
+    assert.throws(() => main(["undo", root]), Error, JSON.stringify(step));
+  }
+  assert.equal(get(root, "staff/salaries.md"), "private\n");
+});
+
+test("A list of closed places that cannot be read as a list stops everything", (t) => {
+  const root = box(t);
+  put(root, "staff/salaries.md");
+  fs.mkdirSync(path.join(root, "do-not-read.txt"));
+  propose(root, {}, { "b.md": "b\n" });
+  for (const c of [["look", root], ["check", root], ["plan", root]]) assert.throws(() => main(c), /do-not-read\.txt is not a normal file/);
+  fs.rmdirSync(path.join(root, "do-not-read.txt"));
+  if (process.platform === "win32") {
+    put(root, "do-not-read.txt", "staff.\n");
+    assert.throws(() => main(["look", root]), /matches no file or folder/);
+  }
+});
