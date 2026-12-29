@@ -49,13 +49,14 @@ function disk(root, name) {
 }
 const spelled = (root, name) => fold(disk(root, name));
 // Does Claude's own settings file really close this place? Only a complete rule under "deny" counts, in the exact spelling.
+// A name with [ ] ? * \ or with # or ! in front is read as a pattern there, so such a rule never counts.
 function locked(root, p, settings) {
   let deny;
   try {
     deny = JSON.parse(settings).permissions.deny;
   } catch {}
   return (Array.isArray(deny) ? deny : []).some((rule) => {
-    const [, at, all] = String(rule).match(/^Read\(\.\/([^*]+?)(\/\*\*)?\)$/) || [];
+    const [, at, all] = String(rule).match(/^Read\(\.\/(?![#!])([^*?[\]\\]+?)(\/\*\*)?\)$/) || [];
     try {
       const st = at && stat(safe(root, at));
       if (!st || disk(root, at) !== at.normalize("NFC")) return false;
@@ -83,8 +84,10 @@ function closed(root, as = spelled) {
   if (st && !st.isFile()) throw Error("Nothing was done. do-not-read.txt is not a normal file.");
   const lines = st ? fs.readFileSync(at, "utf8").split(/\r?\n/) : [];
   return lines
-    .map((l) => l.trim().replaceAll("\\", "/").replace(/^\.?\//, "").replace(/\/+$/, ""))
-    .filter((l) => l && !l.startsWith("#"))
+    .map((l) => l.trim())
+    .filter((l) => !l.startsWith("#")) // a folder that really starts with # is written as ./#name
+    .map((l) => l.replaceAll("\\", "/").replace(/^\.?\//, "").replace(/\/+$/, ""))
+    .filter(Boolean)
     .map((l) => {
       let ok = false;
       try {
@@ -459,7 +462,7 @@ function check(root, source) {
   if (!real(care["next review"])) add("ask", "continuity.md", "There is no next review date.");
   else if (care["next review"] <= today()) add("ask", "continuity.md", "The yearly review was planned for " + care["next review"] + ".");
   // Safety
-  for (const p of closed(root, disk)) if (!locked(root, p, text(".claude/settings.json"))) add("ask", p, "Is on the list of closed places, but Claude has no lock on it in .claude/settings.json.");
+  for (const p of closed(root, disk)) if (!locked(root, p, text(".claude/settings.json"))) add("ask", p, "Is on the list of closed places, but Claude has no lock on it in .claude/settings.json." + (/[[\]]|^[#!]/.test(p) ? " Its name has a sign that breaks the lock: rename it first." : ""));
   for (const f of files.filter((f) => TEXT.test(f) && !f.startsWith(SKILLS)))
     for (const [kind, re] of SECRETS) if (re.test(text(f) || "")) add("ask", f, `Looks like a ${kind}. Do not repeat it. Remove it here and have it replaced where it was issued.`);
   const n = (level) => out.filter((p) => p.level === level).length;

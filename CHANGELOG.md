@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- **The weekly check also warns about a private folder whose name breaks its lock,** such as "Staff [HR]". A private folder that starts with # can now be closed too, written as ./#name.
+
 ## 1.0.1
 
 - **The weekly check no longer stays silent about a private folder without a lock.** Only a complete rule in Claude's own settings counts. Before, half a rule or a rule for another folder was enough.

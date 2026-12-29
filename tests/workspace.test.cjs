@@ -339,6 +339,11 @@ test("Only a complete lock in the deny list counts as a lock", (t) => {
     ["Staff/hr", deny("Read(./Staff/**)")],
     ["secret.txt", deny("Read(./secret.txt)")],
   ]) assert.equal(reported(closed, settings), false, JSON.stringify(settings));
+  // In a rule these signs are a pattern, so "Staff [HR]" closes "Staff H" and not the folder itself.
+  for (const name of ["Staff [HR]", "#staff", "!staff"]) {
+    put(root, name + "/pay.md");
+    assert.equal(reported("./" + name, deny(`Read(./${name}/**)`)), true, name);
+  }
   if (has(root, "staff")) return;
   put(root, "staff/other.md");
   assert.equal(reported("Staff", deny("Read(./staff/**)")), true, "on Linux these are two folders");
