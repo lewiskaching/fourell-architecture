@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- **The weekly check no longer stays silent about a private folder without a lock.** Only a complete rule in Claude's own settings counts. Before, half a rule or a rule for another folder was enough.
+- The tests now also pass on Linux.
+
 ## 1.0.0
 
 A new start. The library is now simple, in English, and for everyone with an idea.

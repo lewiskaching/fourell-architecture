@@ -41,11 +41,29 @@ function safe(root, name) {
 }
 const fold = (s) => s.normalize("NFC").toLowerCase();
 // The name as the disk itself writes it. A Mac opens "staff" under more spellings than lower case covers.
-function spelled(root, name) {
+function disk(root, name) {
   let here = safe(root, name);
   const rest = [];
   for (; !stat(here); here = path.dirname(here)) rest.unshift(path.basename(here));
-  return fold([...path.relative(fs.realpathSync.native(root), fs.realpathSync.native(here)).split(path.sep).filter(Boolean), ...rest].join("/"));
+  return [...path.relative(fs.realpathSync.native(root), fs.realpathSync.native(here)).split(path.sep).filter(Boolean), ...rest].join("/").normalize("NFC");
+}
+const spelled = (root, name) => fold(disk(root, name));
+// Does Claude's own settings file really close this place? Only a complete rule under "deny" counts, in the exact spelling.
+function locked(root, p, settings) {
+  let deny;
+  try {
+    deny = JSON.parse(settings).permissions.deny;
+  } catch {}
+  return (Array.isArray(deny) ? deny : []).some((rule) => {
+    const [, at, all] = String(rule).match(/^Read\(\.\/([^*]+?)(\/\*\*)?\)$/) || [];
+    try {
+      const st = at && stat(safe(root, at));
+      if (!st || disk(root, at) !== at.normalize("NFC")) return false;
+      return all ? st.isDirectory() && (p + "/").startsWith(at.normalize("NFC") + "/") : st.isFile() && p === at.normalize("NFC");
+    } catch {
+      return false;
+    }
+  });
 }
 // Where a step may read or write. Not in Git, not in the tool's own record, not in or around a closed place,
 // and not the list of closed places itself: only a person changes that.
@@ -59,7 +77,7 @@ function open(root, name, shut) {
 }
 
 // Places nobody may read. A line that matches nothing stops everything: a typo must never open a closed door.
-function closed(root) {
+function closed(root, as = spelled) {
   const at = path.join(root, "do-not-read.txt"),
     st = stat(at);
   if (st && !st.isFile()) throw Error("Nothing was done. do-not-read.txt is not a normal file.");
@@ -73,7 +91,7 @@ function closed(root) {
         ok = !/[*?]/.test(l) && !!stat(safe(root, l));
       } catch {}
       if (!ok) throw Error('Nothing was done. do-not-read.txt has a line that matches no file or folder: "' + l + '". Correct or remove it first.');
-      return spelled(root, l);
+      return as(root, l);
     });
 }
 // All files with their name relative to the folder. Links are named, never followed.
@@ -441,8 +459,7 @@ function check(root, source) {
   if (!real(care["next review"])) add("ask", "continuity.md", "There is no next review date.");
   else if (care["next review"] <= today()) add("ask", "continuity.md", "The yearly review was planned for " + care["next review"] + ".");
   // Safety
-  const locks = fold(text(CLAUDE.split("/")[0] + "/settings.json") || "");
-  for (const p of closed(root)) if (!locks.includes("read(./" + p)) add("ask", p, "Is on the list of closed places, but Claude has no lock on it in .claude/settings.json.");
+  for (const p of closed(root, disk)) if (!locked(root, p, text(".claude/settings.json"))) add("ask", p, "Is on the list of closed places, but Claude has no lock on it in .claude/settings.json.");
   for (const f of files.filter((f) => TEXT.test(f) && !f.startsWith(SKILLS)))
     for (const [kind, re] of SECRETS) if (re.test(text(f) || "")) add("ask", f, `Looks like a ${kind}. Do not repeat it. Remove it here and have it replaced where it was issued.`);
   const n = (level) => out.filter((p) => p.level === level).length;

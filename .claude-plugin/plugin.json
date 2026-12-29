@@ -1,7 +1,7 @@
 {
   "name": "fourell",
   "description": "Sets up a folder so AI agents work in it like experienced colleagues. For companies, freelancers and creators.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Fourell",
     "url": "https://github.com/lewiskaching/fourell-architecture"
