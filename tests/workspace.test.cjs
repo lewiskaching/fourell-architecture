@@ -175,7 +175,13 @@ test("What nobody may read is not read, named or copied, and a typo stops everyt
     place = box(t, "backup");
   put(root, "staff/salaries.md", "AKIA" + "ABCDEFGHIJKLMNOP\n");
   put(root, "plan.md", "p\n");
-  put(root, "do-not-read.txt", "# private\n.\\Staff\\\n");
+  // Windows and most Macs open "staff" as "Staff" too. Linux does not: there it is a typo, and a typo stops everything.
+  const loose = has(root, "Staff");
+  if (!loose) {
+    put(root, "do-not-read.txt", ".\\Staff\\\n");
+    assert.throws(() => main(["look", root]), /matches no file or folder/);
+  }
+  put(root, "do-not-read.txt", `# private\n.\\${loose ? "Staff" : "staff"}\\\n`);
   const seen = main(["look", root]);
   assert.deepEqual(seen.notRead, ["staff"]);
   assert.doesNotMatch(JSON.stringify([seen, main(["check", root])]), /salaries/);
@@ -302,4 +308,38 @@ test("A list of closed places that cannot be read as a list stops everything", (
     put(root, "do-not-read.txt", "staff.\n");
     assert.throws(() => main(["look", root]), /matches no file or folder/);
   }
+});
+
+test("Only a complete lock in the deny list counts as a lock", (t) => {
+  const root = box(t);
+  put(root, "AGENTS.md", "# X\n");
+  put(root, "Staff/hr/pay.md");
+  put(root, "secret.txt");
+  const reported = (closed, settings) => {
+    put(root, "do-not-read.txt", closed + "\n");
+    put(root, ".claude/settings.json", typeof settings === "string" ? settings : JSON.stringify(settings));
+    return main(["check", root]).points.some((p) => /no lock/.test(p.what));
+  };
+  const deny = (...rules) => ({ permissions: { deny: rules } });
+  for (const [closed, settings] of [
+    ["Staff", { permissions: { allow: ["Read(./Staff/**)"] } }],
+    ["Staff", deny("Read(./Staff-old/**)")],
+    ["Staff", deny("Read(./Staff/hr/**)")],
+    ["Staff", deny("Read(./Staff)")],
+    ["Staff", deny("Read(./staff/**)")],
+    ["Staff", deny("Edit(./Staff/**)")],
+    ["Staff", { permissions: { deny: "Read(./Staff/**)" } }],
+    ["Staff", { note: "Read(./Staff/**)" }],
+    ["Staff", '{"permissions": {"deny": ["Read(./Staff/**)"]'],
+    ["Staff", "null"],
+    ["secret.txt", deny("Read(./secret.txt/**)")],
+  ]) assert.equal(reported(closed, settings), true, JSON.stringify(settings));
+  for (const [closed, settings] of [
+    ["Staff", deny("Read(./.env)", "Read(./Staff/**)")],
+    ["Staff/hr", deny("Read(./Staff/**)")],
+    ["secret.txt", deny("Read(./secret.txt)")],
+  ]) assert.equal(reported(closed, settings), false, JSON.stringify(settings));
+  if (has(root, "staff")) return;
+  put(root, "staff/other.md");
+  assert.equal(reported("Staff", deny("Read(./staff/**)")), true, "on Linux these are two folders");
 });
