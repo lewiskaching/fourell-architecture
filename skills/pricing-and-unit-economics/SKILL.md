@@ -4,7 +4,7 @@ description: Use when the user asks what to charge, whether a price or hourly ra
 metadata:
   summary: What to charge, what is left per sale, and when you break even
   discipline: Strategy
-  version: 1.0.0
+  version: 1.0.1
   review: 2027-06-28
   reviewer: Business controller
 ---
@@ -56,7 +56,7 @@ Ask at most one question: "What goes out the door for every sale?" Otherwise cal
 - EU: show consumers the full price, with taxes and charges, before they pay. [Your Europe](https://europa.eu/youreurope/citizens/consumers/shopping/pricing-payments/index_en.htm), read 2026-12-28.
 - Netherlands: the "was" price of an offer is the lowest price of the past 30 days. [ACM](https://www.acm.nl/nl/publicaties/acm-ziet-nog-veel-misleidende-kortingen-en-adviseert-eerst-checken-dan-bestellen), read 2026-12-28.
 - Netherlands: up to €20,000 turnover a year you can choose the small business scheme: charge no VAT, reclaim none. [Tax Administration](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/kleineondernemersregeling), read 2026-12-28.
-- Netherlands: from 31 December 2026 a freelancer with an hourly rate under €39 can claim employee status more easily. Check the amount, another government page says €38. [KVK](https://www.kvk.nl/en/rules-and-laws/are-you-a-zzper-if-your-hourly-rate-is-less-than-38-euros/), read 2026-12-28.
+- Netherlands: from 1 January 2027 a freelancer with an hourly rate under €39 can claim employee status more easily. Check the amount, another government page says €38. [KVK](https://www.kvk.nl/en/rules-and-laws/are-you-a-zzper-if-your-hourly-rate-is-less-than-38-euros/), read 2026-12-30.
 
 In another country, look up the local rule before you advise.
 

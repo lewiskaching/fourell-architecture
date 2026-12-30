@@ -324,6 +324,8 @@ More in the [how-to guide](docs/how-to.md).
 
 **What does it cost?** You need an AI that can work in a folder. That usually means a paid plan at Claude, ChatGPT or Google.
 
+**May I use it in my company?** Yes, for free, in your own company and for your own projects. You may change it to fit your work, and what you make with it is yours. You may not sell the library or pass it on, also not in part. [The license](LICENSE.md) has the exact terms.
+
 **Do I need Node.js?** No. With [Node.js](https://nodejs.org) the AI uses a small program for checking and undoing. Without it, the AI does the same steps by hand.
 
 **Can it be wrong?** Yes. It is an AI. It names its sources and its assumptions, and it stops where only a person may decide. Someone who knows the profession still judges the work.

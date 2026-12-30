@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- **A license.** Free to use in your own company and for your own projects. Selling the library or passing it on is not allowed. What you make with it is yours. See [LICENSE.md](LICENSE.md).
+- `pricing-and-unit-economics`: the official page now gives 1 January 2027 as the start of the Dutch rule on low hourly rates.
+
 ## 1.1.0
 
 **No slop, whatever you make.** Work that looks finished but could be from anyone now has a place in the base of every folder, for text, plans, stories, images, screens and code.
