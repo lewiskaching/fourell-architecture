@@ -4,7 +4,7 @@ description: Use when the user writes or improves a web page, landing page, emai
 metadata:
   summary: Pages, emails and product texts that make people act, without hype
   discipline: Marketing
-  version: 1.0.0
+  version: 1.1.0
   review: 2027-07-06
   reviewer: Senior copywriter
 ---
@@ -32,7 +32,7 @@ Deliver a full draft with one assumption rather than a list of questions. Ask at
 4. Write the promise: what changes for them, under which condition.
 5. Order the rest by the reader's questions: what do I get, is it true, what does it cost, what if it goes wrong, what do I do now.
 6. Cut. As a rule of thumb, the first draft loses a quarter without losing a fact.
-7. Remove what sounds like a machine with [this list](references/ai-sounding-prose.md).
+7. Read it back with the skill `no-slop`. Could a competitor use this sentence unchanged? Then it goes.
 8. Read each alternative headline above the complete text. If one line below it is no longer true, that alternative goes.
 
 ## Judgement
@@ -86,6 +86,7 @@ In another country, look up the local rule before you advise.
 
 ## Related
 
+- `no-slop` when a text sounds like a machine or could be from anyone.
 - `brand-voice` when it is unclear how the user sounds.
 - `web-design` when the page is confusing rather than the text.
 - `experiment-analysis` when two versions are tested against each other.

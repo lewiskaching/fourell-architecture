@@ -4,7 +4,7 @@ description: Use when the user wants to set up, install, organise or optimise a 
 metadata:
   summary: Sets up a new folder or improves the one you have
   discipline: Core
-  version: 1.0.0
+  version: 1.1.0
   review: 2027-06-30
   reviewer: Workspace owner
 ---
@@ -54,7 +54,7 @@ At most nine questions, one per turn, never two in one. Say that with the first 
 | You want to know | Ask |
 | --- | --- |
 | Success | It is a year from now and this worked. What is different, and how can you tell? |
-| What exists | Where can I read about this already? A website, a document, an earlier try. |
+| What exists | Where can I read about this already? A website, a document, an earlier try. Which piece are you proud of, and what do you never want to see again? |
 | The work | Take the last real piece of work and walk me through it, start to finish. Where did it get stuck? *Project:* what is there already, and what must exist at the end? |
 | Decisions | Which decisions stay yours, and above which amount or limit? |
 | The costly mistake | What went wrong before that must never happen again? *Project:* what would make this a failure even if it gets finished? |
@@ -67,8 +67,8 @@ Then give your honest view in three sentences: what is strong, the weakest assum
 
 ## Step 4. The design
 
-1. Take the [templates](templates/) and fill them with what you heard. Draft every file in `_proposal/files/` on its final path. `settings.json` becomes `.claude/settings.json`, with a `"Read(./place/**)"` under `deny` for every place in `do-not-read.txt`. The first unit in `work/` starts from the [unit template](../librarian/templates/unit.md). `AGENTS.md` stays under 9,000 characters.
-2. Choose skills from the [library table](../../README.md#the-skill-library), or read the `description` of the folders next to this one. Always: `quality-manager`, `librarian`, `thinking-partner`, `skill-maker`, `guided-tour`. Add three to eight that serve the goal now. More skills means more text competing for attention. Name the ones that come later.
+1. Take the [templates](templates/) and fill them with what you heard. Draft every file in `_proposal/files/` on its final path. `settings.json` becomes `.claude/settings.json`, with a `"Read(./place/**)"` under `deny` for every place in `do-not-read.txt`. The first unit in `work/` starts from the [unit template](../librarian/templates/unit.md). `knowledge/taste.md` starts from [the taste page](../no-slop/references/taste.md): put in what they are proud of, and only the rows they really gave you. `AGENTS.md` stays under 9,000 characters.
+2. Choose skills from the [library table](../../README.md#the-skill-library), or read the `description` of the folders next to this one. Always: `no-slop`, `quality-manager`, `librarian`, `thinking-partner`, `skill-maker`, `guided-tour`. Add three to eight that serve the goal now. More skills means more text competing for attention. Name the ones that come later.
 3. No skill for the most important work? Make one with `skill-maker`.
 4. Write `_proposal/plan.json`: `{"why": "...", "skills": ["..."], "moves": []}`.
 

@@ -4,7 +4,7 @@ description: Use when the user wants texts to sound like them or their company, 
 metadata:
   summary: One page that makes every text sound like you
   discipline: Marketing
-  version: 1.0.0
+  version: 1.1.0
   review: 2027-10-12
   reviewer: Brand manager
 ---
@@ -34,7 +34,7 @@ Ask at most one question. Usually that is: "Which of these is most like you?"
 4. Put what the user says about their voice next to what the samples show. Where these differ, show both and let them choose.
 5. Write the guide on one page with [the template](references/voice-guide.md).
 6. Test it: write one new text on a subject that is not in the samples. The user marks each sentence they would never say.
-7. Save it as `knowledge/brand-voice.md` with a line in `knowledge/index.md`, or where their own information lives. Other text skills read it there.
+7. Save it as `knowledge/brand-voice.md` with a line in `knowledge/index.md`, or where their own information lives. Other text skills read it there. Words they never want to see go in `knowledge/taste.md`, which the weekly check reads.
 
 ## Judgement
 

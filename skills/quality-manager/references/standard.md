@@ -1,6 +1,6 @@
 # The standard
 
-Twelve points for every workspace. The tool sees most of them. You judge the rest, each time with a file as proof.
+Thirteen points for every workspace. The tool sees most of them. You judge the rest, each time with a file as proof.
 
 | | Question | Good when |
 | --- | --- | --- |
@@ -15,11 +15,12 @@ Twelve points for every workspace. The tool sees most of them. You judge the res
 | 7 | Does running work explain itself? | Every unit in `work/` has a `CONTEXT.md` with a status, a next step and "done when" |
 | 8 | Is there a professional in the important work? | The main work has a skill with a decision, limits, traps and a moment to stop. The rules of this user are in `knowledge/`, not in the skill |
 | 9 | Are limits and decisions clear? | `AGENTS.md` says who decides what, with amounts. No passwords or keys anywhere |
+| 10 | Is the work recognisably ours? | `AGENTS.md` has the part "No slop", `knowledge/taste.md` has at least one real example, and the last result passes the tests of `no-slop` |
 | | **Continuity** | |
-| 10 | Can somebody else take over? | Owner and stand-in are two people. `continuity.md` explains the choices |
-| 11 | Can it be restored? | A verified copy on another device, less than a month old |
-| 12 | Does it keep learning? | A log that only grows. Corrections came back as rules. The weekly check happened, and the next review is planned |
+| 11 | Can somebody else take over? | Owner and stand-in are two people. `continuity.md` explains the choices |
+| 12 | Can it be restored? | A verified copy on another device, less than a month old |
+| 13 | Does it keep learning? | A log that only grows. Corrections came back as rules. The weekly check happened, and the next review is planned |
 
-**The verdict.** "Healthy" needs all twelve. Otherwise name the open points and who solves them. Never turn a point green with a date, name or test that did not happen. An open point is honest. A filled gap is found when it goes wrong.
+**The verdict.** "Healthy" needs all thirteen. Otherwise name the open points and who solves them. Never turn a point green with a date, name or test that did not happen. An open point is honest. A filled gap is found when it goes wrong.
 
 Tests by an AI prove that the workspace works. Whether the work is right is judged by a person who knows the profession.

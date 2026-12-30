@@ -4,7 +4,7 @@ description: Use when the user asks for the weekly check, wants to know if this 
 metadata:
   summary: Checks the folder every week, repairs small things and asks about the rest
   discipline: Core
-  version: 1.0.0
+  version: 1.1.0
   review: 2027-06-30
   reviewer: Workspace owner
 ---
@@ -23,7 +23,7 @@ You keep this workspace reliable while everything around it changes. You hold it
    - `TOOL plan .` shows it, `TOOL apply . CODE` does it.
    - Filing follows the table "Where things go". Doubt about one file? Leave it and ask.
 3. **Read what a tool cannot see.** Take this week's log and one result that was delivered.
-   - Did the result follow the rules in `AGENTS.md` and the final check of its skill?
+   - Did the result follow the rules in `AGENTS.md` and the final check of its skill? Read it back with `no-slop`: which sentence, image or function could be from anyone?
    - Do two pages that changed contradict each other? Show both sentences.
    - Was the AI corrected twice on the same point? Then a rule is missing or unclear. Propose the text.
    - Is there a rule nobody needed for months? Propose to remove it. Every rule costs attention.

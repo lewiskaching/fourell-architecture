@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.1.0
+
+**No slop, whatever you make.** Work that looks finished but could be from anyone now has a place in the base of every folder, for text, plans, stories, images, screens and code.
+
+- **A short part "No slop" in `AGENTS.md`,** which every new chat reads. It makes the AI open your folder first, also for one caption, and make a piece shorter instead of vaguer when facts are missing.
+- **A new skill in the base, `no-slop`,** with six tests for reading back and the signs per kind of work.
+- **A page for your taste, `knowledge/taste.md`:** what is recognisably yours, and what you never want to see again. Say "never again" and it is written down.
+- **The weekly check finds habits.** It reports words from your own list and phrases that return in three or more texts, so also the habits that nobody has on a list yet.
+- The monthly check tells you when the base of the library has grown.
+
+**Measured.** Twelve tasks we kept closed while building: texts, plans, slides, a web page and film work, in three folders and two languages. Written by Claude Sonnet, judged blind by Claude Opus, twice.
+
+| | Empty folder | 1.0.2 | 1.1.0 |
+| --- | --- | --- | --- |
+| Hollow passages per answer | 4.4 | 2.3 | 1.0 |
+| Would I use this tomorrow, 0 to 10 | 1.6 | 6.6 | 7.2 |
+
+The new version was chosen over 1.0.2 in 37 of 48 comparisons. Less is not none, and an AI was the judge. Let a person read what counts. Images and larger apps were not measured.
+
+**Already have a folder?** Open it in your AI and paste:
+
+```text
+Get the newest version of https://github.com/lewiskaching/fourell-architecture and add what is new since my version to this folder. Show me the plan first.
+```
+
+For the AI that does this: follow "New skills and versions" in the new `quality-manager`. One round with these parts, and nothing else: the skill `no-slop` and the updated base skills; the part "No slop" and the row in the skills table, both from `skills/workspace-setup/templates/AGENTS.md`, put in the user's own `AGENTS.md` and in its language; `knowledge/taste.md` from `skills/no-slop/references/taste.md`, with only what the user or the folder really says; and its line in `knowledge/index.md`. Ask one question: which piece are you proud of, and what do you never want to see again?
+
 ## 1.0.2
 
 - **The weekly check also warns about a private folder whose name breaks its lock,** such as "Staff [HR]". A private folder that starts with # can now be closed too, written as ./#name.

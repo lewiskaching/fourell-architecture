@@ -2,7 +2,7 @@
 
 # Fourell Architecture
 
-**Turn any folder into a place where AI works like an experienced colleague.** You say what you want to make happen. Your AI sets up the folder: clear rules, a place for everything, and the right skills from a library of 60 skills. It works for a company, a freelancer, a film, a book, an app or a body of knowledge, and with Claude, ChatGPT and Gemini.
+**Turn any folder into a place where AI works like an experienced colleague.** You say what you want to make happen. Your AI sets up the folder: clear rules, a place for everything, and the right skills from a library of 61 skills. It works for a company, a freelancer, a film, a book, an app or a body of knowledge, and with Claude, ChatGPT and Gemini.
 
 Without this, every chat starts from zero. Your AI guesses who you are, forgets what you corrected yesterday and agrees with everything. With it, any new chat knows your goal, follows your rules, files what comes in and tells you when a plan is weak.
 
@@ -41,6 +41,7 @@ your-folder/
 - **One entrance for every AI.** Change from Claude to ChatGPT tomorrow and nothing is lost.
 - **A place for everything.** New files and new knowledge go where your own rules say they go.
 - **Rules that hold.** Nothing is sent, paid or deleted without your yes. Nothing is made up. Your originals stay untouched.
+- **No slop.** Nothing hollow that could be from anyone, whether you make a quote, a film, a page or an app. The AI starts from your own facts, makes it shorter instead of vaguer when one is missing, and learns what you never want to see again. In our own blind test, hollow passages went from 4.4 per answer in an empty folder to 1.0 in a folder set up with this library. [How we measured](CHANGELOG.md#110).
 - **An honest colleague.** It tells you the weakest point of your plan, what it would cost, and what it would do instead.
 - **Experts for your work.** Skills with the limits, traps and decisions of a profession, not general advice.
 - **A quality manager.** Every week it checks the folder against the standard, repairs small things and asks you about the rest. Every change can be undone.
@@ -105,7 +106,7 @@ Every skill first reads your page `knowledge/about.md`: who you are, for whom yo
 
 - [Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): originals stay untouched, the AI keeps the knowledge up to date, and what you learn is worked out once instead of again for every question.
 - [ICM Architect](https://github.com/RinDig/icm-architect): one folder has one job, one small entrance, and every step ends at a check.
-- What we added after our own trials: skills with checked sources, a critical colleague, blind testing, a way back for every change, and a weekly check that keeps it all alive.
+- What we added after our own trials: skills with checked sources, a critical colleague, blind testing, a way back for every change, a weekly check that keeps it all alive, and a guard against hollow AI work.
 
 ## The skill library
 
@@ -119,6 +120,7 @@ You do not have to choose. During the installation your AI picks the skills that
 | --- | --- |
 | [guided-tour](skills/guided-tour/SKILL.md) | Three short exercises on your own work to get more out of your AI |
 | [librarian](skills/librarian/SKILL.md) | Files everything in the right place and finds it back, with the source |
+| [no-slop](skills/no-slop/SKILL.md) | Keeps hollow AI work out of everything you make, and learns your taste |
 | [quality-manager](skills/quality-manager/SKILL.md) | Checks the folder every week, repairs small things and asks about the rest |
 | [skill-maker](skills/skill-maker/SKILL.md) | Makes a new skill for work that has none yet |
 | [thinking-partner](skills/thinking-partner/SKILL.md) | Tells you honestly where your plan is weak, and what it would do |

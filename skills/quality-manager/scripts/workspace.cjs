@@ -446,6 +446,12 @@ function check(root, source) {
       else if (theirs !== own) add("ask", s, "Was edited here. Move your own rules to knowledge/, otherwise an update overwrites them.");
     }
   }
+  // The base grows too. A folder from before that would never hear of it.
+  if (source && stat(source)?.isDirectory())
+    for (const s of fs.readdirSync(source).filter((s) => s !== "workspace-setup" && !skills.includes(s) && stat(path.join(source, s, "SKILL.md"))?.isFile())) {
+      const m = front(fs.readFileSync(path.join(source, s, "SKILL.md"), "utf8").replaceAll("\r\n", "\n"));
+      if (m.discipline === "Core") add("ask", s, "New in the base of the library: " + m.summary + ". Read CHANGELOG.md there for how to add it.");
+    }
   for (const [, s] of table.matchAll(/\.agents\/skills\/([a-z0-9-]+)/g)) if (!skills.includes(s)) add("fix", "AGENTS.md", `Mentions the skill ${s}, but it is not installed.`);
   // Continuity
   const care = Object.fromEntries([...(text("continuity.md") || "").matchAll(/^\| *([^|]+?) *\| *([^|]*?) *\|/gm)].map((m) => [m[1].toLowerCase(), m[2]])),
@@ -461,12 +467,59 @@ function check(root, source) {
   due("last weekly check", 14, "The weekly check");
   if (!real(care["next review"])) add("ask", "continuity.md", "There is no next review date.");
   else if (care["next review"] <= today()) add("ask", "continuity.md", "The yearly review was planned for " + care["next review"] + ".");
+  // Habits, only in what is new since the last check
+  const since = real(care["last weekly check"]) ? Date.parse(care["last weekly check"]) : 0,
+    made = files.filter((f) => /^work\/.*\.(md|txt|html?)$/i.test(f) && path.basename(f) !== "CONTEXT.md" && stat(path.join(root, f)).size < 2e5); // ponytail: a longer text is a book or an export, not something with a habit
+  for (const [where, what] of habits(
+    made.map((f) => [f, text(f), +stat(path.join(root, f)).mtime >= since]),
+    text("knowledge/taste.md"),
+    md.filter((f) => f.startsWith("knowledge/")).map(text).join("\n"),
+  ))
+    add("ask", where, what);
   // Safety
   for (const p of closed(root, disk)) if (!locked(root, p, text(".claude/settings.json"))) add("ask", p, "Is on the list of closed places, but Claude has no lock on it in .claude/settings.json." + (/[[\]]|^[#!]/.test(p) ? " Its name has a sign that breaks the lock: rename it first." : ""));
   for (const f of files.filter((f) => TEXT.test(f) && !f.startsWith(SKILLS)))
     for (const [kind, re] of SECRETS) if (re.test(text(f) || "")) add("ask", f, `Looks like a ${kind}. Do not repeat it. Remove it here and have it replaced where it was issued.`);
   const n = (level) => out.filter((p) => p.level === level).length;
   return { result: out.length ? `${n("fix")} to repair, ${n("ask")} for you to decide` : "healthy", files: files.length, notRead: left, points: out };
+}
+
+// Habits in new texts: words from the user's own "Never again", and phrases that keep coming back.
+// A list of known AI words is left out on purpose: in our trial it found nothing in 48 answers, also not in the hollow ones.
+const plain = (s) => (s || "").normalize("NFC").replaceAll("\r\n", "\n").replace(/[\u2018\u2019]/g, "'").toLowerCase();
+const words = (s) => s.match(/[\p{L}\p{N}']+/gu) || [];
+const under = (body, title) => (body.split(new RegExp("^## " + title + ".*$", "m"))[1] || "").split(/^## /m)[0];
+// Running text only: no frontmatter, code, quotes, tables, headings or addresses.
+const prose = (body) =>
+  body
+    .replace(/^---\n[\s\S]*?\n---\n/, "")
+    .replace(/```[\s\S]*?```|`[^`\n]*`|<(script|style)[\s\S]*?<\/\1>|<[^<>\n]*>|https?:\S+|\]\([^)\n]*\)/g, " ")
+    .split("\n")
+    .filter((l) => !/^\s*(>|\||#)/.test(l));
+// texts: [name, text, is it new]. taste: knowledge/taste.md. known: all other knowledge, where fixed lines may live.
+function habits(texts, taste, known = "") {
+  const list = plain(taste),
+    never = [...under(list, "never again").matchAll(/`([^`\n]+)`/g)].map((m) => words(m[1]).join(" ")).filter(Boolean),
+    ours = words(under(list, "this is us") + "\n" + plain(known)).join(" "),
+    points = [],
+    seen = new Map();
+  for (const [name, raw, fresh] of texts) {
+    const body = plain(raw),
+      all = ` ${words(body).join(" ")} `,
+      banned = never.filter((x) => all.includes(` ${x} `));
+    if (fresh && banned.length) points.push([name, "Has words from your own list Never again: " + banned.join(", ")]);
+    for (const w of prose(body).flatMap((l) => l.split(/[.!?:;]+/)).map(words))
+      for (let i = 0; i + 5 <= w.length; i++) {
+        const five = w.slice(i, i + 5).join(" ");
+        if (!/\d/.test(five) && !ours.includes(five) && !never.some((x) => five.includes(x) || x.includes(five))) seen.set(five, (seen.get(five) || new Map()).set(name, fresh));
+      }
+  }
+  const show = [];
+  // Overlapping pieces of one sentence count once.
+  for (const [five, where] of [...seen].filter(([, w]) => w.size > 2 && [...w.values()].some(Boolean)).sort((a, b) => b[1].size - a[1].size))
+    if (show.length < 3 && !show.some(([s]) => words(five).filter((x) => words(s).includes(x)).length > 2)) show.push([five, where.size]);
+  if (show.length) points.push(["work/", "These words keep coming back: " + show.map(([s, n]) => `"${s}" in ${n} texts`).join(", ") + ". A fixed line of yours, or a habit of the AI? Settle it in knowledge/taste.md."]);
+  return points;
 }
 
 function backup(root, place) {
@@ -517,4 +570,4 @@ if (require.main === module)
     console.error(e.message);
     process.exitCode = 1;
   }
-module.exports = { main, pointer };
+module.exports = { main, pointer, habits };

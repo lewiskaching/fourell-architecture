@@ -4,7 +4,7 @@ description: Use when new files, notes, links or messages come in, when the user
 metadata:
   summary: Files everything in the right place and finds it back, with the source
   discipline: Core
-  version: 1.0.0
+  version: 1.1.0
   review: 2027-06-30
   reviewer: Workspace owner
 ---
@@ -43,6 +43,7 @@ A correction that must last gets one home:
 | --- | --- |
 | Holds for all work, or for every text, such as a greeting | "Rules that always hold" in `AGENTS.md` |
 | Holds for one kind of work | A page `knowledge/how-we-<work>.md`, linked in the skills table of `AGENTS.md` next to that skill |
+| Taste: "never write this again", "this is exactly us" | `knowledge/taste.md` |
 | A fact | The page of that subject |
 | A choice in one project | "Choices" in the `CONTEXT.md` of that project |
 

@@ -4,7 +4,7 @@ description: Use when there is work for which no skill exists yet, when a skill 
 metadata:
   summary: Makes a new skill for work that has none yet
   discipline: Core
-  version: 1.0.0
+  version: 1.1.0
   review: 2027-06-30
   reviewer: Workspace owner
 ---
@@ -23,7 +23,7 @@ Does an existing skill come close? Improve the instructions around it instead: a
 
 1. **Name the decision.** What does someone decide or do with the result? One decision, one skill.
 2. **Study it.** Open at least two sources with authority: the law, a standard, a professional body, the maker of the platform. Note link and date. Cannot search? Say so and leave current rules out.
-3. **Write only what a capable AI misses.** Limits, sizes, order, early signs of trouble, moments to stop. No general explanation.
+3. **Write only what a capable AI misses,** and hold every line against `no-slop`. Limits, sizes, order, early signs of trouble, moments to stop. No general explanation.
 4. **Keep names out.** Prices, brand and agreements of this user go in `knowledge/`. Another user in this profession must be able to use the skill.
 5. **Follow the form** below, in `.agents/skills/<name>/SKILL.md`, at most 1,000 words. Put it through a round with the `quality-manager` tool, together with the row in the skills table of `AGENTS.md` and the signpost for Claude.
 6. **Prove it.** Do two new one-sentence tasks with fresh agents, one with the skill and one without. Let another agent choose blindly. No clear difference: throw it away or sharpen it.

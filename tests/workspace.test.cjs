@@ -61,7 +61,8 @@ function filled(rel) {
 function install(root) {
   const files = { ".claude/settings.json": filled("settings.json"), "work/acme/CONTEXT.md": "# Acme: a new catalogue\n\nStatus: active\n", "inbox/README.md": "Drop files here.\n", "sources/README.md": "Originals.\n" };
   for (const f of ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md", "continuity.md", "knowledge/index.md", "knowledge/log.md", "knowledge/about.md"]) files[f] = filled(f);
-  propose(root, { skills: ["quality-manager", "librarian", "thinking-partner", "skill-maker", "guided-tour", "inventory"] }, files);
+  files["knowledge/taste.md"] = filled("../../no-slop/references/taste.md");
+  propose(root, { skills: ["no-slop", "quality-manager", "librarian", "thinking-partner", "skill-maker", "guided-tour", "inventory"] }, files);
   return go(root);
 }
 
@@ -347,4 +348,38 @@ test("Only a complete lock in the deny list counts as a lock", (t) => {
   if (has(root, "staff")) return;
   put(root, "staff/other.md");
   assert.equal(reported("Staff", deny("Read(./staff/**)")), true, "on Linux these are two folders");
+});
+
+test("The check finds words the user never wants again, and phrases that keep coming back", (t) => {
+  const root = box(t);
+  install(root);
+  const found = () => main(["check", root]).points.filter((p) => /Never again|coming back/.test(p.what)).map((p) => p.where + ": " + p.what);
+  put(root, "work/acme/one.md", "# Post\n\nWe\u2019re **passionate** about wood. In these photos you see how it is made.\n");
+  put(root, "work/acme/two.md", "In these photos you see the oven at five.\n");
+  assert.deepEqual(found(), [], "twice is chance");
+  put(root, "work/acme/three.html", "<p>Look: in these photos you see <b>nobody</b>.</p><script>in these photos you see code</script>\n");
+  assert.match(found().join(), /"in these photos you see" in 3 texts/);
+  const taste = (ours, never) => put(root, "knowledge/taste.md", `---\nsource: Sam\nreview: ${later}\n---\n# Taste\n\n## This is us\n\n| ${ours} | x |\n\n## Never again\n\n| ${never} | y |\n`);
+  taste("`In these photos you see`", "`we're passionate about`");
+  assert.deepEqual(found().map((x) => x.split(":")[0]), ["work/acme/one.md"], "a fixed line is settled, a banned one is found through layout");
+  taste("a photo", "`In these photos you see`");
+  assert.equal(found().length, 3, "banned in each text, and not reported again as a habit");
+  put(root, "do-not-read.txt", "work/secret\n");
+  put(root, "work/secret/a.md", "In these photos you see the salary of Robin.\n");
+  assert.ok(!found().join().includes("secret"), "a closed place is never read or quoted");
+  put(root, "work/acme/broken.html", "<script".repeat(28000));
+  const start = Date.now();
+  found();
+  assert.ok(Date.now() - start < 20000, "a broken file does not hang the check");
+  put(root, "continuity.md", get(root, "continuity.md").replace(/(Last weekly check \| )[^|]*/i, "$1" + later + " "));
+  assert.deepEqual(found(), [], "only what is new since the last check");
+});
+
+test("An older folder hears about a new skill in the base", (t) => {
+  const root = box(t);
+  install(root);
+  const news = () => main(["check", root, "--source", path.join(REPO, "skills")]).points.filter((p) => /New in the base/.test(p.what)).map((p) => p.where);
+  assert.deepEqual(news(), []);
+  fs.unlinkSync(path.join(root, ".agents/skills/no-slop/SKILL.md")); // rmSync fails silently here, because the path has an accent
+  assert.deepEqual(news(), ["no-slop"]);
 });

@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, "..", "skills");
 const { read, DISCIPLINES } = require("../scripts/library.cjs");
 const only = process.env.SKILLS?.split(","); // SKILLS=a,b node --test tests/skills.test.cjs
 const names = fs.readdirSync(ROOT).filter((n) => fs.statSync(path.join(ROOT, n)).isDirectory());
-const CORE = ["workspace-setup", "quality-manager", "librarian", "thinking-partner", "skill-maker", "guided-tour"];
+const CORE = ["workspace-setup", "quality-manager", "librarian", "thinking-partner", "skill-maker", "guided-tour", "no-slop"];
 const ORDER = ["Before you start", "How a senior works", "Judgement", "Traps", "Current rules", "Stop", "Deliver", "Final check", "Related"];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const json = (f) => JSON.parse(fs.readFileSync(f, "utf8"));

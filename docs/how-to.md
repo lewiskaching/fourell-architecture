@@ -24,11 +24,11 @@ An AI in the browser or on your phone cannot see your folder.
 Read https://github.com/lewiskaching/fourell-architecture and start the installation in this folder.
 ```
 
-**4. Answer the questions.** At most eight, one at a time. "I don't know" is a fine answer. The first one is what you want to make happen. Think big: a company that runs without you, your first book, a client list that finally makes sense.
+**4. Answer the questions.** At most nine, one at a time. "I don't know" is a fine answer. The first one is what you want to make happen. Think big: a company that runs without you, your first book, a client list that finally makes sense.
 
 **5. Read the plan and say yes, or say what must change.** Up to here nothing in your folder has changed. Your AI only made drafts in a separate folder called `_proposal`.
 
-**6. Do your own test.** Open a **new** chat in the same folder and ask: "Which skills do you have here? Do not open any files." You see a list? It works.
+**6. Do your own test.** Open a **new** chat in the same folder and ask: "Which skills come from this folder? Do not open any files." You see a list? It works.
 
 ## The first day
 
@@ -51,6 +51,8 @@ Read https://github.com/lewiskaching/fourell-architecture and start the installa
 
 **Correct it.** Say what is wrong and how it should be, and end with "from now on". Then it becomes a rule that every next chat knows. Without those words it only counts for now.
 
+**Kill what sounds like AI.** Say "this sounds like AI" and point at it. It writes that part again from your own facts. Add "never again" and it goes on your page `knowledge/taste.md`, which every next chat reads. Do the same with what you love: "this is exactly us."
+
 **Ask for resistance.** "What is the weakest point?" "Would you do this with your own money?" "What am I not seeing?" It will also say this without being asked when it matters.
 
 **Start something new.** "Start a new project called summer catalogue." It gets its own folder with a goal, a next step and a check for when it is done.
@@ -67,10 +69,11 @@ In the Claude app: **Code → Scheduled → New task**. Switch on **Only on this
 
 | You want to | Say |
 | --- | --- |
-| Go back | "Undo the latest round" |
+| Go back | "Show me what undoing the latest round would do" |
 | Add expertise | "Which skills in the library would help us now?" |
 | Make your own skill | "Make a skill for how we plan our exhibitions" |
-| Get newer skills | "Do the monthly check and look for newer skills" |
+| Get the newest version | "Get the newest version of https://github.com/lewiskaching/fourell-architecture and add what is new since my version to this folder. Show me the plan first." |
+| Teach it your taste | "Interview me about my taste: what is really ours, and what never again?" |
 | Change a rule | "Change the rule about discounts: up to 5% without asking" |
 | Hide something from the AI | Write the name of the folder on a line in `do-not-read.txt`. For a real lock, set the access rights on the folder |
 | Use another AI | Open the same folder in that AI. Nothing else is needed |
@@ -81,7 +84,7 @@ In the Claude app: **Code → Scheduled → New task**. Switch on **Only on this
 
 **A new chat does not know the rules.** The wrong folder is open. Open the folder that has `AGENTS.md` in it, not one above or below. Then type "Read AGENTS.md".
 
-**The answers are general.** The page `knowledge/about.md` is probably thin. Say: "Interview me for five minutes and improve the page about us."
+**The answers are general.** The page `knowledge/about.md` is probably thin. Say: "Interview me for five minutes and improve the page about us." An AI without your facts can only write what fits everyone.
 
 **It keeps making the same mistake.** Say: "You did this again. Which rule is missing?" It proposes the text.
 
