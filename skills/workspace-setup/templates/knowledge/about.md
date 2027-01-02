@@ -11,6 +11,7 @@ Every skill reads this page first.
 - **For whom:** {{the people we do it for, and what they want}}
 - **What they get that they do not get elsewhere:** {{one sentence, or "not clear yet"}}
 - **The goal for this year:** {{goal, and how we see that it worked}}
+- **What stands in the way now:** {{in their own words}}
 - **What we do differently on purpose:** {{one to three points}}
 
 ## Which source wins

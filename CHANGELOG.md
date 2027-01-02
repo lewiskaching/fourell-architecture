@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0
+
+**The same start for everyone.** Until now the AI chose most questions itself. In three trials it never asked who the user was, and never summed up before the plan.
+
+- **Three fixed questions, word for word:** who are you, what do you want to achieve, and why has that not worked until now. Then a summary in a fixed form, with what the folder solves and what it does not. Nothing goes on without a yes.
+- **Ten subjects must have an answer before there is a plan.** Each one is labelled: said by you, found in your folder, a proposal of the AI, or still open. The tool refuses a plan while one is empty. Without Node.js this is an agreement, not a lock.
+- **A fixed place to look for everything that is missing,** in the `AGENTS.md` of every folder: your own facts, skills, laws, programs and numbers each have their own source. The folder also names the skills from the library that may help you later, so a new chat offers them when the work comes up.
+
+**Tried** with four users and two Claude models, from the first sentence to the plan. An AI played the users, so this says something about the route, not about your company. The first rounds still skipped a question now and then. With the final text, question 2 was asked word for word in 4 of 4 tries, also when the first answer already held the goal, and a skill that was missing was named in 4 of 4. ChatGPT and Gemini were not tried.
+
+**Already have a folder?** Only the place to look for what is missing is new for you. Open your folder in your AI and paste:
+
+```text
+Get the newest version of https://github.com/lewiskaching/fourell-architecture and add what is new since my version to this folder. Show me the plan first.
+```
+
+For the AI that does this: the part "When something is missing" from `skills/workspace-setup/templates/AGENTS.md`, in place of the sentence on skills that are not here, and the last two rows of the skills table, both in the user's language; and the updated base skills. Coming from before 1.1.0? Then also what is listed there.
+
 ## 1.1.1
 
 - **A license.** Free to use in your own company and for your own projects. Selling the library or passing it on is not allowed. What you make with it is yours. See [LICENSE.md](LICENSE.md).

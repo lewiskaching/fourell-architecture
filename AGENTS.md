@@ -5,7 +5,7 @@ You opened a library that sets up a folder so AI agents work in it like experien
 **Any first sentence is the start:** "read the architecture and start the installation", "how does this work", or just "hi".
 
 1. Read [skills/workspace-setup/SKILL.md](skills/workspace-setup/SKILL.md). Read nothing else yet.
-2. Do step 1 of that skill. No folder named yet? Then the question in step 1 is your whole first answer.
+2. Do step 1 of that skill. Its first text, word for word, is your whole first answer, for everyone. Do not choose another question and do not add one.
 
 **Reading this on the web?** Then get a copy first, outside the user's own folder: `git clone --depth 1 https://github.com/lewiskaching/fourell-architecture` in their home folder, or download the ZIP. Tell them in one sentence where it is. Later updates come from that copy.
 

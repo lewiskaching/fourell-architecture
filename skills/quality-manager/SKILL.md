@@ -4,7 +4,7 @@ description: Use when the user asks for the weekly check, wants to know if this 
 metadata:
   summary: Checks the folder every week, repairs small things and asks about the rest
   discipline: Core
-  version: 1.1.0
+  version: 1.2.0
   review: 2027-06-30
   reviewer: Workspace owner
 ---

@@ -55,9 +55,21 @@ How to do that per kind of work: `.agents/skills/no-slop/SKILL.md`.
 
 A new file always lands in one of these places. No row fits? Put it in `inbox/` and propose a new row. Do not make a new top folder yourself.
 
-## Skills
+## When something is missing
 
-A skill may name another skill that is not here. Say that it is in the library, and offer to add it.
+Never fill a gap from memory. Every kind of gap has its own place:
+
+| What is missing | Look here, in this order |
+| --- | --- |
+| A fact about us: price, client, agreement, taste | `knowledge/index.md`, then `sources/`, then ask. Never the internet |
+| A skill, or how a professional does this | `.agents/skills/`, then the [library](https://github.com/lewiskaching/fourell-architecture#the-skill-library): open that page, read the table, then the page of the skill. Not there? `skill-maker`. Adding one needs a yes |
+| A law, tariff, tax or deadline | The authority that makes the rule, in the country it is about |
+| How a program or platform works | The maker's own documentation |
+| A number or claim about the world | Whoever measured it. Open the original, not a page that quotes it |
+
+Use it with the link and the date you read it. Will we need it again? Offer to keep it in `knowledge/`. Nothing found, or no internet? Say where you looked and who would know, and leave it open.
+
+## Skills
 
 | When it is about | Read |
 | --- | --- |
@@ -66,8 +78,9 @@ A skill may name another skill that is not here. Say that it is in the library, 
 | A plan, an idea or a big choice | `.agents/skills/thinking-partner/SKILL.md` |
 | The weekly check, or something in this folder is wrong | `.agents/skills/quality-manager/SKILL.md` |
 | "Give me the tour", or how to get more out of this | `.agents/skills/guided-tour/SKILL.md` |
-| Work for which there is no skill yet | `.agents/skills/skill-maker/SKILL.md` |
+| Work that comes back and has no row here | First the library, see "When something is missing". Not there? `.agents/skills/skill-maker/SKILL.md` |
 | {{the work}} | `.agents/skills/{{name}}/SKILL.md` |
+| In the library, not here yet: {{names of skills that may help later}} | Does a task touch one of these? Name it and offer to add it, next to your answer |
 
 ## Who decides
 

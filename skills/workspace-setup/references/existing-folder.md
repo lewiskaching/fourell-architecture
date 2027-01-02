@@ -4,11 +4,11 @@ You strengthen what is there. A good structure of their own stays, even if it lo
 
 ## 1. The limit comes first
 
-Ask before you read anything: "I look at this folder without changing it and then show you a plan. Which folders or files may I not read?" Put each one on its own line in `do-not-read.txt` in the folder. The tool skips them. Do not open them yourself either. A line that matches nothing stops the tool, so a typing mistake never opens a closed door.
+The three questions are answered. Ask this before you read anything: "I look at this folder without changing it and then show you a plan. Which folders or files may I not read?" Put each one on its own line in `do-not-read.txt` in the folder. The tool skips them. Do not open them yourself either. A line that matches nothing stops the tool, so a typing mistake never opens a closed door.
 
 ## 2. Look
 
-`TOOL look "FOLDER"` gives the areas, their age and every instruction file. Then read: the instruction files first, then the newest file in each area, then what the user names as important. Tell them in three sentences what you see.
+`TOOL look "FOLDER"` gives the areas, their age and every instruction file. Then read: the instruction files first, then the newest file in each area, then what the user names as important. Tell them in three sentences what you see. Then send the summary of step 2 of the setup, with what you found in it.
 
 Find the **unit that already repeats**. The mess usually hides a real structure that grew without a skeleton. Bring that one out. Do not lay another one over it.
 
@@ -30,7 +30,7 @@ A folder that an earlier version of this library made is treated the same way. I
 
 ## 4. Ask only what the folder does not tell
 
-Use the questions from step 3 of the setup, at most six. Put your own reading forward and let them correct it. Always ask about limits, decisions and the stand-in, also when the folder says something about them.
+Use the table in step 3 of the setup. What the folder told you gets the label `found`, with the file. Put your own reading forward and let them correct it. Always ask about decisions and the stand-in, also when the folder says something about them.
 
 ## 5. The plan, point by point
 

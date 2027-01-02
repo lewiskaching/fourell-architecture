@@ -174,14 +174,46 @@ function look(root) {
   };
 }
 
+// What the first conversation must bring before a folder is built. See skills/workspace-setup/SKILL.md.
+const SUBJECTS = {
+  who: "who the user is and what they do",
+  goal: "what they want to achieve",
+  obstacle: "why that has not worked until now",
+  work: "how the last real piece of work went",
+  sources: "where existing information is",
+  limits: "what an AI may never read or do here",
+  decisions: "who decides what, up to which amount",
+  mistake: "what went wrong before and must never happen again",
+  means: "time, money and people",
+  people: "who uses the folder, who owns it, who steps in",
+};
+function told(intake) {
+  const given = intake && typeof intake === "object" ? intake : {},
+    wrong = [],
+    out = { said: [], found: [], proposal: [], open: [] };
+  for (const k of Object.keys(given)) if (k !== "confirmed" && !Object.hasOwn(SUBJECTS, k)) wrong.push(`${k} (not a subject)`);
+  Object.entries(SUBJECTS).forEach(([k, about], i) => {
+    const { how, what, where } = given[k] || {},
+      text = (x) => typeof x === "string" && x.trim();
+    if (!Object.hasOwn(out, how) || !text(what)) wrong.push(`${k} (${about})`);
+    else if (i < 3 && how !== "said") wrong.push(`${k} (only the user can answer this, so "how" is "said")`);
+    else if (how === "found" && !text(where)) wrong.push(`${k} ("found" needs "where")`);
+    else out[how].push(`${k}: ${what.trim()}${how === "found" ? ` (${where.trim()})` : ""}`);
+    if (i === 2 && !text(given.confirmed)) wrong.push("confirmed (what the user answered to your summary)");
+  });
+  if (wrong.length)
+    throw Error('Not ready for a plan. "intake" in plan.json still misses: ' + wrong.join("; ") + '. Each subject is {"how": "said", "found", "proposal" or "open", "what": "..."}. Look it up, ask, propose, or mark it open. Never fill it in for the user.');
+  return out;
+}
+
 // _proposal/files/ holds every new or changed file on its final path. _proposal/plan.json holds the rest:
-// { "why": "...", "skills": ["inventory"], "moves": [["old.md", "knowledge/old.md"]] }
+// { "why": "...", "skills": ["inventory"], "moves": [["old.md", "knowledge/old.md"]], "intake": { only for a new workspace } }
 function plan(root) {
   const base = path.join(root, PROPOSAL),
     at = path.join(base, "plan.json"),
     p = stat(at)?.isFile() ? JSON.parse(fs.readFileSync(at, "utf8")) : {},
     steps = [];
-  for (const k of Object.keys(p)) if (!["why", "skills", "moves"].includes(k)) throw Error("Unknown part in plan.json: " + k);
+  for (const k of Object.keys(p)) if (!["why", "skills", "moves", "intake"].includes(k)) throw Error("Unknown part in plan.json: " + k);
   if (!String(p.why || "").trim()) throw Error('plan.json needs "why": one sentence the user understands.');
   const shut = closed(root);
   for (const pair of p.moves || []) {
@@ -219,17 +251,20 @@ function plan(root) {
     kept.push(s);
   }
   if (!kept.length) throw Error("There is nothing to change.");
-  const code = hash(JSON.stringify([p.why, kept.map((s) => [s.kind, s.from, s.to, s.name, s.before, s.data && hash(s.data)])])).slice(0, 8);
-  return { why: p.why, code, steps: kept };
+  // The round that first writes continuity.md makes the folder a workspace. Later rounds need no first conversation.
+  const intake = kept.some((s) => s.name === "continuity.md" && !s.before) ? told(p.intake) : undefined;
+  const code = hash(JSON.stringify([p.why, intake, kept.map((s) => [s.kind, s.from, s.to, s.name, s.before, s.data && hash(s.data)])])).slice(0, 8);
+  return { why: p.why, code, intake, steps: kept };
 }
 // Claude looks in its own folder. It gets a signpost, so there is one version of every skill.
 const pointer = (name, text) => {
   const { description } = front(text.replaceAll("\r\n", "\n"));
   return `---\nname: ${name}\ndescription: ${description}\n---\n\nRead \`${SKILLS}/${name}/SKILL.md\` from the top folder of this workspace and follow it. Paths in it are relative to that file.\n`;
 };
-const show = ({ why, code, steps }) => ({
+const show = ({ why, code, intake, steps }) => ({
   why,
   code,
+  ...(intake ? { intake } : {}),
   new: steps.filter((s) => s.kind === "write" && !s.before).map((s) => s.name),
   changed: steps.filter((s) => s.before).map((s) => s.name),
   moved: steps.filter((s) => s.kind === "move").map((s) => s.from + " -> " + s.to),

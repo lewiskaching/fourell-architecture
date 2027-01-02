@@ -46,6 +46,21 @@ const go = (root) => main(["apply", root, main(["plan", root]).code]);
 const back = (root) => main(["undo", root, main(["undo", root]).code]);
 const link = (to, at) => fs.symlinkSync(to, at, process.platform === "win32" ? "junction" : "dir");
 
+// What the first conversation must have brought before a folder can be built.
+const told = () => ({
+  confirmed: "Yes, that is it.",
+  who: { how: "said", what: "Sam, makes tables" },
+  goal: { how: "said", what: "Quotes out in two days" },
+  obstacle: { how: "said", what: "Waiting for the wood price" },
+  work: { how: "said", what: "The last quote waited five days" },
+  sources: { how: "found", what: "Prices", where: "sources/prices.csv" },
+  limits: { how: "proposal", what: "No staff files" },
+  decisions: { how: "said", what: "Discount above 5% only by Sam" },
+  mistake: { how: "open", what: "Sam will ask the workshop" },
+  means: { how: "said", what: "Two hours a week" },
+  people: { how: "said", what: "Sam, and Robin steps in" },
+});
+
 // Fills every template the way an installer would.
 function filled(rel) {
   const base = path.join(REPO, "skills/workspace-setup/templates", rel);
@@ -62,7 +77,7 @@ function install(root) {
   const files = { ".claude/settings.json": filled("settings.json"), "work/acme/CONTEXT.md": "# Acme: a new catalogue\n\nStatus: active\n", "inbox/README.md": "Drop files here.\n", "sources/README.md": "Originals.\n" };
   for (const f of ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md", "continuity.md", "knowledge/index.md", "knowledge/log.md", "knowledge/about.md"]) files[f] = filled(f);
   files["knowledge/taste.md"] = filled("../../no-slop/references/taste.md");
-  propose(root, { skills: ["no-slop", "quality-manager", "librarian", "thinking-partner", "skill-maker", "guided-tour", "inventory"] }, files);
+  propose(root, { skills: ["no-slop", "quality-manager", "librarian", "thinking-partner", "skill-maker", "guided-tour", "inventory"], intake: told() }, files);
   return go(root);
 }
 
@@ -83,6 +98,36 @@ test("An empty folder becomes a workspace that passes its own check, and can be 
   back(root);
   assert.deepEqual(state(root), {});
   assert.equal(main(["look", root]).state, "existing", "the archive keeps the record");
+});
+
+test("A new workspace is not planned before every subject of the first conversation has an answer", (t) => {
+  const root = box(t),
+    files = { "continuity.md": "# Continuity\n" },
+    attempt = (change) => {
+      const intake = told();
+      change(intake);
+      propose(root, { intake }, files);
+      return () => main(["plan", root]);
+    };
+  propose(root, {}, files);
+  assert.throws(() => main(["plan", root]), /who.*goal.*obstacle.*confirmed.*work.*people/s, "names everything that is missing at once");
+  assert.throws(attempt((i) => delete i.limits), /limits/);
+  assert.throws(attempt((i) => (i.means = { how: "guess", what: "Enough" })), /means/);
+  assert.throws(attempt((i) => (i.means.what = " ")), /means/);
+  assert.throws(attempt((i) => (i.goal.how = "proposal")), /goal/, "the three questions are answered by the user");
+  assert.throws(attempt((i) => (i.confirmed = "")), /confirmed/);
+  assert.throws(attempt((i) => delete i.sources.where), /sources/, "found says where");
+  assert.throws(attempt((i) => (i.budget = { how: "said", what: "400" })), /budget/);
+  const shown = attempt(() => {})();
+  assert.deepEqual(shown.intake.proposal, ["limits: No staff files"]);
+  assert.deepEqual(shown.intake.open, ["mistake: Sam will ask the workshop"]);
+  assert.deepEqual(shown.intake.found, ["sources: Prices (sources/prices.csv)"]);
+  assert.equal(shown.intake.said.length, 7);
+  const other = attempt((i) => (i.limits.what = "Nothing is closed"))();
+  assert.notEqual(other.code, shown.code, "another answer needs a new yes");
+  main(["apply", root, other.code]);
+  propose(root, {}, { "continuity.md": "# Continuity\n\nChanged\n" });
+  assert.deepEqual(main(["plan", root]).changed, ["continuity.md"], "a later round needs no first conversation");
 });
 
 test("Changing and moving can be reversed, also when somebody worked on in the meantime", (t) => {

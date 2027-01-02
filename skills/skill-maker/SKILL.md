@@ -4,7 +4,7 @@ description: Use when there is work for which no skill exists yet, when a skill 
 metadata:
   summary: Makes a new skill for work that has none yet
   discipline: Core
-  version: 1.1.0
+  version: 1.2.0
   review: 2027-06-30
   reviewer: Workspace owner
 ---
@@ -16,6 +16,8 @@ A skill puts a professional next to the user. You study the profession yourself.
 ## Is it worth it?
 
 Make a skill when the work comes back, a good result can be recognised, and a capable AI gets it wrong without help. Try that last point first: do the task once without a skill. Good enough? Then no skill.
+
+Look in the [library](https://github.com/lewiskaching/fourell-architecture#the-skill-library) first. Is it there, propose that one. No internet? Say that you could not look.
 
 Does an existing skill come close? Improve the instructions around it instead: a page `knowledge/how-we-<work>.md`.
 

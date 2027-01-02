@@ -20,7 +20,7 @@ You need a folder on your computer, empty or full, and an AI that can work in fo
 Read https://github.com/lewiskaching/fourell-architecture and start the installation in this folder.
 ```
 
-That is all. Your AI looks whether the folder is empty or already in use, asks what you want to achieve, and shows a plan. **Nothing in your folder changes before you say yes.**
+That is all. Your AI asks three questions: who you are, what you want to achieve, and why that has not worked until now. It sums up what it heard, asks what is missing, and shows a plan. **Nothing in your folder changes before you say yes.**
 
 Prefer to download it yourself? [Get the ZIP](https://github.com/lewiskaching/fourell-architecture/archive/refs/heads/main.zip), unpack it next to your own folder, open the unpacked folder in your AI and type: `read the architecture and start the installation`.
 
@@ -48,7 +48,7 @@ your-folder/
 
 ## For whom
 
-The first question decides the route: *what do you want to make happen?*
+Everyone gets the same three questions. Your answers decide the route.
 
 | You are | Your folder is built around | Example of what you type next |
 | --- | --- | --- |
@@ -65,17 +65,18 @@ Yellow is you. Dark is your AI.
 
 ```mermaid
 flowchart TD
-    A["You open a folder and paste one sentence"] --> B{"Empty or in use?"}
-    B -->|empty| C["What do you want to make happen?"]
-    B -->|in use| D["Study it first, touch nothing"]
-    D --> C
-    C --> E["A short conversation and an honest opinion"]
+    A["You open a folder and paste one sentence"] --> C["1. Who are you?<br/>2. What do you want to achieve?<br/>3. Why has that not worked until now?"]
+    C --> B{"Folder empty or in use?"}
+    B -->|in use| D["Study it, touch nothing"]
+    B -->|empty| S["A summary: is this what you had in mind?"]
+    D --> S
+    S -->|your yes| E["Only the questions that are left, and an honest opinion"]
     E --> F["A plan you can read"]
     F -->|your yes| G["Built, with a way back, and tested by a fresh AI"]
     G --> H["Your first real task"]
     classDef box fill:#191b20,stroke:#191b20,color:#faf9f7
     classDef you fill:#f1e77c,stroke:#191b20,color:#191b20
-    class B,D,E,F,G box
+    class B,D,S,E,F,G box
     class A,C,H you
 ```
 

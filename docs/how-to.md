@@ -24,7 +24,7 @@ An AI in the browser or on your phone cannot see your folder.
 Read https://github.com/lewiskaching/fourell-architecture and start the installation in this folder.
 ```
 
-**4. Answer the questions.** At most nine, one at a time. "I don't know" is a fine answer. The first one is what you want to make happen. Think big: a company that runs without you, your first book, a client list that finally makes sense.
+**4. Answer the questions.** They come one at a time, in your own language. First three that everyone gets: who you are, what you want to achieve, and why that has not worked until now. Think big: a company that runs without you, your first book, a client list that finally makes sense. Then you read a summary and say what is missing. After that come at most four more, and a short list you only correct. "I don't know" is a fine answer.
 
 **5. Read the plan and say yes, or say what must change.** Up to here nothing in your folder has changed. Your AI only made drafts in a separate folder called `_proposal`.
 

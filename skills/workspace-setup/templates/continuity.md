@@ -1,6 +1,6 @@
 # Continuity
 
-This page keeps the folder alive when people, tools or plans change. The weekly check reads it.
+This page keeps the folder alive when people, tools or plans change. The weekly check reads the headings and the left column, so those words stay in English.
 
 | What | Answer |
 | --- | --- |
